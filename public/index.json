@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-02T04:38:41",
+  "timezone": "Asia/Singapore",
+  "latest": "2026-12-01",
+  "issues": [
+    {
+      "date": "2026-11-26",
+      "label": "2026年11月26日（星期四）",
+      "weekday": "星期四",
+      "focus": "embodied AI、VLA、人形机器人 loco-manipulation、AI 产业",
+      "papers": 7,
+      "news": 15,
+      "videos": 3,
+      "politics": 0
+    },
+    {
+      "date": "2026-11-27",
+      "label": "2026年11月27日（星期五）",
+      "weekday": "星期五",
+      "focus": "embodied AI、人形 loco-manipulation、VLA、sim2real、AI 产业",
+      "papers": 6,
+      "news": 11,
+      "videos": 3,
+      "politics": 0
+    },
+    {
+      "date": "2026-11-28",
+      "label": "2026年11月28日（星期六）",
+      "weekday": "星期六",
+      "focus": "embodied AI、人形全身控制与 loco-manipulation、VLA、sim2real、AI 产业",
+      "papers": 6,
+      "news": 15,
+      "videos": 2,
+      "politics": 0
+    },
+    {
+      "date": "2026-11-29",
+      "label": "2026年11月29日（星期日）",
+      "weekday": "星期日",
+      "focus": "embodied AI、人形全身控制与 loco-manipulation、VLA、sim2real、AI 产业",
+      "papers": 6,
+      "news": 15,
+      "videos": 2,
+      "politics": 3
+    },
+    {
+      "date": "2026-11-30",
+      "label": "2026年11月30日（星期一）",
+      "weekday": "星期一",
+      "focus": "今日精读 π0：VLA 的默认骨架从哪里来；新论文三篇都站在 π0.5 / flow-matching VLA 上——coding agent 写的冻结程序超过所有 VLA、人类接管后训练的恢复与遗忘、免训练优化 flow 采样步。",
+      "papers": 4,
+      "news": 14,
+      "videos": 3,
+      "politics": 4
+    },
+    {
+      "date": "2026-12-01",
+      "label": "2026年12月1日（星期二）",
+      "weekday": "星期二",
+      "focus": "今日精读 Diffusion Policy：今天 VLA action head 的源头；新论文三篇全是人形与 VLA——IMPEL 让 VLA 先预测「哪个身体部位该动」，单层 RL 证明在线 RL 只需改 action expert 一层，Perceptive SONIC 给冻结的 SONIC 外挂地形残差。",
+      "papers": 4,
+      "news": 13,
+      "videos": 2,
+      "politics": 3
+    }
+  ],
+  "assets": {
+    "2026-11-26": {
+      "presentSlots": [
+        "news-7",
+        "paper-5",
+        "news-5",
+        "news-2",
+        "news-9",
+        "paper-4",
+        "paper-3",
+        "news-10",
+        "news-3",
+        "paper-7",
+        "news-6",
+        "news-8",
+        "paper-6",
+        "news-4",
+        "news-1",
+        "paper-2",
+        "paper-1",
+        "news-11"
+      ],
+      "missing": [],
+      "refs": 18
+    },
+    "2026-11-27": {
+      "presentSlots": [
+        "paper-4",
+        "paper-3",
+        "paper-5",
+        "news-1",
+        "paper-2",
+        "paper-1",
+        "news-3"
+      ],
+      "missing": [
+        "news-2"
+      ],
+      "refs": 8
+    },
+    "2026-11-28": {
+      "presentSlots": [
+        "news-5",
+        "paper-4",
+        "news-2",
+        "paper-5",
+        "news-9",
+        "paper-3",
+        "news-7",
+        "news-6",
+        "news-8",
+        "paper-6",
+        "news-1",
+        "news-4",
+        "paper-2",
+        "paper-1",
+        "news-3"
+      ],
+      "missing": [],
+      "refs": 15
+    },
+    "2026-11-29": {
+      "presentSlots": [
+        "news-5",
+        "paper-4",
+        "paper-3",
+        "news-2",
+        "paper-5",
+        "paper-1b",
+        "paper-2b",
+        "news-1",
+        "news-4",
+        "paper-2",
+        "paper-1",
+        "news-3"
+      ],
+      "missing": [],
+      "refs": 12
+    },
+    "2026-11-30": {
+      "presentSlots": [
+        "news-5",
+        "paper-3",
+        "news-2",
+        "paper-4",
+        "paper-7",
+        "news-6",
+        "paper-6",
+        "news-7",
+        "paper-1b",
+        "paper-2b",
+        "news-1",
+        "news-8",
+        "paper-5",
+        "news-4",
+        "paper-2",
+        "paper-1",
+        "news-3"
+      ],
+      "missing": [],
+      "refs": 17
+    },
+    "2026-12-01": {
+      "presentSlots": [
+        "paper-2b",
+        "news-5",
+        "paper-4",
+        "paper-1b",
+        "paper-3",
+        "news-2",
+        "paper-5",
+        "news-9",
+        "news-7",
+        "paper-6",
+        "news-6",
+        "news-8",
+        "news-1",
+        "news-3",
+        "news-4",
+        "paper-2",
+        "paper-1",
+        "paper-7"
+      ],
+      "missing": [],
+      "refs": 18
+    }
+  }
+}

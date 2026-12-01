@@ -1,0 +1,597 @@
+{
+ "issueDate": "2026-11-27",
+ "dateLabel": "2026年11月27日（星期五）",
+ "weekday": "星期五",
+ "timezone": "新加坡时间（Asia/Singapore，UTC+8）",
+ "window": "新闻覆盖新加坡时间 11 月 26 日上午 10:30 至 11 月 27 日上午 10:30。论文部分：新加坡时间 11 月 27 日 10:31 抓取时，arxiv.org/list/cs.RO（以及 cs.AI、cs.LG、cs.CV）/new 显示「Thursday, 26 November 2026」批次，cs.RO 共 89 篇新投稿、20 篇交叉列表，另按关键词筛了 cs.AI、cs.LG、cs.CV 的新投稿和交叉列表。往期已写的论文和新闻（小鹏 IRON、Lute、Megaspeed、Agile Robots 等）今天不重复；OpenAI Private Inference 和 Claude Artifacts 桌面应用发布于窗口之前，没有收录。平台版块只找到 X 的可用趋势；小红书、抖音、B 站在窗口内没有找到可核实的新公告（B 站「AI 大肥鱼」治理征询发于 11 月 20 日，已超出窗口）。",
+ "focus": "embodied AI、人形 loco-manipulation、VLA、sim2real、AI 产业",
+ "cover": {
+  "src": "asset:paper-1",
+  "ratio": "886/998",
+  "alt": "Unitree G1 人形机器人推着 14.9 kg 大纸箱绕底角旋转前进",
+  "credit": "arXiv:2611.33828 Fig. 1（东京大学）"
+ },
+ "highlights": [
+  {
+   "lead": "1",
+   "title": "论文：周四批次两篇人形 sim2real——G1 用一个 RL 策略「转角推」14.9 kg 重箱，清华 RIPPLE 让人形零样本上蹦床",
+   "detail": "Pivot-Walking（东京大学，Humanoids 2026）把迈步、平衡和推箱放进一个策略，真机 5 次试验每次前进超过 1 m。RIPPLE 在 MJLab 里加入可回弹的弹性膜地面，只用本体感觉训练，MagicBot Z1 零样本在蹦床上平衡、连跳，仿真站立成功率不低于 98.7%。",
+   "meta": "arXiv:2611.33828、arXiv:2611.34569",
+   "target": "paper-pivot"
+  },
+  {
+   "lead": "2",
+   "title": "地平线 HoloBrain-0.5：预训练没见过 G1，少量示范后 3 个人形任务 70.24%，π0.5 只有 11.00%",
+   "detail": "统一 URDF 的跨本体 VLA，在 15 类本体、超过 1 万小时数据上预训练；后训练后 7 个真机任务 94.52% 对 π0.5 的 86.25%。",
+   "meta": "arXiv:2611.34449",
+   "target": "paper-holobrain"
+  },
+  {
+   "lead": "3",
+   "title": "FT：Nvidia 暂停向新加坡等东南亚四国发服务器；颜金勇称尚未证实",
+   "detail": "起因是美国 11 月 16 日的出口许可新规；Nvidia 2025 年经新加坡子公司确认收入 1,040 亿美元。对新加坡本地 GPU 采购和云算力有直接影响。",
+   "meta": "DCD 转述 FT、CNA",
+   "target": "industry-nvidia-sea"
+  },
+  {
+   "lead": "4",
+   "title": "众擎开发者大会：Awaken-HI 用 5 万小时人类数据，自称真机成功率 56.7% → 90%，再拿 10 亿元扶持生态",
+   "detail": "同时发布行为基座模型 EngineAI-BFM（约 5,000 小时人类动作数据）；王兴兴同日在 WISE2026 说精细操作的「最后几毫米」还要 1–3 年。",
+   "meta": "雷科技、第一财经",
+   "target": "labs-engineai"
+  }
+ ],
+ "callout": "今天和你最相关的是 Pivot-Walking 和 RIPPLE：一个是「脚和手一起对重物用力」的 loco-manipulation，一个是「先把接触物理建对再零样本迁移」的 sim2real，都在真人形上跑通，而且都是单一 RL 策略。HoloBrain-0.5 的 G1 结果（70.24% 对 π0.5 的 11.00%）可以留作人形 VLA 的对照基线。另外，Nvidia 东南亚停运的报道如果属实，会影响 NTU 这边的算力采购，值得留意后续。",
+ "papersIntro": "今天的 arXiv 是周四批次（11 月 24–25 日投稿），cs.RO 共 89 篇新投稿。精选 6 篇：两篇人形 sim2real（重箱 pivot 行走、蹦床平衡跳跃），一篇跨本体 VLA（含 G1 迁移结果），两篇灵巧操作数据管线（细粒度 HOI 先验、人类示范转整机数据），以及一篇用可微 world model 加速全身 motion tracking 的工作。",
+ "papers": [
+  {
+   "id": "paper-pivot",
+   "short": "Pivot-Walking",
+   "title": "Learning a Whole-Body Pivot-Walking Gait for Heavy-Box Transport with a Humanoid",
+   "orgs": "东京大学（College of Arts and Sciences、Next Generation AI Research Center、信息理工学系研究科 Mechano-Informatics 专攻）；作者 Rikuto Hidaka、Tsung-Yuan Chen、Kento Kawaharazuka。已被 IEEE-RAS Humanoids 2026 接收。",
+   "problem": "人搬不动重箱子时会「交替转角」往前挪：把箱子侧立在一个底角上，绕着两个底角轮流旋转。以往人形的做法是规划好的序列，操作和迈步分开执行，每次旋转之间箱子要停下来；用单个学习到的控制器同时协调迈步、平衡和推箱，几乎没人做过。",
+   "method": "用一个 RL policy 同时负责迈步、平衡控制和箱子操作。奖励鼓励交替 pivot 动作，并用一个随箱子位移推进的 phase reference。按 Fig. 3 的训练管线：先预训练站姿，在时间时钟下发现交替步态，再把参考转换成按进度推进的空间路径，并沿「质量阶梯」逐步加重箱子。上真机时把 policy 微调成 object-blind 版本，改为跟随周期时钟，不需要箱子状态感知。",
+   "results": "真机为 Unitree G1，箱子 14.9 kg。5 次真机试验里每次都把箱子向前搬了 1 m 以上；每次试验都以机身倾斜触发的安全停止结束。仿真中确认了人形可以 pivot 箱子。",
+   "limit": "真机只有 5 次试验，而且每次都是因为 base-tilt 安全停止而结束，说明长距离稳定性还没解决；部署版不感知箱子状态，只能按周期时钟开环推进；只验证了单一箱子和向前搬运。",
+   "relevance": "这是今天最纯粹的 loco-manipulation 工作：脚步和双手对一个重物的接触力要一起优化，而不是「先走再操作」。如果你做人形全身控制，「按物体进度推进的 phase reference」和「质量阶梯课程」这两个训练技巧可以直接借鉴；object-blind 部署也提醒了 sim2real 中物体状态估计是瓶颈。",
+   "body": "人搬不动的重箱子，会让箱子立在一个角上轮流转着往前挪。东京大学团队让 Unitree G1 用一个 RL policy 学会了这招：迈步、平衡和推箱子同时做，不再分阶段。真机上 G1 推着 14.9 kg 的箱子，5 次试验每次都前进了 1 m 以上，但每次也都以机身倾斜的安全停止收尾。论文已被 Humanoids 2026 接收。",
+   "tags": [
+    "humanoid",
+    "loco-manipulation",
+    "WBC",
+    "sim2real"
+   ],
+   "pick": true,
+   "image": {
+    "src": "asset:paper-1",
+    "ratio": "886/998",
+    "alt": "Unitree G1 人形机器人双手扶住大纸箱、让箱子绕底角旋转前进的真机连拍画面",
+    "credit": "arXiv:2611.33828 Fig. 1（真机实验 teaser；方法框架图 Fig. 3 在 HTML 中无可下载位图）"
+   },
+   "links": [
+    {
+     "title": "arXiv:2611.33828",
+     "href": "https://arxiv.org/abs/2611.33828",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.33828",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://uni963.github.io/pivot-walking/",
+     "site": "GitHub Pages"
+    },
+    {
+     "title": "视频",
+     "href": "https://youtu.be/8lKDYrlzyZ4",
+     "site": "YouTube"
+    }
+   ]
+  },
+  {
+   "id": "paper-ripple",
+   "short": "RIPPLE",
+   "title": "Riding the Wave: Sim-to-Real Humanoid Control on Elastic Terrain",
+   "orgs": "清华大学为主，另有新加坡国立大学、华东理工大学、南京大学、Magiclab Robotics Technology（无锡）/ Dreame Technology、University of Oxford；通讯作者包括 Huichan Zhao（清华）。",
+   "problem": "在蹦床这类大变形弹性地面上，地面位置和运动在时空上耦合：下陷和回弹会延续到下一次接触，一只脚的载荷还会改变另一只脚的支撑。刚性地面或简单 contact compliance 训练出的 policy 很难迁移。",
+   "method": "RIPPLE 在 MJLab 里加入 ElasticMembrane：预张紧的 mass-spring 网格（质点 + tendon + 只负责碰撞的 flex 表面），能模拟空间耦合的下陷、储能和回弹，支持 GPU 并行训练（Fig. 3 写的是 4 GPU × 1024 环境、PPO）。分阶段训练，把刚性地面技能迁移到弹性地面的平衡和跳跃，只用 proprioception，不用视觉和力传感。",
+   "results": "零样本部署到 MagicBot Z1 人形：能在蹦床上保持平衡、连续跳跃、从刚性平台走上蹦床。仿真中在 ElasticMembrane、IndependentSprings、BouncyPlate 三种地形、0.3 m/s 扰动下站立成功率都不低于 98.7%（3 个 seed 平均），而刚性地面或 contact-compliance 训练在前两种上迁移很差。固定 policy 能容忍训练刚度的 0.35 到 2.8 倍、最宽 7 m 的床面，不需要按蹦床刚度标定。",
+   "limit": "代码还没放出（作者说会尽快）；真机任务以平衡和跳跃为主，没有行走或操作；只在一款人形和蹦床上验证。",
+   "relevance": "典型的「改仿真器而不是改 policy」式 sim2real：先把接触物理建对，proprioceptive policy 就能零样本迁移。你做 loco-manipulation 时遇到的软地面、软物体接触，可以参考它在 MuJoCo 系里加可变形支撑的做法和刚度鲁棒性测试协议。",
+   "body": "人形在蹦床上为什么难：踩下去的坑会回弹，一只脚的力还会影响另一只脚。清华等团队在 MJLab 里加了一层可回弹的弹簧网格地面来训练，只用本体感觉。零样本上真机后，MagicBot Z1 能在蹦床上站稳、连续跳、从平台走上蹦床。同一个 policy 能扛住 0.35 到 2.8 倍的刚度变化。",
+   "tags": [
+    "humanoid",
+    "sim2real",
+    "RL"
+   ],
+   "pick": true,
+   "image": {
+    "src": "asset:paper-2",
+    "ratio": "1800/1225",
+    "alt": "RIPPLE 方法框架图：(a) 弹性膜仿真建模，(b) 4 GPU × 1024 环境的 PPO 并行训练，(c) MagicBot Z1 上的部署流程",
+    "credit": "arXiv:2611.34569 Fig. 3（方法框架图，原图为 SVG，已转成 PNG）"
+   },
+   "links": [
+    {
+     "title": "arXiv:2611.34569",
+     "href": "https://arxiv.org/abs/2611.34569",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.34569",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://fly-pigTH.github.io/wave_rider/",
+     "site": "GitHub Pages"
+    }
+   ]
+  },
+  {
+   "id": "paper-holobrain",
+   "short": "HoloBrain-0.5",
+   "title": "HoloBrain-0.5 Technical Report",
+   "orgs": "地平线（Horizon Robotics）HoloBrain Team。",
+   "problem": "跨本体 VLA 要在同一个模型里处理关节数、坐标系和末端定义都不同的机器人，以往通常各自定义 action space，迁移到新本体（尤其人形）时效果很差。",
+   "method": "统一 URDF 描述（UniURDF）：标准化关节轴、坐标系和 tool-center point，把运动学图编码进共享的 3D 表示，在共享 action space 里规划。两个版本：HoloBrain-0.5-Continuous 用 diffusion 生成 action chunk；HoloBrain-0.5-Discrete 用 residual FSQ 加 delayed autoregression。在 15 类本体、超过 10,000 小时的真机、仿真和人类操作数据上预训练。",
+   "results": "6 个闭环仿真设置里 Discrete 比 Continuous 收敛更快、平均成功率更高（56.77% vs 49.71%）；7 个真机任务不做任务后训练就有 87.76% 平均 progress score。后训练后 Continuous 在 7 任务上超过 π0.5（94.52% vs 86.25%），在 11 任务双臂基准上 79.07% vs 69.41%。预训练里没有 Unitree G1 数据，用少量 G1 示范后训练后，3 个人形任务平均 progress score 70.24%，π0.5 只有 11.00%。",
+   "limit": "技术报告由同一团队评测，基线主要是 π0.5；G1 上只有 3 个任务，且以 progress score 计；是否开源权重摘要没写 [猜测：需看项目页]。",
+   "relevance": "和你直接相关的是最后一条：没有 G1 预训练数据，少量示范就到 70.24%，而 π0.5 只有 11%。这说明「显式编码运动学图」可能是让通用 VLA 迁到人形上的关键之一，可以作为人形 VLA 基线或对照。",
+   "body": "地平线发布跨本体 VLA HoloBrain-0.5：先把各家机器人的 URDF 统一成同一套关节和坐标约定，再在 15 类本体、超过 1 万小时的数据上预训练。后训练后在 7 个真机任务上 94.52% 对 π0.5 的 86.25%。最亮眼的是人形：预训练没见过 G1，用少量 G1 示范后 3 个任务平均 70.24%，π0.5 只有 11.00%。",
+   "tags": [
+    "VLA",
+    "cross-embodiment",
+    "humanoid"
+   ],
+   "image": {
+    "src": "asset:paper-3",
+    "ratio": "775/255",
+    "alt": "HoloBrain-0.5 总览图：共享多模态特征和标准化机器人状态，分别接 continuous diffusion 策略和 discrete delayed-autoregressive 策略",
+    "credit": "arXiv:2611.34449 Figure 1（方法总览图）"
+   },
+   "links": [
+    {
+     "title": "arXiv:2611.34449",
+     "href": "https://arxiv.org/abs/2611.34449",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.34449",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://horizonrobotics.github.io/robot_lab/holobrain_0_5/",
+     "site": "Horizon Robotics"
+    }
+   ]
+  },
+  {
+   "id": "paper-finedex",
+   "short": "FineDex",
+   "title": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
+   "orgs": "UC Berkeley（Koushil Sreenath、Masayoshi Tomizuka 等）与 Harvard（Yilun Du 等）。",
+   "problem": "灵巧操作本质是手指级控制，但现有灵巧操作和 HOI 生成很少能指定「怎么做」：五指手常被简化成夹爪，或者手指用法直接照抄某条人类示范。",
+   "method": "两段式：语言条件的 diffusion 生成器（基于 ARCTIC 的铰接物体）按「用哪只手、哪根手指、和物体哪里接触」的细粒度指令生成人体、手和物体的协调运动；再把生成的交互当作先验，交给一个 agent 在物理 digital twin 里通过反复试验提出和筛选 contact program，测试时自适应，不需要逐实例重训。提出 FingerBench 评测指令遵循。",
+   "results": "直接回放重定向后的生成动作，任务成功率只有 6.2%（浮动手）/ 13.3%（G1）；完整 FineDex 达到 75.0% / 42.2%（agent 用 GPT-6 Astra）和 77.3% / 46.9%（用 Claude Fable 5.2）。在真机 Unitree G1（配 Wuji 灵巧手）上完成了只用左手、只用指定手指等训练时没见过的约束任务。",
+   "limit": "论文自述：强制指定手指会降低任务成功率；人形上主要失败来自手臂可达范围有限和腕部跟踪不准；真机执行是开环的，没有在线反馈。",
+   "relevance": "如果你关心人形灵巧操作的数据来源，这篇给了一条「生成 HOI 先验 → 仿真里练 → 真机 G1」的管线，而且把 LLM agent 用作接触策略搜索器。G1 上 42%–47% 的成功率也说明全身灵巧操作离可用还有距离。",
+   "body": "FineDex 想解决的是「让机器人用指定的那根手指去按」这种手指级指令。它先按语言生成人手和物体的交互动作，再让 agent 在仿真孪生里反复试，挑出物理上可行的接触方案。直接照搬生成动作成功率只有 6.2%，练过之后到 75% 以上；在真机 G1 上也能完成只用左手、只用某根手指的任务。",
+   "tags": [
+    "dexterous",
+    "humanoid",
+    "human video"
+   ],
+   "image": {
+    "src": "asset:paper-4",
+    "ratio": "860/222",
+    "alt": "FineDex 方法总览：语言条件生成器合成细粒度人-物交互，作为先验交给在物理孪生中练习 contact program 的 agent",
+    "credit": "arXiv:2611.34884 Figure 2（方法总览图）"
+   },
+   "links": [
+    {
+     "title": "arXiv:2611.34884",
+     "href": "https://arxiv.org/abs/2611.34884",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.34884",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://finedex.github.io/",
+     "site": "GitHub Pages"
+    }
+   ]
+  },
+  {
+   "id": "paper-dexengine",
+   "short": "DexEngine",
+   "title": "DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data",
+   "orgs": "POSTECH 与 RLWRLD（通讯作者 Minsu Cho）。",
+   "problem": "把人手-物体示范重定向到机器人手的工作越来越多，但要训练带手臂的整机 policy，重定向动作必须运动学可行、物理可执行，而且要能大规模高效生产。",
+   "method": "一条仿真管线：先把每段 clip 的手-物运动放到手臂够得着的位置（可达性图 + 无穿透的场景摆放），再求跟随人手的手臂运动（IK 与重定时），最后在物理仿真里用 residual RL 修正。",
+   "results": "从 9 个人类手-物数据集为 4 种灵巧手各生成约 5,200 段 clip，增广成共 65,000 条轨迹（116 小时）和 325,000 个 episode（578 小时）。带手臂时物体跟踪比以往浮动手方法更准，比基于 RL 的方法快 10 倍以上（Fig. 1 称每段 clip 不到 5 GPU 分钟）。用这些数据训练的 policy 明显优于未做物理修正或先浮动手修正再接手臂的数据；作为 mid-training 数据在仿真和真机上都有提升。",
+   "limit": "摘要没有给出 policy 成功率的具体数字；对象是固定基座双臂加灵巧手，没有涉及移动或人形下肢；真机实验规模需看全文。",
+   "relevance": "人类视频 → 机器人数据是你关注的数据扩展路线之一。这篇的结论「微调数据必须做物理修正」很实用；代码和数据都已放出，可直接用作灵巧操作的 mid-training 数据。",
+   "body": "人类手部示范很多，但直接搬到「手臂 + 灵巧手」的整机上，常常够不着、穿模或者一执行就掉。DexEngine 先把场景挪到手臂够得着的位置，再求手臂动作，最后在仿真里用 residual RL 修正。最后为 4 种灵巧手产出 578 小时可执行数据，比 RL 类方法快 10 倍以上，代码和数据已公开。",
+   "tags": [
+    "dexterous",
+    "human video",
+    "RL"
+   ],
+   "links": [
+    {
+     "title": "arXiv:2611.33579",
+     "href": "https://arxiv.org/abs/2611.33579",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.33579",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://wongyun-yu.github.io/dexengine/",
+     "site": "GitHub Pages"
+    },
+    {
+     "title": "代码",
+     "href": "https://github.com/wongyun-yu/DexEngine",
+     "site": "GitHub"
+    }
+   ]
+  },
+  {
+   "id": "paper-supermimic",
+   "short": "Muscle SuperMimic",
+   "title": "Fast Muscle-Driven Whole-Body Motion Tracking with a Differentiable World Model",
+   "orgs": "作者单位列有 Clone Robotics、清华大学、北京大学；作者包括 Kaibo He、Yanan Sui 等。",
+   "problem": "用全身肌骨模型跟踪动捕要协调数百块肌肉并处理接触，现有控制器训练要几小时到几天 GPU 时间，每次调参都很贵。",
+   "method": "沿用 SuperMimic：通过学到的 world model 的 rollout 反传梯度来训练 tracking policy，并把它扩展到 MS-Human-700（700 块肌肉）和 MyoFullBody（354 块），world model 内部使用 MuJoCo 的激活动力学。训练配方借用为 Unitree G1 开发的提速设置，替换其中 3 项在肌肉上失效的设置，再加 4 项改动：不含肌肉几何的观测、采样与更新并行、让激活保持在 [0,1] 的 Beta 探索噪声、50 Hz 控制。",
+   "results": "单张 RTX 5090 上，MS-Human-700 用 6.3 分钟达到 SuperMimic 公开超参 3.9 小时的 held-out return（快 37 倍），20 分钟时的跟踪误差已低于对方训练 10 小时的结果；MyoFullBody 不重新调参也快 34 倍。测试时通过 world model 微调动作，位置误差再降 26%。",
+   "limit": "对象是肌骨仿真人体而不是机器人；结果都在仿真里；消融显示更高的 policy 学习率会让一半 run 停滞，说明配方对超参仍敏感。",
+   "relevance": "和你的 motion tracking 工作相关：「通过可微 world model 做 BPTT 训练 tracking policy」这套配方本来就来自 G1 的提速设置，这篇给出了哪些设置可迁移、哪些会失效的清单，也展示了测试时用 world model 做动作微调的思路。",
+   "body": "用 700 块肌肉的全身模型去跟踪动捕，过去要训练好几个小时。这篇把为 Unitree G1 开发的可微 world model 提速配方搬到肌骨模型上，改了几处设置。单张 RTX 5090 上 6.3 分钟就达到原方法 3.9 小时的效果，快 37 倍；测试时再用 world model 微调动作，误差又降 26%。",
+   "tags": [
+    "motion tracking",
+    "world model",
+    "RL"
+   ],
+   "image": {
+    "src": "asset:paper-5",
+    "ratio": "1800/592",
+    "alt": "训练循环与测试时优化总览：两条 CUDA stream 分别负责采样和更新，world model 内做 16 步 BPTT，右侧为测试时动作微调",
+    "credit": "arXiv:2611.33460 Figure 2（方法框架图，原图为 SVG，已转成 PNG）"
+   },
+   "links": [
+    {
+     "title": "arXiv:2611.33460",
+     "href": "https://arxiv.org/abs/2611.33460",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2611.33460",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://muscle-supermimic.beanpow.top",
+     "site": "项目页"
+    }
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "labs-engineai",
+   "title": "众擎首届开发者大会：发布行为基座模型 EngineAI-BFM 和具身基础模型 Awaken-HI，联合产业基金拿出不少于 10 亿元扶持生态",
+   "body": "众擎机器人 11 月 25 日在深圳举办首届全球开发者大会（2026 WDC），雷科技 26 日发出现场报道。CTO 李力耘公布 EngineAI Awaken 五层架构（S1 本能反射到 S5 自我进化），并首发两个模型：负责「小脑」的 EngineAI-BFM 用约 5,000 小时人类动作数据训练，目标是在载荷和地形突变时调整全身动作；负责「大脑」的 Awaken-HI 用 5 万小时人类全身干活数据训练（称比上一阶段多 10 倍），真机干活成功率从 56.7% 提到 90%。CEO 赵同阳宣布联合河南投资集团、元禾辰坤等拿出不少于 10 亿元的产业资金，并推出以「真机复现 + 新增能力」计数的 CoRun 共创机制。对你来说，这是国内整机厂把 behavior foundation model（BFM）和 VLA 分层打包、开放给开发者的最新样本；这些数字都是厂商自报，没有公开评测细节。",
+   "links": [
+    {
+     "title": "亮出十年技术家底再砸10个亿，众擎要做具身智能时代的「安卓」？",
+     "href": "https://news.qq.com/rain/a/20261126A0A3S600",
+     "site": "腾讯新闻（雷科技）",
+     "date": "2026-11-26"
+    }
+   ],
+   "image": {
+    "src": "asset:news-1",
+    "ratio": "1000/750",
+    "alt": "众擎开发者大会主会场，台上大屏显示「仿人脑架构 EngineAI Awaken：从本能反射到自我成长」五层架构",
+    "credit": "雷科技现场图（腾讯新闻原文配图）"
+   }
+  },
+  {
+   "id": "labs-sber",
+   "title": "Sber 在 AI Journey 发布基于 GreenVLA 2.0 的机器人线，人形 Uni 和奥运冠军同场滑冰",
+   "body": "莫斯科 AI Journey 大会 11 月 26 日开幕（会期到 28 日）。据 RBC，Sber 发布了基于自研 GreenVLA 2.0 模型的新机器人线：通用人形 Green 2.0（自由度和手臂负载都比上一代高）、做动态和杂技动作的「运动员」人形 Uni，以及在莫斯科一个区试点的轮腿快递机器人。开幕当天 Uni 和花滑奥运冠军 Anna Shcherbakova 表演了冰上节目，另有一场和 Eifman 舞蹈学院学生同台的芭蕾，Sber 说动作是先由学生示范、再由工程师教机器人复现的。Sber 只给了能力描述，没有公开自由度、模型规模等数字。对你来说，冰面这种低摩擦地面上的全身平衡是有意思的 WBC 展示场景，但目前只有新闻稿级的信息。",
+   "links": [
+    {
+     "title": "Сбербанк показал собственных гуманоидных роботов",
+     "href": "https://www.rbc.ru/finances/26/11/2026/6b084f5dcabec9ea8a489475",
+     "site": "RBC",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "Робот \"Сбера\" вышел на лед и исполнил танец",
+     "href": "https://ria.ru/20261126/robot-2134209293.html",
+     "site": "RIA Novosti",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "Премьера балета людей и роботов состоялась на AI Journey",
+     "href": "https://ria.ru/20261126/balet-2134199798.html",
+     "site": "RIA Novosti",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "Humanoid Robot Uni Skates with Olympic Champion",
+     "href": "https://x.com/i/trending/2126001037437964749",
+     "site": "X"
+    }
+   ]
+  },
+  {
+   "id": "labs-unitree",
+   "title": "王兴兴在 WISE2026：5–10 年内中国机器人产量有望超过汽车，精细操作的「最后几毫米」还要 1–3 年",
+   "body": "宇树创始人王兴兴 11 月 26 日在北京 WISE2026 大会上判断，5–10 年内中国机器人产量有望超过汽车（第一财经引用公开数据：2025 年汽车产量超 3,000 万辆；今年上半年人形整机产量超 4 万台，全年有望突破 10 万台）。他认为最近几个月多模态大模型的进步「基本解决了机器人推理决策、操作规划」，但精细操作的成功率仍要提升，这个「最后几个毫米的问题」有望在 1–3 年内解决。他还透露宇树正和国外大模型公司推进合作，今年底或明年有望做出「小脑」和「大脑」的综合体。对你来说，头部厂商公开承认瓶颈在精细接触操作，正好对应你 loco-manipulation 的研究价值。",
+   "links": [
+    {
+     "title": "王兴兴谈“盈利不是唯一指标”：想投入去做推动人类发展的科技",
+     "href": "http://finance.sina.com.cn/roll/2026-11-26/doc-inkaaiez1411031.shtml",
+     "site": "新浪财经（第一财经）",
+     "date": "2026-11-26"
+    }
+   ]
+  }
+ ],
+ "industry": [
+  {
+   "id": "industry-nvidia-sea",
+   "title": "FT：Nvidia 让服务器伙伴暂停向新加坡、马来西亚、泰国、印尼出货；新加坡副总理颜金勇称未证实",
+   "body": "11 月 16 日美国商务部 BIS 发布临时最终规则，要求向印尼、马来西亚、新加坡、泰国和巴西出口先进芯片需要许可证，并限制通过第三国数据中心远程使用先进 AI 芯片。据 FT 报道（DCD 转述），Dell、Supermicro 等已告诉这四个东南亚国家的客户 Nvidia 叫停了服务器出货，是否临时尚不清楚。FT 引用的 Nvidia 账目显示，2025 年 Nvidia 通过新加坡子公司确认了 1,040 亿美元收入，同比增长 72%。新加坡副总理颜金勇 11 月 27 日回应说，政府尚未证实 Nvidia 停运的报道。对你来说，这直接关系到新加坡本地（包括 NTU）的 GPU 采购和云算力，后续许可证政策值得盯。",
+   "links": [
+    {
+     "title": "Nvidia halts server shipments to Malaysia, Singapore, Thailand, and Indonesia ... - report",
+     "href": "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
+     "site": "DCD",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "CNA Now: Nvidia chip shipment halt to Singapore unconfirmed, says DPM Gan",
+     "href": "https://www.channelnewsasia.com/singapore/cna-now-nov-27-live-blog-6584836",
+     "site": "CNA",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "id": "industry-ming-image",
+   "title": "蚂蚁 inclusionAI 开源 6B 设计图像模型 Ming-Image-0.2-Design，MIT 许可，自称开源权重总榜第一",
+   "body": "蚂蚁集团 inclusionAI 团队 11 月 25 日在 Hugging Face 上架、26 日正式公布 Ming-Image-0.2-Design，主打电商主图、UI 设计稿、空间效果图和文字渲染，DiT 参数 6B，MIT 许可。模型卡称在 Artificial Analysis 的 AA-Image-T2I v2.1 上暂列开源权重模型总榜第一（截至 11 月 25 日，初步结果）；GPUJournal 报道的分数为 1,095 Elo，但这是蚂蚁自报。官方验证配置是单张 80 GiB 显存 GPU，默认 2048×2048、12 步采样；分层拆解模型 Layer 新版预告下周发布。对你做自媒体来说，这是一个可本地部署、可商用的封面和信息图生成工具，可以拿你实验室的卡试。",
+   "links": [
+    {
+     "title": "inclusionAI/Ming-Image-0.2-Design",
+     "href": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+     "site": "Hugging Face",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "inclusionAI/Ming-Image",
+     "href": "https://github.com/inclusionAI/Ming-Image",
+     "site": "GitHub"
+    },
+    {
+     "title": "Ant Group open-sources Ming-Image-0.2-Design",
+     "href": "https://gpujournal.ai/story/ming-image-0-2-design-nov-26",
+     "site": "GPUJournal",
+     "date": "2026-11-26"
+    }
+   ]
+  }
+ ],
+ "platforms": [
+  {
+   "id": "platforms-x",
+   "title": "X：Amodei 发长文反对「让 AI 管治理」，Optimus 和小鹏 IRON 的「家务时间表」再被热议",
+   "body": "X 的趋势页 11 月 27 日早上收录了 Anthropic CEO Dario Amodei 的一篇长帖：他说 AI 可以自动化开车、设计药物这类任务，但让 AI 接管公共福利和资源分配的决策是「terrible idea」，政治选择必须留在民主程序里；回复里不少人质疑 AI 公司自己的优先级。另一个趋势把 Musk「Optimus 12–18 个月内能洗碗倒垃圾」的说法和小鹏联席总裁顾宏地对 CNBC 说的「IRON 2027 年 1 月量产、进家庭还要 1–2 年」放在一起讨论。这些是 X 基于帖子生成的汇总，原帖和采访本身没有逐条核对。对你做口播来说，「AI 该不该管人」和「人形什么时候进家」都是本周能接的话题。",
+   "links": [
+    {
+     "title": "Anthropic CEO Rejects AI Governance Over Humans",
+     "href": "https://x.com/i/trending/2126072937476428042",
+     "site": "X"
+    },
+    {
+     "title": "Humanoid Robots Set for Household Chores in 1-2 Years",
+     "href": "https://x.com/i/trending/2126062221675659639",
+     "site": "X"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "id": "business-no-humanoid-tax",
+   "title": "凤凰网科技：48 小时 3 笔亿元融资都没投双足人形，具身赛道 10 月融资 101 亿元、不足 6 月峰值三分之一",
+   "body": "凤凰网科技 11 月 26 日的分析梳理了 11 月 23–24 日的三笔亿元级融资：章鱼动力（「手脑一体」灵巧手 + 具身模型 + 数据，创始人都大龙曾是地平线第 6 号员工）、傲意科技（灵巧手，D 轮数亿元，服务近 200 家具身企业）和英汉思动力（网球机器人 Tenniix，B 轮超亿元），没有一家造通用双足人形。文中引用 IT 桔子数据：9 月具身赛道 60 起、110.28 亿元，10 月 33 起、101.05 亿元，6 月峰值 308.92 亿元；钱正集中到头部整机、具身大脑和灵巧手、触觉、数据等上游。另据新浪 11 月 26 日的汇总，乐享科技（Pre-A+ 投后估值超 50 亿元）已启动今年第三轮融资；Seetao 报道广汽孵化的汇伦科技完成首轮超亿元融资。对你来说，这说明投资人在为「模型 + 数据 + 关键部件」付钱，申请 PhD 或找合作时，数据和操作能力是更好讲的故事。",
+   "links": [
+    {
+     "title": "48小时3笔亿元融资，具身智能不交“人形税”了？",
+     "href": "http://finance.sina.com.cn/roll/2026-11-26/doc-inkaapnv8825875.shtml",
+     "site": "新浪财经（凤凰网科技）",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "新浪机器人热点小时报丨2026年11月26日21时",
+     "href": "https://k.sina.cn/article_7857201856_1d45362c001908w5o4.html",
+     "site": "新浪",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "Huilun Technology received over 100 million yuan in financing",
+     "href": "https://www.seetaoe.com/details/275853.html",
+     "site": "Seetao",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "business-canada-compute",
+   "title": "加拿大把 AI Compute Access Fund 扩到 10 亿加元：用本国主权算力最高补贴 80%",
+   "body": "加拿大 AI 与数字创新部长 Evan Solomon 11 月 26 日在多伦多宣布，AI Compute Access Fund 追加 7 亿加元，总额达到 10 亿加元。中小企业可申请 10 万到 500 万加元的算力费用补贴：使用加拿大控股、在境内运营的主权算力最高报销 80%（第一阶段是 67%），使用在加拿大的其他云最高 50%。首轮按行业开放的是健康与生命科学，截止日期 2027 年 1 月 4 日；同时公布 45 家新获资助企业（共 5,200 多万加元），累计 89 家、1.18 亿加元。对你来说，这是「主权算力补贴」政策的一个具体模板，和新加坡、东南亚现在的芯片出口限制形成对照。",
+   "links": [
+    {
+     "title": "Government of Canada boosts AI innovation from Canadian SMEs with $700 million expansion of the AI Compute Access Fund",
+     "href": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/government-of-canada-boosts-the-ai-compute-access-fund-with-700-million-expansion.html",
+     "site": "Canada.ca",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "Program Guide: AI Compute Access Fund",
+     "href": "https://www.ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund/program-guide-ai-compute-access-fund",
+     "site": "ISED"
+    },
+    {
+     "title": "Ottawa expands AI compute fund with bigger subsidies for using Canadian tools",
+     "href": "https://thelogic.co/briefing/ottawa-expands-ai-compute-fund-with-bigger-subsidies-for-using-canadian-tools/",
+     "site": "The Logic"
+    }
+   ]
+  }
+ ],
+ "world": [
+  {
+   "id": "world-sg-tariff",
+   "title": "新进展：颜金勇反驳美方「CPF 压抑消费」的加税理由，新加坡有效关税率或从 7.8% 升到 10.3%",
+   "body": "美国贸易代表办公室（USTR）11 月 25 日提出对 14 个贸易伙伴加征「产能过剩」关税（昨天已写），给新加坡的理由包括「金融抑制」「鼓励储蓄压抑消费」和未禁止外劳中介费。副总理兼贸易部长颜金勇 11 月 26 日回应：CPF 是让每个人为住房、医疗和养老自我储蓄的制度，不是压抑消费的工具，新加坡还有 CDC 消费券这类刺激消费的计划；METI 表示不同意 USTR 的结论并「非常失望」。他说目前受现有关税影响的本地出口约 94 亿新元（不含半导体和药品），若加征 20%，有效税率会从 7.8% 升到 10.3%；最终税率可能落在 10% 到 20% 之间，取决于谈判。",
+   "links": [
+    {
+     "title": "CPF scheme not a way to suppress domestic consumption, potential US tariffs a surprise: DPM Gan",
+     "href": "https://www.channelnewsasia.com/singapore/us-singapore-trump-tariffs-cpf-scheme-dpm-gan-6584361",
+     "site": "CNA",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "CPF and US tariffs: DPM Gan refutes consumption claim",
+     "href": "https://www.straitstimes.com/business/cpf-suppresses-consumption-dpm-gan-refutes-us-grounds-for-imposing-higher-tariffs",
+     "site": "The Straits Times",
+     "date": "2026-11-26"
+    }
+   ],
+   "image": {
+    "src": "asset:news-2",
+    "ratio": "1200/676",
+    "alt": "新加坡副总理颜金勇 11 月 26 日接受媒体采访",
+    "credit": "CNA 原文配图（CNA/Jia Kee Mak）"
+   }
+  },
+  {
+   "id": "world-sats",
+   "title": "SATS CEO：AI 数据中心带动的航空货运需求没有放缓，美洲业务两位数增长",
+   "body": "全球最大航空货运地勤商、新加坡 SATS 的 CEO Kerry Mok 在 11 月 25 日接受 Reuters 采访时说，服务器机架和半导体等资本设备是过去一年航空货运增长的主要动力，旺季里 AI 相关需求「相当强劲」。SATS 截至 9 月 30 日的季度收入增长 9%，达到 17.1 亿新元；7–9 月货量增长 8%，连续第 12 个季度跑赢 IATA 全球增速（5.3%）。他说美洲已是增长最快的市场，「大量数据中心产品运进美国」；对美国限制向东南亚出口先进芯片，他认为需求大于供给，一地受限会在别处产生新需求。对你来说，这是从物流侧观察 AI 资本开支的一个新加坡本地视角。",
+   "links": [
+    {
+     "title": "Air cargo demand from AI data centres shows no sign of slowing, SATS CEO says",
+     "href": "https://www.reuters.com/5f374b32b07b/world/asia-pacific/air-cargo-demand-ai-data-centres-shows-no-sign-slowing-sats-ceo-says-2026-11-26/",
+     "site": "Reuters",
+     "date": "2026-11-26"
+    }
+   ],
+   "image": {
+    "src": "asset:news-3",
+    "ratio": "1920/1005",
+    "alt": "SATS 餐食服务人员在樟宜机场给新加坡航空客机补给（2020 年资料照）",
+    "credit": "Reuters 原文配图（REUTERS/Edgar Su）"
+   }
+  },
+  {
+   "id": "world-eu-budget",
+   "title": "欧盟特别峰会讨论下一期长期预算，荷兰首相仍拒绝现有方案",
+   "body": "欧洲理事会主席 António Costa 11 月 26 日在布鲁塞尔特别峰会前说，目标是让成员国「更接近」下一期长期预算的协议。荷兰首相 Rob Jetten 代表净出资国再次表示不接受桌上的方案，要求预算「现代化并缩小规模」，并让 Costa 拿出更好的提案。Reuters 的快讯没有给出预算规模数字，峰会结果还要看后续报道。",
+   "links": [
+    {
+     "title": "EU's Costa aims to bring leaders closer to budget deal, as objections remain",
+     "href": "https://www.reuters.com/3fec1b0a85a0/world/eus-costa-aims-bring-leaders-closer-budget-deal-objections-remain-2026-11-26/",
+     "site": "Reuters",
+     "date": "2026-11-26"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "title": "人形机器人搬不动箱子，就学人「转着角往前挪」",
+   "detail": "切入点：搬家时推不动的大箱子，我们会让它立在一个角上左右转着挪，东京大学让 Unitree G1 用一个 RL 策略学会了这招。关键数字：箱子 14.9 kg；真机 5 次试验每次前进超过 1 m；每次都以机身倾斜的安全停止收尾。结构：1）开头放论文里 G1 推箱子的连拍图，问观众「你搬家时是不是也这样」；2）讲以前的做法为什么笨：先走、再推、箱子停下，再走；3）讲新方法：一个策略同时管脚、平衡和双手，按箱子挪了多远来推进节奏；4）讲诚实的局限：每次都是因为快倒了被安全停止；5）收尾：用你做人形 loco-manipulation 的身份说「全身一起用力」才是人形真正比轮式机器人强的地方。"
+  },
+  {
+   "title": "人形机器人上蹦床：清华团队怎么让它零样本站稳",
+   "detail": "切入点：在蹦床上站稳对人都不容易，机器人为什么更难？因为脚下的地面会回弹，一只脚踩下去还会影响另一只脚。关键数字：仿真里三种弹性地面、0.3 m/s 推搡下站立成功率不低于 98.7%；同一个策略能扛住 0.35 到 2.8 倍的刚度变化；最宽 7 m 的床面。结构：1）开头放 MagicBot Z1 在蹦床上跳的画面（项目页视频）；2）讲 sim2real 的核心矛盾：仿真里的地面是硬的；3）讲他们的办法：在仿真里造一张会回弹的弹簧网，只用本体感觉训练；4）对比：只在硬地面训练的策略一上弹性地面就不行；5）收尾：机器人进家庭要面对沙发、床垫和地毯，「把物理建对」比堆数据更重要。"
+  },
+  {
+   "title": "Nvidia 被曝停发东南亚服务器，新加坡为什么首当其冲",
+   "detail": "切入点：Nvidia 去年通过新加坡子公司确认了 1,040 亿美元收入，现在却被曝暂停向新加坡等四国发服务器。关键数字：2025 年新加坡子公司收入 1,040 亿美元，同比增长 72%；美国 11 月 16 日新规覆盖印尼、马来西亚、新加坡、泰国和巴西五国；新加坡副总理 11 月 27 日称「尚未证实」。结构：1）开头讲「新加坡为什么在 Nvidia 账上这么大」：结算中心而不是用卡大户；2）讲美国新规：出口许可加远程访问限制；3）讲 FT 的报道和新加坡政府的回应，明确哪些已证实、哪些未证实；4）讲对在新加坡做 AI 研究和创业的人有什么影响；5）收尾：算力地缘化正在改变 AI 人才和项目往哪里走。"
+  }
+ ],
+ "sources": [
+  "https://arxiv.org/abs/2611.33828",
+  "https://arxiv.org/html/2611.33828",
+  "https://uni963.github.io/pivot-walking/",
+  "https://youtu.be/8lKDYrlzyZ4",
+  "https://arxiv.org/abs/2611.34569",
+  "https://arxiv.org/html/2611.34569",
+  "https://fly-pigTH.github.io/wave_rider/",
+  "https://arxiv.org/abs/2611.34449",
+  "https://arxiv.org/html/2611.34449",
+  "https://horizonrobotics.github.io/robot_lab/holobrain_0_5/",
+  "https://arxiv.org/abs/2611.34884",
+  "https://arxiv.org/html/2611.34884",
+  "https://finedex.github.io/",
+  "https://arxiv.org/abs/2611.33579",
+  "https://arxiv.org/html/2611.33579",
+  "https://wongyun-yu.github.io/dexengine/",
+  "https://github.com/wongyun-yu/DexEngine",
+  "https://arxiv.org/abs/2611.33460",
+  "https://arxiv.org/html/2611.33460",
+  "https://muscle-supermimic.beanpow.top",
+  "https://news.qq.com/rain/a/20261126A0A3S600",
+  "https://www.rbc.ru/finances/26/11/2026/6b084f5dcabec9ea8a489475",
+  "https://ria.ru/20261126/robot-2134209293.html",
+  "https://ria.ru/20261126/balet-2134199798.html",
+  "https://x.com/i/trending/2126001037437964749",
+  "http://finance.sina.com.cn/roll/2026-11-26/doc-inkaaiez1411031.shtml",
+  "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
+  "https://www.channelnewsasia.com/singapore/cna-now-nov-27-live-blog-6584836",
+  "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+  "https://github.com/inclusionAI/Ming-Image",
+  "https://gpujournal.ai/story/ming-image-0-2-design-nov-26",
+  "https://x.com/i/trending/2126072937476428042",
+  "https://x.com/i/trending/2126062221675659639",
+  "http://finance.sina.com.cn/roll/2026-11-26/doc-inkaapnv8825875.shtml",
+  "https://k.sina.cn/article_7857201856_1d45362c001908w5o4.html",
+  "https://www.seetaoe.com/details/275853.html",
+  "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/government-of-canada-boosts-the-ai-compute-access-fund-with-700-million-expansion.html",
+  "https://www.ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund/program-guide-ai-compute-access-fund",
+  "https://thelogic.co/briefing/ottawa-expands-ai-compute-fund-with-bigger-subsidies-for-using-canadian-tools/",
+  "https://www.channelnewsasia.com/singapore/us-singapore-trump-tariffs-cpf-scheme-dpm-gan-6584361",
+  "https://www.straitstimes.com/business/cpf-suppresses-consumption-dpm-gan-refutes-us-grounds-for-imposing-higher-tariffs",
+  "https://www.reuters.com/5f374b32b07b/world/asia-pacific/air-cargo-demand-ai-data-centres-shows-no-sign-slowing-sats-ceo-says-2026-11-26/",
+  "https://www.reuters.com/3fec1b0a85a0/world/eus-costa-aims-bring-leaders-closer-budget-deal-objections-remain-2026-11-26/",
+  "https://arxiv.org/list/cs.RO/new",
+  "https://arxiv.org/list/cs.AI/new",
+  "https://arxiv.org/list/cs.LG/new",
+  "https://arxiv.org/list/cs.CV/new",
+  "https://www.straitstimes.com/newsletter/morning-briefing-top-stories-from-the-straits-times-on-nov-27-2026",
+  "https://www.ithome.com/1/030/702.htm"
+ ]
+}
