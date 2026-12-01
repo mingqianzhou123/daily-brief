@@ -13,3 +13,5 @@ site/
 *.log
 .idea/
 .vscode/
+
+.pages-upload/

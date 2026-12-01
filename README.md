@@ -34,19 +34,26 @@ DAILY_BRIEF_SKIP_PUSH=1 scripts/publish.sh 2026-12-01
 
 脚本会从 `/workspace/daily-brief-design/`（可用环境变量 `DAILY_BRIEF_DESIGN` 改路径）拷贝当天的 JSON 和原图，压缩后写入本仓库，再生成 `public/` 并 `git push`。
 
-## Cloudflare Pages（第一次需要在控制台点一次）
+## 网站地址
 
-本仓库**没有**配置 Cloudflare，需要你在已有的 Cloudflare 账号里新建一个 Pages 项目并接上这个 GitHub 仓库：
+公开地址：[https://daily-brief-csc.pages.dev/](https://daily-brief-csc.pages.dev/)
 
-| 设置 | 值 |
-|---|---|
-| 生产分支 | `main` |
-| 框架预设 | None |
-| Build command | （留空，不要填） |
-| Build output directory | `public` |
-| Root directory | `/` |
+Cloudflare Pages 项目名是 `daily-brief`，用的是 Direct Upload（没有连接 GitHub——账号里还没有 Pages 的 GitHub 安装）。GitHub 仓库仍是源码和往期归档；每天更新网站需要再跑一轮 Direct Upload。
 
-接好之后，每次向 `main` 推送都会更新网站。先用免费地址，形如 `https://daily-brief.pages.dev`（以控制台最终显示的为准）。站点是公开的。
+## 每天怎么发布
+
+1. 生成并推到 GitHub（源码归档）：`scripts/publish.sh` 或 `scripts/publish.sh YYYY-MM-DD`
+2. 用 Cloudflare MCP（已登录的连接器）取上传令牌：
+   `GET /accounts/{account_id}/pages/projects/daily-brief/upload-token`  
+   把返回的 JWT 写进临时文件，不要打印、不要提交。
+3. 在仓库目录执行：`CF_PAGES_UPLOAD_JWT_FILE=/path/to/jwt scripts/deploy-cf.sh`  
+   脚本会计算文件哈希、上传缺失资源，并写出 `.pages-upload/manifest.json`。
+4. 再用 MCP 创建生产部署（这次用 MCP 会话认证，**不要**带上一步的 JWT）：
+   `POST /accounts/{account_id}/pages/projects/daily-brief/deployments`  
+   `multipart/form-data`，字段 `manifest` 为上一步的 JSON，`branch` 为 `main`。
+5. 删掉 JWT 临时文件。打开 https://daily-brief-csc.pages.dev/ 确认当天内容。
+
+无法用 Git 集成自动发布，除非以后在 Cloudflare 控制台给 Pages 授权 GitHub。
 
 ## 目前收录
 
