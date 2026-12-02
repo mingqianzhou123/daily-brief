@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T04:38:41",
+  "generatedAt": "2026-12-02T10:47:42",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-01",
+  "latest": "2026-12-02",
   "issues": [
     {
       "date": "2026-11-26",
@@ -62,6 +62,16 @@
       "news": 13,
       "videos": 2,
       "politics": 3
+    },
+    {
+      "date": "2026-12-02",
+      "label": "2026年12月2日（星期三）",
+      "weekday": "星期三",
+      "focus": "今日精读 ACT / ALOHA：动作块的源头；新论文三篇——Amazon FAR 开源可复现的 G1 全身 tracker、Berkeley 不改权重的 VLA steering、AIST 证明 VLA 成功率会随评测设置大幅变化。",
+      "papers": 4,
+      "news": 15,
+      "videos": 3,
+      "politics": 4
     }
   ],
   "assets": {
@@ -189,6 +199,31 @@
       ],
       "missing": [],
       "refs": 18
+    },
+    "2026-12-02": {
+      "presentSlots": [
+        "paper-5",
+        "news-6",
+        "news-5",
+        "paper-4",
+        "paper-3",
+        "news-2",
+        "news-9",
+        "news-10",
+        "news-7",
+        "paper-6",
+        "paper-1b",
+        "news-8",
+        "news-1",
+        "news-3",
+        "news-4",
+        "paper-2",
+        "paper-2b",
+        "paper-1",
+        "news-11"
+      ],
+      "missing": [],
+      "refs": 19
     }
   }
 }
