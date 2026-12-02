@@ -89,22 +89,32 @@ def copy_assets(date: str, dest: Path, needed: set[str] | None = None) -> dict[s
                 continue
             if needed is not None and p.stem not in needed:
                 continue
-            if p.stem in found:
-                continue
-            shutil.copyfile(p, dest / p.name)
-            found[p.stem] = p.name
+            target = dest / p.name
+            if not target.exists():
+                shutil.copyfile(p, target)
+            if p.stem not in found:
+                found[p.stem] = p.name
+            elif p.name != found[p.stem]:
+                # Keep a smaller/compressed file for page display, but
+                # remember the design original for the lightbox / 打开原图.
+                found[p.stem + "__full"] = p.name
     return found
 
 
-def asset_url(src, assets, prefix):
+def asset_url(src, assets, prefix, full=False):
     if not src:
         return None
     if src.startswith("http"):
         return src
     if src.startswith("asset:"):
-        fn = assets.get(src[6:])
+        stem = src[6:]
+        fn = (assets.get(stem + "__full") if full else None) or assets.get(stem)
         return f"{prefix}{fn}" if fn else None
     return src
+
+
+def zoom_url(src, assets, prefix):
+    return asset_url(src, assets, prefix, full=True) or asset_url(src, assets, prefix)
 
 
 def pics_of(item):
@@ -120,15 +130,15 @@ def host_of(url):
     return (m.group(1).replace("www.", "") if m else url) or ""
 
 
-def img_button(url, alt, credit="", cls="thumb", main=False):
+def img_button(url, alt, credit="", cls="thumb", main=False, zoom=None):
     cap = " — ".join([x for x in (alt, credit) if x])
-    attrs = f' class="{cls}" src="{e(url)}" alt="{e(alt)}" data-zoom="{e(url)}" data-caption="{e(cap)}"'
+    z = zoom or url
+    attrs = f' class="{cls}" src="{e(url)}" alt="{e(alt)}" data-zoom="{e(z)}" data-caption="{e(cap)}"'
     if main:
         attrs += " data-main-img"
-    return (
-        f'<button type="button" class="img-btn" data-zoom="{e(url)}" data-caption="{e(cap)}">'
-        f"<img{attrs}></button>"
-    )
+    # Plain <img> so the browser's right-click / long-press "copy image" works.
+    # Click still opens the lightbox via data-zoom on the img itself.
+    return f"<img{attrs}>"
 
 
 def render_table(tb):
@@ -215,12 +225,13 @@ def render_gallery(pics, assets, prefix):
     btns = []
     for i, p in enumerate(pics):
         url = asset_url(p.get("src"), assets, prefix)
+        z = zoom_url(p.get("src"), assets, prefix)
         if not url:
             continue
         cur = ' aria-current="true"' if i == 0 else ""
         cap = " — ".join([x for x in (p.get("alt"), p.get("credit")) if x])
         btns.append(
-            f'<button type="button" data-thumb="{e(url)}" data-caption="{e(cap)}"{cur}>'
+            f'<button type="button" data-thumb="{e(url)}" data-zoom="{e(z)}" data-caption="{e(cap)}"{cur}>'
             f'<img src="{e(url)}" alt="{e(p.get("alt") or "")}"></button>'
         )
     return f'<div class="gallery">{"".join(btns)}</div>' if btns else ""
@@ -236,7 +247,9 @@ def qblock(n, title, body):
 def render_paper(p, assets, prefix):
     pics = pics_of(p)
     first = pics[0] if pics else None
-    url = asset_url(first.get("src") if first else None, assets, prefix)
+    src0 = first.get("src") if first else None
+    url = asset_url(src0, assets, prefix)
+    zurl = zoom_url(src0, assets, prefix)
     deep = bool(p.get("deepRead"))
     classes = "card is-feature is-open" if deep else "card"
     badges = []
@@ -248,7 +261,7 @@ def render_paper(p, assets, prefix):
         badges.append(f'<span class="badge">{e(t)}</span>')
     img = ""
     if url:
-        img = img_button(url, first.get("alt") or p.get("short") or "", first.get("credit") or "", main=True)
+        img = img_button(url, first.get("alt") or p.get("short") or "", first.get("credit") or "", main=True, zoom=zurl)
     ev = p.get("evidence") or {}
     extra = ""
     if deep:
@@ -298,10 +311,11 @@ def render_paper(p, assets, prefix):
 def render_story(s, section, assets, prefix, lead=False):
     pics = pics_of(s)
     first = pics[0] if pics else None
-    url = asset_url(first.get("src") if first else None, assets, prefix)
+    src0 = first.get("src") if first else None
+    url = asset_url(src0, assets, prefix)
     img = ""
     if url:
-        img = img_button(url, first.get("alt") or s.get("title") or "", first.get("credit") or "")
+        img = img_button(url, first.get("alt") or s.get("title") or "", first.get("credit") or "", zoom=zoom_url(src0, assets, prefix))
     cls = "card lead" if lead and url else "card"
     meta = META[section]
     return (
@@ -406,8 +420,18 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f"<main id=\"main\">{body}</main>\n"
         f'<footer class="site-footer"><div class="wrap">{e(footer)}</div></footer>\n'
         f'<div id="lightbox" role="dialog" aria-modal="true" aria-label="查看原图">'
-        f'<button type="button" class="close">关闭</button>'
-        f'<img alt=""><div class="lb-cap"></div></div>\n'
+        f'<div class="lb-toolbar">'
+        f'<button type="button" class="lb-btn" data-lb="zoom-out" aria-label="缩小">−</button>'
+        f'<button type="button" class="lb-btn" data-lb="zoom-in" aria-label="放大">+</button>'
+        f'<span class="lb-zoom">100%</span>'
+        f'<button type="button" class="lb-btn" data-lb="reset">重置</button>'
+        f'<button type="button" class="lb-btn" data-lb="copy">复制图片</button>'
+        f'<a class="lb-btn" data-lb="open" href="#" target="_blank" rel="noopener noreferrer">打开原图</a>'
+        f'<span class="lb-status"></span>'
+        f'<button type="button" class="close" data-lb="close">关闭</button>'
+        f"</div>"
+        f'<div class="lb-stage"><img alt="" draggable="false"></div>'
+        f'<div class="lb-cap"></div></div>\n'
         f'<script src="{prefix}app.js"></script>\n'
         f"</body>\n</html>\n"
     )
@@ -427,13 +451,14 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
     c = counts_of(d)
     cover = d.get("cover") or {}
     cover_url = asset_url(cover.get("src"), assets, asset_prefix)
+    cover_zoom = zoom_url(cover.get("src"), assets, asset_prefix)
     md, dd = str(int(date[5:7])), str(int(date[8:10]))
 
     cover_html = ""
     if cover_url:
         cap = " — ".join([x for x in (cover.get("alt"), cover.get("credit")) if x])
         cover_html = (
-            f'<figure class="cover">{img_button(cover_url, cover.get("alt") or "封面", cover.get("credit") or "", cls="")}'
+            f'<figure class="cover">{img_button(cover_url, cover.get("alt") or "封面", cover.get("credit") or "", cls="", zoom=cover_zoom)}'
             f"<figcaption>{e(cap)}</figcaption></figure>"
         )
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:47:42",
+  "generatedAt": "2026-12-03T02:18:21",
   "timezone": "Asia/Singapore",
   "latest": "2026-12-02",
   "issues": [
@@ -94,7 +94,11 @@
         "news-1",
         "paper-2",
         "paper-1",
-        "news-11"
+        "news-11",
+        "paper-4__full",
+        "paper-3__full",
+        "paper-5__full",
+        "news-3__full"
       ],
       "missing": [],
       "refs": 18
@@ -130,7 +134,8 @@
         "news-4",
         "paper-2",
         "paper-1",
-        "news-3"
+        "news-3",
+        "paper-3__full"
       ],
       "missing": [],
       "refs": 15
@@ -171,7 +176,9 @@
         "news-4",
         "paper-2",
         "paper-1",
-        "news-3"
+        "news-3",
+        "paper-4__full",
+        "paper-1b__full"
       ],
       "missing": [],
       "refs": 17
@@ -195,7 +202,10 @@
         "news-4",
         "paper-2",
         "paper-1",
-        "paper-7"
+        "paper-7",
+        "paper-6__full",
+        "news-4__full",
+        "paper-2b__full"
       ],
       "missing": [],
       "refs": 18
@@ -220,7 +230,9 @@
         "paper-2",
         "paper-2b",
         "paper-1",
-        "news-11"
+        "news-11",
+        "paper-5__full",
+        "paper-6__full"
       ],
       "missing": [],
       "refs": 19

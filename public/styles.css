@@ -403,23 +403,70 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sources a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 #lightbox {
   position: fixed; inset: 0; z-index: 40;
-  background: rgba(10, 8, 6, 0.86);
+  background: rgba(10, 8, 6, 0.92);
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: min(96vw, 1400px); max-height: 90vh; object-fit: contain; background: #000; }
-#lightbox .lb-cap {
-  position: absolute; left: 0; right: 0; bottom: 12px;
-  text-align: center; color: #eee; font-size: 13px; padding: 0 16px;
+#lightbox .lb-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: #eee;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.35);
 }
+#lightbox .lb-btn,
 #lightbox .close {
-  position: absolute; top: 16px; right: 16px;
-  color: #fff; border: 1px solid rgba(255,255,255,.3);
-  border-radius: 999px; padding: 4px 12px; font-size: 13px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
 }
+#lightbox .lb-btn:hover,
+#lightbox .close:hover { background: rgba(255,255,255,.12); }
+#lightbox .lb-zoom { min-width: 3.5em; color: #ddd; }
+#lightbox .lb-status { color: #cde; flex: 1 1 140px; }
+#lightbox .close { margin-left: auto; }
+#lightbox .lb-stage {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+#lightbox .lb-stage img {
+  max-width: min(96vw, 1400px);
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  background: #111;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#lightbox .lb-cap {
+  flex: 0 0 auto;
+  text-align: center;
+  color: #eee;
+  font-size: 13px;
+  padding: 8px 16px 16px;
+}
+.img-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+img[data-zoom] { cursor: zoom-in; }
 .empty { padding: 20px 0; color: var(--ink-3); }
 
 @media (max-width: 800px) {
@@ -433,5 +480,4 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 
 .card:not(.is-open) .detail { display: none; }
-.img-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .card.is-feature:not(.is-open) .thumb, .card:not(.is-open) .thumb { height: 190px; }
