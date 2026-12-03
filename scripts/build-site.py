@@ -1053,8 +1053,9 @@ def main():
     shutil.copy2(LP.LIB / "reading-queue.json", OUT / "papers" / "reading-queue.json")
     (OUT / "papers" / "open-questions").mkdir(exist_ok=True)
     (OUT / "papers" / "open-questions" / "index.html").write_text(LP.render_oq(lib, page_shell), encoding="utf-8")
-    for n in ("papers", "graph", "taxonomy", "questions"):
-        shutil.copy2(LP.LIB / f"{n}.json", OUT / "papers" / f"{n}.json") if n != "papers" else shutil.copy2(LP.LIB / "papers.json", OUT / "papers" / "papers.json")
+    for n in ("papers", "graph", "taxonomy", "questions", "map"):
+        if (LP.LIB / f"{n}.json").exists():
+            shutil.copy2(LP.LIB / f"{n}.json", OUT / "papers" / f"{n}.json")
 
     index = {
         "generatedAt": datetime.now().isoformat(timespec="seconds"),

@@ -953,3 +953,57 @@ html.split-open .notes-drawer { right: auto; left: 0; border-left: 0; border-rig
 .pp-note { border: 1px solid var(--line-strong); border-radius: 8px; padding: 3px 10px; font-size: 12.5px; }
 .pp-note:hover { border-color: var(--ink); }
 .pdf-pane > header p b { max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* knowledge map: three kinds of paper, verified and draft lines, candidates */
+.wrap.lib-layout.graph-layout { width: min(1840px, calc(100% - 40px)); }
+.gbar-2 { margin-top: 0; justify-content: space-between; }
+.gkey { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; color: var(--ink-2); }
+.gkey span { display: inline-flex; align-items: center; gap: 5px; }
+.gkey circle { stroke: var(--ink-2); stroke-width: 2; }
+.k-read { fill: var(--ink-2); }
+.k-queue { fill: color-mix(in srgb, var(--ink-2) 34%, var(--bg-card)); }
+.k-map { fill: var(--bg-card); stroke-width: 1.7 !important; }
+.k-solid { stroke: var(--ink-2); stroke-width: 2.2; }
+.k-draft { stroke: #8d8a83; stroke-width: 1.4; stroke-dasharray: 4 4; }
+.gtoggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.gtog { border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 13px; font-size: 13px; color: var(--ink-3); background: var(--bg-card); cursor: pointer; }
+.gtog::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; margin-right: 7px; }
+.gtog[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.gtog[aria-pressed="true"]::before { background: currentColor; }
+.gedge.is-draft .gline { opacity: .6; }
+.gedge.is-draft.is-cross .gline { opacity: .26; }
+.gedge.is-draft:hover .gline, .gedge.is-draft.on .gline { opacity: 1; stroke-width: 2; }
+.gedge.is-quiet { display: none; }
+.gedge.is-quiet.on { display: inline; }
+.glabel.is-read { font-weight: 600; }
+.glabel.is-map { fill: var(--ink-2); font-size: 12px; }
+.gnode.is-b .glabel { fill: var(--ink-3); }
+.gnew { font-size: 10.5px; font-weight: 700; fill: var(--accent); }
+.gtitle { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; line-height: 1.45; }
+.gstate { display: inline-block; font-size: 12px; font-weight: 600; margin: 8px 0 2px; padding: 2px 9px; border-radius: 6px; background: var(--bg-card); color: var(--ink-2); border: 1px solid var(--line); }
+.gstate.is-read { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.gwhy { margin: 8px 0; line-height: 1.6; }
+.gbtns { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 10px 0 4px; }
+.ginfo .btn { cursor: pointer; }
+.ginfo .btn-main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.glink { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-size: inherit; padding: 0; cursor: pointer; }
+.gnote { font-size: 12.5px; margin: 0 0 4px; }
+.ginfo .gl-draft li, .ginfo .gl-area li { padding: 5px 0; }
+.gtag { font-size: 11px; color: var(--ink-3); margin-left: 4px; }
+.gtag.is-read { color: var(--ink); font-weight: 600; }
+.gcands { margin: 0 0 56px; }
+.gc-head h2 { margin: 0 0 4px; font-size: 20px; }
+.gc-head p { margin: 0 0 12px; max-width: 760px; }
+.gc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+.gc-list li { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg-card); }
+.gc-list li.is-skip { opacity: .5; }
+.gc-list li.is-add { border-color: var(--ink); }
+.gc-t { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.gc-t a { font-weight: 700; font-size: 16px; color: var(--ink); }
+.gc-w { margin: 0; font-size: 14px; line-height: 1.6; }
+.gc-a { margin: 4px 0 0; font-size: 12.5px; }
+.gc-m { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.gc-m button { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.gc-m button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.gc-foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px; font-size: 13px; }
+.gc-foot button[disabled] { opacity: .4; cursor: default; }

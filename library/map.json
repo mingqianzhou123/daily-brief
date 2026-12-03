@@ -1,0 +1,2139 @@
+{
+ "version": 1,
+ "note": "领域地图：图谱上预先放好的具身论文和它们之间待核的骨架关系。nodes 的 tier 为 A 的默认显示，B 是备选（页面上点开才显示）。edges 是「source 接在 target 后面」的初步判断，没有对原文核过，页面上画成虚线；精读到其中一篇时由 bot 对着原文核实，成立的写进 graph.json（带 reason 和 loc）并从这里删掉，不成立的直接删掉。candidates 是等用户决定要不要上图的新作。规则见 docs/grokbot-interface.md 第 8 节。精读状态、是否在精读计划里都不写在这里，构建时从 papers.json 和 reading-queue.json 推出来。",
+ "nodes": [
+  {
+   "id": "rt-1",
+   "label": "RT-1",
+   "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+   "year": 2022,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2212.06817",
+   "why": "RT-2 和 OpenVLA 的对照起点：动作离散化加大规模真机数据的原型。",
+   "tier": "A"
+  },
+  {
+   "id": "rt-2",
+   "label": "RT-2",
+   "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+   "year": 2023,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2307.15818",
+   "why": "把动作写成文本 token，和网页图文数据一起微调 VLM；Vision-Language-Action 这个叫法出自这篇。",
+   "tier": "A"
+  },
+  {
+   "id": "gato",
+   "label": "Gato",
+   "title": "A Generalist Agent",
+   "year": 2022,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2205.06175",
+   "why": "一个模型处理多种任务和本体的早期尝试，通用策略思路的来源。",
+   "tier": "A"
+  },
+  {
+   "id": "octo",
+   "label": "Octo",
+   "title": "Octo: An Open-Source Generalist Robot Policy",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2405.12213",
+   "why": "跨本体通用策略的另一条路：小模型加扩散动作头。",
+   "tier": "A"
+  },
+  {
+   "id": "openvla",
+   "label": "OpenVLA",
+   "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2406.09246",
+   "why": "开源 VLA 的事实基线，后面多数 VLA 论文都拿它比。",
+   "tier": "A"
+  },
+  {
+   "id": "pi0",
+   "label": "π0",
+   "title": "$π_0$: A Vision-Language-Action Flow Model for General Robot Control",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.24164",
+   "why": "VLM 加一套单独权重的 flow matching 动作头，一次生成一个 action chunk；π 系列的起点。",
+   "tier": "A"
+  },
+  {
+   "id": "fast",
+   "label": "FAST",
+   "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2501.09747",
+   "why": "把连续动作压成 token 的新做法，让自回归 VLA 重新跟得上高频控制。",
+   "tier": "A"
+  },
+  {
+   "id": "pi0-5",
+   "label": "π0.5",
+   "title": "$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2504.16054",
+   "why": "π0 的后续：开放世界泛化，以及高层推理和底层动作怎么分工。",
+   "tier": "A"
+  },
+  {
+   "id": "gr00t-n1",
+   "label": "GR00T N1",
+   "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2503.14734",
+   "why": "面向人形的 VLA，System 1 / System 2 双系统的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "rdt-1b",
+   "label": "RDT-1B",
+   "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.07864",
+   "why": "双臂操作的扩散大模型，统一动作空间的做法。",
+   "tier": "A"
+  },
+  {
+   "id": "gr-2",
+   "label": "GR-2",
+   "title": "GR-2: A Generative Video-Language-Action Model with Web-Scale Knowledge for Robot Manipulation",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.06158",
+   "why": "先用海量视频预训练再学动作，视频生成和 VLA 结合的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "openvla-oft",
+   "label": "OpenVLA-OFT",
+   "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2502.19645",
+   "why": "OpenVLA 的后续：并行解码、action chunking、连续动作，讨论微调时哪些设计决定速度和成功率。",
+   "tier": "A"
+  },
+  {
+   "id": "pi0-5-ki",
+   "label": "Knowledge Insulation",
+   "title": "Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2505.23705",
+   "why": "π0.5 背后的训练办法：主干用离散 FAST token 训练，动作头的梯度不回传到主干。",
+   "tier": "A"
+  },
+  {
+   "id": "pi-star-0-6",
+   "label": "π*0.6",
+   "title": "$π^{*}_{0.6}$: a VLA That Learns From Experience",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2511.14759",
+   "why": "VLA 加真机强化学习（RECAP）：用部署经验和人工纠正继续提升，「VLA 训完之后怎么再变好」这条线的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "gemini-robotics",
+   "label": "Gemini Robotics",
+   "title": "Gemini Robotics: Bringing AI into the Physical World",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2503.20020",
+   "why": "Google DeepMind 的 VLA 加具身推理模型 Gemini Robotics-ER，RT-2 那条线在 Gemini 上的延续。",
+   "tier": "A"
+  },
+  {
+   "id": "lapa",
+   "label": "LAPA",
+   "title": "Latent Action Pretraining from Videos",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.11758",
+   "why": "从没有动作标注的视频里学 latent action 来做预训练，是「用人类视频训 VLA」的常用办法之一。",
+   "tier": "A"
+  },
+  {
+   "id": "crossformer",
+   "label": "CrossFormer",
+   "title": "Scaling Cross-Embodied Learning: One Policy for Manipulation, Navigation, Locomotion and Aviation",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2408.11812",
+   "why": "一个策略同时控制机械臂、四足、导航和无人机，跨本体问题的直接对照。",
+   "tier": "A"
+  },
+  {
+   "id": "pi0-7",
+   "label": "π0.7",
+   "title": "$π_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+   "year": 2026,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2604.15483",
+   "why": "Physical Intelligence 2026 年 4 月的新一代，强调可以用提示引导策略；π 系列目前最新的节点。",
+   "tier": "A"
+  },
+  {
+   "id": "cogact",
+   "label": "CogACT",
+   "title": "CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2411.19650",
+   "why": "VLM 加大扩散动作头的另一种接法。",
+   "tier": "B"
+  },
+  {
+   "id": "smolvla",
+   "label": "SmolVLA",
+   "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2506.01844",
+   "why": "小模型、低成本硬件上的 VLA，LeRobot 社区常用。",
+   "tier": "B"
+  },
+  {
+   "id": "univla",
+   "label": "UniVLA",
+   "title": "UniVLA: Learning to Act Anywhere with Task-centric Latent Actions",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2505.06111",
+   "why": "任务中心的 latent action，LAPA 之后的同类路线。",
+   "tier": "B"
+  },
+  {
+   "id": "hpt",
+   "label": "HPT",
+   "title": "Scaling Proprioceptive-Visual Learning with Heterogeneous Pre-trained Transformers",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2409.20537",
+   "why": "不同本体各用一个 stem，接共享主干。",
+   "tier": "B"
+  },
+  {
+   "id": "roboflamingo",
+   "label": "RoboFlamingo",
+   "title": "Vision-Language Foundation Models as Effective Robot Imitators",
+   "year": 2023,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2311.01378",
+   "why": "早期把现成 VLM 接策略头的做法。",
+   "tier": "B"
+  },
+  {
+   "id": "gr-3",
+   "label": "GR-3",
+   "title": "GR-3 Technical Report",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2507.15493",
+   "why": "字节 GR 系列的后续技术报告。",
+   "tier": "B"
+  },
+  {
+   "id": "x-vla",
+   "label": "X-VLA",
+   "title": "X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2510.10274",
+   "why": "用 soft prompt 区分本体的跨本体 VLA。",
+   "tier": "B"
+  },
+  {
+   "id": "spatialvla",
+   "label": "SpatialVLA",
+   "title": "SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2501.15830",
+   "why": "给 VLA 加 3D 空间表示。",
+   "tier": "B"
+  },
+  {
+   "id": "world-models",
+   "label": "World Models",
+   "title": "World Models",
+   "year": 2018,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/1803.10122",
+   "why": "「在学到的模型里训练策略」的原型，Dreamer 系列的源头。",
+   "tier": "A"
+  },
+  {
+   "id": "td-mpc2",
+   "label": "TD-MPC2",
+   "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+   "year": 2023,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2310.16828",
+   "why": "在潜空间世界模型里做规划的连续控制方法，一个模型覆盖多任务。",
+   "tier": "A"
+  },
+  {
+   "id": "unipi",
+   "label": "UniPi",
+   "title": "Learning Universal Policies via Text-Guided Video Generation",
+   "year": 2023,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2302.00111",
+   "why": "把策略写成「先生成一段未来视频，再用逆动力学取动作」，视频预测式路线的起点之一。",
+   "tier": "A"
+  },
+  {
+   "id": "unisim",
+   "label": "UniSim",
+   "title": "Learning Interactive Real-World Simulators",
+   "year": 2023,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2310.06114",
+   "why": "用视频生成模型当可交互的仿真器，世界模型这条线的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "susie",
+   "label": "SuSIE",
+   "title": "Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models",
+   "year": 2023,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2310.10639",
+   "why": "用图像编辑扩散模型生成子目标图，低层策略去追；生成模型当高层规划的简洁版本。",
+   "tier": "A"
+  },
+  {
+   "id": "gr-1",
+   "label": "GR-1",
+   "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+   "year": 2023,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2312.13139",
+   "why": "先在大规模视频上做生成式预训练再学动作，GR-2 的前身。",
+   "tier": "A"
+  },
+  {
+   "id": "genie",
+   "label": "Genie",
+   "title": "Genie: Generative Interactive Environments",
+   "year": 2024,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2402.15391",
+   "why": "从无动作标签的视频里学出可控的世界模型和潜在动作。",
+   "tier": "A"
+  },
+  {
+   "id": "v-jepa-2",
+   "label": "V-JEPA 2",
+   "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2506.09985",
+   "why": "不生成像素、在表征空间里预测，再用少量机器人数据做规划；隐空间路线的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "cosmos",
+   "label": "Cosmos",
+   "title": "Cosmos World Foundation Model Platform for Physical AI",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2501.03575",
+   "why": "NVIDIA 的世界基础模型平台，Cosmos Policy 直接在它上面微调。",
+   "tier": "A"
+  },
+  {
+   "id": "dreamgen",
+   "label": "DreamGen",
+   "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2505.12705",
+   "why": "用视频世界模型生成机器人视频，再反标动作当训练数据（GR00T-Dreams 的论文）。",
+   "tier": "A"
+  },
+  {
+   "id": "uva",
+   "label": "UVA",
+   "title": "Unified Video Action Model",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2503.00200",
+   "why": "视频和动作共用一个隐表示，推理时可以不生成视频；世界-动作联合建模的早期代表。",
+   "tier": "A"
+  },
+  {
+   "id": "dino-wm",
+   "label": "DINO-WM",
+   "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+   "year": 2024,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2411.04983",
+   "why": "在 DINOv2 特征上学动力学并做零样本规划，和 V-JEPA 2 同属不生成像素的一路。",
+   "tier": "A"
+  },
+  {
+   "id": "dreamzero",
+   "label": "DreamZero",
+   "title": "World Action Models are Zero-shot Policies",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2602.15922",
+   "why": "World Action Model：在视频扩散主干上联合预测视频和动作；NVIDIA 说 GR00T 2 的架构来自这篇。",
+   "tier": "A"
+  },
+  {
+   "id": "cosmos-policy",
+   "label": "Cosmos Policy",
+   "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2601.16163",
+   "why": "把 Cosmos 视频模型直接微调成策略（ICLR 2026），和 DreamZero 是同一时期的两种做法。",
+   "tier": "A"
+  },
+  {
+   "id": "gr00t-2",
+   "label": "GR00T 2（N2）",
+   "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+   "why": "NVIDIA 2026 年 11 月的白皮书，从 VLA 换成 world action model。没有 arXiv 编号，只有官方白皮书。",
+   "tier": "A"
+  },
+  {
+   "id": "daydreamer",
+   "label": "DayDreamer",
+   "title": "DayDreamer: World Models for Physical Robot Learning",
+   "year": 2022,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2206.14176",
+   "why": "Dreamer 直接在真机上学。",
+   "tier": "B"
+  },
+  {
+   "id": "uwm",
+   "label": "UWM",
+   "title": "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2504.02792",
+   "why": "视频扩散和动作扩散耦合，能用无动作视频预训练。",
+   "tier": "B"
+  },
+  {
+   "id": "vpp",
+   "label": "VPP",
+   "title": "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations",
+   "year": 2024,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2412.14803",
+   "why": "用视频扩散模型内部的预测表征当策略输入。",
+   "tier": "B"
+  },
+  {
+   "id": "genie-envisioner",
+   "label": "Genie Envisioner",
+   "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2508.05635",
+   "why": "智元的操作世界模型平台。",
+   "tier": "B"
+  },
+  {
+   "id": "worldvla",
+   "label": "WorldVLA",
+   "title": "WorldVLA: Towards Autoregressive Action World Model",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2506.21539",
+   "why": "自回归的动作-世界统一模型。",
+   "tier": "B"
+  },
+  {
+   "id": "mimic-video",
+   "label": "mimic-video",
+   "title": "mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2512.15692",
+   "why": "视频-动作模型，直接对标 VLA。",
+   "tier": "B"
+  },
+  {
+   "id": "fast-wam",
+   "label": "Fast-WAM",
+   "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2603.16666",
+   "why": "讨论 WAM 推理时要不要想象未来。",
+   "tier": "B"
+  },
+  {
+   "id": "saycan",
+   "label": "SayCan",
+   "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+   "year": 2022,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2204.01691",
+   "why": "System 2 的早期代表：语言模型做规划，价值函数负责落地。",
+   "tier": "A"
+  },
+  {
+   "id": "code-as-policies",
+   "label": "Code as Policies",
+   "title": "Code as Policies: Language Model Programs for Embodied Control",
+   "year": 2022,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2209.07753",
+   "why": "让语言模型直接写控制程序，System 2 的另一条路。",
+   "tier": "A"
+  },
+  {
+   "id": "inner-monologue",
+   "label": "Inner Monologue",
+   "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+   "year": 2022,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2207.05608",
+   "why": "把成功检测、场景描述等反馈写回 LLM 的提示里，形成闭环规划；SayCan 的直接后续。",
+   "tier": "A"
+  },
+  {
+   "id": "voxposer",
+   "label": "VoxPoser",
+   "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+   "year": 2023,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2307.05973",
+   "why": "语言模型生成 3D 价值图再做规划，不需要示教数据。",
+   "tier": "A"
+  },
+  {
+   "id": "palm-e",
+   "label": "PaLM-E",
+   "title": "PaLM-E: An Embodied Multimodal Language Model",
+   "year": 2023,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2303.03378",
+   "why": "把机器人状态和图像直接喂进语言模型，RT-2 的两个底座之一。",
+   "tier": "A"
+  },
+  {
+   "id": "rt-h",
+   "label": "RT-H",
+   "title": "RT-H: Action Hierarchies Using Language",
+   "year": 2024,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2403.01823",
+   "why": "在指令和动作之间加一层「语言动作」，人可以用语言纠正；分层 VLA 的早期形式。",
+   "tier": "A"
+  },
+  {
+   "id": "ecot",
+   "label": "ECoT",
+   "title": "Robotic Control via Embodied Chain-of-Thought Reasoning",
+   "year": 2024,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2407.08693",
+   "why": "让 VLA 先输出计划、子任务、物体位置等推理，再输出动作；具身 CoT 的起点。",
+   "tier": "A"
+  },
+  {
+   "id": "hi-robot",
+   "label": "Hi Robot",
+   "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2502.19417",
+   "why": "高层 VLM 把开放指令拆成低层指令交给 π0，π0.5 的高低层结构由此而来。",
+   "tier": "A"
+  },
+  {
+   "id": "cot-vla",
+   "label": "CoT-VLA",
+   "title": "CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2503.22020",
+   "why": "先生成子目标图像再生成动作的视觉 CoT。",
+   "tier": "A"
+  },
+  {
+   "id": "rekep",
+   "label": "ReKep",
+   "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+   "year": 2024,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2409.01652",
+   "why": "用 VLM 生成关键点约束，再做优化求动作；不训练策略的规划路线，VoxPoser 的后续。",
+   "tier": "A"
+  },
+  {
+   "id": "gemini-robotics-1-5",
+   "label": "Gemini Robotics 1.5",
+   "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2510.03342",
+   "why": "「Thinking VLA」：动作之间穿插自然语言推理，另有一个 ER 模型当规划器。",
+   "tier": "A"
+  },
+  {
+   "id": "spatialvlm",
+   "label": "SpatialVLM",
+   "title": "SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities",
+   "year": 2024,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2401.12168",
+   "why": "给 VLM 补空间推理能力的数据做法。",
+   "tier": "B"
+  },
+  {
+   "id": "rt-trajectory",
+   "label": "RT-Trajectory",
+   "title": "RT-Trajectory: Robotic Task Generalization via Hindsight Trajectory Sketches",
+   "year": 2023,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2311.01977",
+   "why": "用轨迹草图当条件。",
+   "tier": "B"
+  },
+  {
+   "id": "molmoact",
+   "label": "MolmoAct",
+   "title": "MolmoAct: Action Reasoning Models that can Reason in Space",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2508.07917",
+   "why": "在空间里推理（深度、轨迹）的动作推理模型。",
+   "tier": "B"
+  },
+  {
+   "id": "thinkact",
+   "label": "ThinkAct",
+   "title": "ThinkAct: Vision-Language-Action Reasoning via Reinforced Visual Latent Planning",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2507.16815",
+   "why": "用强化的隐式视觉规划连接推理和动作。",
+   "tier": "B"
+  },
+  {
+   "id": "onetwovla",
+   "label": "OneTwoVLA",
+   "title": "OneTwoVLA: A Unified Vision-Language-Action Model with Adaptive Reasoning",
+   "year": 2025,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2505.11917",
+   "why": "一个模型自己决定何时推理、何时动作。",
+   "tier": "B"
+  },
+  {
+   "id": "ibc",
+   "label": "IBC",
+   "title": "Implicit Behavioral Cloning",
+   "year": 2021,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2109.00137",
+   "why": "用能量模型表示多峰动作分布，Diffusion Policy 的主要对照基线。",
+   "tier": "A"
+  },
+  {
+   "id": "bet",
+   "label": "BeT",
+   "title": "Behavior Transformers: Cloning $k$ modes with one stone",
+   "year": 2022,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2206.11251",
+   "why": "把动作离散成 k 个模式加残差来处理多峰，Diffusion Policy 的另一个基线。",
+   "tier": "A"
+  },
+  {
+   "id": "act-aloha",
+   "label": "ACT / ALOHA",
+   "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+   "year": 2023,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2304.13705",
+   "why": "action chunking 加 CVAE，以及低成本双臂遥操作硬件 ALOHA；π0、OpenVLA-OFT 都沿用了 chunking。",
+   "tier": "A"
+  },
+  {
+   "id": "diffusion-policy",
+   "label": "Diffusion Policy",
+   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "year": 2023,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2303.04137",
+   "why": "把动作生成写成条件去噪扩散；RDT、π0 的动作头都从这条线来。",
+   "tier": "A"
+  },
+  {
+   "id": "dp3",
+   "label": "3D Diffusion Policy",
+   "title": "3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2403.03954",
+   "why": "点云表征加扩散策略，少量示教也能泛化。",
+   "tier": "A"
+  },
+  {
+   "id": "r3m",
+   "label": "R3M",
+   "title": "R3M: A Universal Visual Representation for Robot Manipulation",
+   "year": 2022,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2203.12601",
+   "why": "从人类视频预训练机器人视觉表征，RT-2 里的对照基线。",
+   "tier": "A"
+  },
+  {
+   "id": "diffuser",
+   "label": "Diffuser",
+   "title": "Planning with Diffusion for Flexible Behavior Synthesis",
+   "year": 2022,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2205.09991",
+   "why": "在轨迹层面做扩散来规划，是 Diffusion Policy 之前把扩散模型引入决策的工作。",
+   "tier": "A"
+  },
+  {
+   "id": "rtc",
+   "label": "Real-Time Chunking",
+   "title": "Real-Time Execution of Action Chunking Flow Policies",
+   "year": 2025,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2506.07339",
+   "why": "动作块之间怎么衔接：执行上一块的同时生成下一块，处理推理延迟。",
+   "tier": "A"
+  },
+  {
+   "id": "bc-z",
+   "label": "BC-Z",
+   "title": "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
+   "year": 2022,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2202.02005",
+   "why": "大规模多任务模仿加语言或视频条件，RT-1 之前 Google 的一代。",
+   "tier": "A"
+  },
+  {
+   "id": "robomimic",
+   "label": "robomimic",
+   "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+   "year": 2021,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2108.03298",
+   "why": "系统比较离线模仿学习里哪些设计重要，也是常用的基准和代码库。",
+   "tier": "A"
+  },
+  {
+   "id": "aloha-unleashed",
+   "label": "ALOHA Unleashed",
+   "title": "ALOHA Unleashed: A Simple Recipe for Robot Dexterity",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2410.13126",
+   "why": "ALOHA 2 上用大量数据加扩散策略做长时灵巧任务，「简单配方加数据量」的证据。",
+   "tier": "A"
+  },
+  {
+   "id": "hil-serl",
+   "label": "HIL-SERL",
+   "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2410.21845",
+   "why": "真机强化学习加人工干预学精密操作，π*0.6 那条「真机 RL」线的前驱。",
+   "tier": "A"
+  },
+  {
+   "id": "consistency-policy",
+   "label": "Consistency Policy",
+   "title": "Consistency Policy: Accelerated Visuomotor Policies via Consistency Distillation",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2405.07503",
+   "why": "把扩散策略蒸馏成少步推理。",
+   "tier": "B"
+  },
+  {
+   "id": "vq-bet",
+   "label": "VQ-BeT",
+   "title": "Behavior Generation with Latent Actions",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2403.03181",
+   "why": "BeT 的后续，用 VQ 学 latent action。",
+   "tier": "B"
+  },
+  {
+   "id": "peract",
+   "label": "PerAct",
+   "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+   "year": 2022,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2209.05451",
+   "why": "体素输入、预测关键帧动作的多任务策略。",
+   "tier": "B"
+  },
+  {
+   "id": "dppo",
+   "label": "DPPO",
+   "title": "Diffusion Policy Policy Optimization",
+   "year": 2024,
+   "area": "il",
+   "url": "https://arxiv.org/abs/2409.00588",
+   "why": "用策略梯度微调扩散策略。",
+   "tier": "B"
+  },
+  {
+   "id": "deepmimic",
+   "label": "DeepMimic",
+   "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+   "year": 2018,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/1804.02717",
+   "why": "动作跟踪式全身控制的起点，人形 tracker 的奖励设计都从这来。",
+   "tier": "A"
+  },
+  {
+   "id": "amp",
+   "label": "AMP",
+   "title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
+   "year": 2021,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2104.02180",
+   "why": "用判别器代替手写跟踪奖励，让动作风格自然。",
+   "tier": "A"
+  },
+  {
+   "id": "anymal-terrain",
+   "label": "ANYmal 地形行走",
+   "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+   "year": 2020,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2010.11251",
+   "why": "教师–学生（特权信息）训练加仿真到真机的四足行走，RMA 和后来的人形 sim-to-real 沿用这个范式。",
+   "tier": "A"
+  },
+  {
+   "id": "legged-gym",
+   "label": "Learning to Walk in Minutes",
+   "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+   "year": 2021,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2109.11978",
+   "why": "大规模并行仿真训练足式策略的范式。",
+   "tier": "A"
+  },
+  {
+   "id": "rma",
+   "label": "RMA",
+   "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+   "year": 2021,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2107.04034",
+   "why": "特权信息教师加历史编码学生，sim2real 的标准做法。",
+   "tier": "A"
+  },
+  {
+   "id": "humanoid-loco-rl",
+   "label": "人形行走 RL",
+   "title": "Real-World Humanoid Locomotion with Reinforcement Learning",
+   "year": 2023,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2303.03381",
+   "why": "用 Transformer 策略加大规模仿真让真人形走起来，人形 RL 的转折点。",
+   "tier": "A"
+  },
+  {
+   "id": "phc",
+   "label": "PHC",
+   "title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+   "year": 2023,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2305.06456",
+   "why": "一个策略跟踪 AMASS 规模的人体动作并能从失败中恢复，H2O / OmniH2O 的 tracker 基础。",
+   "tier": "A"
+  },
+  {
+   "id": "maskedmimic",
+   "label": "MaskedMimic",
+   "title": "MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2409.14393",
+   "why": "把全身控制写成「补全被遮住的动作」，一个策略接多种指令形式。",
+   "tier": "A"
+  },
+  {
+   "id": "exbody",
+   "label": "Expressive WBC",
+   "title": "Expressive Whole-Body Control for Humanoid Robots",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2402.16796",
+   "why": "上半身跟踪动作、下半身保稳定的解耦做法。",
+   "tier": "A"
+  },
+  {
+   "id": "h2o",
+   "label": "H2O",
+   "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2403.04436",
+   "why": "人到人形的实时全身遥操作，人形数据采集的一条主线。",
+   "tier": "A"
+  },
+  {
+   "id": "omnih2o",
+   "label": "OmniH2O",
+   "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2406.08858",
+   "why": "H2O 的扩展：多种输入方式加灵巧手，并从遥操作数据学自主策略。",
+   "tier": "A"
+  },
+  {
+   "id": "humanplus",
+   "label": "HumanPlus",
+   "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2406.10454",
+   "why": "全身影子跟随加模仿学习，人形上的 ACT 路线。",
+   "tier": "A"
+  },
+  {
+   "id": "humanoid-parkour",
+   "label": "Humanoid Parkour",
+   "title": "Humanoid Parkour Learning",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2406.10759",
+   "why": "人形在视觉感知下跑酷，感知式全身运动的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "hover",
+   "label": "HOVER",
+   "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2410.21229",
+   "why": "一个策略覆盖多种全身控制模式，适合当 VLA 的下层接口。",
+   "tier": "A"
+  },
+  {
+   "id": "exbody2",
+   "label": "ExBody2",
+   "title": "ExBody2: Advanced Expressive Humanoid Whole-Body Control",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2412.13196",
+   "why": "ExBody 的后续，通用全身动作跟踪做得更稳。",
+   "tier": "A"
+  },
+  {
+   "id": "asap",
+   "label": "ASAP",
+   "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2502.01143",
+   "why": "用真机数据修正仿真动力学，人形敏捷动作 sim2real 的新做法。",
+   "tier": "A"
+  },
+  {
+   "id": "homie",
+   "label": "HOMIE",
+   "title": "HOMIE: Humanoid Loco-Manipulation with Isomorphic Exoskeleton Cockpit",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2502.13013",
+   "why": "外骨骼座舱遥操作上半身，下半身用 RL 行走策略；低成本人形 loco-manipulation 采数方案。",
+   "tier": "A"
+  },
+  {
+   "id": "twist",
+   "label": "TWIST",
+   "title": "TWIST: Teleoperated Whole-Body Imitation System",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2505.02833",
+   "why": "用全身动作跟踪器做人形全身遥操作，遥操作采数据这条线的代表。",
+   "tier": "A"
+  },
+  {
+   "id": "amo",
+   "label": "AMO",
+   "title": "AMO: Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2505.03738",
+   "why": "RL 加轨迹优化的全身控制器，扩大人形的可达工作空间。",
+   "tier": "A"
+  },
+  {
+   "id": "videomimic",
+   "label": "VideoMimic",
+   "title": "Visual Imitation Enables Contextual Humanoid Control",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2505.03729",
+   "why": "从单目视频重建人和场景，训练出与环境相关的全身策略；real-to-sim-to-real 路线。",
+   "tier": "A"
+  },
+  {
+   "id": "gmt",
+   "label": "GMT",
+   "title": "GMT: General Motion Tracking for Humanoid Whole-Body Control",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2506.14770",
+   "why": "一个通用 tracker 跟踪大范围动作。",
+   "tier": "A"
+  },
+  {
+   "id": "leverb",
+   "label": "LeVERB",
+   "title": "LeVERB: Humanoid Whole-Body Control with Latent Vision-Language Instruction",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2506.13751",
+   "why": "隐空间的视觉-语言指令接全身控制器，人形全身 VLA 的分层做法。",
+   "tier": "A"
+  },
+  {
+   "id": "beyondmimic",
+   "label": "BeyondMimic",
+   "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2508.08241",
+   "why": "高质量动作跟踪，加上用引导扩散把多个跟踪技能合成可控策略；和 SuperMimic 是同一位第一作者。",
+   "tier": "A"
+  },
+  {
+   "id": "omniretarget",
+   "label": "OmniRetarget",
+   "title": "OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2509.26633",
+   "why": "保留人、物、场景接触关系的重定向，给全身 loco-manipulation 生成训练数据。",
+   "tier": "A"
+  },
+  {
+   "id": "bfm-zero",
+   "label": "BFM-Zero",
+   "title": "BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2511.04131",
+   "why": "用无监督 RL 训练可提示的行为基础模型。",
+   "tier": "A"
+  },
+  {
+   "id": "sonic",
+   "label": "SONIC",
+   "title": "SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2511.07820",
+   "why": "把动作跟踪当作可以放大规模的基础任务，训练通用全身控制器。",
+   "tier": "A"
+  },
+  {
+   "id": "wholebodyvla",
+   "label": "WholeBodyVLA",
+   "title": "WholeBodyVLA: Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2512.11047",
+   "why": "统一 latent 动作的全身 loco-manipulation VLA（ICLR 2026），人形 VLA 的直接参照。",
+   "tier": "A"
+  },
+  {
+   "id": "supermimic",
+   "label": "SuperMimic",
+   "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2610.28480",
+   "why": "用一个可微世界模型把所有动作的学习摊在一起，策略通过短的想象 rollout 拿解析梯度。BlinkMimic、DynaMimic 已经以它为基础或对照。",
+   "tier": "A"
+  },
+  {
+   "id": "humanoid-next-token",
+   "label": "Next Token 行走",
+   "title": "Humanoid Locomotion as Next Token Prediction",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2402.19469",
+   "why": "把人形行走写成下一个 token 预测。",
+   "tier": "B"
+  },
+  {
+   "id": "ase",
+   "label": "ASE",
+   "title": "ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters",
+   "year": 2022,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2205.01906",
+   "why": "可复用的对抗技能嵌入，AMP 的后续。",
+   "tier": "B"
+  },
+  {
+   "id": "mobile-television",
+   "label": "Mobile-TeleVision",
+   "title": "Mobile-TeleVision: Predictive Motion Priors for Humanoid Whole-Body Control",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2412.07773",
+   "why": "预测式动作先验做全身控制。",
+   "tier": "B"
+  },
+  {
+   "id": "berkeley-humanoid",
+   "label": "Berkeley Humanoid",
+   "title": "Berkeley Humanoid: A Research Platform for Learning-based Control",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2407.21781",
+   "why": "面向学习控制的人形研究平台。",
+   "tier": "B"
+  },
+  {
+   "id": "kungfubot",
+   "label": "KungfuBot",
+   "title": "KungfuBot: Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2506.12851",
+   "why": "高动态动作的跟踪。",
+   "tier": "B"
+  },
+  {
+   "id": "falcon",
+   "label": "FALCON",
+   "title": "FALCON: Learning Force-Adaptive Humanoid Loco-Manipulation",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2505.06776",
+   "why": "受力自适应的 loco-manipulation。",
+   "tier": "B"
+  },
+  {
+   "id": "langwbc",
+   "label": "LangWBC",
+   "title": "LangWBC: Language-directed Humanoid Whole-Body Control via End-to-end Learning",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2504.21738",
+   "why": "语言直接到全身控制的端到端学习。",
+   "tier": "B"
+  },
+  {
+   "id": "humanoid-vla",
+   "label": "Humanoid-VLA",
+   "title": "Humanoid-VLA: Towards Universal Humanoid Control with Visual Integration",
+   "year": 2025,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2502.14795",
+   "why": "带视觉的人形通用控制。",
+   "tier": "B"
+  },
+  {
+   "id": "navila",
+   "label": "NaVILA",
+   "title": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2412.04453",
+   "why": "足式机器人导航的 VLA。",
+   "tier": "B"
+  },
+  {
+   "id": "idp3",
+   "label": "iDP3",
+   "title": "Generalizable Humanoid Manipulation with 3D Diffusion Policies",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2410.10803",
+   "why": "把 3D Diffusion Policy 用到人形操作。",
+   "tier": "B"
+  },
+  {
+   "id": "op3-soccer",
+   "label": "双足踢球 RL",
+   "title": "Learning Agile Soccer Skills for a Bipedal Robot with Deep Reinforcement Learning",
+   "year": 2023,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2304.13653",
+   "why": "小型双足机器人的敏捷技能 RL。",
+   "tier": "B"
+  },
+  {
+   "id": "cassie-rl",
+   "label": "Cassie 多技能 RL",
+   "title": "Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control",
+   "year": 2024,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2401.16889",
+   "why": "双足多技能 RL 控制的系统性总结。",
+   "tier": "B"
+  },
+  {
+   "id": "open-x",
+   "label": "Open X-Embodiment",
+   "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2310.08864",
+   "why": "跨本体数据集和 RT-X，讨论数据配比和正迁移时绕不开。",
+   "tier": "A"
+  },
+  {
+   "id": "bridge-v2",
+   "label": "BridgeData V2",
+   "title": "BridgeData V2: A Dataset for Robot Learning at Scale",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2308.12952",
+   "why": "低成本机械臂上的多任务数据集，OpenVLA 等的主要评测来源之一。",
+   "tier": "A"
+  },
+  {
+   "id": "droid",
+   "label": "DROID",
+   "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2403.12945",
+   "why": "现在最常用的大规模真机数据集，很多 VLA 的评测平台。",
+   "tier": "A"
+  },
+  {
+   "id": "mobile-aloha",
+   "label": "Mobile ALOHA",
+   "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2401.02117",
+   "why": "低成本全身遥操作，以及和静态数据联合训练的收益。",
+   "tier": "A"
+  },
+  {
+   "id": "umi",
+   "label": "UMI",
+   "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2402.10329",
+   "why": "不用机器人也能采数据的手持接口。",
+   "tier": "A"
+  },
+  {
+   "id": "mimicgen",
+   "label": "MimicGen",
+   "title": "MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2310.17596",
+   "why": "从少量人类演示自动合成大量仿真演示；GR00T N1 的仿真数据用的是它的后续 DexMimicGen。",
+   "tier": "A"
+  },
+  {
+   "id": "robocasa",
+   "label": "RoboCasa",
+   "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2406.02523",
+   "why": "大规模日常任务仿真环境，GR00T 系列常用的仿真数据和评测来源。",
+   "tier": "A"
+  },
+  {
+   "id": "open-television",
+   "label": "Open-TeleVision",
+   "title": "Open-TeleVision: Teleoperation with Immersive Active Visual Feedback",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2407.01512",
+   "why": "VR 头显加主动视觉的沉浸式遥操作，人形上半身采数的常用方案。",
+   "tier": "A"
+  },
+  {
+   "id": "remix",
+   "label": "Re-Mix",
+   "title": "Re-Mix: Optimizing Data Mixtures for Large Scale Imitation Learning",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2408.14037",
+   "why": "自动给各数据集配权重，对应你开放问题里的「数据怎么混」。",
+   "tier": "A"
+  },
+  {
+   "id": "data-scaling-laws",
+   "label": "Data Scaling Laws",
+   "title": "Data Scaling Laws in Imitation Learning for Robotic Manipulation",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2410.18647",
+   "why": "系统测量环境数和物体数怎样影响泛化，回答「该采多少、怎么采」。",
+   "tier": "A"
+  },
+  {
+   "id": "egomimic",
+   "label": "EgoMimic",
+   "title": "EgoMimic: Scaling Imitation Learning via Egocentric Video",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2410.24221",
+   "why": "把第一人称人类视频和机器人数据一起训练，人类数据当作另一种本体。",
+   "tier": "A"
+  },
+  {
+   "id": "agibot-world",
+   "label": "AgiBot World",
+   "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+   "year": 2025,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2503.06669",
+   "why": "超过一百万条轨迹的真机数据集，附带 GO-1 模型。",
+   "tier": "A"
+  },
+  {
+   "id": "hat",
+   "label": "Humanoid Policy ~ Human Policy",
+   "title": "Humanoid Policy ~ Human Policy",
+   "year": 2025,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2503.13441",
+   "why": "把人类第一人称演示当作人形的另一种本体共同训练。",
+   "tier": "A"
+  },
+  {
+   "id": "human-to-robot-transfer",
+   "label": "人→机器人迁移",
+   "title": "Emergence of Human to Robot Transfer in Vision-Language-Action Models",
+   "year": 2025,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2512.22414",
+   "why": "Physical Intelligence 的报告：VLA 预训练足够多样之后，人类视频到机器人的迁移开始出现。",
+   "tier": "A"
+  },
+  {
+   "id": "egoscale",
+   "label": "EgoScale",
+   "title": "EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data",
+   "year": 2026,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2602.16710",
+   "why": "在两万小时以上的第一人称人类视频上预训练，报告人类动作预测损失和数据量之间的对数线性关系。",
+   "tier": "A"
+  },
+  {
+   "id": "dexmimicgen",
+   "label": "DexMimicGen",
+   "title": "DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2410.24185",
+   "why": "MimicGen 的双臂灵巧手版本。",
+   "tier": "B"
+  },
+  {
+   "id": "dexcap",
+   "label": "DexCap",
+   "title": "DexCap: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2403.07788",
+   "why": "便携动捕手套采灵巧操作数据。",
+   "tier": "B"
+  },
+  {
+   "id": "gello",
+   "label": "GELLO",
+   "title": "GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework for Robot Manipulators",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2309.13037",
+   "why": "低成本同构遥操作臂。",
+   "tier": "B"
+  },
+  {
+   "id": "rum",
+   "label": "Robot Utility Models",
+   "title": "Robot Utility Models: General Policies for Zero-Shot Deployment in New Environments",
+   "year": 2024,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2409.05865",
+   "why": "手持夹爪采数据，直接零样本部署到新环境。",
+   "tier": "B"
+  },
+  {
+   "id": "twist2",
+   "label": "TWIST2",
+   "title": "TWIST2: Scalable, Portable, and Holistic Humanoid Data Collection System",
+   "year": 2025,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2511.02832",
+   "why": "便携的人形全身数据采集系统。",
+   "tier": "B"
+  },
+  {
+   "id": "libero",
+   "label": "LIBERO",
+   "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+   "year": 2023,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2306.03310",
+   "why": "现在 VLA 论文最常用的仿真基准，读它才知道那些数字在测什么。",
+   "tier": "A"
+  },
+  {
+   "id": "simpler",
+   "label": "SIMPLER",
+   "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2405.05941",
+   "why": "用仿真近似真机评测，讨论 VLA 的数字可不可信时会用到。",
+   "tier": "A"
+  },
+  {
+   "id": "calvin",
+   "label": "CALVIN",
+   "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+   "year": 2021,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2112.03227",
+   "why": "语言条件的长时程操作基准（连续完成多个指令），GR-1、RoboFlamingo 都报这个数。",
+   "tier": "A"
+  },
+  {
+   "id": "meta-world",
+   "label": "Meta-World",
+   "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+   "year": 2019,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/1910.10897",
+   "why": "50 个操作任务的多任务和元学习基准，很多论文的仿真对照。",
+   "tier": "A"
+  },
+  {
+   "id": "behavior-1k",
+   "label": "BEHAVIOR-1K",
+   "title": "BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2403.09227",
+   "why": "1000 个日常活动的长时程家务基准。",
+   "tier": "A"
+  },
+  {
+   "id": "generalization-gap",
+   "label": "Generalization Gap",
+   "title": "Decomposing the Generalization Gap in Imitation Learning for Visual Robotic Manipulation",
+   "year": 2023,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2307.03659",
+   "why": "把泛化差距拆成光照、相机位姿、背景、干扰物等因素逐个测，泛化分轴评测的早期工作。",
+   "tier": "A"
+  },
+  {
+   "id": "eval-best-practices",
+   "label": "评测最佳实践",
+   "title": "Robot Learning as an Empirical Science: Best Practices for Policy Evaluation",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2409.09491",
+   "why": "评测方法论：试验次数、统计分析、失败模式该怎么报，对应你开放问题里的「试验次数」。",
+   "tier": "A"
+  },
+  {
+   "id": "humanoidbench",
+   "label": "HumanoidBench",
+   "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2403.10506",
+   "why": "人形全身行走加操作的仿真基准。",
+   "tier": "A"
+  },
+  {
+   "id": "star-gen",
+   "label": "STAR-Gen",
+   "title": "A Taxonomy for Evaluating Generalist Robot Manipulation Policies",
+   "year": 2025,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2503.01238",
+   "why": "给通用操作策略的泛化定一套分类法。",
+   "tier": "A"
+  },
+  {
+   "id": "roboarena",
+   "label": "RoboArena",
+   "title": "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies",
+   "year": 2025,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2506.18123",
+   "why": "多机构分布式的真机对比评测，用成对比较给通用策略排名。",
+   "tier": "A"
+  },
+  {
+   "id": "rlbench",
+   "label": "RLBench",
+   "title": "RLBench: The Robot Learning Benchmark & Learning Environment",
+   "year": 2019,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/1909.12271",
+   "why": "100 个任务的仿真操作基准。",
+   "tier": "B"
+  },
+  {
+   "id": "maniskill3",
+   "label": "ManiSkill3",
+   "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2410.00425",
+   "why": "GPU 并行的仿真和渲染平台。",
+   "tier": "B"
+  },
+  {
+   "id": "colosseum",
+   "label": "THE COLOSSEUM",
+   "title": "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2402.08191",
+   "why": "按扰动因素测泛化的仿真基准。",
+   "tier": "B"
+  },
+  {
+   "id": "autoeval",
+   "label": "AutoEval",
+   "title": "AutoEval: Autonomous Evaluation of Generalist Robot Manipulation Policies in the Real World",
+   "year": 2025,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2503.24278",
+   "why": "真机自动评测。",
+   "tier": "B"
+  },
+  {
+   "id": "robotwin2",
+   "label": "RoboTwin 2.0",
+   "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+   "year": 2025,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2506.18088",
+   "why": "双臂数据生成和带强域随机化的基准。",
+   "tier": "B"
+  },
+  {
+   "id": "robochallenge",
+   "label": "RoboChallenge",
+   "title": "RoboChallenge: Large-scale Real-robot Evaluation of Embodied Policies",
+   "year": 2025,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2510.17950",
+   "why": "大规模真机在线评测。",
+   "tier": "B"
+  }
+ ],
+ "edges": [
+  {
+   "source": "rt-2",
+   "target": "rt-1"
+  },
+  {
+   "source": "rt-2",
+   "target": "pali-x"
+  },
+  {
+   "source": "rt-2",
+   "target": "palm-e"
+  },
+  {
+   "source": "octo",
+   "target": "rt-1"
+  },
+  {
+   "source": "octo",
+   "target": "open-x"
+  },
+  {
+   "source": "octo",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "openvla",
+   "target": "rt-2"
+  },
+  {
+   "source": "openvla",
+   "target": "open-x"
+  },
+  {
+   "source": "openvla",
+   "target": "octo"
+  },
+  {
+   "source": "pi0",
+   "target": "act-aloha"
+  },
+  {
+   "source": "pi0",
+   "target": "openvla"
+  },
+  {
+   "source": "pi0",
+   "target": "octo"
+  },
+  {
+   "source": "fast",
+   "target": "pi0"
+  },
+  {
+   "source": "fast",
+   "target": "openvla"
+  },
+  {
+   "source": "pi0-5",
+   "target": "pi0"
+  },
+  {
+   "source": "pi0-5",
+   "target": "fast"
+  },
+  {
+   "source": "pi0-5",
+   "target": "hi-robot"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "lapa"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "mimicgen"
+  },
+  {
+   "source": "rdt-1b",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "rdt-1b",
+   "target": "openvla"
+  },
+  {
+   "source": "rdt-1b",
+   "target": "octo"
+  },
+  {
+   "source": "gr-2",
+   "target": "gr-1"
+  },
+  {
+   "source": "openvla-oft",
+   "target": "openvla"
+  },
+  {
+   "source": "openvla-oft",
+   "target": "act-aloha"
+  },
+  {
+   "source": "pi0-5-ki",
+   "target": "pi0-5"
+  },
+  {
+   "source": "pi0-5-ki",
+   "target": "fast"
+  },
+  {
+   "source": "pi-star-0-6",
+   "target": "pi0-5"
+  },
+  {
+   "source": "pi-star-0-6",
+   "target": "hil-serl"
+  },
+  {
+   "source": "gemini-robotics",
+   "target": "rt-2"
+  },
+  {
+   "source": "lapa",
+   "target": "openvla"
+  },
+  {
+   "source": "lapa",
+   "target": "genie"
+  },
+  {
+   "source": "crossformer",
+   "target": "octo"
+  },
+  {
+   "source": "pi0-7",
+   "target": "pi0-5"
+  },
+  {
+   "source": "pi0-7",
+   "target": "pi-star-0-6"
+  },
+  {
+   "source": "td-mpc2",
+   "target": "world-models"
+  },
+  {
+   "source": "unisim",
+   "target": "unipi"
+  },
+  {
+   "source": "susie",
+   "target": "unipi"
+  },
+  {
+   "source": "susie",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "dreamgen",
+   "target": "gr00t-n1"
+  },
+  {
+   "source": "dreamgen",
+   "target": "lapa"
+  },
+  {
+   "source": "uva",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "uva",
+   "target": "unipi"
+  },
+  {
+   "source": "cosmos-policy",
+   "target": "cosmos"
+  },
+  {
+   "source": "cosmos-policy",
+   "target": "openvla-oft"
+  },
+  {
+   "source": "gr00t-2",
+   "target": "gr00t-n1"
+  },
+  {
+   "source": "gr00t-2",
+   "target": "dreamzero"
+  },
+  {
+   "source": "code-as-policies",
+   "target": "saycan"
+  },
+  {
+   "source": "inner-monologue",
+   "target": "saycan"
+  },
+  {
+   "source": "voxposer",
+   "target": "code-as-policies"
+  },
+  {
+   "source": "palm-e",
+   "target": "saycan"
+  },
+  {
+   "source": "rt-h",
+   "target": "rt-2"
+  },
+  {
+   "source": "ecot",
+   "target": "openvla"
+  },
+  {
+   "source": "hi-robot",
+   "target": "pi0"
+  },
+  {
+   "source": "hi-robot",
+   "target": "saycan"
+  },
+  {
+   "source": "cot-vla",
+   "target": "ecot"
+  },
+  {
+   "source": "cot-vla",
+   "target": "susie"
+  },
+  {
+   "source": "rekep",
+   "target": "voxposer"
+  },
+  {
+   "source": "gemini-robotics-1-5",
+   "target": "gemini-robotics"
+  },
+  {
+   "source": "gemini-robotics-1-5",
+   "target": "ecot"
+  },
+  {
+   "source": "diffusion-policy",
+   "target": "ibc"
+  },
+  {
+   "source": "diffusion-policy",
+   "target": "bet"
+  },
+  {
+   "source": "diffusion-policy",
+   "target": "diffuser"
+  },
+  {
+   "source": "dp3",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "rtc",
+   "target": "pi0"
+  },
+  {
+   "source": "rtc",
+   "target": "act-aloha"
+  },
+  {
+   "source": "aloha-unleashed",
+   "target": "act-aloha"
+  },
+  {
+   "source": "aloha-unleashed",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "amp",
+   "target": "deepmimic"
+  },
+  {
+   "source": "rma",
+   "target": "anymal-terrain"
+  },
+  {
+   "source": "humanoid-loco-rl",
+   "target": "rma"
+  },
+  {
+   "source": "humanoid-loco-rl",
+   "target": "legged-gym"
+  },
+  {
+   "source": "phc",
+   "target": "deepmimic"
+  },
+  {
+   "source": "phc",
+   "target": "amp"
+  },
+  {
+   "source": "maskedmimic",
+   "target": "phc"
+  },
+  {
+   "source": "exbody",
+   "target": "deepmimic"
+  },
+  {
+   "source": "h2o",
+   "target": "phc"
+  },
+  {
+   "source": "omnih2o",
+   "target": "h2o"
+  },
+  {
+   "source": "humanplus",
+   "target": "act-aloha"
+  },
+  {
+   "source": "humanplus",
+   "target": "h2o"
+  },
+  {
+   "source": "humanoid-parkour",
+   "target": "legged-gym"
+  },
+  {
+   "source": "hover",
+   "target": "omnih2o"
+  },
+  {
+   "source": "hover",
+   "target": "maskedmimic"
+  },
+  {
+   "source": "exbody2",
+   "target": "exbody"
+  },
+  {
+   "source": "asap",
+   "target": "h2o"
+  },
+  {
+   "source": "twist",
+   "target": "omnih2o"
+  },
+  {
+   "source": "twist",
+   "target": "exbody2"
+  },
+  {
+   "source": "amo",
+   "target": "exbody2"
+  },
+  {
+   "source": "videomimic",
+   "target": "deepmimic"
+  },
+  {
+   "source": "gmt",
+   "target": "exbody2"
+  },
+  {
+   "source": "beyondmimic",
+   "target": "deepmimic"
+  },
+  {
+   "source": "beyondmimic",
+   "target": "asap"
+  },
+  {
+   "source": "sonic",
+   "target": "phc"
+  },
+  {
+   "source": "sonic",
+   "target": "hover"
+  },
+  {
+   "source": "wholebodyvla",
+   "target": "lapa"
+  },
+  {
+   "source": "supermimic",
+   "target": "beyondmimic"
+  },
+  {
+   "source": "open-x",
+   "target": "rt-1"
+  },
+  {
+   "source": "open-x",
+   "target": "rt-2"
+  },
+  {
+   "source": "droid",
+   "target": "open-x"
+  },
+  {
+   "source": "mobile-aloha",
+   "target": "act-aloha"
+  },
+  {
+   "source": "umi",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "mimicgen",
+   "target": "robomimic"
+  },
+  {
+   "source": "robocasa",
+   "target": "mimicgen"
+  },
+  {
+   "source": "open-television",
+   "target": "act-aloha"
+  },
+  {
+   "source": "remix",
+   "target": "open-x"
+  },
+  {
+   "source": "remix",
+   "target": "octo"
+  },
+  {
+   "source": "data-scaling-laws",
+   "target": "umi"
+  },
+  {
+   "source": "data-scaling-laws",
+   "target": "diffusion-policy"
+  },
+  {
+   "source": "egomimic",
+   "target": "act-aloha"
+  },
+  {
+   "source": "agibot-world",
+   "target": "open-x"
+  },
+  {
+   "source": "agibot-world",
+   "target": "lapa"
+  },
+  {
+   "source": "hat",
+   "target": "egomimic"
+  },
+  {
+   "source": "hat",
+   "target": "open-television"
+  },
+  {
+   "source": "human-to-robot-transfer",
+   "target": "pi0-5"
+  },
+  {
+   "source": "human-to-robot-transfer",
+   "target": "egomimic"
+  },
+  {
+   "source": "egoscale",
+   "target": "gr00t-n1"
+  },
+  {
+   "source": "egoscale",
+   "target": "egomimic"
+  },
+  {
+   "source": "simpler",
+   "target": "rt-1"
+  },
+  {
+   "source": "simpler",
+   "target": "octo"
+  },
+  {
+   "source": "humanoidbench",
+   "target": "td-mpc2"
+  },
+  {
+   "source": "star-gen",
+   "target": "generalization-gap"
+  },
+  {
+   "source": "roboarena",
+   "target": "droid"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "openhlm",
+   "label": "OpenHLM",
+   "title": "OpenHLM: An Empirical Recipe for Whole-Body Humanoid Loco-Manipulation",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2606.22174",
+   "why": "人形全身 loco-manipulation 的开源配方研究（遥操作方式、用 π0.5 初始化的 VLA、混合训练）。",
+   "after": [
+    "pi0-5",
+    "twist"
+   ],
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "hex",
+   "label": "HEX",
+   "title": "HEX: Humanoid-Aligned Experts for Cross-Embodiment Whole-Body Manipulation",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2604.07993",
+   "why": "跨本体的人形全身操作。",
+   "after": [],
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "blinkmimic",
+   "label": "BlinkMimic",
+   "title": "BlinkMimic: Training a Humanoid Motion Tracker in Minutes on a Single GPU",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2611.16422",
+   "why": "SuperMimic 的后续，单卡几分钟训练 tracker。",
+   "after": [
+    "supermimic"
+   ],
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "dynamimic",
+   "label": "DynaMimic",
+   "title": "DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2611.32944",
+   "why": "带物理先验的世界模型做动作跟踪，以 SuperMimic 为对照。",
+   "after": [
+    "supermimic"
+   ],
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "humanscale",
+   "label": "HumanScale",
+   "title": "HumanScale: Egocentric Human Video Can Outperform Real-Robot Data for Embodied Pretraining",
+   "year": 2026,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2606.20521",
+   "why": "同等规模下比较第一人称人类视频和真机数据的预训练效果。",
+   "after": [
+    "egoscale"
+   ],
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "scaleevals",
+   "label": "ScaleEvals",
+   "title": "ScaleEvals: Scaling Generalist Policy Evaluation through Reset-Free Autonomous Play",
+   "year": 2026,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2611.28411",
+   "why": "不用人工复位的连续评测（CoRL 2026）。",
+   "after": [
+    "roboarena"
+   ],
+   "addedAt": "2026-12-03"
+  }
+ ]
+}

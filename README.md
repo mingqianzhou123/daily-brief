@@ -38,7 +38,7 @@ node generator/scripts/build.mjs data/2026-12-03.json /tmp/page.canvas.tsx
 - `scripts/publish.sh` — 同步当天数据、重建 `public/`、同步 `generator/`、提交并推送
 - `scripts/sync-generator.sh` — 从写作目录拷贝源码到 `generator/`（不移动原目录）
 - `scripts/deploy-cf.sh` — Cloudflare Pages Direct Upload 的本地一半（JWT 只放临时文件）
-- `library/` — 精读论文库、图谱、开放问题和领域分类
+- `library/` — 精读论文库、图谱、开放问题和领域分类；`map.json` 是图谱上预先放好的领域地图（待核的骨架和新作候选），`reading-queue.json` 是精读计划
 - `site-config.json` — 公开的 Worker 地址（一键精读）
 - `public/` — 已生成的网站，Cloudflare Pages 直接发布这一目录
 - `generator/` — 写作与 Canvas 生成源码的仓库副本

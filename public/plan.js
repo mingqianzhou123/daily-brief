@@ -168,8 +168,8 @@
   document.querySelector("[data-plan-copy]").addEventListener("click", function () {
     var items = allItems();
     var data = { type: "reading-order", order: order, titles: order.map(function (i) { return items[i].short; }),
-      added: added.map(function (x) { return { title: x.title, url: x.url }; }) };
-    var text = "请把 library/reading-queue.json 里 items 的顺序改成下面这样（added 里的是新加的论文，请补全 id、short、why、needs 后放到对应位置），然后照常发布。规则见 docs/grokbot-interface.md 第 7.6 节。\n\n" + JSON.stringify(data, null, 1);
+      added: added.map(function (x) { return x.mapId ? { id: x.id, title: x.title, url: x.url, mapId: x.mapId } : { id: x.id, title: x.title, url: x.url }; }) };
+    var text = "请把 library/reading-queue.json 里 items 的顺序改成下面这样（added 里的是新加的论文，请补全 id、short、why、needs 后放到对应位置；带 mapId 的是从知识图谱加的，正式 id 就用 mapId），然后照常发布。规则见 docs/grokbot-interface.md 第 7.6 节。\n\n" + JSON.stringify(data, null, 1);
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { say("已复制，粘贴给 grokbot 就行"); }, function () {
       window.prompt("自动复制失败，请手动复制下面的内容：", text);
     });

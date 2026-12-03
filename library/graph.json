@@ -77,7 +77,7 @@
    "id": "palm-e",
    "label": "PaLM-E",
    "year": 2023,
-   "area": "arch",
+   "area": "sys2",
    "url": "https://arxiv.org/abs/2303.03378",
    "deepRead": false
   },

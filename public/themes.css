@@ -456,3 +456,8 @@
 [data-theme="v2"] .dr-toc a[aria-current] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
 html.split-open .deep-rail { display: none !important; }
 html.split-open .card.has-deep.is-open > .detail { display: block !important; }
+
+/* knowledge map */
+[data-theme="v2"] .wrap.lib-layout.graph-layout { width: min(1840px, calc(100% - 48px)); gap: 40px; }
+[data-theme="v2"] .ginfo .btn-main, [data-theme="v2"] .gstate.is-read, [data-theme="v2"] .gc-m button[aria-pressed="true"] { background: var(--block); border-color: var(--block); color: #fff; }
+[data-theme="v2"] .gc-list li { border-radius: 16px; }

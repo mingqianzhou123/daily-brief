@@ -22,6 +22,9 @@ def load():
     out = {}
     for n in ("papers", "graph", "taxonomy", "questions"):
         out[n] = json.loads((LIB / f"{n}.json").read_text(encoding="utf-8"))
+    for n in ("map", "reading-queue"):  # optional: the seeded field map and the reading plan
+        f = LIB / f"{n}.json"
+        out[n] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     al = out["taxonomy"].get("aliases") or {}
     if al:  # old big-category ids keep working after a merge or rename
         for p in out["papers"]:
@@ -82,6 +85,31 @@ def validate(lib, issue_dates, issue_anchors):
                 errs.append(f"edge {k}: missing {f}")
         if ed["source"] not in nodes or ed["target"] not in nodes:
             errs.append(f"edge {k}: unknown node")
+    mp = lib.get("map") or {}
+    seen = set()
+    for n in (mp.get("nodes") or []) + (mp.get("candidates") or []):
+        mid = n.get("id", "?")
+        if mid in seen or mid in RESERVED or not re.fullmatch(r"[a-z0-9-]+", mid):
+            errs.append(f"map {mid}: bad or duplicate id")
+        seen.add(mid)
+        for k in ("label", "year", "area", "url", "why"):
+            if not n.get(k):
+                errs.append(f"map {mid}: missing {k}")
+        if n.get("area") not in areas:
+            errs.append(f"map {mid}: bad area")
+    for n in mp.get("nodes") or []:
+        if n.get("tier") not in ("A", "B"):
+            errs.append(f"map {n.get('id')}: tier must be A or B")
+    known = nodes | {n["id"] for n in mp.get("nodes") or []}
+    for k, ed in enumerate(mp.get("edges") or []):
+        if ed.get("source") not in known or ed.get("target") not in known or ed.get("source") == ed.get("target"):
+            errs.append(f"map edge {k}: unknown node {ed.get('source')} -> {ed.get('target')}")
+    for c in mp.get("candidates") or []:
+        if c["id"] in known:
+            errs.append(f"map candidate {c['id']}: already on the map")
+        for a in c.get("after") or []:
+            if a not in known:
+                errs.append(f"map candidate {c['id']}: after {a} is not on the map")
     if errs:
         raise SystemExit("library validation failed:\n  " + "\n  ".join(errs))
 
@@ -290,20 +318,78 @@ def render_paper_page(lib, p, shell, issue_label, deep_html=""):
     return shell(f'{p["short"]} · 精读论文库', prefix, body, nav="lib")
 
 
-def render_graph(lib, shell):
-    prefix = "../../"
+def _arxiv_year(url):
+    m = re.search(r"arxiv\.org/abs/(\d{2})\d{2}\.", url or "")
+    return 2000 + int(m.group(1)) if m else None
+
+
+def build_map(lib):
+    """Merge the verified graph, the seeded field map and the reading plan into what the graph page draws.
+
+    Node state: read (deep read) / queue (in the reading plan) / map (only on the map).
+    Verified edges come from graph.json. Draft edges (map.json edges, and the plan's `needs`) are drawn dashed.
+    """
     papers = {p["id"]: p for p in lib["papers"]}
-    nodes = []
+    mp = lib.get("map") or {}
+    queue = lib.get("reading-queue") or {}
+    q_items = {x["id"]: x for x in queue.get("items") or []}
+    q_found = {x["id"]: x for x in queue.get("foundations") or []}
+    by = {}
     for n in lib["graph"]["nodes"]:
-        n = dict(n)
+        by[n["id"]] = dict(n)
+    for n in mp.get("nodes") or []:
+        old = by.get(n["id"], {})
+        by[n["id"]] = {**n, **{k: v for k, v in old.items() if k != "area" or n["id"] in papers}}
+    for f in q_found.values():
+        if f["id"] not in by:
+            yr = _arxiv_year(f.get("url"))
+            if yr:
+                by[f["id"]] = {"id": f["id"], "label": f["short"], "title": f["title"], "year": yr, "area": "arch",
+                               "url": f["url"], "why": f.get("why", ""), "tier": "A"}
+    nodes = []
+    for n in by.values():
         p = papers.get(n["id"])
+        n.setdefault("tier", "A")
+        n["deepRead"] = bool(p)
         if p:  # deep-read papers carry every big category and small topic they belong to
             n["area"] = p["areas"][0]["area"]
             n["areas"] = list(dict.fromkeys(a["area"] for a in p["areas"]))
             n["subs"] = [sub_label(lib, a["area"], a["sub"]) for a in p["areas"]]
+            n["state"] = "read"
+        elif n["id"] in q_items or n["id"] in q_found:
+            n["state"] = "queue"
+            n["core"] = bool(q_items.get(n["id"], {}).get("core"))
+            n.setdefault("why", (q_items.get(n["id"]) or q_found.get(n["id"]) or {}).get("why", ""))
+        else:
+            n["state"] = "map"
         nodes.append(n)
+    ids = {n["id"] for n in nodes}
+    done = {frozenset((ed["source"], ed["target"])) for ed in lib["graph"]["edges"]}
+    draft = []
+
+    def add(src, dst, kind):
+        k = frozenset((src, dst))
+        if src in ids and dst in ids and src != dst and k not in done:
+            done.add(k)
+            draft.append({"source": src, "target": dst, "kind": kind})
+
+    for ed in mp.get("edges") or []:
+        add(ed["source"], ed["target"], "map")
+    for x in list(q_items.values()) + list(q_found.values()):
+        for need in x.get("needs") or []:
+            add(x["id"], need, "needs")
+    for pid, needs in (queue.get("read") or {}).items():
+        for need in needs:
+            add(pid, need, "needs")
+    cands = [c for c in mp.get("candidates") or [] if c["id"] not in ids]
+    return nodes, draft, cands
+
+
+def render_graph(lib, shell):
+    prefix = "../../"
+    nodes, draft, cands = build_map(lib)
     data = {
-        "nodes": nodes, "edges": lib["graph"]["edges"],
+        "nodes": nodes, "edges": lib["graph"]["edges"], "draft": draft, "candidates": cands,
         "areas": [{"id": a["id"], "label": a["label"], "color": a["color"], "desc": a.get("desc", "")}
                   for a in lib["taxonomy"]["areas"]],
         "edgeColors": EDGE_COLORS,
@@ -312,17 +398,34 @@ def render_graph(lib, shell):
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     leg_e = "".join(f'<button type="button" class="etype" data-etype="{e(t)}" aria-pressed="true" style="--ec:{c}">{e(t)}</button>'
                     for t, c in EDGE_COLORS.items())
+    main = [n for n in nodes if n["tier"] == "A"]
+    n_b = len(nodes) - len(main)
+    cnt = {s: sum(1 for n in main if n["state"] == s) for s in ("read", "queue", "map")}
+    key = (
+        '<div class="gkey" aria-label="图例">'
+        '<span><svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" class="k-read"/></svg>精读过</span>'
+        '<span><svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8" class="k-queue"/></svg>在精读计划里</span>'
+        '<span><svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="6" class="k-map"/></svg>只在地图上</span>'
+        '<span><svg width="34" height="24" aria-hidden="true"><line x1="2" y1="12" x2="32" y2="12" class="k-solid"/></svg>核过的关系</span>'
+        '<span><svg width="34" height="24" aria-hidden="true"><line x1="2" y1="12" x2="32" y2="12" class="k-draft"/></svg>待核的关系</span>'
+        '</div>')
     body = (
-        f'<div class="wrap lib-layout">{side_nav(lib, prefix)}<div class="lib-main">'
-        f'<header class="lib-head"><p class="kicker">Knowledge graph</p><h1>论文知识图谱</h1>'
-        f'<p class="muted">每个大类一块地方，论文放在它的主大类里。实心圆是精读过的，空心圆是被连到、还没精读的。'
-        f'两篇论文之间不管有几种关系都只画一条线，点线或点论文在右边看每种关系的理由和出处。</p></header>'
+        f'<div class="wrap lib-layout graph-layout">{side_nav(lib, prefix)}<div class="lib-main">'
+        f'<header class="lib-head"><p class="kicker">Knowledge graph · 地图上 {len(main)} 篇 · 精读过 {cnt["read"]} · 在计划 {cnt["queue"]} · 只在地图上 {cnt["map"]}</p>'
+        f'<h1>论文知识图谱</h1>'
+        f'<p class="muted">具身方向值得知道的论文先都放在这里，按大类分行、按年份从左到右。实线是精读时对着原文核过的关系，'
+        f'点开能看到理由和出处；虚线是搭地图时的初步判断，还没核，精读到那篇时会核实或删掉。'
+        f'对哪篇感兴趣，点它，再点「加入精读计划」。</p></header>'
         f'<div class="gbar"><div class="gviews" role="group" aria-label="图谱视图">'
         f'<button type="button" data-gview="lanes" aria-pressed="true">按年份看脉络</button>'
         f'<button type="button" data-gview="clusters" aria-pressed="false">按大类看分布</button></div>'
-        f'<div class="gtypes"><span class="muted">关系（点一下隐藏或显示）</span>{leg_e}</div></div>'
+        f'<div class="gtoggles"><button type="button" class="gtog" data-gdraft aria-pressed="true">待核的关系</button>'
+        + (f'<button type="button" class="gtog" data-gtier aria-pressed="false">备选 {n_b} 篇</button>' if n_b else "") +
+        f'</div></div>'
+        f'<div class="gbar gbar-2">{key}<div class="gtypes"><span class="muted">核过的关系分六种，点一下隐藏或显示</span>{leg_e}</div></div>'
         f'<div class="graph-wrap"><div class="graph-scroll"><svg id="graph" role="img" aria-label="论文知识图谱"></svg></div>'
-        f'<aside id="ginfo" class="ginfo"><p class="muted">点论文或连线查看详情。点左边的大类名可以只看这一类。</p></aside></div>'
+        f'<aside id="ginfo" class="ginfo"><p class="muted">点论文或连线查看详情。点大类的名字可以只看这一类。</p></aside></div>'
+        f'<section class="gcands" id="candidates" data-gcands hidden></section>'
         f'<noscript><p>知识图谱需要 JavaScript。边的列表见各论文页的「在图谱里的邻居」。</p></noscript></div></div>'
         f'<script type="application/json" id="graph-data">{js}</script>'
         f'<script src="{prefix}library.js"></script>'
