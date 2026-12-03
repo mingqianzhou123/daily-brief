@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T10:46:22",
+  "generatedAt": "2026-12-03T16:45:18",
   "timezone": "Asia/Singapore",
   "latest": "2026-12-03",
   "issues": [
@@ -250,6 +250,7 @@
     "2026-12-03": {
       "presentSlots": [
         "news-7",
+        "paper-5",
         "paper-4",
         "paper-1b",
         "news-2",
@@ -257,10 +258,10 @@
         "paper-3",
         "news-10",
         "paper-6",
+        "news-11",
         "news-6",
         "news-8",
         "news-5",
-        "paper-5",
         "news-4",
         "paper-2",
         "paper-2b",
@@ -269,11 +270,12 @@
         "paper-7",
         "news-3",
         "paper-3__full",
+        "paper-5__full",
         "paper-6__full",
         "news-7__full"
       ],
       "missing": [],
-      "refs": 19
+      "refs": 20
     }
   }
 }

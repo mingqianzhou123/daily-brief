@@ -481,3 +481,55 @@ img[data-zoom] { cursor: zoom-in; }
 
 .card:not(.is-open) .detail { display: none; }
 .card.is-feature:not(.is-open) .thumb, .card:not(.is-open) .thumb { height: 190px; }
+
+/* ---- 论文板块 2026-12-03 起（t24u）：泛读四问首屏 + 精读长文 ---- */
+.lbl {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 0 7px;
+  margin-right: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+  vertical-align: 1px;
+  font-style: normal;
+}
+.lbl-src { background: var(--bg-subtle); border-color: transparent; }
+.lbl-todo { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.quals { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.qlabel, .skim dt, .kv h5, .two h5 { font-size: 12px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; }
+.qual { font-size: 12px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px; color: var(--ink); }
+.skim { display: grid; grid-template-columns: 4.5em 1fr; gap: 6px 10px; margin: 2px 0 0; }
+.skim dt { padding-top: 2px; }
+.skim dd { margin: 0; color: var(--ink-2); }
+.verdict { font-size: 12px; border-radius: 999px; padding: 2px 10px; background: var(--bg-subtle); color: var(--ink-2); font-weight: 600; }
+.verdict.up { background: var(--accent-soft); color: var(--accent); }
+.two h5, .kv h5 { margin: 0 0 4px; }
+.two ol, .takeaways, .steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.only-open { display: none; }
+.card.is-open .only-open { display: block; }
+.card.is-open .only-closed { display: none; }
+.deep-wrap { border-top: 1px solid var(--line); }
+.deep { max-width: 860px; margin: 0 auto; padding: 18px 20px 6px; display: flex; flex-direction: column; gap: 12px; }
+.deep .kicker { margin: 14px 0 0; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 14px; }
+.deep .kicker:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.deep .dq { font-family: var(--serif); font-size: 21px; line-height: 1.35; margin: 0; letter-spacing: -0.01em; }
+.deep .dp, .kv p { margin: 0; color: var(--ink-2); line-height: 1.75; }
+.steps li { color: var(--ink-2); line-height: 1.75; }
+.steps li strong { color: var(--ink); }
+.takeaways li { color: var(--ink); line-height: 1.75; }
+.kv ul { margin: 0; padding-left: 1.3em; color: var(--ink-2); line-height: 1.7; }
+.howto { background: var(--bg-subtle); border-radius: 12px; padding: 10px 12px; }
+.dfig { margin: 4px 0; display: flex; flex-direction: column; gap: 6px; }
+.dfig-img { width: 100%; height: auto; background: var(--bg-subtle); border-radius: 12px; cursor: zoom-in; }
+.dfig figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+.fold { border-top: 1px solid var(--line); padding-top: 10px; }
+.fold summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.fold[open] summary { margin-bottom: 10px; }
+.fu { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.fu h5 { margin: 0; font-size: 14px; }
+.card.has-deep > .detail .links, .card.has-deep > .detail .gallery, .card.has-deep > .detail .clip { max-width: 860px; margin-left: auto; margin-right: auto; padding: 0 20px; box-sizing: border-box; }
+.card.has-deep > .detail { padding-bottom: 16px; }
+.clip.no-poster { grid-template-columns: 1fr; }

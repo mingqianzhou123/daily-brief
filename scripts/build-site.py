@@ -198,7 +198,7 @@ def render_clip(v, assets, prefix):
     cap = f"<p>{e(v.get('caption'))}</p>" if v.get("caption") else ""
     site = v.get("site") or host_of(v["href"])
     return (
-        f'<a class="clip" href="{e(v["href"])}" target="_blank" rel="noopener">'
+        f'<a class="clip{"" if img else " no-poster"}" href="{e(v["href"])}" target="_blank" rel="noopener">'
         f"{img}<div><strong>{e(v.get('title'))}</strong>"
         f"<span class='credit'>在 {e(site)} 观看（外链）</span>{cap}</div></a>"
     )
@@ -237,11 +237,132 @@ def render_gallery(pics, assets, prefix):
     return f'<div class="gallery">{"".join(btns)}</div>' if btns else ""
 
 
+LABEL_RE = re.compile(r"【(原文结果|作者解释|我的解读|待验证|说明性示例)】")
+
+
+def rich(s):
+    """Escape text, then turn 【原文结果】-style labels into small pills."""
+    if not s:
+        return ""
+    out = e(s)
+    return LABEL_RE.sub(lambda m: f'<span class="lbl lbl-{LABEL_CLASS[m.group(1)]}">{m.group(1)}</span>', out)
+
+
+LABEL_CLASS = {"原文结果": "src", "作者解释": "auth", "我的解读": "mine", "待验证": "todo", "说明性示例": "demo"}
+
+
 def qblock(n, title, body):
     if not body:
         return ""
     num = f"{e(n)} · " if n else ""
-    return f'<div class="q"><h4>{num}{e(title)}</h4><p>{e(body)}</p></div>'
+    return f'<div class="q"><h4>{num}{e(title)}</h4><p>{rich(body)}</p></div>'
+
+
+def kv(title, body):
+    if not body:
+        return ""
+    return f'<div class="kv"><h5>{e(title)}</h5><p>{rich(body)}</p></div>'
+
+
+def render_figure(f, assets, prefix):
+    if not f or not f.get("img"):
+        return ""
+    im = f["img"]
+    url = asset_url(im.get("src"), assets, prefix)
+    if not url:
+        return ""
+    z = zoom_url(im.get("src"), assets, prefix)
+    cap = " — ".join([x for x in (im.get("alt"), im.get("credit")) if x])
+    credit = f'<span class="credit">图源：{e(im.get("credit"))}。点击放大，可继续缩放、复制或打开原图。</span>' if im.get("credit") else ""
+    return (
+        f'<figure class="dfig"><img class="dfig-img" src="{e(url)}" alt="{e(im.get("alt") or "")}" '
+        f'data-zoom="{e(z)}" data-caption="{e(cap)}" loading="lazy">'
+        f'<figcaption><span class="read">{rich(f.get("read"))}</span>{credit}</figcaption></figure>'
+    )
+
+
+def how_to_read(s):
+    if not s:
+        return ""
+    s = re.sub(r"^怎么读这张表：", "", s)
+    return f'<div class="kv howto"><h5>怎么读这张表</h5><p>{rich(s)}</p></div>'
+
+
+def render_deep(p, d, assets, prefix):
+    parts = ['<div class="deep">']
+    parts.append('<p class="kicker">从具体研究问题切入</p>')
+    for x in d.get("opening") or []:
+        parts.append(f'<p class="dp">{rich(x)}</p>')
+    for i, m in enumerate(d.get("method") or []):
+        parts.append(f'<p class="kicker">方法 · 问题 {i + 1}</p><h3 class="dq">{e(m.get("q"))}</h3>')
+        for b in m.get("blocks") or []:
+            if b.get("p"):
+                parts.append(f'<p class="dp">{rich(b["p"])}</p>')
+            if b.get("steps"):
+                lis = "".join(f'<li><strong>{e(x.get("k"))}</strong><div>{rich(x.get("v"))}</div></li>' for x in b["steps"])
+                parts.append(f'<ol class="steps">{lis}</ol>')
+            if b.get("figure"):
+                parts.append(render_figure(b["figure"], assets, prefix))
+            if b.get("table"):
+                parts.append(render_table(b["table"]))
+            if b.get("read"):
+                parts.append(how_to_read(b["read"]))
+    for i, x in enumerate(d.get("experiments") or []):
+        parts.append(f'<p class="kicker">实验 {i + 1} · 带你读表</p><h3 class="dq">{e(x.get("title"))}</h3>')
+        parts.append(kv("要回答的问题", x.get("question")))
+        parts.append(kv("对照怎么做", x.get("setup")))
+        if x.get("table"):
+            parts.append(render_table(x["table"]))
+        parts.append(how_to_read(x.get("read")))
+        parts.append(kv("实际观察", x.get("observed")))
+        parts.append(kv("能得出的判断", x.get("verdict")))
+        parts.append(kv("值得再看的一格", x.get("lookAgain")))
+        for n in x.get("notes") or []:
+            parts.append(kv(n.get("k"), n.get("v")))
+        if x.get("figure"):
+            parts.append(render_figure(x["figure"], assets, prefix))
+    f = d.get("failure") or {}
+    if f:
+        parts.append(f'<p class="kicker">失败与边界</p><h3 class="dq">{e(f.get("title"))}</h3>')
+        if f.get("figure"):
+            parts.append(render_figure(f["figure"], assets, prefix))
+        parts.append(kv("任务是什么", f.get("task")))
+        parts.append(kv("做对了哪一步", f.get("right")))
+        parts.append(kv("在哪一步出错", f.get("wrong")))
+        parts.append(kv("原因是解释还是验证过", f.get("cause")))
+        parts.append(kv("这个案例帮你区分什么", f.get("lesson")))
+        if f.get("video"):
+            parts.append(render_clip(f["video"], assets, prefix))
+    parts.append('<p class="kicker">结尾</p><h3 class="dq">组会上可以复述的判断</h3>')
+    parts.append('<ol class="takeaways">' + "".join(f"<li>{rich(x)}</li>" for x in d.get("takeaways") or []) + "</ol>")
+    parts.append(kv("我应该亲自看哪里", d.get("lookHere")))
+    parts.append(kv("与你的研究", d.get("research")))
+    fold = []
+    if d.get("history"):
+        fold.append(kv("历史定位", d["history"]))
+    for fu in d.get("followups") or []:
+        name = f'<a href="{e(fu["href"])}" target="_blank" rel="noopener">{e(fu.get("name"))}</a>' if fu.get("href") else e(fu.get("name"))
+        fold.append(f'<div class="fu"><h5>{name}</h5>{kv("沿用了什么", fu.get("kept"))}{kv("改掉了什么", fu.get("changed"))}</div>')
+    if d.get("corrections"):
+        fold.append('<div class="kv"><h5>相对旧版的更正</h5><ul>' + "".join(f"<li>{rich(c)}</li>" for c in d["corrections"]) + "</ul></div>")
+    if fold:
+        parts.append('<details class="fold"><summary>历史定位、后续工作、本期更正</summary>' + "".join(fold) + "</details>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def render_skim_first(k):
+    out = []
+    if k.get("qualifiers"):
+        chips = "".join(f'<span class="qual">{e(q)}</span>' for q in k["qualifiers"])
+        out.append(f'<div class="quals"><span class="qlabel">限定</span>{chips}</div>')
+    rows = [("研究什么", k.get("problem")), ("改了什么", k.get("change")), ("关键结果", k.get("result")), ("阅读价值", k.get("value"))]
+    out.append('<dl class="skim">' + "".join(f"<dt>{e(a)}</dt><dd>{rich(b)}</dd>" for a, b in rows if b) + "</dl>")
+    verdict = k.get("verdict") or ""
+    vcls = "verdict up" if verdict == "升级精读" else "verdict"
+    sig = f'<span class="credit">入选信号：{e(" · ".join(k.get("signals") or []))}</span>' if k.get("signals") else ""
+    out.append(f'<div class="badge-row"><span class="{vcls}">建议：{e(verdict)}</span>{sig}</div>')
+    return "".join(out)
 
 
 def render_paper(p, assets, prefix):
@@ -252,6 +373,10 @@ def render_paper(p, assets, prefix):
     zurl = zoom_url(src0, assets, prefix)
     deep = bool(p.get("deepRead"))
     classes = "card is-feature is-open" if deep else "card"
+    if p.get("skim"):
+        classes += " is-skim"
+    if p.get("deep"):
+        classes += " has-deep"
     badges = []
     if deep:
         badges.append('<span class="badge badge-deep">今日精读</span>')
@@ -262,6 +387,49 @@ def render_paper(p, assets, prefix):
     img = ""
     if url:
         img = img_button(url, first.get("alt") or p.get("short") or "", first.get("credit") or "", main=True, zoom=zurl)
+    tags_attr = ",".join(p.get("tags") or [])
+    head = (
+        f'<article class="{classes}" id="{e(p.get("id"))}" data-card="{e(p.get("id"))}" '
+        f'data-section="papers" data-tags="{e(tags_attr)}">'
+        f"{img}<div class=\"card-body\">"
+        f'<div class="badge-row">{"".join(badges)}</div>'
+        f'<h3 class="title">{e(p.get("short") or p.get("title"))}</h3>'
+        f'<p class="en-title">{e(p.get("title"))}</p>'
+        f'<p class="orgs">{e(p.get("orgs"))}</p>'
+    )
+    actions = (
+        f'<div class="actions">'
+        f'<button type="button" data-expand aria-expanded="{"true" if deep else "false"}">展开 / 收起</button>'
+        f'<button type="button" data-star aria-pressed="false">收藏</button>'
+        f'<button type="button" data-read aria-pressed="false">已读</button>'
+        f"</div>"
+    )
+    extras = (
+        f'{render_table(p.get("table"))}'
+        f'{render_chart(p.get("chart"))}'
+        f'{render_clip(p.get("video"), assets, prefix)}'
+        f"{render_gallery(pics, assets, prefix)}"
+        f'{render_links(p.get("links"))}'
+    )
+    if p.get("skim"):
+        k = p["skim"]
+        more = "".join(qblock("", x.get("k"), x.get("v")) for x in k.get("more") or [])
+        chase = qblock("", "如果升级精读，追这个问题", k.get("chase"))
+        return head + render_skim_first(k) + f'<div class="detail">{chase}{more}{extras}</div>' + actions + "</div></article>"
+    if p.get("deep"):
+        d = p["deep"]
+        two = "".join(f"<li>{e(x)}</li>" for x in d.get("twoThings") or [])
+        first_screen = (
+            f'<div class="two"><h5>读完要真正学会的两件事</h5><ol>{two}</ol></div>'
+            f'<p class="body clamp only-closed">{e(p.get("body"))}</p>'
+            f'<p class="credit only-open">{e(d.get("scope"))}</p>'
+        )
+        return (
+            head + first_screen + actions + "</div>"
+            + f'<div class="detail deep-wrap">{render_deep(p, d, assets, prefix)}'
+            + f'{render_clip(p.get("video"), assets, prefix)}{render_gallery(pics, assets, prefix)}{render_links(p.get("links"))}</div>'
+            + "</article>"
+        )
     ev = p.get("evidence") or {}
     extra = ""
     if deep:
@@ -273,16 +441,9 @@ def render_paper(p, assets, prefix):
     why = ""
     if p.get("whyPicked") and not deep:
         why = f'<p class="why">为什么入选：{e(p.get("whyPicked"))}</p>'
-    tags_attr = ",".join(p.get("tags") or [])
     return (
-        f'<article class="{classes}" id="{e(p.get("id"))}" data-card="{e(p.get("id"))}" '
-        f'data-section="papers" data-tags="{e(tags_attr)}">'
-        f"{img}<div class=\"card-body\">"
-        f'<div class="badge-row">{"".join(badges)}</div>'
-        f'<h3 class="title">{e(p.get("short") or p.get("title"))}</h3>'
-        f'<p class="en-title">{e(p.get("title"))}</p>'
-        f'<p class="orgs">{e(p.get("orgs"))}</p>'
-        f"{why}"
+        head
+        + f"{why}"
         f'<p class="body clamp">{e(p.get("body"))}</p>'
         f'<div class="detail">'
         f'{qblock("1", "Claim", p.get("claim"))}'
@@ -294,17 +455,10 @@ def render_paper(p, assets, prefix):
         f'{qblock("5", "Gap", p.get("gap"))}'
         f"{extra}"
         f'{qblock("", "与你的研究", p.get("relevance"))}'
-        f'{render_table(p.get("table"))}'
-        f'{render_chart(p.get("chart"))}'
-        f'{render_clip(p.get("video"), assets, prefix)}'
-        f"{render_gallery(pics, assets, prefix)}"
-        f'{render_links(p.get("links"))}'
+        f"{extras}"
         f"</div>"
-        f'<div class="actions">'
-        f'<button type="button" data-expand aria-expanded="{"true" if deep else "false"}">展开 / 收起</button>'
-        f'<button type="button" data-star aria-pressed="false">收藏</button>'
-        f'<button type="button" data-read aria-pressed="false">已读</button>'
-        f"</div></div></article>"
+        + actions
+        + "</div></article>"
     )
 
 
