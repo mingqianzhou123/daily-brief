@@ -1,0 +1,13 @@
+{
+ "q-xemb": {"area":"vla","text":"跨本体预训练的正迁移到底有多大？没有「去掉跨本体数据」的受控消融时，只能说混合训练有效，不能说迁移有多少。"},
+ "q-data-weight": {"area":"data","text":"预训练里该放哪类数据、各加多少权重？现有工作基本靠经验配比。"},
+ "q-universality-legged": {"area":"humanoid","text":"通用 VLA 的「universality」能否扩展到足式 / 人形全身控制？现有 VLA 证据只覆盖臂和移动操作。"},
+ "q-semantic-vs-physical": {"area":"eval","text":"一次失败里，语义失败（没理解 / 选错物体）和物理交互失败（接触、推动、失衡）各占多少？单一成功率把它们记成同一个 0。"},
+ "q-cotrain-forgetting": {"area":"vla","text":"联合训练（co-training）是否真的避免了机器人微调对网页知识的遗忘？有没有直接测量，而不是只看下游成功率？"},
+ "q-new-skills": {"area":"vla","text":"网页预训练能否带来机器人数据里没有的新动作？目前观察到的迁移主要是语义和视觉概念，不是新的物理技能。"},
+ "q-trials": {"area":"eval","text":"真机评测每个设置只有约 10–25 次（或每条指令 1–5 次），没有置信区间；多大的差距才超出噪声？"},
+ "q-chunk-design": {"area":"il","text":"chunk 长度、执行步数和块间衔接（temporal ensemble / receding horizon / 其他）怎样选？不同论文给出不同做法，没有统一对照。"},
+ "q-multimodal-needed": {"area":"il","text":"在人类示教数据上，生成式多峰建模（CVAE / 扩散 / flow）与单纯 action chunking 各自贡献多少？"},
+ "q-inference-cost": {"area":"il","text":"迭代去噪 / flow 积分的推理延迟在高频闭环控制下怎样压缩而不损失精度？"},
+ "q-language-multitask": {"area":"il","text":"单任务、无语言的 chunk / 扩散策略如何自然扩展到语言条件和多任务，同时保住精细操作的精度？"}
+}

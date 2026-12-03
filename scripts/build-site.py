@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -34,6 +35,10 @@ META = {
     "videos": {"label": "选题", "heading": "短视频选题", "hue": "videos"},
 }
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import library_pages as LP  # noqa: E402
+
+CONFIG = {}
 EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"]
 
 
@@ -365,6 +370,21 @@ def render_skim_first(k):
     return "".join(out)
 
 
+def deepread_button(p):
+    if not p.get("skim") or p.get("deep") or p.get("deepRead"):
+        return ""
+    ax = ""
+    for L in p.get("links") or []:
+        if re.match(r"https?://(www\.)?arxiv\.org/(abs|pdf)/", L.get("href", "")):
+            ax = re.sub(r"/pdf/", "/abs/", L["href"]).replace(".pdf", "")
+            break
+    if not ax:
+        return ""
+    title = p.get("title") or p.get("short") or ""
+    return (f'<button type="button" class="dr-btn" data-deepread data-dr-title="{e(title)}" '
+            f'data-dr-arxiv="{e(ax)}">一键精读</button><span class="dr-msg" aria-live="polite"></span>')
+
+
 def render_paper(p, assets, prefix):
     pics = pics_of(p)
     first = pics[0] if pics else None
@@ -402,6 +422,7 @@ def render_paper(p, assets, prefix):
         f'<button type="button" data-expand aria-expanded="{"true" if deep else "false"}">展开 / 收起</button>'
         f'<button type="button" data-star aria-pressed="false">收藏</button>'
         f'<button type="button" data-read aria-pressed="false">已读</button>'
+        f"{deepread_button(p)}"
         f"</div>"
     )
     extras = (
@@ -565,7 +586,7 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f'<meta name="description" content="周鸣谦的每日资讯简报：具身智能论文、实验室与产业动态、时事与选题。">\n'
         f'<link rel="stylesheet" href="{prefix}styles.css">\n'
         f"</head>\n"
-        f'<body data-issue="{e(issue)}">\n'
+        f'<body data-issue="{e(issue)}" data-deepread-url="{e(CONFIG.get("deepReadWebhookUrl", ""))}">\n'
         f'<a class="skip" href="#main">跳到正文</a>\n'
         f'<header class="site-header"><div class="wrap">'
         f'<a class="mark" href="{prefix}index.html">每日资讯简报<small>Daily Brief</small></a>'
@@ -596,7 +617,7 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
     idx = dates.index(date)
     prev_d = dates[idx - 1] if idx > 0 else None
     next_d = dates[idx + 1] if idx < len(dates) - 1 else None
-    nav = [f'<a href="{prefix}archive/">往期归档</a>']
+    nav = [f'<a href="{prefix}archive/">往期归档</a>', f'<a href="{prefix}papers/">论文库</a>', f'<a href="{prefix}papers/graph/">知识图谱</a>']
     if prev_d:
         nav.append(f'<a href="{prefix}{prev_d}/">&larr; {prev_d[5:]}</a>')
     nav.append(f'<span class="current">{date}</span>')
@@ -750,7 +771,7 @@ def render_archive(issues, prefix):
         f'<div class="seg">{"".join(segs)}</div></div>'
         f'<div class="archive-list">{"".join(rows)}</div></div>'
     )
-    nav = f'<a href="{prefix}index.html">最新一期</a><span class="current">往期归档</span>'
+    nav = f'<a href="{prefix}index.html">最新一期</a><span class="current">往期归档</span><a href="{prefix}papers/">论文库</a><a href="{prefix}papers/graph/">知识图谱</a>'
     return page_shell("往期归档 · 每日资讯简报", prefix, body, nav=nav)
 
 
@@ -760,6 +781,12 @@ def main():
     OUT.mkdir(parents=True)
     shutil.copy2(SRC / "styles.css", OUT / "styles.css")
     shutil.copy2(SRC / "app.js", OUT / "app.js")
+    for extra in ("library.js", "graph.js"):
+        shutil.copy2(SRC / extra, OUT / extra)
+    cfg = ROOT / "site-config.json"
+    if cfg.exists():
+        CONFIG.update(json.loads(cfg.read_text(encoding="utf-8")))
+        shutil.copy2(cfg, OUT / "site-config.json")
 
     issues = []
     assets_map = {}
@@ -778,6 +805,11 @@ def main():
     dates = [d["issueDate"] for d in issues]
     latest = issues[-1]
 
+    # paper library: validate against the real issue pages, then render
+    lib = LP.load()
+    anchors = {d["issueDate"]: {p.get("id") for p in d.get("papers") or []} for d in issues}
+    LP.validate(lib, set(dates), anchors)
+
     for d in issues:
         date = d["issueDate"]
         html = render_issue(d, assets_map[date], prefix="../", asset_prefix="./assets/", dates=dates)
@@ -795,6 +827,18 @@ def main():
 
     (OUT / "archive").mkdir(exist_ok=True)
     (OUT / "archive" / "index.html").write_text(render_archive(issues, prefix="../"), encoding="utf-8")
+
+    (OUT / "papers").mkdir(exist_ok=True)
+    (OUT / "papers" / "index.html").write_text(LP.render_index(lib, page_shell), encoding="utf-8")
+    for pp in lib["papers"]:
+        (OUT / "papers" / pp["id"]).mkdir(exist_ok=True)
+        (OUT / "papers" / pp["id"] / "index.html").write_text(LP.render_paper_page(lib, pp, page_shell, ""), encoding="utf-8")
+    (OUT / "papers" / "graph").mkdir(exist_ok=True)
+    (OUT / "papers" / "graph" / "index.html").write_text(LP.render_graph(lib, page_shell), encoding="utf-8")
+    (OUT / "papers" / "open-questions").mkdir(exist_ok=True)
+    (OUT / "papers" / "open-questions" / "index.html").write_text(LP.render_oq(lib, page_shell), encoding="utf-8")
+    for n in ("papers", "graph", "taxonomy", "questions"):
+        shutil.copy2(LP.LIB / f"{n}.json", OUT / "papers" / f"{n}.json") if n != "papers" else shutil.copy2(LP.LIB / "papers.json", OUT / "papers" / "papers.json")
 
     index = {
         "generatedAt": datetime.now().isoformat(timespec="seconds"),

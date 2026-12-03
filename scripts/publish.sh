@@ -29,6 +29,13 @@ elif [[ ! -f "$ROOT/data/$DATE.json" ]]; then
   exit 1
 fi
 
+# deep-read library: merge today's `library` entry (if any) and mirror taxonomy; then build validates it
+mkdir -p "$ROOT/library"
+for f in taxonomy questions papers graph; do
+  [[ -f "$ROOT/library/$f.json" || ! -f "$DESIGN/library/$f.json" ]] || cp "$DESIGN/library/$f.json" "$ROOT/library/$f.json"
+done
+python3 "$ROOT/scripts/library_upsert.py" "$DATE"
+
 python3 "$ROOT/scripts/build-site.py"
 
 if [[ -n "${DAILY_BRIEF_SKIP_PUSH:-}" ]]; then
@@ -43,7 +50,7 @@ fi
 
 git pull --rebase --autostash origin HEAD || git pull --rebase --autostash origin main || true
 
-git add data "assets/$DATE" public
+git add data "assets/$DATE" public library site-config.json
 # include generator changes when present
 git add -u scripts src README.md .gitignore 2>/dev/null || true
 

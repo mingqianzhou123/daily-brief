@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "note": "固定分类。新增方向要先改这个文件；papers.json 只能引用这里的 area 和 sub id。",
+ "areas": [
+  {"id":"vla","label":"VLA","color":"#214a8b","subs":[
+    {"id":"vla-token","label":"动作 token 化（离散）"},
+    {"id":"vla-flow","label":"VLM + flow/扩散动作头"},
+    {"id":"vla-web-transfer","label":"网页知识迁移"},
+    {"id":"vla-open","label":"开源 VLA 与适配"},
+    {"id":"vla-cross-embodiment","label":"跨本体预训练"}]},
+  {"id":"il","label":"模仿学习 / 动作生成","color":"#0f6a62","subs":[
+    {"id":"il-diffusion","label":"扩散 / flow 策略"},
+    {"id":"il-chunking","label":"action chunking"},
+    {"id":"il-multimodal","label":"多峰动作分布"}]},
+  {"id":"data","label":"数据与 scaling","color":"#8a5a12","subs":[
+    {"id":"data-teleop","label":"遥操作与低成本硬件"},
+    {"id":"data-mixture","label":"数据混合与权重"},
+    {"id":"data-scaling","label":"模型 / 数据规模效应"}]},
+  {"id":"eval","label":"评测与可靠性","color":"#7a2e12","subs":[
+    {"id":"eval-generalization","label":"泛化分轴评测"},
+    {"id":"eval-failure","label":"失败归因与分阶段指标"},
+    {"id":"eval-stats","label":"试验次数与不确定性"}]},
+  {"id":"humanoid","label":"人形全身控制","color":"#5a3a8a","subs":[
+    {"id":"humanoid-wbc","label":"全身控制 / tracker"},
+    {"id":"humanoid-motion","label":"动作生成与重定向"}]},
+  {"id":"loco","label":"loco-manipulation","color":"#1d5c38","subs":[
+    {"id":"loco-mobile","label":"移动操作"},
+    {"id":"loco-whole-body","label":"全身 loco-manipulation"}]},
+  {"id":"arch","label":"基础模型架构","color":"#4d4840","subs":[
+    {"id":"arch-vlm","label":"VLM 骨干"},
+    {"id":"arch-transformer","label":"Transformer 策略"}]}
+ ],
+ "statuses": ["已读","已复习","想重读"]
+}

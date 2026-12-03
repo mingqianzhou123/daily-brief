@@ -1,0 +1,452 @@
+[
+ {
+  "id": "pi0",
+  "short": "π0",
+  "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+  "year": 2024,
+  "venue": "arXiv 2024-10（Physical Intelligence）；会议版本未核实",
+  "orgs": "Physical Intelligence",
+  "links": [
+   {
+    "title": "arXiv:2410.24164",
+    "href": "https://arxiv.org/abs/2410.24164"
+   },
+   {
+    "title": "官方博客",
+    "href": "https://www.physicalintelligence.company/blog/pi0"
+   },
+   {
+    "title": "openpi 代码",
+    "href": "https://github.com/Physical-Intelligence/openpi"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-flow"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-cross-embodiment"
+   },
+   {
+    "area": "il",
+    "sub": "il-diffusion"
+   }
+  ],
+  "deepReadDate": "2026-11-30",
+  "issue": "2026-11-30",
+  "anchor": "paper-pi0",
+  "status": "已读",
+  "whatItDoes": "把 3B 的 PaliGemma VLM 接上一个约 300M、用 flow matching 训练的 action expert（合计约 3.3B），在约 10,000 小时自采灵巧操作数据（7 种机器人配置、68 个任务）加 OXE 上预训练；同一个模型既能被直接 prompt 做收桌、叠衣，也能后训练学会叠衣、组装纸箱这类数十分钟的多阶段任务。",
+  "mechanism": "语义和连续控制分开权重：VLM 负责看图读指令，单独一套小权重的 action expert 用 flow matching 一次生成 H=50 的 action chunk（最高 50 Hz）。不把动作压成离散 token，因此保留 VLM 的语义先验，又能表达高频连续、多峰的动作分布。",
+  "keyResults": [
+   {
+    "text": "开箱评测 5 个任务（叠衬衫、简单/困难收桌、装购物袋、取吐司）：完整 π0 和只训 160k 步的 compute-parity 版本都高于 OpenVLA、Octo。作者自定义任务进度分，每任务约 10 次，数字只以柱状图给出。",
+    "loc": "Fig. 7，Sec. VI-A"
+   },
+   {
+    "text": "后训练复杂任务：预训练版 π0 在所有任务上都超过最高分的 50%，在最难任务上明显好于不预训练的消融。",
+    "loc": "Fig. 13，Sec. VI-C"
+   },
+   {
+    "text": "RTX 4090 上 on-board 推理 73 ms，其中 10 步 flow 积分 27 ms。",
+    "loc": "Table I"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "证据全部来自自家 7 种机械臂 / 移动操作平台、自家任务和自定义打分；没有人形、足式或公开 benchmark。",
+    "source": "Sec. VI 全部评测；Discussion"
+   },
+   {
+    "label": "原文结果",
+    "text": "论文自己指出：哪类数据该加多少权重仍是开放问题；并非所有任务都稳定；跨本体的正迁移有多大仍不清楚。",
+    "source": "Discussion（Sec. VII）"
+   },
+   {
+    "label": "我的解读",
+    "text": "每个任务约 10 次试验，没有置信区间；OpenVLA / Octo 的训练步数少于 π0 完整版（作者补了 compute-parity 版本部分弥补）。",
+    "source": "Sec. VI-A，Fig. 7"
+   },
+   {
+    "label": "我的解读",
+    "text": "不含全身平衡与 WBC，用到人形上仍需要下层控制器配合。",
+    "source": "本简报判断"
+   },
+   {
+    "label": "待验证",
+    "text": "去掉跨本体数据的受控消融，才能量化 cross-embodiment 的正迁移。",
+    "source": "本简报提出"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-xemb",
+    "note": "论文 Discussion 自己承认没有受控消融。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-data-weight",
+    "note": "数据配比仍是开放问题。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-universality-legged",
+    "note": "universality 能否扩展到足式是论文留下的开放问题。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "每任务约 10 次，无置信区间。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-chunk-design",
+    "note": "H=50 的 chunk 与 10 步 Euler 积分是默认设置；后续工作显示步数会影响结果（见 12/03 简报引用的 GYS 论文，本库未收录）。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "上层 VLA 的参考骨架：VLM + flow matching action expert + action chunk。做人形 loco-manipulation 时，先把 π0 家族当上层基线，再核查是否需要下层 WBC；评测时报每任务试验次数和 chunk / 积分步数。",
+  "uncertain": [
+   "会议版本和正式 venue 未核对",
+   "Sec. 编号来自当时精读笔记，Fig./Table 编号已在本次核对 PDF 时确认 §VI-A、§VI-C 的相关原句"
+  ]
+ },
+ {
+  "id": "diffusion-policy",
+  "short": "Diffusion Policy",
+  "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+  "year": 2023,
+  "venue": "RSS 2023；IJRR 扩展版（arXiv v5）",
+  "orgs": "Columbia University、Toyota Research Institute、MIT",
+  "links": [
+   {
+    "title": "arXiv:2303.04137",
+    "href": "https://arxiv.org/abs/2303.04137"
+   },
+   {
+    "title": "项目页",
+    "href": "https://diffusion-policy.cs.columbia.edu/"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/real-stanford/diffusion_policy"
+   }
+  ],
+  "areas": [
+   {
+    "area": "il",
+    "sub": "il-diffusion"
+   },
+   {
+    "area": "il",
+    "sub": "il-multimodal"
+   },
+   {
+    "area": "il",
+    "sub": "il-chunking"
+   }
+  ],
+  "deepReadDate": "2026-12-01",
+  "issue": "2026-12-01",
+  "anchor": "paper-dp",
+  "status": "已读",
+  "whatItDoes": "把视觉运动策略写成「以观测为条件、对整段未来动作做去噪扩散」的生成模型，在 4 个基准、15 个任务上平均比当时最强的行为克隆方法高 46.9%，并在真机 Push-T、倒酱、双臂打蛋器等任务上稳定工作。",
+  "mechanism": "学动作分布的分数函数（梯度场）而不是动作值：天然能表达多峰，又避开 IBC 里难估计的归一化常数，训练更稳定。再预测一段动作块、receding horizon 只执行前几步，动作在时间上自洽并能吞掉示教里的停顿；视觉用 FiLM 条件，另有 time-series diffusion transformer 版本。",
+  "keyResults": [
+   {
+    "text": "真机 Push-T（每方法 20 个 episode、相同初始条件）：Diffusion Policy IoU 0.80、成功率 0.95，接近人类示教的 0.84 / 1.00；LSTM-GMM 0.24 / 0.20，IBC 0.14 / 0.00。",
+    "loc": "Table 6，Sec. 6.1"
+   },
+   {
+    "text": "仿真 robomimic + Push-T（3 个 seed × 50 个初始条件）：在 Square、Transport、ToolHang 这类高精度任务上领先最明显。",
+    "loc": "Table 1、Table 2"
+   },
+   {
+    "text": "双臂任务（各 20 次）：打蛋器 55%、铺垫子 75%、叠衬衫 75%。",
+    "loc": "Sec. 6.4–6.6（精读笔记原编号，7.x 与 6.x 未重新核对）"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "我的解读",
+    "text": "证据集中在单任务、几十到几百条示教，没有语言条件、多任务或跨本体；证明的是小数据 BC 的上限被抬高，不是「能 scale」。",
+    "source": "整体评测设计"
+   },
+   {
+    "label": "作者解释",
+    "text": "CNN 版本在动作快速变化时会过度平滑，需要换 transformer 版本。",
+    "source": "Sec. 3.3 / Limitations（Sec. 9）"
+   },
+   {
+    "label": "原文结果",
+    "text": "真机靠 DDIM 把 100 步训练压到 10 步推理，约 0.1 s 延迟，高频全身控制下偏慢。",
+    "source": "Sec. 4.4"
+   },
+   {
+    "label": "我的解读",
+    "text": "真机每设置只有 20 次，置信区间较宽；真机没有和同期 ACT 对比（本次核对 v5 全文未见 ACT 对比）。",
+    "source": "Table 6；全文检索"
+   },
+   {
+    "label": "待验证",
+    "text": "「位置控制优于速度控制」是在机械臂末端位姿下得出的，人形全身控制的动作空间（关节目标 / motion token）上是否仍成立。",
+    "source": "本简报提出，Sec. 4.5 为原结论"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-inference-cost",
+    "note": "迭代去噪延迟，真机靠 DDIM 10 步。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-language-multitask",
+    "note": "论文设定是单任务、无语言。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-trials",
+    "note": "真机每设置 20 次。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-chunk-design",
+    "note": "action horizon 大于 1 有帮助、过长变慢；位置 vs 速度控制影响明显。",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "VLA 的 action head（π0 的 flow expert、GR00T 的 DiT）都是这条线的后代；先吃透它的条件方式和 action horizon / receding horizon 设计，再读改 action head 的工作。人形上要单独检验「位置控制更好」。",
+  "uncertain": [
+   "双臂任务的 Sec. 编号（笔记写 6.4–6.6，v5 目录里出现 7.x）未重新核对",
+   "「平均提升 46.9%」来自论文摘要，未逐项复算"
+  ]
+ },
+ {
+  "id": "act-aloha",
+  "short": "ACT / ALOHA",
+  "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+  "year": 2023,
+  "venue": "RSS 2023",
+  "orgs": "Stanford、UC Berkeley、Meta",
+  "links": [
+   {
+    "title": "arXiv:2304.13705",
+    "href": "https://arxiv.org/abs/2304.13705"
+   },
+   {
+    "title": "项目页",
+    "href": "https://tonyzhaozh.github.io/aloha/"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/tonyzhaozh/act"
+   }
+  ],
+  "areas": [
+   {
+    "area": "il",
+    "sub": "il-chunking"
+   },
+   {
+    "area": "data",
+    "sub": "data-teleop"
+   },
+   {
+    "area": "il",
+    "sub": "il-multimodal"
+   }
+  ],
+  "deepReadDate": "2026-12-02",
+  "issue": "2026-12-02",
+  "anchor": "paper-act",
+  "status": "已读",
+  "whatItDoes": "一套不到 2 万美元的低成本双臂遥操作硬件 ALOHA，加上一次预测整段动作的 Transformer CVAE 策略 ACT，用约 10 分钟、50 条示教，在真机上学会开半透明调料杯、插电池等 6 个毫米级双臂任务，成功率约 80–90%（各任务以最终步骤计）。",
+  "mechanism": "一次预测 k 步动作（action chunking），把复合误差累积的有效决策步数缩短 k 倍，也能吸收示教里的停顿；CVAE 为人类数据的多样性准备；执行时用 temporal ensemble 对重叠的块加权平滑。",
+  "keyResults": [
+   {
+    "text": "仿真 Cube Transfer 的 Transfer：ACT 86%（scripted）/ 50%（human），最好基线 BeT 27 / 1；Bimanual Insertion 的 Insert：32 / 20 对 BeT 3 / 0。真机 Slide Ziploc 的 Open 88%、Slot Battery 的 Insert 96%，四个基线全部为 0。",
+    "loc": "Table I"
+   },
+   {
+    "text": "其余 4 个真机任务最终步骤：Open Cup 84%、Thread Velcro 20%、Prep Tape 64%、Put On Shoe 92%，BeT 全部为 0。",
+    "loc": "Table II"
+   },
+   {
+    "text": "去掉 temporal ensemble 后，k=1 时 4 个仿真设定平均成功率 1%，k=100 升到 44%；在 human 数据上去掉 CVAE，成功率从 35.3% 掉到 2%。",
+    "loc": "Fig. 7(a)、7(c)"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "每个任务单独训练，无语言条件、无跨任务或跨场景泛化；物体初始摆放范围较窄，80–90% 是分布内成功率。Thread Velcro 只有 20%。",
+    "source": "Table II，Sec. VI"
+   },
+   {
+    "label": "我的解读",
+    "text": "真机每任务 1 个 seed、25 次评测，无置信区间；「10 分钟示教」只算采集时间，不含硬件搭建和调参。",
+    "source": "Sec. V–VI"
+   },
+   {
+    "label": "我的解读",
+    "text": "基线是作者在 50 条示教单任务设定下重训的，RT-1 本为大规模多任务设计，放在这里吃亏；同期 Diffusion Policy 不在对比里。",
+    "source": "Sec. V（基线说明）"
+   },
+   {
+    "label": "我的解读",
+    "text": "CVAE 推理时 z 取先验均值，多模态能力基本没用上，成功更多来自 chunking。",
+    "source": "精读笔记；原文位置未重新核对"
+   },
+   {
+    "label": "待验证",
+    "text": "关节空间 leader-follower 遥操作绑定具体机械臂，跨本体和人形全身遥操作是否能复用这套数据管线。",
+    "source": "本简报提出"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-chunk-design",
+    "note": "k 与 temporal ensemble 是关键旋钮，Fig. 7(a) 显示 k 影响极大。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-multimodal-needed",
+    "note": "human 数据上 CVAE 有显著贡献（35.3% → 2%），但推理时 z 取先验均值。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-language-multitask",
+    "note": "单任务、无语言。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "每任务 25 次、1 个 seed。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "人形 loco-manipulation 的数据管线本质上仍是「遥操作 + 动作块策略」：chunk 长度和执行步数是必须写进实验设置的旋钮，并且应该分阶段报告成功率，像 Table II 那样看卡在哪一步。",
+  "uncertain": [
+   "CVAE 先验均值那一条的原文位置未重新核对",
+   "「2 万美元」「10 分钟」来自论文摘要，本次未复核"
+  ]
+ },
+ {
+  "id": "rt-2",
+  "short": "RT-2",
+  "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+  "year": 2023,
+  "venue": "CoRL 2023",
+  "orgs": "Google DeepMind",
+  "links": [
+   {
+    "title": "arXiv:2307.15818",
+    "href": "https://arxiv.org/abs/2307.15818"
+   },
+   {
+    "title": "项目页",
+    "href": "https://robotics-transformer2.github.io/"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-token"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-web-transfer"
+   },
+   {
+    "area": "eval",
+    "sub": "eval-generalization"
+   },
+   {
+    "area": "data",
+    "sub": "data-scaling"
+   }
+  ],
+  "deepReadDate": "2026-12-03",
+  "issue": "2026-12-03",
+  "anchor": "paper-rt2",
+  "status": "已读",
+  "whatItDoes": "把 PaLI-X（55B）和 PaLM-E（12B）这类网页预训练 VLM 直接改成 VLA：不加新层，把动作写成词表里的 token，用同一份 RT-1 机器人数据加网页数据联合微调。机器人数据没覆盖的新物体、背景、环境和符号指令上，真机分布外平均成功率从 RT-1 的 32% 升到 62%，分布内持平。",
+  "mechanism": "动作每维离散成 256 个 bin（6-DoF 末端增量、夹爪、终止标志），PaLI-X 直接用整数 token，PaLM-E 覆盖 256 个最低频 token；联合训练时把机器人样本和 VQA 样本混在一起，部署时把解码约束在合法的动作 token 内。迁移来的是语义和视觉概念，不是新的物理动作。",
+  "keyResults": [
+   {
+    "text": "真机 Unseen Average：RT-1 32%，MOO 35%，两个 RT-2 都是 62%；Seen Tasks 三者都在 91–93%。unseen 评测超过 280 条任务，每条指令跑 1–5 次，无置信区间。",
+    "loc": "Appendix Table 4（对应 Fig. 4）"
+   },
+   {
+    "text": "同一个 5B 架构：从头训练 9%，微调 42%，混训 44%；55B：微调 52%，混训 63%。",
+    "loc": "Appendix Table 6，Fig. 6b"
+   },
+   {
+    "text": "符号 / 推理 / 人物识别类指令总平均：VC-1 11%，RT-1 17%，RT-2-PaLI-X-55B 60%，RT-2-PaLM-E-12B 40%。",
+    "loc": "Table 5，Sec. 4.2"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "附录 G 的两个失败案例（Language-Table）：模型理解对了指令并走到正确物体，失败在接触之后的推动：马克笔滚下桌，香蕉绕接触点转动。",
+    "source": "Appendix G，Figure 9"
+   },
+   {
+    "label": "作者解释",
+    "text": "原因归为没见过的物体动力学，并假设更多样推动动力学的数据可能改善。",
+    "source": "Appendix G"
+   },
+   {
+    "label": "我的解读",
+    "text": "这个原因没有被实验验证；Table 4 / 5 把语义失败和物理失败记成同一个 0，hard 格的低分里两者各占多少分不出来。",
+    "source": "Table 4、Table 5"
+   },
+   {
+    "label": "我的解读",
+    "text": "5B 混训对不同子条件影响不一致：Unseen Objects easy +36，但 Backgrounds easy −12、hard −21；55B 六格都不降。「混训避免遗忘」是作者解释，论文没有直接测量遗忘。",
+    "source": "Appendix Table 6"
+   },
+   {
+    "label": "我的解读",
+    "text": "每个 Table 5 子组只有约 15–40 次试验，子组间几个点的差别不宜细读。",
+    "source": "Table 3 指令数 × 5 次推算"
+   },
+   {
+    "label": "待验证",
+    "text": "对同一批 unseen-object rollout 逐条标注「首次接触的是不是目标物体」，把失败分成语义失败和物理失败分别报告。",
+    "source": "本简报提出"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-semantic-vs-physical",
+    "note": "附录 G 案例把一次失败拆成两段，但表里无法拆开。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-cotrain-forgetting",
+    "note": "混训收益依赖规模（5B +2，55B +11），遗忘本身未测量。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-new-skills",
+    "note": "迁移的是语义和视觉概念，不是新动作（Sec. 5）。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "每条指令 1–5 次，子组 15–40 次。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "评测上：把失败按阶段记录（目标是否识别对、首次接触是否落在目标上、接触后是否完成），不只报一个成功率。人形 loco-manipulation 里接触后的失败（滑脱、推歪、失衡）可能占更大比例，混在一起会高估或低估语义泛化的进步。前提：需要每条 rollout 的视频和约一个阶段的人工标注。",
+  "uncertain": [
+   "venue CoRL 2023 来自笔记，未在本次重新核对",
+   "anchor 以 12/03 页面实际 id 为准（构建时校验）"
+  ]
+ }
+]

@@ -332,3 +332,41 @@
   applyToggles();
   filter();
 })();
+
+/* 一键精读: POST to a Cloudflare Worker proxy (holds the webhook secret). Sent as text/plain so
+   the browser treats it as a CORS "simple request" (no preflight); the Worker still answers OPTIONS and
+   returns Access-Control-Allow-Origin so this page can read the status code. */
+(function () {
+  var url = document.body.dataset.deepreadUrl || "";
+  var PASS = "daily-brief-deepread-pass";
+  var btns = document.querySelectorAll("[data-deepread]");
+  if (!btns.length) return;
+  btns.forEach(function (b) {
+    if (!url) { b.disabled = true; b.textContent = "即将开放"; b.title = "一键精读还没有接通"; }
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-deepread]");
+    if (!b || b.disabled || !url) return;
+    var msg = b.nextElementSibling;
+    function say(t) { if (msg) msg.textContent = t; }
+    var pass = "";
+    try { pass = localStorage.getItem(PASS) || ""; } catch (e) {}
+    if (!pass) {
+      pass = window.prompt("请输入一键精读口令（只需输入一次，浏览器会记住）") || "";
+      if (!pass) return;
+      try { localStorage.setItem(PASS, pass); } catch (e) {}
+    }
+    b.disabled = true; say("提交中…");
+    var card = b.closest("[data-card]");
+    var payload = { title: b.dataset.drTitle, arxivUrl: b.dataset.drArxiv, issueDate: document.body.dataset.issue || "", passphrase: pass };
+    fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (r.ok) { say("已排队，约十几分钟后在聊天里收到链接"); b.textContent = "已排队"; return; }
+        b.disabled = false;
+        if (r.status === 401) { try { localStorage.removeItem(PASS); } catch (e) {} say("口令不对，请再点一次重新输入"); }
+        else if (r.status === 429) say("今天的次数用完了，明天再试");
+        else say("提交失败（" + r.status + "），稍后再试");
+      })
+      .catch(function () { b.disabled = false; say("网络错误，稍后再试"); });
+  });
+})();
