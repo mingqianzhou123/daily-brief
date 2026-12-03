@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T02:18:21",
+  "generatedAt": "2026-12-03T10:46:22",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-02",
+  "latest": "2026-12-03",
   "issues": [
     {
       "date": "2026-11-26",
@@ -72,6 +72,16 @@
       "news": 15,
       "videos": 3,
       "politics": 4
+    },
+    {
+      "date": "2026-12-03",
+      "label": "2026年12月3日（星期四）",
+      "weekday": "星期四",
+      "focus": "今日精读 RT-2：VLA 这个词的起点；新论文三篇——ETH 能在野外楼梯上写字的全身控制器、在冻结 VLA 里找到「action registers」的 RegiSteer、证明 text-to-motion 指标预测不了 G1 能否执行的评测研究；NSA 因 AI 格密码发现要求立即迁移后量子密码。",
+      "papers": 4,
+      "news": 15,
+      "videos": 3,
+      "politics": 3
     }
   ],
   "assets": {
@@ -233,6 +243,34 @@
         "news-11",
         "paper-5__full",
         "paper-6__full"
+      ],
+      "missing": [],
+      "refs": 19
+    },
+    "2026-12-03": {
+      "presentSlots": [
+        "news-7",
+        "paper-4",
+        "paper-1b",
+        "news-2",
+        "news-9",
+        "paper-3",
+        "news-10",
+        "paper-6",
+        "news-6",
+        "news-8",
+        "news-5",
+        "paper-5",
+        "news-4",
+        "paper-2",
+        "paper-2b",
+        "paper-1",
+        "news-1",
+        "paper-7",
+        "news-3",
+        "paper-3__full",
+        "paper-6__full",
+        "news-7__full"
       ],
       "missing": [],
       "refs": 19
