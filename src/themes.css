@@ -467,3 +467,5 @@ html.split-open .card.has-deep.is-open > .detail { display: block !important; }
 [data-theme="v2"] .nav a.nav-more { font-size: 14px; }
 [data-theme="v2"] .nav a.nav-more.current { background: var(--block); border-color: var(--block); color: #fff; box-shadow: none; padding-bottom: 6px; }
 [data-theme="v2"] .nav a.nav-more.current:hover { color: #fff; }
+[data-theme="v2"] .rc-main { background: var(--block); color: #fff; }
+[data-theme="v2"] .rc-main:hover { background: var(--accent); }

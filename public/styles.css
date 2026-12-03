@@ -1031,3 +1031,36 @@ html.split-open .notes-drawer { right: auto; left: 0; border-left: 0; border-rig
 }
 @media (max-width: 480px) { .dp-wd { display: none; } }
 html.split-open .site-header .nav-more:not(.current) { display: none; }
+
+/* 读完三问, the look-back list on the home page, and the notes export */
+.recall { margin: 28px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 760px; }
+.recall > h3 { margin: 0 0 6px; font-size: 20px; }
+.rc-hint, .rc-due { margin: 6px 0 14px; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
+.rc-due { color: var(--ink); font-weight: 600; }
+.rc-q { display: block; margin: 14px 0; }
+.rc-q span { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.rc-q textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.7; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-card); color: var(--ink); resize: vertical; }
+.rc-q textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rc-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.rc-main { background: var(--ink); color: var(--bg); padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.rc-main:hover { background: var(--accent); color: #fff; }
+.rc-link { color: var(--ink-2); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.rc-link:hover { color: var(--ink); }
+.rc-msg { font-size: 13px; color: var(--ink-3); }
+.rc-ask { margin: 0 0 4px; padding-left: 22px; line-height: 1.9; }
+.rc-a { margin: 8px 0 0; }
+.rc-a dt { font-size: 13.5px; color: var(--ink-3); margin-top: 14px; }
+.rc-a dd { margin: 4px 0 0; white-space: pre-wrap; line-height: 1.75; }
+.rc-revs { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
+.rc-revs li { padding: 10px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; line-height: 1.7; }
+.rc-revs b { display: block; font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.rc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 16px 0 0; font-size: 13px; color: var(--ink-3); }
+.recall-due { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin: 0 0 30px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.recall-due[hidden] { display: none; }
+.rd-h { margin: 0; font-size: 14px; font-weight: 700; color: var(--accent); }
+.recall-due ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.recall-due a { font-weight: 600; color: var(--ink); }
+.recall-due li span { margin-left: 10px; color: var(--ink-3); font-size: 13.5px; }
+.lib-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.lib-export { border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; font-size: 13.5px; color: var(--ink-2); background: var(--bg-card); white-space: nowrap; }
+.lib-export:hover { border-color: var(--ink); color: var(--ink); }

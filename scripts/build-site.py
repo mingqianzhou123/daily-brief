@@ -675,7 +675,7 @@ def page_shell(title, prefix, body, issue="", nav=""):
         't=localStorage.getItem("db-theme");}catch(e){}'
         'if(t!=="orig")document.documentElement.dataset.theme="v2";</script>\n'
         f"</head>\n"
-        f'<body data-issue="{e(issue)}" data-deepread-url="{e(CONFIG.get("deepReadWebhookUrl", ""))}" '
+        f'<body data-issue="{e(issue)}" data-root="{e(prefix)}" data-deepread-url="{e(CONFIG.get("deepReadWebhookUrl", ""))}" '
         f'data-sync-url="{e(os.environ.get("DAILY_BRIEF_SYNC_URL") or CONFIG.get("syncUrl", ""))}">\n'
         f'<a class="skip" href="#main">跳到正文</a>\n'
         f'<header class="site-header"><div class="wrap">'
@@ -700,6 +700,7 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f'<script src="{prefix}app.js"></script>\n'
         f'<script src="{prefix}enhance.js"></script>\n'
         f'<script src="{prefix}notes.js"></script>\n'
+        f'<script src="{prefix}recall.js"></script>\n'
         f'<script src="{prefix}split.js"></script>\n'
         f'<script src="{prefix}sync.js"></script>\n'
         f"</body>\n</html>\n"
@@ -840,6 +841,7 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         f'<span class="chip">{c["ai"]} AI 动态</span>'
         f"</div>{hero_cta}</div>{cover_html}</section>"
         f'<section class="section" id="highlights">'
+        + ('<div class="recall-due" data-recall-due hidden></div>' if is_home else "") +
         f'<div class="section-head"><h2>今天先看这几件</h2></div>'
         f'<div class="highlights">{"".join(hls)}</div>'
         f'<div class="callout">{e(d.get("callout"))}</div></section>'
@@ -1059,7 +1061,7 @@ def main():
     OUT.mkdir(parents=True)
     shutil.copy2(SRC / "styles.css", OUT / "styles.css")
     shutil.copy2(SRC / "app.js", OUT / "app.js")
-    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "sync.js", "plan.js", "split.js"):
+    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "recall.js", "sync.js", "plan.js", "split.js"):
         shutil.copy2(SRC / extra, OUT / extra)
     cfg = ROOT / "site-config.json"
     if cfg.exists():
@@ -1139,6 +1141,17 @@ def main():
     for n in ("papers", "graph", "taxonomy", "questions", "map"):
         if (LP.LIB / f"{n}.json").exists():
             shutil.copy2(LP.LIB / f"{n}.json", OUT / "papers" / f"{n}.json")
+
+    # every paper a reader can take notes on: recall.js needs names and links for the look-back list and the export
+    lib_by_key = {f'{p["issue"]}:{p["anchor"]}': p for p in lib["papers"]}
+    notes_index = {}
+    for d in issues:
+        for p in d.get("papers") or []:
+            key = f'{d["issueDate"]}:{p.get("id")}'
+            lp = lib_by_key.get(key)
+            link = next((L.get("href") for L in p.get("links") or [] if L.get("href")), "")
+            notes_index[key] = {"t": p.get("title") or "", "s": p.get("short") or "", "u": link, "p": lp["id"] if lp else ""}
+    (OUT / "notes-index.json").write_text(json.dumps(notes_index, ensure_ascii=False), encoding="utf-8")
 
     index = {
         "generatedAt": datetime.now().isoformat(timespec="seconds"),

@@ -10,7 +10,8 @@
     var d = new Date(iso);
     return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
-  function liveOf(key) { return load(key).filter(function (n) { return !n.deleted; }); }
+  // notes with a kind (读完三问 answers and look-backs) are shown by recall.js, not in the drawer
+  function liveOf(key) { return load(key).filter(function (n) { return !n.deleted && !n.kind; }); }
   function arxivIn(scope) { // the paper's own arXiv id: the first arXiv link of its link list
     if (!scope) return null;
     var a = Array.prototype.filter.call(scope.querySelectorAll("a"), function (x) { return /arxiv\.org\/(abs|pdf)\//.test(x.href); })[0];
@@ -120,7 +121,7 @@
     });
   }
   function render() {
-    notes = all.filter(function (n) { return !n.deleted; });
+    notes = all.filter(function (n) { return !n.deleted && !n.kind; });
     var order = [WHOLE].concat(cur.heads.map(function (h) { return h._nm; }));
     var groups = groupsOf(notes);
     var names = Object.keys(groups).sort(function (a, b) { return (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999); });
@@ -172,10 +173,14 @@
   function payloadText() {
     var data = { type: "finish-reading", paperId: cur.paperId || null, issue: cur.key.split(":")[0], anchor: cur.key.split(":")[1], title: cur.title,
       notes: notes.map(function (n) { var o = { heading: n.heading, text: n.text, at: n.at }; if (n.page) o.page = n.page; return o; }) };
+    var qa = {};
+    all.forEach(function (n) { if (!n.deleted && n.kind === "q" && n.text) qa[n.q] = n.text; });
+    if (Object.keys(qa).length) data.threeQuestions = qa;
     return "我读完了《" + cur.title + "》，请按 docs/grokbot-interface.md 第 3 节，根据下面的笔记给这篇写存档卡片（card），写进 library/papers.json 后照常发布。\n\n" +
       JSON.stringify(data, null, 1);
   }
   function markdown() {
+    if (window.dailyBriefNotesMarkdown) return window.dailyBriefNotesMarkdown(cur.key, { s: cur.title });
     var out = "# " + cur.title + " · 我的笔记\n", by = groupsOf(notes);
     Object.keys(by).forEach(function (h) { out += "\n## " + h + "\n\n" + by[h].map(function (n) { return "- " + (n.page ? "（原文第 " + n.page + " 页）" : "") + n.text.replace(/\n/g, "\n  "); }).join("\n") + "\n"; });
     return out;
@@ -242,6 +247,8 @@
   }
   addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("daily-brief-synced", function () { if (cur && !editing) { all = load(cur.key); render(); } else refreshMarks(); });
+  // recall.js wrote into the same list: take its copy, or the next save here would drop what it added
+  addEventListener("daily-brief-notes-changed", function (ev) { if (cur && cur.key === (ev.detail || {}).key) { all = load(cur.key); render(); } });
   refreshMarks(); onScroll();
   if (page) use(papers[0]); // the library page shows its notes in the page itself
 })();

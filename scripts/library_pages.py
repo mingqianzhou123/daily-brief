@@ -233,7 +233,9 @@ def render_index(lib, shell):
         f'<div class="wrap lib-layout">{side_nav(lib, prefix)}<div class="lib-main">'
         f'<header class="lib-head"><p class="kicker">Library · 已收录 {len(papers)} 篇精读</p>'
         f'<h1 data-cur-title>全部论文</h1><p class="muted" data-cur-desc></p></header>'
-        f'<div class="lib-tools"><input type="search" data-lib-q placeholder="搜索标题、机制、limitation、开放问题…" aria-label="搜索论文库"></div>'
+        f'<div class="lib-tools"><input type="search" data-lib-q placeholder="搜索标题、机制、limitation、开放问题…" aria-label="搜索论文库">'
+        f'<button type="button" class="lib-export" data-notes-export>导出全部笔记到 Obsidian</button>'
+        f'<span class="muted" data-notes-export-msg aria-live="polite"></span></div>'
         f'<div class="subsets">{"".join(sub_sets)}</div>'
         f'<p class="lib-empty" data-lib-empty hidden>这里还没有精读过的论文。</p>'
         f'<div class="plist">{"".join(rows)}</div></div></div>'
@@ -300,6 +302,7 @@ def render_paper_page(lib, p, shell, issue_label, deep_html=""):
         + (f'<a class="btn btn-main" href="#deep">读精读全文 ↓</a>' if deep_html else "") +
         f'<a class="btn" href="{prefix}papers/graph/?focus={e(p["id"])}">在图谱里看</a>{links}</div>'
         + render_my_card(p) +
+        f'<section id="recall" class="recall" data-recall><h2 data-toc>读完三问</h2></section>'
         f'<section id="mynotes" class="mynotes" data-mynotes hidden><h2>我的笔记</h2><div data-mynotes-list></div></section>'
         f'<div class="pcard"><p class="pcard-h">存档卡片</p>'
         f'<section><h2 data-toc>做了什么</h2><p>{e(p["whatItDoes"])}</p></section>'
