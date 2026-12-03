@@ -52,7 +52,7 @@ git pull --rebase --autostash origin HEAD || git pull --rebase --autostash origi
 
 git add data "assets/$DATE" public library site-config.json
 # include generator changes when present
-git add -u scripts src README.md .gitignore 2>/dev/null || true
+git add scripts src README.md .gitignore 2>/dev/null || true
 
 if git diff --cached --quiet; then
   echo "No changes to publish for $DATE"
