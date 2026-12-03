@@ -1007,3 +1007,27 @@ html.split-open .notes-drawer { right: auto; left: 0; border-left: 0; border-rig
 .gc-m button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .gc-foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px; font-size: 13px; }
 .gc-foot button[disabled] { opacity: .4; cursor: default; }
+
+/* research-only issue page: the other news and the video topics live on /<date>/more/ */
+.more-link { margin-top: 34px; }
+.more-link a { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); background: var(--bg-card); transition: border-color .15s ease; }
+.more-link a:hover { border-color: var(--ink); }
+.more-link b { font-size: 15px; }
+.more-link span { font-size: 13px; color: var(--ink-3); }
+.more-head { padding: 36px 0 8px; }
+.more-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.more-acts a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 14px; font-size: 13px; color: var(--ink); text-decoration: none; }
+.more-acts a:hover { border-color: var(--ink); }
+.nav-side { display: flex; align-items: center; gap: 14px; flex: none; }
+.nav a.nav-more { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.nav a.nav-more:hover { border-color: var(--ink); color: var(--ink); }
+.nav a.nav-more.current { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; box-shadow: none; padding-bottom: 6px; }
+@media (max-width: 860px) {
+  /* brand and the 资讯与选题 + date pair share the first row; the reading links get a full row of their own */
+  .site-header .nav { display: contents; }
+  .nav-side { order: 1; margin-left: auto; gap: 8px; }
+  .nav-main { order: 2; flex: 1 1 100%; }
+  .nav a.nav-more { padding: 5px 11px; font-size: 13px; }
+}
+@media (max-width: 480px) { .dp-wd { display: none; } }
+html.split-open .site-header .nav-more:not(.current) { display: none; }
