@@ -15,3 +15,22 @@ site/
 .vscode/
 
 .pages-upload/
+
+# Secrets and local deploy leftovers (repo is public)
+library/deep-read-passphrase.txt
+**/deep-read-passphrase.txt
+*.jwt
+CF_PAGES_UPLOAD_JWT*
+# Writing-directory scratch that must never be synced into generator/
+generator/research/
+generator/work-*/
+generator/assets/
+generator/assets-old-*/
+generator/hotlists/
+generator/old-1126.*
+generator/brief-1126.json
+generator/story-links.txt
+generator/page.noimg.canvas.tsx
+generator/library/worker/build-upload.sh
+generator/library/worker/deploy-nosecret.js
+generator/**/.wrangler/

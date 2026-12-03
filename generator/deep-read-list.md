@@ -1,0 +1,12 @@
+# 精读已读清单
+
+每日精读一篇共识级论文（Transformer、π0 / π0.5、DreamZero、Diffusion Policy、RT-2、ACT/ALOHA 等），写过的记在这里，避免重复。
+
+格式：日期、论文、arXiv 链接。
+
+| 日期 | 论文 | arXiv |
+| --- | --- | --- |
+| 2026-11-30 | π0: A Vision-Language-Action Flow Model for General Robot Control（Physical Intelligence） | https://arxiv.org/abs/2410.24164 |
+| 2026-12-01 | Diffusion Policy: Visuomotor Policy Learning via Action Diffusion（Columbia / TRI / MIT） | https://arxiv.org/abs/2303.04137 |
+| 2026-12-02 | ACT / ALOHA: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware（Stanford / Berkeley / Meta） | https://arxiv.org/abs/2304.13705 |
+| 2026-12-03 | RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control（Google DeepMind） | https://arxiv.org/abs/2307.15818 |

@@ -38,6 +38,10 @@ python3 "$ROOT/scripts/library_upsert.py" "$DATE"
 
 python3 "$ROOT/scripts/build-site.py"
 
+# Keep the in-repo copy of the writing/generation source current.
+# No-ops (exit 0) if the writing directory is not on this machine.
+"$ROOT/scripts/sync-generator.sh"
+
 if [[ -n "${DAILY_BRIEF_SKIP_PUSH:-}" ]]; then
   echo "Built public/. Skip push because DAILY_BRIEF_SKIP_PUSH is set."
   exit 0
@@ -52,7 +56,7 @@ git pull --rebase --autostash origin HEAD || git pull --rebase --autostash origi
 
 git add data "assets/$DATE" public library site-config.json
 # include generator changes when present
-git add scripts src README.md .gitignore 2>/dev/null || true
+git add scripts src README.md .gitignore AGENTS.md CLAUDE.md generator 2>/dev/null || true
 
 if git diff --cached --quiet; then
   echo "No changes to publish for $DATE"
