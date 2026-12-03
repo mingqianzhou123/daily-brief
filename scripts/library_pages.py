@@ -22,6 +22,15 @@ def load():
     out = {}
     for n in ("papers", "graph", "taxonomy", "questions"):
         out[n] = json.loads((LIB / f"{n}.json").read_text(encoding="utf-8"))
+    al = out["taxonomy"].get("aliases") or {}
+    if al:  # old big-category ids keep working after a merge or rename
+        for p in out["papers"]:
+            for a in p.get("areas", []):
+                a["area"] = al.get(a["area"], a["area"])
+        for n in out["graph"]["nodes"]:
+            n["area"] = al.get(n["area"], n["area"])
+        for q in out["questions"].values():
+            q["area"] = al.get(q["area"], q["area"])
     return out
 
 
@@ -130,10 +139,35 @@ def node_link(n, prefix, ids):
     return f'<a href="{e(n["url"])}" target="_blank" rel="noopener noreferrer">{e(n["label"])}</a><span class="muted"> · 尚未精读</span>'
 
 
+def side_nav(lib, prefix, active=(), toc=False):
+    """Left sidebar shared by the library, paper, graph and open-question pages."""
+    papers = lib["papers"]
+    act = set(active)
+    items = [f'<a href="{prefix}papers/#all" data-area-link="all" data-label="全部论文" data-desc="">'
+             f'<span class="sn-name">全部论文</span><small>{len(papers)}</small></a>']
+    for a in lib["taxonomy"]["areas"]:
+        n = sum(1 for p in papers if any(x["area"] == a["id"] for x in p["areas"]))
+        cls = ' class="is-empty"' if not n else ""
+        cur = ' aria-current="true"' if a["id"] in act else ""
+        items.append(
+            f'<a href="{prefix}papers/#{e(a["id"])}" data-area-link="{e(a["id"])}" data-label="{e(a["label"])}" '
+            f'data-desc="{e(a.get("desc", ""))}" style="--ac:{a["color"]}"{cls}{cur}>'
+            f'<span class="dot"></span><span class="sn-name">{e(a["label"])}</span><small>{n}</small></a>')
+    toc_html = ('<div class="side-toc" data-toc hidden><p class="side-h">本页目录</p><nav class="side-nav toc"></nav></div>'
+                if toc else "")
+    return (
+        f'<aside class="lib-side" aria-label="论文库导航"><div class="side-in">'
+        f'<p class="side-h">大类</p><nav class="side-nav" data-area-nav>{"".join(items)}</nav>'
+        f'<p class="side-h">视图</p><nav class="side-nav">'
+        f'<a href="{prefix}papers/graph/"><span class="sn-name">知识图谱</span></a>'
+        f'<a href="{prefix}papers/open-questions/"><span class="sn-name">开放问题</span></a></nav>'
+        f'{toc_html}</div></aside>'
+    )
+
+
 def render_index(lib, shell):
     prefix = "../"
     papers = lib["papers"]
-    am = area_map(lib)
     qmap = lib["questions"]
     rows = []
     for p in papers:
@@ -147,53 +181,69 @@ def render_index(lib, shell):
         rows.append(
             f'<article class="prow" data-paper="{e(p["id"])}" data-areas="{e(areas)}" data-subs="{e(subs)}" '
             f'data-hay="{e(hay.lower())}" data-status="{e(p["status"])}">'
-            f'<div class="prow-head"><div><h3><a href="{e(p["id"])}/">{e(p["short"])}</a></h3>'
+            f'<div class="prow-head"><div><h3><a class="prow-link" href="{e(p["id"])}/">{e(p["short"])}</a></h3>'
             f'<p class="en-title">{e(p["title"])} · {e(p["year"])}</p><div class="badge-row">{chips}</div></div>'
             f'<div class="pstatus"><label>状态 <select data-status-sel aria-label="阅读状态">'
             + "".join(f'<option value="{s}">{s}</option>' for s in lib["taxonomy"]["statuses"]) +
-            f'</select></label><span class="muted">精读于 {e(p["deepReadDate"])}</span></div></div>'
+            f'</select></label><span class="muted">精读于 {e(p["deepReadDate"])}</span>'
+            f'<span class="muted note-count" data-note-count="{e(p["issue"])}:{e(p["anchor"])}" hidden></span></div></div>'
             f'<div class="pgrid"><div><h4>做了什么</h4><p>{e(p["whatItDoes"])}</p></div>'
             f'<div><h4>Limitation</h4><ul>{lims}</ul></div>'
-            f'<div><h4>开放问题</h4><ul>{oqs}</ul></div></div></article>'
+            f'<div><h4>开放问题</h4><ul>{oqs}</ul></div></div>'
+            f'<p class="prow-open" aria-hidden="true">打开存档卡片和精读全文 →</p></article>'
         )
-    area_btns = ['<button type="button" data-area="all" aria-pressed="true">全部方向</button>']
     sub_sets = []
     for a in lib["taxonomy"]["areas"]:
-        used = [p for p in papers if any(x["area"] == a["id"] for x in p["areas"])]
-        n = len(used)
-        area_btns.append(f'<button type="button" data-area="{e(a["id"])}" aria-pressed="false" style="--ac:{a["color"]}">{e(a["label"])} <small>{n}</small></button>')
-        subs = "".join(f'<button type="button" class="tag-btn" data-sub="{e(s["id"])}" aria-pressed="false">{e(s["label"])}</button>' for s in a["subs"])
-        sub_sets.append(f'<div class="subset" data-subset="{e(a["id"])}" hidden>{subs}</div>')
+        btns = []
+        for s in a["subs"]:
+            n = sum(1 for p in papers if any(x["sub"] == s["id"] for x in p["areas"]))
+            if n:
+                btns.append(f'<button type="button" class="tag-btn" data-sub="{e(s["id"])}" aria-pressed="false">{e(s["label"])} <small>{n}</small></button>')
+        if btns:
+            sub_sets.append(f'<div class="subset" data-subset="{e(a["id"])}" hidden><span class="muted">小 topic</span>{"".join(btns)}</div>')
     body = (
-        f'<div class="wrap"><section class="hero" style="grid-template-columns:1fr"><div>'
-        f'<p class="kicker">Library</p><h1 class="hero-date" style="font-size:clamp(36px,7vw,56px)">精读论文库</h1>'
-        f'<p class="hero-meta">已收录 {len(papers)} 篇精读论文。按研究方向分类，每篇给出做了什么、limitation 和开放问题；'
-        f'<a href="{prefix}papers/graph/">知识图谱</a>和<a href="{prefix}papers/open-questions/">开放问题汇总</a>在这里。</p>'
-        f'</div></section>'
-        f'<div class="filters"><input type="search" data-lib-q placeholder="搜索标题、机制、limitation、开放问题…" aria-label="搜索论文库">'
-        f'<div class="seg" data-area-seg>{"".join(area_btns)}</div></div>'
+        f'<div class="wrap lib-layout">{side_nav(lib, prefix)}<div class="lib-main">'
+        f'<header class="lib-head"><p class="kicker">Library · 已收录 {len(papers)} 篇精读</p>'
+        f'<h1 data-cur-title>全部论文</h1><p class="muted" data-cur-desc></p></header>'
+        f'<div class="lib-tools"><input type="search" data-lib-q placeholder="搜索标题、机制、limitation、开放问题…" aria-label="搜索论文库"></div>'
         f'<div class="subsets">{"".join(sub_sets)}</div>'
-        f'<p class="muted" data-lib-empty hidden>没有符合条件的论文。</p>'
-        f'<div class="plist">{"".join(rows)}</div></div>'
+        f'<p class="lib-empty" data-lib-empty hidden>这里还没有精读过的论文。</p>'
+        f'<div class="plist">{"".join(rows)}</div></div></div>'
         f'<script src="{prefix}library.js"></script>'
     )
-    return shell("精读论文库 · 每日资讯简报", prefix, body, nav=lib_nav(prefix, "lib"))
+    return shell("精读论文库 · 每日资讯简报", prefix, body, nav="lib")
 
 
-def render_paper_page(lib, p, shell, issue_label):
+def render_my_card(p):
+    """Optional: the card the bot writes after the user finishes reading (see docs/grokbot-interface.md)."""
+    c = p.get("card")
+    if not c:
+        return ""
+    pts = "".join(f"<li>{e(x)}</li>" for x in c.get("points") or [])
+    qs = "".join(f"<li>{e(x)}</li>" for x in c.get("questions") or [])
+    return (
+        f'<section class="mycard" id="mycard"><h2 data-toc>我的存档卡片</h2>'
+        f'<p class="mycard-one">{e(c.get("oneLine"))}</p>'
+        + (f'<h3>读完记住的</h3><ul>{pts}</ul>' if pts else "")
+        + (f'<h3>我提出的问题</h3><ul>{qs}</ul>' if qs else "")
+        + (f'<h3>和我的研究</h3><p>{e(c["myResearch"])}</p>' if c.get("myResearch") else "")
+        + (f'<p class="muted">根据你的笔记整理于 {e(c.get("writtenAt"))}</p>' if c.get("writtenAt") else "")
+        + '</section>'
+    )
+
+
+def render_paper_page(lib, p, shell, issue_label, deep_html=""):
     prefix = "../../"
     ids = {x["id"] for x in lib["papers"]}
     qmap = lib["questions"]
+    am = area_map(lib)
     links = "".join(f'<a class="btn" href="{e(L["href"])}" target="_blank" rel="noopener noreferrer">{e(L["title"])}</a>' for L in p["links"])
     kr = "".join(f'<li>{e(k["text"])}<span class="loc">{e(k["loc"])}</span></li>' for k in p["keyResults"])
     lims = "".join(f'<li>{lbl(L["label"])}{e(L["text"])}<span class="loc">{e(L["source"])}</span></li>' for L in p["limitations"])
     oqs = "".join(
         f'<li>{e(qmap[q["qid"]]["text"])}<span class="loc">{lbl(q["label"])}本文：{e(q["note"])}</span></li>' for q in p["openQuestions"])
-    nb = neighbours(lib, p["id"])
     nbh = ""
-    for d, ed, n in nb:
-        arrow = "→" if d == "out" else "←"
-        verb = f'{e(p["short"])} {arrow} ' if d == "out" else ""
+    for d, ed, n in neighbours(lib, p["id"]):
         who = node_link(n, prefix, ids)
         dirtxt = "本文指向" if d == "out" else "指向本文"
         nbh += (f'<li><span class="etype" style="--ec:{EDGE_COLORS[ed["type"]]}">{e(ed["type"])}</span> '
@@ -203,60 +253,86 @@ def render_paper_page(lib, p, shell, issue_label):
         nbh = '<li class="muted">暂无有证据的关系边。</li>'
     unc = "".join(f"<li>{e(x)}</li>" for x in p.get("uncertain", []))
     chips = "".join(area_chip(lib, a) for a in p["areas"])
+    main_area = am[p["areas"][0]["area"]]
+    deep_sec = ""
+    if deep_html:
+        deep_sec = (f'<section id="deep" class="pp-deep"><h2 data-toc>精读全文</h2>'
+                    f'<p class="muted">写于 {e(p["deepReadDate"])} 那期简报，'
+                    f'<a href="{prefix}{e(p["issue"])}/#{e(p["anchor"])}">回到那一期</a>。</p>{deep_html}</section>')
     body = (
-        f'<div class="wrap paper-page" data-paper="{e(p["id"])}"><p class="crumb"><a href="{prefix}papers/">论文库</a> / {e(p["short"])}</p>'
+        f'<div class="wrap lib-layout">{side_nav(lib, prefix, active=[a["area"] for a in p["areas"]], toc=True)}'
+        f'<div class="lib-main paper-page" data-paper="{e(p["id"])}" data-note-key="{e(p["issue"])}:{e(p["anchor"])}" data-note-title="{e(p["short"])}">'
+        f'<p class="crumb"><a href="{prefix}papers/">论文库</a> / '
+        f'<a href="{prefix}papers/#{e(main_area["id"])}">{e(main_area["label"])}</a> / {e(p["short"])}</p>'
         f'<h1 class="pp-title">{e(p["short"])}</h1><p class="en-title">{e(p["title"])}</p>'
         f'<p class="muted">{e(p["year"])} · {e(p["venue"])} · {e(p["orgs"])}</p>'
         f'<div class="badge-row">{chips}</div>'
         f'<div class="pp-actions"><label>状态 <select data-status-sel>' +
         "".join(f'<option value="{s}">{s}</option>' for s in lib["taxonomy"]["statuses"]) + '</select></label>'
-        f'<a class="btn" href="{prefix}{e(p["issue"])}/#{e(p["anchor"])}">原精读（{e(p["deepReadDate"])} 那期）</a>{links}</div>'
-        f'<section><h2>做了什么</h2><p>{e(p["whatItDoes"])}</p></section>'
-        f'<section><h2>核心机制</h2><p>{e(p["mechanism"])}</p></section>'
-        f'<section><h2>关键结果</h2><ul class="cited">{kr}</ul></section>'
-        f'<section><h2>Limitation</h2><ul class="cited">{lims}</ul></section>'
-        f'<section><h2>开放问题</h2><ul class="cited">{oqs}</ul>'
-        f'<p><a href="{prefix}papers/open-questions/">查看按方向汇总的开放问题 →</a></p></section>'
-        f'<section><h2>能借鉴到你的研究</h2><p>{e(p["borrow"])}</p></section>'
-        f'<section><h2>在图谱里的邻居</h2><ul class="cited nb">{nbh}</ul>'
-        f'<p><a href="{prefix}papers/graph/?focus={e(p["id"])}">在知识图谱里查看 →</a></p></section>'
-        + (f'<section><h2>未核实 / 不确定</h2><ul class="cited">{unc}</ul></section>' if unc else "") +
-        '</div>'
+        + (f'<a class="btn btn-main" href="#deep">读精读全文 ↓</a>' if deep_html else "") +
+        f'<a class="btn" href="{prefix}papers/graph/?focus={e(p["id"])}">在图谱里看</a>{links}</div>'
+        + render_my_card(p) +
+        f'<section id="mynotes" class="mynotes" data-mynotes hidden><h2>我的笔记</h2><div data-mynotes-list></div></section>'
+        f'<div class="pcard"><p class="pcard-h">存档卡片</p>'
+        f'<section><h2 data-toc>做了什么</h2><p>{e(p["whatItDoes"])}</p></section>'
+        f'<section><h2 data-toc>核心机制</h2><p>{e(p["mechanism"])}</p></section>'
+        f'<section><h2 data-toc>关键结果</h2><ul class="cited">{kr}</ul></section>'
+        f'<section><h2 data-toc>Limitation</h2><ul class="cited">{lims}</ul></section>'
+        f'<section><h2 data-toc>开放问题</h2><ul class="cited">{oqs}</ul>'
+        f'<p><a href="{prefix}papers/open-questions/">查看按大类汇总的开放问题 →</a></p></section>'
+        f'<section><h2 data-toc>能借鉴到你的研究</h2><p>{e(p["borrow"])}</p></section>'
+        + (f'<section><h2 data-toc>未核实 / 不确定</h2><ul class="cited">{unc}</ul></section>' if unc else "") +
+        f'</div>'
+        f'<section><h2 data-toc>在图谱里的邻居</h2><ul class="cited nb">{nbh}</ul></section>'
+        f'{deep_sec}</div></div>'
         f'<script src="{prefix}library.js"></script>'
     )
-    return shell(f'{p["short"]} · 精读论文库', prefix, body, nav=lib_nav(prefix, "lib"))
+    return shell(f'{p["short"]} · 精读论文库', prefix, body, nav="lib")
 
 
 def render_graph(lib, shell):
     prefix = "../../"
-    am = area_map(lib)
+    papers = {p["id"]: p for p in lib["papers"]}
+    nodes = []
+    for n in lib["graph"]["nodes"]:
+        n = dict(n)
+        p = papers.get(n["id"])
+        if p:  # deep-read papers carry every big category and small topic they belong to
+            n["area"] = p["areas"][0]["area"]
+            n["areas"] = list(dict.fromkeys(a["area"] for a in p["areas"]))
+            n["subs"] = [sub_label(lib, a["area"], a["sub"]) for a in p["areas"]]
+        nodes.append(n)
     data = {
-        "nodes": lib["graph"]["nodes"], "edges": lib["graph"]["edges"],
-        "areas": {k: {"label": v["label"], "color": v["color"]} for k, v in am.items()},
+        "nodes": nodes, "edges": lib["graph"]["edges"],
+        "areas": [{"id": a["id"], "label": a["label"], "color": a["color"], "desc": a.get("desc", "")}
+                  for a in lib["taxonomy"]["areas"]],
         "edgeColors": EDGE_COLORS,
         "base": prefix + "papers/",
     }
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    leg_a = "".join(f'<span class="achip" style="--ac:{v["color"]}">{e(v["label"])}</span>' for v in am.values())
-    leg_e = "".join(f'<span class="etype" style="--ec:{c}">{e(t)}</span>' for t, c in EDGE_COLORS.items())
+    leg_e = "".join(f'<button type="button" class="etype" data-etype="{e(t)}" aria-pressed="true" style="--ec:{c}">{e(t)}</button>'
+                    for t, c in EDGE_COLORS.items())
     body = (
-        f'<div class="wrap"><section class="hero" style="grid-template-columns:1fr"><div>'
-        f'<p class="kicker">Knowledge graph</p><h1 class="hero-date" style="font-size:clamp(36px,7vw,56px)">论文知识图谱</h1>'
-        f'<p class="hero-meta">实心圆是精读过的论文，空心圆是相连但尚未精读的论文。线的颜色是关系类型；点线上的边，查看理由和原文出处。'
-        f'每条边都附一句理由和出处，没有证据的关系不画。拖动节点，点击节点或边查看详情。</p></div></section>'
-        f'<div class="legend"><div>{leg_a}</div><div>{leg_e}</div></div>'
-        f'<div class="graph-wrap"><svg id="graph" role="img" aria-label="论文知识图谱"></svg>'
-        f'<aside id="ginfo" class="ginfo"><p class="muted">点击节点或边查看详情。</p></aside></div>'
-        f'<noscript><p>知识图谱需要 JavaScript。边的列表见各论文页的「在图谱里的邻居」。</p></noscript></div>'
+        f'<div class="wrap lib-layout">{side_nav(lib, prefix)}<div class="lib-main">'
+        f'<header class="lib-head"><p class="kicker">Knowledge graph</p><h1>论文知识图谱</h1>'
+        f'<p class="muted">每个大类一块地方，论文放在它的主大类里。实心圆是精读过的，空心圆是被连到、还没精读的。'
+        f'两篇论文之间不管有几种关系都只画一条线，点线或点论文在右边看每种关系的理由和出处。</p></header>'
+        f'<div class="gbar"><div class="gviews" role="group" aria-label="图谱视图">'
+        f'<button type="button" data-gview="lanes" aria-pressed="true">按年份看脉络</button>'
+        f'<button type="button" data-gview="clusters" aria-pressed="false">按大类看分布</button></div>'
+        f'<div class="gtypes"><span class="muted">关系（点一下隐藏或显示）</span>{leg_e}</div></div>'
+        f'<div class="graph-wrap"><div class="graph-scroll"><svg id="graph" role="img" aria-label="论文知识图谱"></svg></div>'
+        f'<aside id="ginfo" class="ginfo"><p class="muted">点论文或连线查看详情。点左边的大类名可以只看这一类。</p></aside></div>'
+        f'<noscript><p>知识图谱需要 JavaScript。边的列表见各论文页的「在图谱里的邻居」。</p></noscript></div></div>'
         f'<script type="application/json" id="graph-data">{js}</script>'
+        f'<script src="{prefix}library.js"></script>'
         f'<script src="{prefix}graph.js"></script>'
     )
-    return shell("知识图谱 · 每日资讯简报", prefix, body, nav=lib_nav(prefix, "graph"))
+    return shell("知识图谱 · 每日资讯简报", prefix, body, nav="graph")
 
 
 def render_oq(lib, shell):
     prefix = "../../"
-    ids = {p["id"]: p for p in lib["papers"]}
     by_q = {}
     for p in lib["papers"]:
         for q in p["openQuestions"]:
@@ -274,10 +350,11 @@ def render_oq(lib, shell):
             items += f'<li><p class="q">{e(q["text"])}</p><ul class="who">{ps}</ul></li>'
         secs.append(f'<section><h2 style="--ac:{a["color"]}"><span class="dot"></span>{e(a["label"])}</h2><ol class="oq">{items}</ol></section>')
     body = (
-        f'<div class="wrap"><section class="hero" style="grid-template-columns:1fr"><div>'
-        f'<p class="kicker">Open questions</p><h1 class="hero-date" style="font-size:clamp(36px,7vw,56px)">开放问题汇总</h1>'
-        f'<p class="hero-meta">按研究方向汇总：哪些问题至今没有被这些精读论文回答，以及哪几篇提到过。'
-        f'「原文结果」表示论文自己承认；「我的解读」表示从其实验设计推出，用作找课题和写 related work 的线索。</p></div></section>'
-        + "".join(secs) + "</div>"
+        f'<div class="wrap lib-layout">{side_nav(lib, prefix)}<div class="lib-main">'
+        f'<header class="lib-head"><p class="kicker">Open questions</p><h1>开放问题汇总</h1>'
+        f'<p class="muted">按大类汇总：哪些问题至今没有被这些精读论文回答，以及哪几篇提到过。'
+        f'「原文结果」表示论文自己承认；「我的解读」表示从其实验设计推出，用作找课题和写 related work 的线索。</p></header>'
+        + "".join(secs) + "</div></div>"
+        f'<script src="{prefix}library.js"></script>'
     )
-    return shell("开放问题 · 每日资讯简报", prefix, body, nav=lib_nav(prefix, "oq"))
+    return shell("开放问题 · 每日资讯简报", prefix, body, nav="oq")

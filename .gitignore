@@ -34,3 +34,7 @@ generator/page.noimg.canvas.tsx
 generator/library/worker/build-upload.sh
 generator/library/worker/deploy-nosecret.js
 generator/**/.wrangler/
+
+# local-only test secret for the sync worker
+.dev.vars
+.public-prev/

@@ -1,3 +1,4 @@
 {
-  "deepReadWebhookUrl": "https://daily-brief-deepread.mingqian-daily-brief.workers.dev"
+  "deepReadWebhookUrl": "https://daily-brief-deepread.mingqian-daily-brief.workers.dev",
+  "syncUrl": ""
 }

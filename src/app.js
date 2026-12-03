@@ -3,7 +3,7 @@
   const q = document.querySelector("[data-search]");
   const starOnly = document.querySelector("[data-star-only]");
   const hideRead = document.querySelector("[data-hide-read]");
-  const segs = document.querySelectorAll("[data-section]");
+  const segs = document.querySelectorAll("button[data-section]"); // cards carry data-section too; only the buttons filter
   const tags = document.querySelectorAll("[data-tag]");
   const cards = Array.from(document.querySelectorAll("[data-card]"));
   const empty = document.querySelector("[data-empty]");
@@ -368,5 +368,18 @@
         else say("提交失败（" + r.status + "），稍后再试");
       })
       .catch(function () { b.disabled = false; say("网络错误，稍后再试"); });
+  });
+})();
+
+/* date dropdown in the header: close on outside click or Escape */
+(function () {
+  var dp = document.querySelector("details.dp");
+  if (!dp) return;
+  document.addEventListener("click", function (ev) { if (dp.open && !dp.contains(ev.target)) dp.open = false; });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && dp.open) { dp.open = false; dp.querySelector("summary").focus(); } });
+  dp.addEventListener("toggle", function () {
+    if (!dp.open) return;
+    var cur = dp.querySelector('[aria-current="true"]');
+    if (cur) cur.scrollIntoView({ block: "nearest" });
   });
 })();

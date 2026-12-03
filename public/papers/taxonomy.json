@@ -1,34 +1,50 @@
 {
- "version": 1,
- "note": "固定分类。新增方向要先改这个文件；papers.json 只能引用这里的 area 和 sub id。",
+ "version": 2,
+ "note": "两层分类。areas 是大类，用于论文库左侧导航和知识图谱分区，数量保持在 10 个以内，新增或改名要先问用户。subs 是小 topic，只作为论文上的标签，可以在已有大类下追加。papers.json 里每篇的 areas 第一项是主大类，决定它在图谱里的位置。aliases 把旧的大类 id 映射到现在的 id。",
+ "aliases": {"loco": "humanoid"},
  "areas": [
-  {"id":"vla","label":"VLA","color":"#214a8b","subs":[
-    {"id":"vla-token","label":"动作 token 化（离散）"},
-    {"id":"vla-flow","label":"VLM + flow/扩散动作头"},
-    {"id":"vla-web-transfer","label":"网页知识迁移"},
-    {"id":"vla-open","label":"开源 VLA 与适配"},
-    {"id":"vla-cross-embodiment","label":"跨本体预训练"}]},
-  {"id":"il","label":"模仿学习 / 动作生成","color":"#0f6a62","subs":[
-    {"id":"il-diffusion","label":"扩散 / flow 策略"},
-    {"id":"il-chunking","label":"action chunking"},
-    {"id":"il-multimodal","label":"多峰动作分布"}]},
-  {"id":"data","label":"数据与 scaling","color":"#8a5a12","subs":[
-    {"id":"data-teleop","label":"遥操作与低成本硬件"},
-    {"id":"data-mixture","label":"数据混合与权重"},
-    {"id":"data-scaling","label":"模型 / 数据规模效应"}]},
-  {"id":"eval","label":"评测与可靠性","color":"#7a2e12","subs":[
-    {"id":"eval-generalization","label":"泛化分轴评测"},
-    {"id":"eval-failure","label":"失败归因与分阶段指标"},
-    {"id":"eval-stats","label":"试验次数与不确定性"}]},
-  {"id":"humanoid","label":"人形全身控制","color":"#5a3a8a","subs":[
-    {"id":"humanoid-wbc","label":"全身控制 / tracker"},
-    {"id":"humanoid-motion","label":"动作生成与重定向"}]},
-  {"id":"loco","label":"loco-manipulation","color":"#1d5c38","subs":[
-    {"id":"loco-mobile","label":"移动操作"},
-    {"id":"loco-whole-body","label":"全身 loco-manipulation"}]},
-  {"id":"arch","label":"基础模型架构","color":"#4d4840","subs":[
-    {"id":"arch-vlm","label":"VLM 骨干"},
-    {"id":"arch-transformer","label":"Transformer 策略"}]}
+  {"id": "vla", "label": "VLA", "desc": "端到端的视觉-语言-动作模型", "color": "#214a8b", "subs": [
+   {"id": "vla-token", "label": "动作 token 化（离散）"},
+   {"id": "vla-flow", "label": "VLM + flow/扩散动作头"},
+   {"id": "vla-web-transfer", "label": "网页知识迁移"},
+   {"id": "vla-open", "label": "开源 VLA 与适配"},
+   {"id": "vla-cross-embodiment", "label": "跨本体预训练"}
+  ]},
+  {"id": "wam", "label": "世界模型 / WAM", "desc": "预测未来画面或状态，再从中得到动作", "color": "#0b6b8a", "subs": [
+   {"id": "wam-video", "label": "视频预测式"},
+   {"id": "wam-latent", "label": "隐空间动力学"},
+   {"id": "wam-joint", "label": "世界-动作联合建模"}
+  ]},
+  {"id": "sys2", "label": "System 2 · 推理与规划", "desc": "慢的那一层：理解任务、分解步骤、做决定", "color": "#8a3a6a", "subs": [
+   {"id": "sys2-planning", "label": "任务分解与规划"},
+   {"id": "sys2-reasoning", "label": "具身推理 / CoT"},
+   {"id": "sys2-memory", "label": "记忆与长时程"}
+  ]},
+  {"id": "il", "label": "System 1 · 动作生成", "desc": "快的那一层：从观测直接出动作的策略", "color": "#0f6a62", "subs": [
+   {"id": "il-diffusion", "label": "扩散 / flow 策略"},
+   {"id": "il-chunking", "label": "action chunking"},
+   {"id": "il-multimodal", "label": "多峰动作分布"}
+  ]},
+  {"id": "humanoid", "label": "人形与全身控制", "desc": "全身控制、动作跟踪、边走边操作", "color": "#5a3a8a", "subs": [
+   {"id": "humanoid-wbc", "label": "全身控制 / tracker"},
+   {"id": "humanoid-motion", "label": "动作生成与重定向"},
+   {"id": "loco-mobile", "label": "移动操作"},
+   {"id": "loco-whole-body", "label": "全身 loco-manipulation"}
+  ]},
+  {"id": "data", "label": "数据与 scaling", "desc": "数据怎么采、怎么配、规模带来什么", "color": "#8a5a12", "subs": [
+   {"id": "data-teleop", "label": "遥操作与低成本硬件"},
+   {"id": "data-mixture", "label": "数据混合与权重"},
+   {"id": "data-scaling", "label": "模型 / 数据规模效应"}
+  ]},
+  {"id": "eval", "label": "Benchmark 与评测", "desc": "怎么测、测得准不准、失败怎么归因", "color": "#7a2e12", "subs": [
+   {"id": "eval-generalization", "label": "泛化分轴评测"},
+   {"id": "eval-failure", "label": "失败归因与分阶段指标"},
+   {"id": "eval-stats", "label": "试验次数与不确定性"}
+  ]},
+  {"id": "arch", "label": "基础模型骨干", "desc": "被拿来当底座的 VLM 和 Transformer", "color": "#4d4840", "subs": [
+   {"id": "arch-vlm", "label": "VLM 骨干"},
+   {"id": "arch-transformer", "label": "Transformer 策略"}
+  ]}
  ],
- "statuses": ["已读","已复习","想重读"]
+ "statuses": ["已读", "已复习", "想重读"]
 }

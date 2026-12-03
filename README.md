@@ -68,6 +68,19 @@ DAILY_BRIEF_SKIP_PUSH=1 scripts/publish.sh 2026-12-01
 
 Cloudflare Pages 项目名是 `daily-brief`，用的是 Direct Upload（没有连接 GitHub——账号里还没有 Pages 的 GitHub 安装）。GitHub 仓库是源码和往期归档；更新线上网站需要再跑一轮 Direct Upload。不要在未被要求时部署，也不要改动其他 Cloudflare 项目（尤其是 `cambridge-industrialisation`）或其他 GitHub 仓库。
 
+## 自动上线（推到 main 就发布）
+
+`.github/workflows/deploy.yml`：`main` 有新提交时，GitHub 自动校验最新一期数据、重建 `public/`、发布到 Cloudflare Pages 的 `daily-brief` 项目。地址不变。也可以在 GitHub 的 Actions 页手动点运行。
+
+需要在仓库里设两个 secret（Settings → Secrets and variables → Actions），值不要写进仓库或聊天：
+
+- `CLOUDFLARE_API_TOKEN`：Cloudflare API token，权限只要「Account → Cloudflare Pages → Edit」
+- `CLOUDFLARE_ACCOUNT_ID`：Pages 项目所在账号的 ID
+
+设好之后，下面「每天怎么发布」里的第 2 到 5 步（取上传令牌、手动 Direct Upload）就不需要了，`scripts/publish.sh` 推完 GitHub 即可。
+
+原图只在写作目录里，不在 `assets/`。构建会从上一次的 `public/` 里把原图带过来，所以在任何机器上重建都不会丢图；前提是 `public/` 一直提交在仓库里。
+
 ## 每天怎么发布（机器人环境）
 
 1. 生成并推到 GitHub（源码归档）：`scripts/publish.sh` 或 `scripts/publish.sh YYYY-MM-DD`

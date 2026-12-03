@@ -8,6 +8,7 @@ Emits HTML into public/ (committed, served as-is by Cloudflare Pages).
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -79,8 +80,13 @@ def iter_asset_refs(obj, acc=None):
     return acc
 
 
+PREV = ROOT / ".public-prev"  # the previous build, kept during a rebuild as a source of full-size originals
+
+
 def asset_dirs(date: str) -> list[Path]:
-    return [ASSETS / date, DESIGN / "assets" / date]
+    # Full-size originals live only in the writing directory on the bot box. On any other machine (a laptop,
+    # CI) they are taken from the previous build in public/, so a rebuild never drops them.
+    return [ASSETS / date, DESIGN / "assets" / date, PREV / date / "assets"]
 
 
 def copy_assets(date: str, dest: Path, needed: set[str] | None = None) -> dict[str, str]:
@@ -509,7 +515,7 @@ def render_story(s, section, assets, prefix, lead=False):
         f"</div>"
         f'<div class="actions">'
         f'<button type="button" data-expand aria-expanded="false">展开 / 收起</button>'
-        f'<button type="button" data-star aria-pressed="false">收藏</button>'
+        f'<button type="button" data-star aria-pressed="false">{"加入选题库" if section == "platforms" else "标为重要"}</button>'
         f'<button type="button" data-read aria-pressed="false">已读</button>'
         f"</div></div></article>"
     )
@@ -556,7 +562,7 @@ def render_video(v, idx):
         f'<div class="detail">{parse_video_detail(v.get("detail") or "")}</div>'
         f'<div class="actions">'
         f'<button type="button" data-expand aria-expanded="false">展开 / 收起</button>'
-        f'<button type="button" data-star aria-pressed="false">收藏</button>'
+        f'<button type="button" data-star aria-pressed="false">加入选题库</button>'
         f'<button type="button" data-read aria-pressed="false">已读</button>'
         f"</div></div></article>"
     )
@@ -571,10 +577,53 @@ def counts_of(d):
     }
 
 
+SITE = {"issues": []}  # filled in main(): [{date, weekday, deep}] oldest first
+NAV_KEYS = {"issue", "archive", "lib", "graph", "oq", "topics", "news"}
+
+
+def cn_date(date):
+    return f"{int(date[5:7])}月{int(date[8:10])}日"
+
+
+def site_nav(prefix, key, issue=""):
+    issues = SITE["issues"]
+    dates = [i["date"] for i in issues]
+    latest = dates[-1] if dates else ""
+    cur = {"oq": "lib"}.get(key, key)
+    if key == "issue":
+        cur = "today" if issue == latest else "archive"
+    items = [("index.html", "今日简报", "today"), ("papers/", "论文库", "lib"), ("papers/graph/", "知识图谱", "graph"),
+             ("topics/", "选题库", "topics"), ("news/", "重要新闻", "news"), ("archive/", "往期归档", "archive")]
+    links = "".join(
+        f'<a href="{prefix}{href}"{" class=\"current\" aria-current=\"page\"" if k == cur else ""}>{text}</a>'
+        for href, text, k in items)
+    rows = []
+    for i in reversed(issues):
+        on = ' aria-current="true"' if key == "issue" and i["date"] == issue else ""
+        deep = f'<em>精读 {e(i["deep"])}</em>' if i.get("deep") else "<em></em>"
+        rows.append(f'<a href="{prefix}{i["date"]}/"{on}><b>{cn_date(i["date"])}</b>'
+                    f'<span>{e((i.get("weekday") or "").replace("星期", "周"))}</span>{deep}</a>')
+    label, prev_a, next_a = "选择日期", "", ""
+    if key == "issue" and issue in dates:
+        k = dates.index(issue)
+        wd = (issues[k].get("weekday") or "").replace("星期", "周")
+        label = f"{cn_date(issue)} {wd}"
+        if k > 0:
+            prev_a = f'<a class="dp-step" href="{prefix}{dates[k - 1]}/" aria-label="前一期 {dates[k - 1]}" title="前一期">‹</a>'
+        if k < len(dates) - 1:
+            next_a = f'<a class="dp-step" href="{prefix}{dates[k + 1]}/" aria-label="后一期 {dates[k + 1]}" title="后一期">›</a>'
+    picker = (
+        f'<div class="datepick">{prev_a}<details class="dp"><summary>{e(label)}</summary>'
+        f'<div class="dp-list">{"".join(rows)}<a class="dp-all" href="{prefix}archive/">全部往期和每天的重点 →</a></div></details>{next_a}</div>'
+    )
+    return f'<div class="nav-main">{links}</div>{picker}'
+
+
 def page_shell(title, prefix, body, issue="", nav=""):
+    if nav in NAV_KEYS:
+        nav = site_nav(prefix, nav, issue)
     footer = (
-        "本地原型，尚未公开发布。"
-        "数据来自每日简报 JSON，配图为当时下载的原文图，不是 AI 生成。"
+        "配图都是当时下载的原文图，不是 AI 生成。"
         "已读和收藏存在这台设备的浏览器里。"
     )
     return (
@@ -585,8 +634,15 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f"<title>{e(title)}</title>\n"
         f'<meta name="description" content="周鸣谦的每日资讯简报：具身智能论文、实验室与产业动态、时事与选题。">\n'
         f'<link rel="stylesheet" href="{prefix}styles.css">\n'
+        # visual candidates (preview): ?theme=press|lab|swiss, remembered in this browser
+        f'<link rel="stylesheet" href="{prefix}themes.css">\n'
+        '<script>var t=null;try{t=new URLSearchParams(location.search).get("theme");'
+        'if(t!==null){if(t)localStorage.setItem("db-theme",t);else localStorage.removeItem("db-theme");}'
+        't=localStorage.getItem("db-theme");}catch(e){}'
+        'if(t!=="orig")document.documentElement.dataset.theme="v2";</script>\n'
         f"</head>\n"
-        f'<body data-issue="{e(issue)}" data-deepread-url="{e(CONFIG.get("deepReadWebhookUrl", ""))}">\n'
+        f'<body data-issue="{e(issue)}" data-deepread-url="{e(CONFIG.get("deepReadWebhookUrl", ""))}" '
+        f'data-sync-url="{e(os.environ.get("DAILY_BRIEF_SYNC_URL") or CONFIG.get("syncUrl", ""))}">\n'
         f'<a class="skip" href="#main">跳到正文</a>\n'
         f'<header class="site-header"><div class="wrap">'
         f'<a class="mark" href="{prefix}index.html">每日资讯简报<small>Daily Brief</small></a>'
@@ -608,6 +664,9 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f'<div class="lb-stage"><img alt="" draggable="false"></div>'
         f'<div class="lb-cap"></div></div>\n'
         f'<script src="{prefix}app.js"></script>\n'
+        f'<script src="{prefix}enhance.js"></script>\n'
+        f'<script src="{prefix}notes.js"></script>\n'
+        f'<script src="{prefix}sync.js"></script>\n'
         f"</body>\n</html>\n"
     )
 
@@ -617,12 +676,6 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
     idx = dates.index(date)
     prev_d = dates[idx - 1] if idx > 0 else None
     next_d = dates[idx + 1] if idx < len(dates) - 1 else None
-    nav = [f'<a href="{prefix}archive/">往期归档</a>', f'<a href="{prefix}papers/">论文库</a>', f'<a href="{prefix}papers/graph/">知识图谱</a>']
-    if prev_d:
-        nav.append(f'<a href="{prefix}{prev_d}/">&larr; {prev_d[5:]}</a>')
-    nav.append(f'<span class="current">{date}</span>')
-    if next_d:
-        nav.append(f'<a href="{prefix}{next_d}/">{next_d[5:]} &rarr;</a>')
     c = counts_of(d)
     cover = d.get("cover") or {}
     cover_url = asset_url(cover.get("src"), assets, asset_prefix)
@@ -637,11 +690,19 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
             f"<figcaption>{e(cap)}</figcaption></figure>"
         )
 
+    pic_of = {}  # card id -> its first picture, so today's picks can show one
+    for item in (d.get("papers") or []) + [s for k in NEWS_KEYS for s in (d.get(k) or [])]:
+        pp = pics_of(item)
+        u = asset_url(pp[0].get("src"), assets, asset_prefix) if pp else None
+        if u:
+            pic_of[item.get("id")] = u
     hls = []
     for h in d.get("highlights") or []:
         jump = f' data-jump="{e(h.get("target"))}"' if h.get("target") else ""
+        pic = pic_of.get(h.get("target"))
+        pic_html = f'<img class="hl-img" src="{e(pic)}" alt="" loading="lazy">' if pic else ""
         hls.append(
-            f'<button type="button" class="hl"{jump}><div class="n">{e(h.get("lead"))}</div>'
+            f'<button type="button" class="hl{" has-img" if pic else ""}"{jump}>{pic_html}<div class="n">{e(h.get("lead"))}</div>'
             f"<h3>{e(h.get('title'))}</h3><p>{e(h.get('detail'))}</p>"
             f'<div class="meta">{e(h.get("meta") or "")}</div></button>'
         )
@@ -701,6 +762,25 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         )
 
     _ = is_home
+    deep_p = next((p for p in d.get("papers") or [] if p.get("deepRead")), None)
+    hero_cta = (f'<button type="button" class="hero-cta" data-jump="{e(deep_p.get("id"))}">读今日精读 · {e(deep_p.get("short") or "")}</button>'
+                if deep_p else "")
+    side_links = []
+    for key, meta in META.items():
+        n = len(d.get("papers") or []) if key == "papers" else len(d.get(key) or [])
+        if n:
+            side_links.append(f'<a href="#sec-{key}" data-sec="{key}"><span class="sn-name">{e(meta["label"])}</span><small>{n}</small></a>')
+    issue_side = (
+        f'<aside class="issue-side" aria-label="本期栏目"><div class="side-in">'
+        f'<p class="side-h">本期栏目</p><nav class="side-nav" data-issue-nav>{"".join(side_links)}</nav>'
+        f'<p class="side-h">积累</p><nav class="side-nav">'
+        f'<a href="{prefix}papers/"><span class="sn-name">论文库</span></a>'
+        f'<a href="{prefix}papers/graph/"><span class="sn-name">知识图谱</span></a>'
+        f'<a href="{prefix}papers/open-questions/"><span class="sn-name">开放问题</span></a>'
+        f'<a href="{prefix}archive/"><span class="sn-name">往期归档</span></a></nav>'
+        f'<p class="side-prog" data-side-prog hidden>已读 <b></b><span class="pt"><i></i></span></p>'
+        f'</div></aside>'
+    )
     body = (
         f'<div class="wrap" id="top">'
         f'<section class="hero"><div>'
@@ -713,11 +793,12 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         f'<span class="chip">{c["papers"]} 论文</span>'
         f'<span class="chip">{c["news"]} 动态</span>'
         f'<span class="chip">{c["videos"]} 选题</span>'
-        f"</div></div>{cover_html}</section>"
+        f"</div>{hero_cta}</div>{cover_html}</section>"
         f'<section class="section" id="highlights">'
         f'<div class="section-head"><h2>今天先看这几件</h2></div>'
         f'<div class="highlights">{"".join(hls)}</div>'
         f'<div class="callout">{e(d.get("callout"))}</div></section>'
+        f'{issue_side}'
         f'<div class="filters">'
         f'<input type="search" data-search placeholder="搜索标题、正文、标签…" aria-label="搜索本期">'
         f'<label class="toggle"><input type="checkbox" data-star-only> 只看收藏</label>'
@@ -737,23 +818,35 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         f'<div class="sources">{src_html}</div></section></div>'
     )
     title = f"每日资讯简报 · {d.get('dateLabel') or date}"
-    return page_shell(title, prefix, body, issue=date, nav="".join(nav))
+    return page_shell(title, prefix, body, issue=date, nav="issue")
 
 
-def render_archive(issues, prefix):
+def render_archive(issues, prefix, assets_map):
     rows = []
     for d in reversed(issues):
+        date = d["issueDate"]
         c = counts_of(d)
         secs = ["papers"]
         for k in NEWS_KEYS + ["videos"]:
             if d.get(k):
                 secs.append(k)
+        cover = asset_url((d.get("cover") or {}).get("src"), assets_map.get(date, {}), f"{prefix}{date}/assets/")
+        cover_html = (f'<a class="ir-cover" href="{prefix}{date}/" tabindex="-1" aria-hidden="true"><img src="{e(cover)}" alt="" loading="lazy"></a>'
+                      if cover else '<span class="ir-cover"></span>')
+        deep = next((p for p in d.get("papers") or [] if p.get("deepRead")), None)
+        deep_html = (f'<p class="ir-deep"><span>精读</span><a href="{prefix}{date}/#{e(deep.get("id"))}">{e(deep.get("short") or deep.get("title"))}</a></p>'
+                     if deep else "")
+        hls = "".join(
+            f'<li><a href="{prefix}{date}/#{e(h.get("target") or "highlights")}">{e(h.get("title"))}</a></li>'
+            for h in d.get("highlights") or [])
         rows.append(
-            f'<a class="issue-row" href="{prefix}{e(d["issueDate"])}/" data-issue="{e(d["issueDate"])}" '
-            f'data-sections="{e(",".join(secs))}">'
-            f'<div class="d">{e(d["issueDate"])}<span class="wd">{e(d.get("weekday") or "")}</span></div>'
-            f'<div><h2>{e(d.get("dateLabel") or d["issueDate"])}</h2><p>{e(d.get("focus") or "")}</p></div>'
-            f'<div class="meta">{c["papers"]} 篇论文 · {c["news"]} 条动态 · {c["videos"]} 个选题</div></a>'
+            f'<article class="issue-row" data-issue="{e(date)}" data-sections="{e(",".join(secs))}">'
+            f'<a class="ir-date" href="{prefix}{date}/"><span class="d">{cn_date(date)}</span>'
+            f'<span class="wd">{e(d.get("weekday") or "")} · {date[:4]}</span></a>'
+            f'{cover_html}'
+            f'<div class="ir-main">{deep_html}<ol class="ir-hl">{hls}</ol>'
+            f'<p class="meta">{c["papers"]} 篇论文 · {c["news"]} 条动态 · {c["videos"]} 个选题 · '
+            f'<a href="{prefix}{date}/">打开这一期 →</a></p></div></article>'
         )
     segs = ['<button type="button" data-archive-section="all" aria-pressed="true">全部</button>']
     for key, meta in META.items():
@@ -762,26 +855,114 @@ def render_archive(issues, prefix):
         )
     body = (
         f'<div class="wrap"><section class="hero" style="grid-template-columns:1fr"><div>'
-        f'<p class="kicker">Archive</p>'
+        f'<p class="kicker">Archive · 已收录 {len(issues)} 期</p>'
         f'<h1 class="hero-date" style="font-size:clamp(40px,8vw,64px)">往期归档</h1>'
-        f'<p class="hero-meta">已收录 {len(issues)} 期。点进某一天即可回看全文和配图。</p>'
+        f'<p class="hero-meta">每一天列出当天的精读和最重要的几件事，点标题直接跳到那一条。</p>'
         f"</div></section>"
         f'<div class="filters">'
-        f'<input type="search" data-archive-q placeholder="按日期、标题或正文关键词筛选…" aria-label="搜索往期">'
+        f'<input type="search" data-archive-q placeholder="按日期、标题关键词筛选…" aria-label="搜索往期">'
         f'<div class="seg">{"".join(segs)}</div></div>'
         f'<div class="archive-list">{"".join(rows)}</div></div>'
     )
-    nav = f'<a href="{prefix}index.html">最新一期</a><span class="current">往期归档</span><a href="{prefix}papers/">论文库</a><a href="{prefix}papers/graph/">知识图谱</a>'
-    return page_shell("往期归档 · 每日资讯简报", prefix, body, nav=nav)
+    return page_shell("往期归档 · 每日资讯简报", prefix, body, nav="archive")
+
+
+def render_topics(issues, prefix):
+    """选题库: every topic the briefs proposed, plus the platform items, which show once starred."""
+    days, n_topics = [], 0
+    for d in reversed(issues):
+        date = d["issueDate"]
+        items = []
+        for i, v in enumerate(d.get("videos") or []):
+            n_topics += 1
+            vid = f"video-{i + 1}"
+            items.append(
+                f'<article class="tp" data-tp data-kind="topic" data-issue="{e(date)}" data-id="{vid}">'
+                f'<p class="tp-kind">选题 {i + 1}</p><h3>{e(v.get("title"))}</h3>'
+                f'<div class="tp-detail" hidden>{parse_video_detail(v.get("detail") or "")}</div>'
+                f'<div class="actions"><button type="button" data-tp-expand aria-expanded="false">展开 / 收起</button>'
+                f'<button type="button" data-tp-star aria-pressed="false">加入选题库</button>'
+                f'<a class="btn" href="{prefix}{date}/#{vid}">回到那一期</a></div></article>')
+        for s in d.get("platforms") or []:
+            items.append(
+                f'<article class="tp" data-tp data-kind="hot" data-issue="{e(date)}" data-id="{e(s.get("id"))}" hidden>'
+                f'<p class="tp-kind">平台热点</p><h3>{e(s.get("title"))}</h3>'
+                f'<div class="tp-detail" hidden><p>{e(s.get("body"))}</p>{render_links(s.get("links"))}</div>'
+                f'<div class="actions"><button type="button" data-tp-expand aria-expanded="false">展开 / 收起</button>'
+                f'<button type="button" data-tp-star aria-pressed="false">加入选题库</button>'
+                f'<a class="btn" href="{prefix}{date}/#{e(s.get("id"))}">回到那一期</a></div></article>')
+        if items:
+            days.append(
+                f'<section class="tp-day" data-tp-day><h2><a href="{prefix}{date}/#sec-videos">{cn_date(date)}</a>'
+                f'<small>{e(d.get("weekday") or "")}</small></h2>{"".join(items)}</section>')
+    body = (
+        f'<div class="wrap topics-page" data-coll data-default-view="topic"><header class="lib-head"><p class="kicker">Topics · 简报给过 {n_topics} 个选题</p>'
+        f'<h1>选题库</h1><p class="muted">每期简报给的短视频选题都收在这里。在任何一期里点了「加入选题库」的选题和平台热点，'
+        f'会出现在「我加入的」。记在这台设备的浏览器里。</p></header>'
+        f'<div class="lib-tools tp-tools"><input type="search" data-tp-q placeholder="搜索选题和热点…" aria-label="搜索选题库">'
+        f'<div class="seg"><button type="button" data-tp-view="topic" aria-pressed="true">简报选题</button>'
+        f'<button type="button" data-tp-view="hot" aria-pressed="false">平台热点</button>'
+        f'<button type="button" data-tp-view="starred" data-label="我加入的" aria-pressed="false">我加入的</button></div></div>'
+        f'<p class="lib-empty" data-tp-empty data-empty-starred="还没有加入任何选题。在任何一期的选题或平台热点上点「加入选题库」，它就会出现在这里。" hidden></p>'
+        f'<div class="tp-list">{"".join(days)}</div></div>'
+        f'<script src="{prefix}topics.js"></script>'
+    )
+    return page_shell("选题库 · 每日资讯简报", prefix, body, nav="topics")
+
+
+def render_news(issues, prefix, assets_map):
+    """重要新闻库: every news item of every issue; the ones marked 重要 on any page show first."""
+    days, n = [], 0
+    for d in reversed(issues):
+        date = d["issueDate"]
+        items = []
+        for key in NEWS_KEYS:
+            if key == "platforms":
+                continue  # platform items belong to the topic library
+            for s in d.get(key) or []:
+                n += 1
+                pp = pics_of(s)
+                img = asset_url(pp[0].get("src"), assets_map.get(date, {}), f"{prefix}{date}/assets/") if pp else None
+                img_html = f'<img class="nw-img" src="{e(img)}" alt="" loading="lazy">' if img else ""
+                items.append(
+                    f'<article class="tp nw{" has-img" if img else ""}" data-tp data-kind="{key}" data-issue="{e(date)}" data-id="{e(s.get("id"))}">'
+                    f'{img_html}<p class="tp-kind">{e(META[key]["label"])}</p><h3>{e(s.get("title"))}</h3>'
+                    f'<div class="tp-detail" hidden><p>{e(s.get("body"))}</p>{render_links(s.get("links"))}</div>'
+                    f'<div class="actions"><button type="button" data-tp-expand aria-expanded="false">展开 / 收起</button>'
+                    f'<button type="button" data-tp-star aria-pressed="false">标为重要</button>'
+                    f'<a class="btn" href="{prefix}{date}/#{e(s.get("id"))}">回到那一期</a></div></article>')
+        if items:
+            days.append(
+                f'<section class="tp-day" data-tp-day><h2><a href="{prefix}{date}/">{cn_date(date)}</a>'
+                f'<small>{e(d.get("weekday") or "")}</small></h2>{"".join(items)}</section>')
+    kinds = "".join(
+        f'<button type="button" data-tp-kindf="{k}" aria-pressed="false">{e(META[k]["label"])}</button>'
+        for k in NEWS_KEYS if k != "platforms")
+    body = (
+        f'<div class="wrap topics-page" data-coll data-default-view="starred" data-fallback-view="all">'
+        f'<header class="lib-head"><p class="kicker">News · 往期共 {n} 条动态</p>'
+        f'<h1>重要新闻库</h1><p class="muted">在任何一期的新闻上点「标为重要」，它就收进这里，以后可以回来翻。'
+        f'也可以在「全部新闻」里跨期搜索，再补标。记在这台设备的浏览器里。</p></header>'
+        f'<div class="lib-tools tp-tools"><input type="search" data-tp-q placeholder="搜索标题和正文…" aria-label="搜索新闻">'
+        f'<div class="seg"><button type="button" data-tp-view="starred" data-label="我标为重要的" aria-pressed="true">我标为重要的</button>'
+        f'<button type="button" data-tp-view="all" aria-pressed="false">全部新闻</button></div></div>'
+        f'<div class="tp-kinds seg"><button type="button" data-tp-kindf="all" aria-pressed="true">全部栏目</button>{kinds}</div>'
+        f'<p class="lib-empty" data-tp-empty data-empty-starred="还没有标过重要新闻。在任何一期的新闻上点「标为重要」，或者切到「全部新闻」里补标。" hidden></p>'
+        f'<div class="tp-list">{"".join(days)}</div></div>'
+        f'<script src="{prefix}topics.js"></script>'
+    )
+    return page_shell("重要新闻库 · 每日资讯简报", prefix, body, nav="news")
 
 
 def main():
+    if PREV.exists():
+        shutil.rmtree(PREV)
     if OUT.exists():
-        shutil.rmtree(OUT)
+        OUT.rename(PREV)
     OUT.mkdir(parents=True)
     shutil.copy2(SRC / "styles.css", OUT / "styles.css")
     shutil.copy2(SRC / "app.js", OUT / "app.js")
-    for extra in ("library.js", "graph.js"):
+    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "sync.js"):
         shutil.copy2(SRC / extra, OUT / extra)
     cfg = ROOT / "site-config.json"
     if cfg.exists():
@@ -804,6 +985,11 @@ def main():
 
     dates = [d["issueDate"] for d in issues]
     latest = issues[-1]
+    SITE["issues"] = [
+        {"date": d["issueDate"], "weekday": d.get("weekday"),
+         "deep": next((p.get("short") for p in d.get("papers") or [] if p.get("deepRead")), "")}
+        for d in issues
+    ]
 
     # paper library: validate against the real issue pages, then render
     lib = LP.load()
@@ -826,13 +1012,21 @@ def main():
     (OUT / "index.html").write_text(home, encoding="utf-8")
 
     (OUT / "archive").mkdir(exist_ok=True)
-    (OUT / "archive" / "index.html").write_text(render_archive(issues, prefix="../"), encoding="utf-8")
+    (OUT / "archive" / "index.html").write_text(render_archive(issues, "../", assets_map), encoding="utf-8")
+    (OUT / "topics").mkdir(exist_ok=True)
+    (OUT / "topics" / "index.html").write_text(render_topics(issues, prefix="../"), encoding="utf-8")
+    (OUT / "news").mkdir(exist_ok=True)
+    (OUT / "news" / "index.html").write_text(render_news(issues, "../", assets_map), encoding="utf-8")
 
     (OUT / "papers").mkdir(exist_ok=True)
     (OUT / "papers" / "index.html").write_text(LP.render_index(lib, page_shell), encoding="utf-8")
     for pp in lib["papers"]:
         (OUT / "papers" / pp["id"]).mkdir(exist_ok=True)
-        (OUT / "papers" / pp["id"] / "index.html").write_text(LP.render_paper_page(lib, pp, page_shell, ""), encoding="utf-8")
+        src_issue = next(d for d in issues if d["issueDate"] == pp["issue"])
+        src_paper = next(x for x in src_issue.get("papers") or [] if x.get("id") == pp["anchor"])
+        deep_html = render_paper(src_paper, assets_map[pp["issue"]], f'../../{pp["issue"]}/assets/')
+        (OUT / "papers" / pp["id"] / "index.html").write_text(
+            LP.render_paper_page(lib, pp, page_shell, "", deep_html=deep_html), encoding="utf-8")
     (OUT / "papers" / "graph").mkdir(exist_ok=True)
     (OUT / "papers" / "graph" / "index.html").write_text(LP.render_graph(lib, page_shell), encoding="utf-8")
     (OUT / "papers" / "open-questions").mkdir(exist_ok=True)
@@ -861,6 +1055,8 @@ def main():
     }
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    if PREV.exists():
+        shutil.rmtree(PREV)
     print("Built", OUT)
     print("Latest:", latest["issueDate"])
     for date, miss, n in missing_report:
