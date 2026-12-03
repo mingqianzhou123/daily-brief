@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 
 LIB = Path(__file__).resolve().parents[1] / "library"
-RESERVED = {"graph", "open-questions"}
+RESERVED = {"graph", "open-questions", "plan"}
 EDGE_COLORS = {
     "沿用": "#1d5c38", "改掉": "#b0561a", "作为基线": "#7a7468",
     "反驳/修正": "#a32121", "解决了某篇的 limitation": "#214a8b", "同一问题的不同路线": "#5a3a8a",
@@ -358,3 +358,51 @@ def render_oq(lib, shell):
         f'<script src="{prefix}library.js"></script>'
     )
     return shell("开放问题 · 每日资讯简报", prefix, body, nav="oq")
+
+
+def render_plan(lib, shell, queue, sched):
+    """精读计划: the reader orders the embodied track; the foundation track and the dates follow."""
+    prefix = "../../"
+    done = {p["id"] for p in lib["papers"]}
+    data = {
+        "items": queue["items"], "foundations": queue["foundations"], "read": queue.get("read", {}),
+        "papers": [{"id": p["id"], "short": p["short"], "deepReadDate": p["deepReadDate"]} for p in lib["papers"]],
+        "stages": queue.get("stages", {}),
+    }
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    todo = [x for x in queue["items"] if x["id"] not in done]
+    static_rows = "".join(f'<li><b>{e(x["short"])}</b> {e(x["title"])}</li>' for x in todo)
+    static_sched = "".join(
+        f'<li><span class="ps-d">{e(r["date"])}</span><span class="ps-t">{"基础" if r["track"] == "foundation" else "具身"}</span>'
+        f'<span class="ps-n">{e(r["short"])}</span></li>' for r in sched)
+    groups = {}
+    for f in queue["foundations"]:
+        groups.setdefault(f["group"], []).append(f)
+    fl = "".join(
+        f'<div class="pf-g"><h3>{e(g)}</h3><ul>' + "".join(
+            f'<li class="{"is-done" if f["id"] in done else ""}"><a href="{e(f["url"])}" target="_blank" rel="noopener noreferrer">{e(f["short"])}</a>'
+            f'<span>{e(f["why"])}</span></li>' for f in fs) + '</ul></div>'
+        for g, fs in groups.items())
+    body = (
+        f'<div class="wrap plan-wrap"><div class="plan-page">'
+        f'<header class="lib-head"><p class="kicker">Reading plan · 具身 {len(todo)} 篇待读 · AI 基础 {sum(1 for f in queue["foundations"] if f["id"] not in done)} 篇待读</p>'
+        f'<h1>精读计划</h1><p class="muted">每天一篇精读，具身和 AI 基础隔天交替。左边的具身论文由你排序，拖动就行；'
+        f'右边的日期和配套的基础论文会跟着重排：读完一篇具身论文，下一个基础日就读它用到的东西，前置知识排在前面。</p>'
+        f'<p class="plan-eta" data-plan-eta></p></header>'
+        f'<div class="plan-cols"><section class="plan-list"><div class="plan-h"><h2>具身线</h2><span class="muted">拖动，或用右边的箭头</span></div>'
+        f'<ol data-plan-list>{static_rows}</ol>'
+        f'<form class="plan-add" data-plan-add><p class="muted">想加一篇？填好后会排在最前面。</p>'
+        f'<input name="title" placeholder="论文名" aria-label="论文名" required>'
+        f'<input name="url" placeholder="arXiv 链接" aria-label="arXiv 链接" inputmode="url" required>'
+        f'<button type="submit">加到最前</button></form></section>'
+        f'<section class="plan-sched"><div class="plan-h"><h2>接下来两周</h2><span class="muted" data-plan-state></span></div>'
+        f'<ol data-plan-sched>{static_sched}</ol>'
+        f'<div class="plan-actions"><button type="button" class="plan-copy" data-plan-copy>顺序定了，复制给 grokbot</button>'
+        f'<button type="button" class="plan-reset" data-plan-reset>恢复成已生效的顺序</button><span class="nd-msg" data-plan-msg aria-live="polite"></span></div>'
+        f'</section></div>'
+        f'<details class="fold plan-found"><summary>AI 基础线的全部 {len(queue["foundations"])} 篇（不用排序，自动跟着具身线走）</summary>{fl}</details>'
+        f'</div></div>'
+        f'<script type="application/json" id="plan-data">{js}</script>'
+        f'<script src="{prefix}library.js"></script><script src="{prefix}plan.js"></script>'
+    )
+    return shell("精读计划 · 每日资讯简报", prefix, body, nav="plan")

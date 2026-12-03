@@ -1,0 +1,727 @@
+{
+ "version": 1,
+ "note": "精读计划表。items 是具身线，数组顺序就是阅读顺序，由用户决定（网站的精读计划页可以拖动，改完交给 bot 写回这里）。foundations 是 AI 基础线，不排顺序：哪天读哪篇由 scripts/reading_plan.py 根据具身线的顺序和 needs 自动算。read 记录已经精读过的具身论文各自用到哪些基础。新增论文时 id 用小写短横线，精读入库时 library.id 必须和这里的 id 相同。 stage 是所属阶段（见 stages），core 为 true 的是一两个月内必须读完的核心篇目；这两个字段只用于页面显示和估算进度，不影响排期。",
+ "read": {
+  "pi0": [
+   "flow-matching",
+   "paligemma",
+   "siglip"
+  ],
+  "diffusion-policy": [
+   "ddpm",
+   "ddim"
+  ],
+  "act-aloha": [
+   "transformer",
+   "vae"
+  ],
+  "rt-2": [
+   "vit",
+   "clip"
+  ]
+ },
+ "items": [
+  {
+   "id": "rt-1",
+   "short": "RT-1",
+   "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+   "url": "https://arxiv.org/abs/2212.06817",
+   "why": "RT-2 和 OpenVLA 的对照起点：动作离散化加大规模真机数据的原型。",
+   "needs": [
+    "transformer"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "openvla",
+   "short": "OpenVLA",
+   "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+   "url": "https://arxiv.org/abs/2406.09246",
+   "why": "开源 VLA 的事实基线，后面多数 VLA 论文都拿它比。",
+   "needs": [
+    "siglip",
+    "dinov2",
+    "llava",
+    "lora"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "pi0-5",
+   "short": "π0.5",
+   "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+   "url": "https://arxiv.org/abs/2504.16054",
+   "why": "π0 的后续：开放世界泛化，以及高层推理和底层动作怎么分工。",
+   "needs": [
+    "paligemma",
+    "flow-matching"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "gr00t-n1",
+   "short": "GR00T N1",
+   "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+   "url": "https://arxiv.org/abs/2503.14734",
+   "why": "面向人形的 VLA，System 1 / System 2 双系统的代表。",
+   "needs": [
+    "flow-matching",
+    "siglip"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "fast",
+   "short": "FAST",
+   "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+   "url": "https://arxiv.org/abs/2501.09747",
+   "why": "把连续动作压成 token 的新做法，让自回归 VLA 重新跟得上高频控制。",
+   "needs": [
+    "vq-vae"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "octo",
+   "short": "Octo",
+   "title": "Octo: An Open-Source Generalist Robot Policy",
+   "url": "https://arxiv.org/abs/2405.12213",
+   "why": "跨本体通用策略的另一条路：小模型加扩散动作头。",
+   "needs": [
+    "ddpm"
+   ],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "open-x",
+   "short": "Open X-Embodiment",
+   "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+   "url": "https://arxiv.org/abs/2310.08864",
+   "why": "跨本体数据集和 RT-X，讨论数据配比和正迁移时绕不开。",
+   "needs": [],
+   "stage": "vla",
+   "core": true
+  },
+  {
+   "id": "deepmimic",
+   "short": "DeepMimic",
+   "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+   "url": "https://arxiv.org/abs/1804.02717",
+   "why": "动作跟踪式全身控制的起点，人形 tracker 的奖励设计都从这来。",
+   "needs": [
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "legged-gym",
+   "short": "Learning to Walk in Minutes",
+   "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2109.11978",
+   "why": "大规模并行仿真训练足式策略的范式。",
+   "needs": [
+    "ppo",
+    "domain-rand"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "rma",
+   "short": "RMA",
+   "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+   "url": "https://arxiv.org/abs/2107.04034",
+   "why": "特权信息教师加历史编码学生，sim2real 的标准做法。",
+   "needs": [
+    "ppo",
+    "dagger",
+    "domain-rand"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "humanoid-loco-rl",
+   "short": "人形行走 RL",
+   "title": "Real-World Humanoid Locomotion with Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2303.03381",
+   "why": "用 Transformer 策略加大规模仿真让真人形走起来，人形 RL 的转折点。",
+   "needs": [
+    "transformer",
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "h2o",
+   "short": "H2O",
+   "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+   "url": "https://arxiv.org/abs/2403.04436",
+   "why": "人到人形的实时全身遥操作，人形数据采集的一条主线。",
+   "needs": [
+    "ppo",
+    "dagger"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "humanplus",
+   "short": "HumanPlus",
+   "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
+   "url": "https://arxiv.org/abs/2406.10454",
+   "why": "全身影子跟随加模仿学习，人形上的 ACT 路线。",
+   "needs": [
+    "transformer"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "hover",
+   "short": "HOVER",
+   "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+   "url": "https://arxiv.org/abs/2410.21229",
+   "why": "一个策略覆盖多种全身控制模式，适合当 VLA 的下层接口。",
+   "needs": [
+    "dagger",
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": true
+  },
+  {
+   "id": "droid",
+   "short": "DROID",
+   "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+   "url": "https://arxiv.org/abs/2403.12945",
+   "why": "现在最常用的大规模真机数据集，很多 VLA 的评测平台。",
+   "needs": [],
+   "stage": "data",
+   "core": true
+  },
+  {
+   "id": "mobile-aloha",
+   "short": "Mobile ALOHA",
+   "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+   "url": "https://arxiv.org/abs/2401.02117",
+   "why": "低成本全身遥操作，以及和静态数据联合训练的收益。",
+   "needs": [],
+   "stage": "data",
+   "core": true
+  },
+  {
+   "id": "libero",
+   "short": "LIBERO",
+   "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+   "url": "https://arxiv.org/abs/2306.03310",
+   "why": "现在 VLA 论文最常用的仿真基准，读它才知道那些数字在测什么。",
+   "needs": [],
+   "stage": "data",
+   "core": true
+  },
+  {
+   "id": "saycan",
+   "short": "SayCan",
+   "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+   "url": "https://arxiv.org/abs/2204.01691",
+   "why": "System 2 的早期代表：语言模型做规划，价值函数负责落地。",
+   "needs": [
+    "gpt-3"
+   ],
+   "stage": "mind",
+   "core": true
+  },
+  {
+   "id": "unisim",
+   "short": "UniSim",
+   "title": "Learning Interactive Real-World Simulators",
+   "url": "https://arxiv.org/abs/2310.06114",
+   "why": "用视频生成模型当可交互的仿真器，世界模型这条线的代表。",
+   "needs": [
+    "latent-diffusion"
+   ],
+   "stage": "mind",
+   "core": true
+  },
+  {
+   "id": "gr-2",
+   "short": "GR-2",
+   "title": "GR-2: A Generative Video-Language-Action Model with Web-Scale Knowledge for Robot Manipulation",
+   "url": "https://arxiv.org/abs/2410.06158",
+   "why": "先用海量视频预训练再学动作，视频生成和 VLA 结合的代表。",
+   "needs": [
+    "vq-vae",
+    "gpt-3"
+   ],
+   "stage": "vla",
+   "core": false
+  },
+  {
+   "id": "rdt-1b",
+   "short": "RDT-1B",
+   "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+   "url": "https://arxiv.org/abs/2410.07864",
+   "why": "双臂操作的扩散大模型，统一动作空间的做法。",
+   "needs": [
+    "ddpm",
+    "latent-diffusion"
+   ],
+   "stage": "vla",
+   "core": false
+  },
+  {
+   "id": "gato",
+   "short": "Gato",
+   "title": "A Generalist Agent",
+   "url": "https://arxiv.org/abs/2205.06175",
+   "why": "一个模型处理多种任务和本体的早期尝试，通用策略思路的来源。",
+   "needs": [
+    "transformer"
+   ],
+   "stage": "vla",
+   "core": false
+  },
+  {
+   "id": "asap",
+   "short": "ASAP",
+   "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+   "url": "https://arxiv.org/abs/2502.01143",
+   "why": "用真机数据修正仿真动力学，人形敏捷动作 sim2real 的新做法。",
+   "needs": [
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": false
+  },
+  {
+   "id": "omnih2o",
+   "short": "OmniH2O",
+   "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+   "url": "https://arxiv.org/abs/2406.08858",
+   "why": "H2O 的扩展：多种输入方式加灵巧手，并从遥操作数据学自主策略。",
+   "needs": [
+    "dagger"
+   ],
+   "stage": "wbc",
+   "core": false
+  },
+  {
+   "id": "exbody",
+   "short": "Expressive WBC",
+   "title": "Expressive Whole-Body Control for Humanoid Robots",
+   "url": "https://arxiv.org/abs/2402.16796",
+   "why": "上半身跟踪动作、下半身保稳定的解耦做法。",
+   "needs": [
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": false
+  },
+  {
+   "id": "amp",
+   "short": "AMP",
+   "title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
+   "url": "https://arxiv.org/abs/2104.02180",
+   "why": "用判别器代替手写跟踪奖励，让动作风格自然。",
+   "needs": [
+    "ppo"
+   ],
+   "stage": "wbc",
+   "core": false
+  },
+  {
+   "id": "umi",
+   "short": "UMI",
+   "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+   "url": "https://arxiv.org/abs/2402.10329",
+   "why": "不用机器人也能采数据的手持接口。",
+   "needs": [],
+   "stage": "data",
+   "core": false
+  },
+  {
+   "id": "bridge-v2",
+   "short": "BridgeData V2",
+   "title": "BridgeData V2: A Dataset for Robot Learning at Scale",
+   "url": "https://arxiv.org/abs/2308.12952",
+   "why": "低成本机械臂上的多任务数据集，OpenVLA 等的主要评测来源之一。",
+   "needs": [],
+   "stage": "data",
+   "core": false
+  },
+  {
+   "id": "simpler",
+   "short": "SIMPLER",
+   "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+   "url": "https://arxiv.org/abs/2405.05941",
+   "why": "用仿真近似真机评测，讨论 VLA 的数字可不可信时会用到。",
+   "needs": [],
+   "stage": "data",
+   "core": false
+  },
+  {
+   "id": "palm-e",
+   "short": "PaLM-E",
+   "title": "PaLM-E: An Embodied Multimodal Language Model",
+   "url": "https://arxiv.org/abs/2303.03378",
+   "why": "把机器人状态和图像直接喂进语言模型，RT-2 的两个底座之一。",
+   "needs": [
+    "vit",
+    "flamingo"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "code-as-policies",
+   "short": "Code as Policies",
+   "title": "Code as Policies: Language Model Programs for Embodied Control",
+   "url": "https://arxiv.org/abs/2209.07753",
+   "why": "让语言模型直接写控制程序，System 2 的另一条路。",
+   "needs": [
+    "gpt-3"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "voxposer",
+   "short": "VoxPoser",
+   "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+   "url": "https://arxiv.org/abs/2307.05973",
+   "why": "语言模型生成 3D 价值图再做规划，不需要示教数据。",
+   "needs": [
+    "gpt-3",
+    "clip"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "genie",
+   "short": "Genie",
+   "title": "Genie: Generative Interactive Environments",
+   "url": "https://arxiv.org/abs/2402.15391",
+   "why": "从无动作标签的视频里学出可控的世界模型和潜在动作。",
+   "needs": [
+    "vq-vae"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "td-mpc2",
+   "short": "TD-MPC2",
+   "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+   "url": "https://arxiv.org/abs/2310.16828",
+   "why": "在潜空间世界模型里做规划的连续控制方法，一个模型覆盖多任务。",
+   "needs": [
+    "dreamerv3"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "r3m",
+   "short": "R3M",
+   "title": "R3M: A Universal Visual Representation for Robot Manipulation",
+   "url": "https://arxiv.org/abs/2203.12601",
+   "why": "从人类视频预训练机器人视觉表征，RT-2 里的对照基线。",
+   "needs": [
+    "resnet"
+   ],
+   "stage": "mind",
+   "core": false
+  },
+  {
+   "id": "dp3",
+   "short": "3D Diffusion Policy",
+   "title": "3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations",
+   "url": "https://arxiv.org/abs/2403.03954",
+   "why": "点云表征加扩散策略，少量示教也能泛化。",
+   "needs": [
+    "ddpm"
+   ],
+   "stage": "mind",
+   "core": false
+  }
+ ],
+ "foundations": [
+  {
+   "id": "transformer",
+   "short": "Transformer",
+   "title": "Attention Is All You Need",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "why": "几乎所有 VLA 和策略网络的骨架。",
+   "group": "架构",
+   "needs": []
+  },
+  {
+   "id": "resnet",
+   "short": "ResNet",
+   "title": "Deep Residual Learning for Image Recognition",
+   "url": "https://arxiv.org/abs/1512.03385",
+   "why": "残差连接；很多机器人策略的视觉编码器至今还是它。",
+   "group": "架构",
+   "needs": []
+  },
+  {
+   "id": "vit",
+   "short": "ViT",
+   "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+   "url": "https://arxiv.org/abs/2010.11929",
+   "why": "把图像切成 patch token，VLM 的视觉入口。",
+   "group": "架构",
+   "needs": [
+    "transformer"
+   ]
+  },
+  {
+   "id": "clip",
+   "short": "CLIP",
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "url": "https://arxiv.org/abs/2103.00020",
+   "why": "图文对比预训练，语言条件策略的起点。",
+   "group": "表征与预训练",
+   "needs": [
+    "vit"
+   ]
+  },
+  {
+   "id": "siglip",
+   "short": "SigLIP",
+   "title": "Sigmoid Loss for Language Image Pre-Training",
+   "url": "https://arxiv.org/abs/2303.15343",
+   "why": "OpenVLA、π0、GR00T 用的视觉编码器。",
+   "group": "表征与预训练",
+   "needs": [
+    "clip"
+   ]
+  },
+  {
+   "id": "mae",
+   "short": "MAE",
+   "title": "Masked Autoencoders Are Scalable Vision Learners",
+   "url": "https://arxiv.org/abs/2111.06377",
+   "why": "掩码重建式的视觉预训练，机器人表征学习常用。",
+   "group": "表征与预训练",
+   "needs": [
+    "vit"
+   ]
+  },
+  {
+   "id": "dinov2",
+   "short": "DINOv2",
+   "title": "DINOv2: Learning Robust Visual Features without Supervision",
+   "url": "https://arxiv.org/abs/2304.07193",
+   "why": "自监督视觉特征，空间细节好，OpenVLA 和它拼着用。",
+   "group": "表征与预训练",
+   "needs": [
+    "vit"
+   ]
+  },
+  {
+   "id": "bert",
+   "short": "BERT",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "url": "https://arxiv.org/abs/1810.04805",
+   "why": "预训练再微调这套做法的源头。",
+   "group": "表征与预训练",
+   "needs": [
+    "transformer"
+   ]
+  },
+  {
+   "id": "vae",
+   "short": "VAE",
+   "title": "Auto-Encoding Variational Bayes",
+   "url": "https://arxiv.org/abs/1312.6114",
+   "why": "ACT 里的 CVAE、潜空间扩散都建立在它上面。",
+   "group": "生成模型",
+   "needs": []
+  },
+  {
+   "id": "ddpm",
+   "short": "DDPM",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "url": "https://arxiv.org/abs/2006.11239",
+   "why": "Diffusion Policy 的源头。",
+   "group": "生成模型",
+   "needs": []
+  },
+  {
+   "id": "ddim",
+   "short": "DDIM",
+   "title": "Denoising Diffusion Implicit Models",
+   "url": "https://arxiv.org/abs/2010.02502",
+   "why": "少步采样，扩散策略能实时推理靠它。",
+   "group": "生成模型",
+   "needs": [
+    "ddpm"
+   ]
+  },
+  {
+   "id": "latent-diffusion",
+   "short": "Latent Diffusion",
+   "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+   "url": "https://arxiv.org/abs/2112.10752",
+   "why": "在潜空间做扩散，视频和世界模型的基础。",
+   "group": "生成模型",
+   "needs": [
+    "ddpm",
+    "vae"
+   ]
+  },
+  {
+   "id": "flow-matching",
+   "short": "Flow Matching",
+   "title": "Flow Matching for Generative Modeling",
+   "url": "https://arxiv.org/abs/2210.02747",
+   "why": "π0、GR00T 动作头用的训练方式。",
+   "group": "生成模型",
+   "needs": [
+    "ddpm"
+   ]
+  },
+  {
+   "id": "vq-vae",
+   "short": "VQ-VAE",
+   "title": "Neural Discrete Representation Learning",
+   "url": "https://arxiv.org/abs/1711.00937",
+   "why": "把连续信号离散成 token，动作 token 化的前身。",
+   "group": "生成模型",
+   "needs": [
+    "vae"
+   ]
+  },
+  {
+   "id": "gpt-3",
+   "short": "GPT-3",
+   "title": "Language Models are Few-Shot Learners",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "why": "in-context learning，语言模型做规划的前提。",
+   "group": "语言与多模态",
+   "needs": [
+    "transformer"
+   ]
+  },
+  {
+   "id": "flamingo",
+   "short": "Flamingo",
+   "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+   "url": "https://arxiv.org/abs/2204.14198",
+   "why": "把视觉特征接进冻结语言模型的早期做法。",
+   "group": "语言与多模态",
+   "needs": [
+    "clip",
+    "gpt-3"
+   ]
+  },
+  {
+   "id": "llava",
+   "short": "LLaVA",
+   "title": "Visual Instruction Tuning",
+   "url": "https://arxiv.org/abs/2304.08485",
+   "why": "一个投影层接起视觉编码器和语言模型，OpenVLA 的结构来源。",
+   "group": "语言与多模态",
+   "needs": [
+    "clip"
+   ]
+  },
+  {
+   "id": "paligemma",
+   "short": "PaliGemma",
+   "title": "PaliGemma: A versatile 3B VLM for transfer",
+   "url": "https://arxiv.org/abs/2407.07726",
+   "why": "π0 和 π0.5 的 VLM 底座。",
+   "group": "语言与多模态",
+   "needs": [
+    "siglip"
+   ]
+  },
+  {
+   "id": "lora",
+   "short": "LoRA",
+   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "url": "https://arxiv.org/abs/2106.09685",
+   "why": "低成本微调大模型，VLA 适配新机器人常用。",
+   "group": "语言与多模态",
+   "needs": [
+    "transformer"
+   ]
+  },
+  {
+   "id": "ppo",
+   "short": "PPO",
+   "title": "Proximal Policy Optimization Algorithms",
+   "url": "https://arxiv.org/abs/1707.06347",
+   "why": "足式和人形 RL 控制器几乎都用它训练。",
+   "group": "强化学习",
+   "needs": []
+  },
+  {
+   "id": "sac",
+   "short": "SAC",
+   "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+   "url": "https://arxiv.org/abs/1801.01290",
+   "why": "离线和真机 RL 常用的 off-policy 算法。",
+   "group": "强化学习",
+   "needs": []
+  },
+  {
+   "id": "decision-transformer",
+   "short": "Decision Transformer",
+   "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+   "url": "https://arxiv.org/abs/2106.01345",
+   "why": "把 RL 当序列建模，通用策略思路的来源之一。",
+   "group": "强化学习",
+   "needs": [
+    "transformer"
+   ]
+  },
+  {
+   "id": "dreamerv3",
+   "short": "DreamerV3",
+   "title": "Mastering Diverse Domains through World Models",
+   "url": "https://arxiv.org/abs/2301.04104",
+   "why": "在学到的世界模型里做规划，WAM 这条线的基础。",
+   "group": "强化学习",
+   "needs": [
+    "vae"
+   ]
+  },
+  {
+   "id": "dagger",
+   "short": "DAgger",
+   "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+   "url": "https://arxiv.org/abs/1011.0686",
+   "why": "教师到学生的蒸馏和纠偏数据，RMA、H2O 都在用。",
+   "group": "机器人学习基础",
+   "needs": []
+  },
+  {
+   "id": "domain-rand",
+   "short": "Domain Randomization",
+   "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+   "url": "https://arxiv.org/abs/1703.06907",
+   "why": "sim2real 最基本的手段。",
+   "group": "机器人学习基础",
+   "needs": []
+  }
+ ],
+ "stages": {
+  "vla": "VLA 主线",
+  "wbc": "人形与全身控制",
+  "data": "数据与评测",
+  "mind": "推理、表征与世界模型"
+ }
+}

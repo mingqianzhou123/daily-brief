@@ -38,6 +38,7 @@ META = {
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library_pages as LP  # noqa: E402
+import reading_plan as RP  # noqa: E402
 
 CONFIG = {}
 EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"]
@@ -578,7 +579,7 @@ def counts_of(d):
 
 
 SITE = {"issues": []}  # filled in main(): [{date, weekday, deep}] oldest first
-NAV_KEYS = {"issue", "archive", "lib", "graph", "oq", "topics", "news"}
+NAV_KEYS = {"issue", "archive", "lib", "graph", "oq", "topics", "news", "plan"}
 
 
 def cn_date(date):
@@ -592,7 +593,8 @@ def site_nav(prefix, key, issue=""):
     cur = {"oq": "lib"}.get(key, key)
     if key == "issue":
         cur = "today" if issue == latest else "archive"
-    items = [("index.html", "今日简报", "today"), ("papers/", "论文库", "lib"), ("papers/graph/", "知识图谱", "graph"),
+    items = [("index.html", "今日简报", "today"), ("papers/plan/", "精读计划", "plan"), ("papers/", "论文库", "lib"),
+             ("papers/graph/", "知识图谱", "graph"),
              ("topics/", "选题库", "topics"), ("news/", "重要新闻", "news"), ("archive/", "往期归档", "archive")]
     links = "".join(
         f'<a href="{prefix}{href}"{" class=\"current\" aria-current=\"page\"" if k == cur else ""}>{text}</a>'
@@ -666,6 +668,7 @@ def page_shell(title, prefix, body, issue="", nav=""):
         f'<script src="{prefix}app.js"></script>\n'
         f'<script src="{prefix}enhance.js"></script>\n'
         f'<script src="{prefix}notes.js"></script>\n'
+        f'<script src="{prefix}split.js"></script>\n'
         f'<script src="{prefix}sync.js"></script>\n'
         f"</body>\n</html>\n"
     )
@@ -691,7 +694,7 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         )
 
     pic_of = {}  # card id -> its first picture, so today's picks can show one
-    for item in (d.get("papers") or []) + [s for k in NEWS_KEYS for s in (d.get(k) or [])]:
+    for item in (d.get("papers") or []) + (d.get("aiWeekly") or []) + [s for k in NEWS_KEYS for s in (d.get(k) or [])]:
         pp = pics_of(item)
         u = asset_url(pp[0].get("src"), assets, asset_prefix) if pp else None
         if u:
@@ -717,8 +720,22 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
             f'<button type="button" class="tag-btn" data-tag="{e(t)}" aria-pressed="false">{e(t)} {n}</button>'
         )
 
-    papers_html = "".join(render_paper(p, assets, asset_prefix) for p in d.get("papers") or [])
+    plist = d.get("papers") or []
+    skims = [p for p in plist if not p.get("deepRead")]
+    deep_cards = "".join(render_paper(p, assets, asset_prefix) for p in plist if p.get("deepRead"))
+    # a visible break between the deep read and the day's skim papers
+    skim_head = (f'<div class="sub-head skim-head"><h3>今日泛读</h3>'
+                 f'<span class="credit">{len(skims)} 篇新论文 · 每篇先看四问，值得的再点「一键精读」</span></div>'
+                 if deep_cards and skims else "")
+    papers_html = deep_cards + skim_head + "".join(render_paper(p, assets, asset_prefix) for p in skims)
     note = f'<p class="note">{e(d.get("papersNote"))}</p>' if d.get("papersNote") else ""
+    # optional weekly round-up of papers from the wider AI field (same shape as a skim paper, ids start with aiw-)
+    aiw = d.get("aiWeekly") or []
+    aiw_html = ""
+    if aiw:
+        intro = f'<p class="note">{e(d.get("aiWeeklyIntro"))}</p>' if d.get("aiWeeklyIntro") else ""
+        aiw_html = (f'<div class="sub-head" id="aiweekly"><h3>本周 AI 领域精选</h3><span class="credit">{len(aiw)} 篇</span></div>{intro}'
+                    f'<div class="grid">{"".join(render_paper(p, assets, asset_prefix) for p in aiw)}</div>')
 
     news_html = []
     for key in NEWS_KEYS:
@@ -810,7 +827,7 @@ def render_issue(d, assets, prefix, asset_prefix, dates, is_home=False):
         f'<div class="section-head"><h2><span class="dot dot-papers"></span>{e(META["papers"]["heading"])}</h2></div>'
         f'<p class="note">{e(d.get("papersIntro"))}</p>'
         f'<div class="seg" style="margin-bottom:14px">{"".join(tag_btns)}</div>'
-        f'<div class="grid">{papers_html}</div>{note}</section>'
+        f'<div class="grid">{papers_html}</div>{note}{aiw_html}</section>'
         f'{"".join(news_html)}{videos_html}'
         f'<section class="section" id="sources">'
         f'<div class="section-head"><h2>抓取范围与全部来源</h2></div>'
@@ -962,7 +979,7 @@ def main():
     OUT.mkdir(parents=True)
     shutil.copy2(SRC / "styles.css", OUT / "styles.css")
     shutil.copy2(SRC / "app.js", OUT / "app.js")
-    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "sync.js"):
+    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "sync.js", "plan.js", "split.js"):
         shutil.copy2(SRC / extra, OUT / extra)
     cfg = ROOT / "site-config.json"
     if cfg.exists():
@@ -1029,6 +1046,11 @@ def main():
             LP.render_paper_page(lib, pp, page_shell, "", deep_html=deep_html), encoding="utf-8")
     (OUT / "papers" / "graph").mkdir(exist_ok=True)
     (OUT / "papers" / "graph" / "index.html").write_text(LP.render_graph(lib, page_shell), encoding="utf-8")
+    queue, _papers = RP.load()
+    (OUT / "papers" / "plan").mkdir(exist_ok=True)
+    (OUT / "papers" / "plan" / "index.html").write_text(
+        LP.render_plan(lib, page_shell, queue, RP.schedule(queue, lib["papers"], 14)), encoding="utf-8")
+    shutil.copy2(LP.LIB / "reading-queue.json", OUT / "papers" / "reading-queue.json")
     (OUT / "papers" / "open-questions").mkdir(exist_ok=True)
     (OUT / "papers" / "open-questions" / "index.html").write_text(LP.render_oq(lib, page_shell), encoding="utf-8")
     for n in ("papers", "graph", "taxonomy", "questions"):
