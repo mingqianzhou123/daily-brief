@@ -378,3 +378,14 @@ Page 上已经存满 20 个资产名：paper-1…paper-7、paper-1b、paper-2b�
 4. 旧精读缺字段时，回到论文本身核对，不要编；不确定的写进 `uncertain`。
 5. 运行 `scripts/publish.sh YYYY-MM-DD`：它会调用 `scripts/library_upsert.py` 把 `library` 合并进 papers/graph/questions（同 id 覆盖，保留已有的阅读状态），再构建。构建时 `library_pages.validate` 会校验 area/sub、label、出处、边字段、节点是否存在、`anchor` 是否对应当天页面上的论文卡，任何一项不对就构建失败，不会发布坏数据。
 6. 泛读卡的「一键精读」按钮由网站自动生成（需要论文有 arXiv 链接）；按钮触发的精读按本节同样流程写入。
+
+## 11. 网站大改版后的接入规则（2026-12-04 起；完整说明见 `/workspace/daily-brief-site/docs/grokbot-interface.md`，以那份为准）
+
+- **谁是权威**：`library/` 的权威副本是网站仓库 `/workspace/daily-brief-site/library/`（含 `map.json`、`reading-queue.json`，写作目录里没有）。写作目录的 `library/` 只是 `library_upsert.py` 每次发布时镜像出来的副本，不要在那里改。每期 `data/YYYY-MM-DD.json` 仍写在写作目录，`publish.sh` 会拷过去。
+- **出刊前先排精读**：在 `/workspace/daily-brief-site` 运行 `python3 scripts/reading_plan.py next`，当天精读照它给的 `id`/`url`，不要自己换；`library.id` 必须等于计划表的 `id`；读完把这篇用到的基础论文记进 `reading-queue.json` 的 `read`，`needs` 不准就改（interface 7.1–7.3）。精读论文 `links` 第一项必须是它自己的 arXiv 页。
+- **栏目位置**：`highlights` 和 `focus` 只从论文、`aiWeekly`、`labs`、`industry` 里挑（`target` 指向别处网站不显示，build.mjs 会提醒）；`labs`/`industry` 优先具身和机器人的发布。`platforms`、`business`、`politics`、`world`、`videos` 照常写，在 `/YYYY-MM-DD/more/`（资讯与选题）里，两周内不要减少（interface 9）。
+- **周日 `aiWeekly`**：3–5 篇，`id` 以 `aiw-` 开头，形状同 `skim`，`skim.value` 必须写对具身意味着什么；不占精读名额（interface 7.5）。build.mjs 已校验。
+- **领域地图**：每天的具身新论文逐篇判断「直接上图 / 进候选 / 不进」，改 `library/map.json`；精读地图上的论文时，把相关虚线逐条核对原文，转成 `graph.json` 的边或删除（interface 8）。A 档超过 150 篇先不加，在简报里告诉用户。
+- **一键精读临时加的精读**：写进它的 `issueDate` 那期 JSON，作为 `papers` 里额外的一项，同时设 `deepRead: true` 和 `onDemand: true`（不占每天 1 篇精读的名额，build.mjs 与 CI 才不会因为"精读不止 1 篇"失败），带 `library` 对象；不占精读计划表的位置。`library_upsert.py` 现在会把一期里所有带 `library` 的精读都合并。
+- **用户粘贴给 bot 的 JSON**（`finish-reading`、`reading-order`、`map-candidates`）：由聊天里的 bot 处理，不是每日例行任务；写 `card` 时以用户笔记和读完三问为准，写完 `card` 不会被重跑覆盖（interface 3、7.6、8.4）。
+- **发布和部署**：`scripts/publish.sh` 推到 main 后，GitHub Actions（`deploy.yml`）会校验最新一期数据、重建并自动发布到 Cloudflare Pages，不再需要取上传令牌和手动 Direct Upload。校验失败时不会发布，要去 Actions 页看原因。

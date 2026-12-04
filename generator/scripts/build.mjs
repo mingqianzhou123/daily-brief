@@ -18,9 +18,11 @@ const stale = ["problem", "method", "results", "limit"];
 const deepExtra = ["whyConsensus", "followups", "inHindsight"];
 const newRules = typeof data.issueDate === "string" && data.issueDate >= "2026-11-30";
 if (!Array.isArray(data.papers)) throw new Error("papers 必须是数组");
-const deepPapers = data.papers.filter((p) => p && p.deepRead);
-if (data.papers.length < 1 || data.papers.length > 4) {
-  const msg = `论文数量应为 1–4 篇（最多 3 篇新论文 + 1 篇精读），当前 ${data.papers.length}`;
+// onDemand: true = 用户按「一键精读」临时加的精读，不占每天 1 篇精读和 1–4 篇的名额（仍做完整结构校验）
+const deepPapers = data.papers.filter((p) => p && p.deepRead && !p.onDemand);
+const regularCount = data.papers.filter((p) => p && !p.onDemand).length;
+if (regularCount < 1 || regularCount > 4) {
+  const msg = `论文数量应为 1–4 篇（最多 3 篇新论文 + 1 篇精读，onDemand 不计），当前 ${regularCount}`;
   if (newRules) throw new Error(msg);
   else console.warn("提醒：" + msg);
 }
@@ -131,6 +133,25 @@ for (const p of data.papers) {
 if (t24u) {
   const ups = data.papers.filter((p) => p.skim && p.skim.chase);
   if (data.papers.some((p) => p.skim) && ups.length < 1) console.warn("提醒：至少给最贴近研究的一篇新论文写 skim.chase（升级精读应追的问题）");
+}
+// 网站新增（docs/grokbot-interface.md 7.5 / 9）：周日的 aiWeekly，以及 highlights 只能指向论文和 AI 动态
+if (data.aiWeekly !== undefined) {
+  if (!Array.isArray(data.aiWeekly)) throw new Error("aiWeekly 必须是数组（周日一期 3–5 篇，没有够格的就不写这个字段）");
+  if (data.aiWeekly.length < 3 || data.aiWeekly.length > 5) console.warn(`提醒：aiWeekly 应为 3–5 篇，当前 ${data.aiWeekly.length}`);
+  const seen = new Set();
+  for (const p of data.aiWeekly) {
+    if (!p || typeof p.id !== "string" || !p.id.startsWith("aiw-")) throw new Error(`aiWeekly 的 id 需以 aiw- 开头：${p && p.id}`);
+    if (seen.has(p.id)) throw new Error(`aiWeekly id 重复：${p.id}`);
+    seen.add(p.id);
+    checkSkim(p);
+    if (p.deepRead) throw new Error(`${p.id} aiWeekly 不能设 deepRead（不占精读名额）`);
+  }
+}
+{
+  const okTargets = new Set([...data.papers, ...(data.aiWeekly || []), ...(data.labs || []), ...(data.industry || [])].map((x) => x && x.id));
+  for (const h of data.highlights || []) {
+    if (h && h.target && !okTargets.has(h.target)) console.warn(`提醒：highlights 的 target「${h.target}」不在论文 / aiWeekly / labs / industry 里，网站会直接不显示这一条`);
+  }
 }
 function checkTable(tb, id) {
   if (!tb || typeof tb !== "object") return;

@@ -23,11 +23,22 @@ def main(date):
     if not cands:
         print(f"{date}: no deep read with a `library` entry, nothing to upsert")
         return
-    p = cands[0]
-    ent = dict(p["library"])
     papers = json.loads((LIB / "papers.json").read_text(encoding="utf-8"))
     graph = json.loads((LIB / "graph.json").read_text(encoding="utf-8"))
     qs = json.loads((LIB / "questions.json").read_text(encoding="utf-8"))
+    # every deep read with a `library` entry (the day's own, plus any onDemand 一键精读 added to the issue)
+    for p in cands:
+        papers, graph, qs = upsert_one(date, p, papers, graph, qs)
+    for name, obj in (("papers", papers), ("graph", graph), ("questions", qs)):
+        (LIB / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    DESIGN_LIB.mkdir(parents=True, exist_ok=True)
+    for name in ("papers", "graph", "questions", "taxonomy"):
+        shutil.copy2(LIB / f"{name}.json", DESIGN_LIB / f"{name}.json")
+    print(f"{date}: upserted {', '.join(p['library']['id'] for p in cands)}; {len(papers)} papers, {len(graph['nodes'])} nodes, {len(graph['edges'])} edges")
+
+
+def upsert_one(date, p, papers, graph, qs):
+    ent = dict(p["library"])
     for k, v in (ent.pop("newQuestions", None) or {}).items():
         qs.setdefault(k, v)
     nodes = ent.pop("nodes", [])
@@ -38,6 +49,8 @@ def main(date):
     rec.setdefault("orgs", p.get("orgs", ""))
     old = next((x for x in papers if x["id"] == rec["id"]), None)
     rec["status"] = (old or {}).get("status") or rec.get("status") or "已读"
+    if old and old.get("card") and not rec.get("card"):
+        rec["card"] = old["card"]  # 读完后写的「我的存档卡片」不能被重跑覆盖
     papers = [x for x in papers if x["id"] != rec["id"]] + [rec]
     by = {n["id"]: n for n in graph["nodes"]}
     for n in nodes:
@@ -50,12 +63,7 @@ def main(date):
     for e in edges:
         ek[key(e)] = e
     graph["edges"] = list(ek.values())
-    for name, obj in (("papers", papers), ("graph", graph), ("questions", qs)):
-        (LIB / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
-    DESIGN_LIB.mkdir(parents=True, exist_ok=True)
-    for name in ("papers", "graph", "questions", "taxonomy"):
-        shutil.copy2(LIB / f"{name}.json", DESIGN_LIB / f"{name}.json")
-    print(f"{date}: upserted {rec['id']}; {len(papers)} papers, {len(graph['nodes'])} nodes, {len(graph['edges'])} edges")
+    return papers, graph, qs
 
 
 if __name__ == "__main__":

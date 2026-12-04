@@ -82,6 +82,7 @@ type Skim = {
 };
 type Paper = {
   id: string;
+  library?: unknown;
   short: string;
   title: string;
   orgs: string;

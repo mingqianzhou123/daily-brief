@@ -1193,7 +1193,7 @@ def main():
             for d in issues
         ],
         "assets": {
-            date: {"presentSlots": list(assets_map[date].keys()), "missing": miss, "refs": n}
+            date: {"presentSlots": sorted(assets_map[date].keys()), "missing": miss, "refs": n}
             for date, miss, n in missing_report
         },
     }
