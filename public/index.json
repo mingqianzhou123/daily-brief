@@ -1,9 +1,5 @@
 {
-<<<<<<< Updated upstream
-  "generatedAt": "2026-12-04T01:19:45",
-=======
-  "generatedAt": "2026-12-04T10:49:36",
->>>>>>> Stashed changes
+  "generatedAt": "2026-12-04T14:12:15",
   "timezone": "Asia/Singapore",
   "latest": "2026-12-04",
   "issues": [
@@ -99,12 +95,9 @@
       "papers": 4,
       "news": 15,
       "videos": 3,
-<<<<<<< Updated upstream
       "politics": 3,
       "ai": 6,
       "more": 12
-=======
-      "politics": 3
     },
     {
       "date": "2026-12-04",
@@ -114,8 +107,9 @@
       "papers": 4,
       "news": 19,
       "videos": 3,
-      "politics": 4
->>>>>>> Stashed changes
+      "politics": 4,
+      "ai": 8,
+      "more": 14
     }
   ],
   "assets": {
@@ -313,27 +307,27 @@
     },
     "2026-12-04": {
       "presentSlots": [
-        "news-6",
-        "paper-4",
-        "paper-1b",
-        "paper-3",
-        "paper-5",
-        "news-9",
         "news-10",
-        "news-7",
         "news-11",
-        "paper-7",
-        "news-8",
-        "paper-6",
-        "news-5",
-        "news-2",
-        "news-1",
-        "news-3",
         "news-4",
-        "paper-2",
+        "news-7",
+        "news-2",
+        "news-5",
+        "news-3",
+        "news-1",
+        "news-6",
+        "paper-1b",
+        "news-8",
+        "news-9",
+        "paper-7",
+        "paper-6",
+        "paper-4",
+        "paper-5",
         "paper-1",
-        "news-6__full",
-        "news-5__full"
+        "paper-2",
+        "paper-3",
+        "news-5__full",
+        "news-6__full"
       ],
       "missing": [],
       "refs": 19
