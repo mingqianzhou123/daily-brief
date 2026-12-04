@@ -603,7 +603,7 @@ def more_summary(d):
 
 
 SITE = {"issues": []}  # filled in main(): [{date, weekday, deep}] oldest first
-NAV_KEYS = {"issue", "more", "archive", "lib", "graph", "oq", "topics", "news", "plan"}
+NAV_KEYS = {"issue", "more", "archive", "lib", "graph", "oq", "topics", "news", "plan", "notes"}
 
 
 def cn_date(date):
@@ -618,7 +618,7 @@ def site_nav(prefix, key, issue=""):
     if key == "issue":
         cur = "today" if issue == latest else "archive"
     items = [("index.html", "今日简报", "today"), ("papers/plan/", "精读计划", "plan"), ("papers/", "论文库", "lib"),
-             ("papers/graph/", "知识图谱", "graph"),
+             ("papers/graph/", "知识图谱", "graph"), ("notes/", "我的笔记", "notes"),
              ("archive/", "往期归档", "archive")]
     links = "".join(
         f'<a href="{prefix}{href}"{" class=\"current\" aria-current=\"page\"" if k == cur else ""}>{text}</a>'
@@ -1053,6 +1053,28 @@ def render_news(issues, prefix, assets_map):
     return page_shell("重要新闻库 · 每日资讯简报", prefix, body, nav="news")
 
 
+def render_notes(lib, prefix):
+    """我的笔记: the page is a frame; src/notebook.js fills it from this browser's own storage."""
+    areas = [{"id": a["id"], "label": a["label"], "color": a["color"]} for a in lib["taxonomy"]["areas"]]
+    body = (
+        f'<div class="wrap lib-layout nb-layout"><aside class="lib-side" aria-label="笔记的排列和筛选"><div class="side-in">'
+        f'<p class="side-h">排列</p><nav class="side-nav" data-nb-views>'
+        f'<a href="#time" data-nb-view="time"><span class="sn-name">按时间</span></a>'
+        f'<a href="#topic" data-nb-view="topic"><span class="sn-name">按 topic</span></a></nav>'
+        f'<p class="side-h">大类</p><nav class="side-nav" data-nb-areas></nav></div></aside>'
+        f'<div class="lib-main" data-notebook>'
+        f'<header class="lib-head"><p class="kicker">Notes · <span data-nb-count></span></p><h1>我的笔记</h1>'
+        f'<p class="muted">边读边记的、读完三问、回看时补的，都在这里。只存在这台设备的浏览器里，换设备或清缓存前先导出。</p></header>'
+        f'<div class="lib-tools"><input type="search" data-nb-q placeholder="搜索笔记、论文名…" aria-label="搜索笔记">'
+        f'<button type="button" class="lib-export" data-notes-export>导出全部到 Obsidian</button>'
+        f'<span class="muted" data-notes-export-msg aria-live="polite"></span></div>'
+        f'<div class="nb-list" data-nb-list></div></div></div>'
+        f'<script type="application/json" id="nb-areas">{json.dumps(areas, ensure_ascii=False).replace("</", "<\\/")}</script>'
+        f'<script src="{prefix}notebook.js"></script>'
+    )
+    return page_shell("我的笔记 · 每日资讯简报", prefix, body, nav="notes")
+
+
 def main():
     if PREV.exists():
         shutil.rmtree(PREV)
@@ -1061,7 +1083,7 @@ def main():
     OUT.mkdir(parents=True)
     shutil.copy2(SRC / "styles.css", OUT / "styles.css")
     shutil.copy2(SRC / "app.js", OUT / "app.js")
-    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "recall.js", "sync.js", "plan.js", "split.js"):
+    for extra in ("library.js", "graph.js", "themes.css", "enhance.js", "topics.js", "notes.js", "recall.js", "notebook.js", "sync.js", "plan.js", "split.js"):
         shutil.copy2(SRC / extra, OUT / extra)
     cfg = ROOT / "site-config.json"
     if cfg.exists():
@@ -1150,8 +1172,11 @@ def main():
             key = f'{d["issueDate"]}:{p.get("id")}'
             lp = lib_by_key.get(key)
             link = next((L.get("href") for L in p.get("links") or [] if L.get("href")), "")
-            notes_index[key] = {"t": p.get("title") or "", "s": p.get("short") or "", "u": link, "p": lp["id"] if lp else ""}
+            notes_index[key] = {"t": p.get("title") or "", "s": p.get("short") or "", "u": link, "p": lp["id"] if lp else "",
+                                "a": lp["areas"][0]["area"] if lp and lp.get("areas") else ""}
     (OUT / "notes-index.json").write_text(json.dumps(notes_index, ensure_ascii=False), encoding="utf-8")
+    (OUT / "notes").mkdir(exist_ok=True)
+    (OUT / "notes" / "index.html").write_text(render_notes(lib, "../"), encoding="utf-8")
 
     index = {
         "generatedAt": datetime.now().isoformat(timespec="seconds"),
