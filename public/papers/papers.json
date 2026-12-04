@@ -448,5 +448,118 @@
    "venue CoRL 2023 来自笔记，未在本次重新核对",
    "anchor 以 12/03 页面实际 id 为准（构建时校验）"
   ]
+ },
+ {
+  "id": "pi0-5",
+  "short": "π0.5",
+  "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+  "year": 2025,
+  "venue": "arXiv 2025（预印本）",
+  "orgs": "Physical Intelligence",
+  "links": [
+   {
+    "title": "arXiv:2504.16054",
+    "href": "https://arxiv.org/abs/2504.16054"
+   },
+   {
+    "title": "官方博客",
+    "href": "https://pi.website/blog/pi05"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-flow"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-cross-embodiment"
+   },
+   {
+    "area": "data",
+    "sub": "data-mixture"
+   },
+   {
+    "area": "loco",
+    "sub": "loco-mobile"
+   },
+   {
+    "area": "eval",
+    "sub": "eval-generalization"
+   }
+  ],
+  "whatItDoes": "在 π0 的基础上，用异构数据混合训练一个双臂移动机械臂的 VLA：目标平台约 400 小时家庭数据，加上其他机器人、实验室任务、网页图文和人工子任务标注，第一阶段 97.6% 的样本不来自目标平台。在训练中没出现过的真实家庭里，完成 2–5 分钟的收拾厨房、卧室等多步任务。",
+  "mechanism": "同一个 PaliGemma 骨干先自回归输出子任务文本（如 pick up the pillow），再由 300M 的 action expert 以子任务为条件、用 10 步 flow matching 生成 50 步连续动作。预训练 280k 步只用离散 FAST token 和 next-token 预测，后训练 80k 步再加入 flow-matching 损失；注意力掩码防止两种动作表示互相泄露。",
+  "keyResults": [
+   {
+    "text": "去掉 CE、ME 或两者，新家端到端任务进度都显著下降（p<0.001），两者都去掉时最差；去掉网页数据不显著（p=0.385），但分布外物体的语言跟随显著变差。",
+    "loc": "Fig. 10、Fig. 11，Sec. V-C"
+   },
+   {
+    "text": "训练地点从 3 增到 104（样本数固定），平均进度大体上升，104 地点接近用测试家庭数据训练的对照；不做预训练的 104 地点基线几乎为零。",
+    "loc": "Fig. 8，Sec. V-B"
+   },
+   {
+    "text": "implicit HL 与完整模型差异不显著（p=0.144）；no HL p=0.011、no VI p=0.009、no WD p=0.008、GPT-4 HL p=0.002，human HL 也低于 π0.5（p=0.016）。",
+    "loc": "Fig. 13，Sec. V-E"
+   },
+   {
+    "text": "π0.5 显著优于 π0 和 π0-FAST+Flow，π0 训到 300k 步也一样。",
+    "loc": "Fig. 12，Sec. V-D"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "作者列出的持续失败：陌生把手和难开的柜门、机械臂遮挡污渍造成的部分可观测、高层子任务推理分心（反复开关抽屉）；上下文较短，没有记忆。",
+    "source": "Sec. VI"
+   },
+   {
+    "label": "原文结果",
+    "text": "定量结果只以柱状图给出（每个设置约 40 次，4 任务 × 10 次），没有数值表；显著性用双侧 t 检验。",
+    "source": "附录 A-B，Fig. 8/10/13"
+   },
+   {
+    "label": "我的解读",
+    "text": "与 π0 的对比同时改变了训练方式和数据，没有完全的单变量对照；82 个地点低于 53 个地点，曲线不是平滑的 scaling law。",
+    "source": "Fig. 8、Fig. 12"
+   },
+   {
+    "label": "待验证",
+    "text": "按步骤计分的平均进度无法区分「每次卡在最后一步」和「每次在不同地方出错」；需要按失败类型和步骤统计。",
+    "source": "附录 A-B 评分规则"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-xemb",
+    "note": "π0.5 有去掉 ME / CE 的受控消融（Fig. 10），给出了跨本体正迁移的直接证据，但只在四个家务任务、同构移动平台上。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-data-weight",
+    "note": "给出了「有 / 无某类数据」的消融，没有给出各类数据的比例怎样选。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-semantic-vs-physical",
+    "note": "Sec. VI 的失败同时包含操作层（把手）和高层时序（反复开抽屉），评分规则按步骤给分但没有失败分类统计。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-hl-implicit",
+    "note": "implicit HL 拿回大部分收益（p=0.144），运行时显式推理子任务的边际价值有多大？",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "做人形数据配方时照搬它的受控消融方式：固定总样本数，分别去掉「其他本体」「多场景」「网页 / 语言标注」数据，用按步骤计分的评分规则在新场景测几十次，看哪一类数据真正影响泛化。前提：有一套可复现的新场景评测和每步的计分规则。",
+  "uncertain": [
+   "venue：论文 v1 只标为 arXiv 预印本，本次未核对是否在会议发表",
+   "后续工作 π*0.6 只读了摘要"
+  ],
+  "deepReadDate": "2026-12-04",
+  "issue": "2026-12-04",
+  "anchor": "paper-pi05",
+  "status": "已读"
  }
 ]

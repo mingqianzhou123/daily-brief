@@ -10,3 +10,4 @@
 | 2026-12-01 | Diffusion Policy: Visuomotor Policy Learning via Action Diffusion（Columbia / TRI / MIT） | https://arxiv.org/abs/2303.04137 |
 | 2026-12-02 | ACT / ALOHA: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware（Stanford / Berkeley / Meta） | https://arxiv.org/abs/2304.13705 |
 | 2026-12-03 | RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control（Google DeepMind） | https://arxiv.org/abs/2307.15818 |
+| 2026-12-04 | π0.5: a Vision-Language-Action Model with Open-World Generalization（Physical Intelligence） | https://arxiv.org/abs/2504.16054 |

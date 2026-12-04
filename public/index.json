@@ -1,7 +1,11 @@
 {
+<<<<<<< Updated upstream
   "generatedAt": "2026-12-04T01:19:45",
+=======
+  "generatedAt": "2026-12-04T10:49:36",
+>>>>>>> Stashed changes
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-03",
+  "latest": "2026-12-04",
   "issues": [
     {
       "date": "2026-11-26",
@@ -95,9 +99,23 @@
       "papers": 4,
       "news": 15,
       "videos": 3,
+<<<<<<< Updated upstream
       "politics": 3,
       "ai": 6,
       "more": 12
+=======
+      "politics": 3
+    },
+    {
+      "date": "2026-12-04",
+      "label": "2026年12月4日（星期五）",
+      "weekday": "星期五",
+      "focus": "今日精读 π0.5：数据配方的受控消融；新论文三篇：VLA 最脆弱的时刻在抓取前、Amazon FAR 的安全条件全身跟踪、Runway 开源的视频世界动作模型 Praxis-1；工信部人形机器人伦理强制标准征求意见；开源模型扎堆发布。",
+      "papers": 4,
+      "news": 19,
+      "videos": 3,
+      "politics": 4
+>>>>>>> Stashed changes
     }
   ],
   "assets": {
@@ -292,6 +310,33 @@
       ],
       "missing": [],
       "refs": 20
+    },
+    "2026-12-04": {
+      "presentSlots": [
+        "news-6",
+        "paper-4",
+        "paper-1b",
+        "paper-3",
+        "paper-5",
+        "news-9",
+        "news-10",
+        "news-7",
+        "news-11",
+        "paper-7",
+        "news-8",
+        "paper-6",
+        "news-5",
+        "news-2",
+        "news-1",
+        "news-3",
+        "news-4",
+        "paper-2",
+        "paper-1",
+        "news-6__full",
+        "news-5__full"
+      ],
+      "missing": [],
+      "refs": 19
     }
   }
 }

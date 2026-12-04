@@ -63,7 +63,7 @@
    "year": 2025,
    "area": "vla",
    "url": "https://arxiv.org/abs/2504.16054",
-   "deepRead": false
+   "deepRead": true
   },
   {
    "id": "pali-x",
@@ -96,6 +96,13 @@
    "area": "il",
    "url": "https://arxiv.org/abs/2109.00137",
    "deepRead": false
+  },
+  {
+   "id": "pi0-fast",
+   "label": "FAST / π0-FAST",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2501.09747"
   }
  ],
  "edges": [
@@ -273,6 +280,30 @@
    "type": "沿用",
    "reason": "π0.5 明确建立在 π0 VLA 之上，加入多来源异构数据联合训练以做新家庭环境中的泛化。",
    "loc": "π0.5 Sec. I（Building on the π0 VLA）",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5",
+   "target": "pi0",
+   "type": "作为基线",
+   "reason": "在同一套跨本体机器人数据、相近训练步数下，与 π0（80k / 300k 步）和改进版 π0-FAST+Flow 对比，π0.5 显著更好。",
+   "loc": "Sec. V-D，Fig. 12",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5",
+   "target": "pi0",
+   "type": "改掉",
+   "reason": "π0 全程用 action expert 训练；π0.5 改为先用离散 FAST token 预训练、后训练才加入随机初始化的 action expert，并用单独的 MLP + adaptive RMSNorm 注入 flow 时间步。",
+   "loc": "Sec. IV-B、IV-D，附录 A-E",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5",
+   "target": "pi0-fast",
+   "type": "沿用",
+   "reason": "预训练阶段用 FAST 压缩式动作 tokenizer 把机器人动作写成离散 token 做 next-token 预测，作者引用其「离散训练更省算力」的结论。",
+   "loc": "Sec. IV-B、Fig. 3、Sec. V-D",
    "label": "原文结果"
   }
  ]
