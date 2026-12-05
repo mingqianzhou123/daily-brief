@@ -103,6 +103,14 @@
    "year": 2025,
    "area": "vla",
    "url": "https://arxiv.org/abs/2501.09747"
+  },
+  {
+   "id": "transformer",
+   "label": "Transformer",
+   "year": 2017,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -304,6 +312,30 @@
    "type": "沿用",
    "reason": "预训练阶段用 FAST 压缩式动作 tokenizer 把机器人动作写成离散 token 做 next-token 预测，作者引用其「离散训练更省算力」的结论。",
    "loc": "Sec. IV-B、Fig. 3、Sec. V-D",
+   "label": "原文结果"
+  },
+  {
+   "source": "act-aloha",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "ACT 的 CVAE 编码器是 BERT 式 transformer encoder，策略由 ResNet、transformer encoder 和 transformer decoder 组成，decoder 一次生成整段动作块。",
+   "loc": "ACT Sec. IV-C（Implementing ACT）、Fig. 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "π0 的主体是语言模型 transformer 骨干（PaliGemma 初始化），action expert 是同一个 transformer 的第二套权重，两套权重只通过自注意力交互；时间步用正弦位置编码嵌入。",
+   "loc": "π0 Sec. IV（The Model）、附录 A-B",
+   "label": "原文结果"
+  },
+  {
+   "source": "diffusion-policy",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "Diffusion Policy 的时序扩散 transformer 沿用 minGPT 的 transformer 解码器块，带噪动作作为输入 token；作者同时指出它对超参数更敏感，建议先用 CNN 版。",
+   "loc": "Diffusion Policy Sec. 3.1（Network Architecture Options）",
    "label": "原文结果"
   }
  ]

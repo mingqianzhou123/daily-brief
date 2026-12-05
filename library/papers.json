@@ -561,5 +561,91 @@
   "issue": "2026-12-04",
   "anchor": "paper-pi05",
   "status": "已读"
+ },
+ {
+  "id": "transformer",
+  "short": "Transformer",
+  "title": "Attention Is All You Need",
+  "year": 2017,
+  "venue": "NIPS 2017（arXiv v7）",
+  "orgs": "Google Brain / Google Research / 多伦多大学",
+  "links": [
+   {
+    "title": "arXiv:1706.03762",
+    "href": "https://arxiv.org/abs/1706.03762"
+   },
+   {
+    "title": "HTML 全文 v7",
+    "href": "https://arxiv.org/html/1706.03762v7"
+   }
+  ],
+  "areas": [
+   {
+    "area": "arch",
+    "sub": "arch-transformer"
+   },
+   {
+    "area": "arch",
+    "sub": "fnd-backbone"
+   }
+  ],
+  "whatItDoes": "提出只用注意力（不用循环和卷积）的编码器-解码器 Transformer，在 WMT14 英德、英法翻译上以更低的估算训练成本取得更高 BLEU，并迁移到英文句法分析。",
+  "mechanism": "每层由多头缩放点积注意力 softmax(QKᵀ/√d_k)V 和逐位置两层全连接组成，外加残差和 LayerNorm；位置信息靠加到嵌入上的正弦位置编码；解码器自注意力加因果掩码，训练时整句并行、推理时自回归。",
+  "keyResults": [
+   {
+    "text": "WMT14 英德：Transformer (big) 28.4 BLEU，高于所有单模型和集成模型（最好的集成 26.36）；base 27.3，估算训练成本 3.3×10¹⁸ FLOPs，为全表最低。",
+    "loc": "Table 2，Sec. 6.1"
+   },
+   {
+    "text": "WMT14 英法：big 41.8 BLEU，8 张 P100 训练 3.5 天；base 38.1，低于 GNMT+RL、ConvS2S、MoE 等单模型。",
+    "loc": "Table 2，Sec. 5.2、6.1"
+   },
+   {
+    "text": "单头比最好的多头设置低 0.9 BLEU；d_k 降到 16 时 BLEU 25.1；学习的位置嵌入（25.7）与正弦编码（25.8）几乎相同。",
+    "loc": "Table 3 (A)(B)(E)，Sec. 6.2"
+   },
+   {
+    "text": "WSJ 句法分析：只用 WSJ 训练 91.3 F1，半监督 92.7 F1。",
+    "loc": "Table 4，Sec. 6.3"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "自注意力每层 O(n²·d)，只有在 n < d 时才比循环层快；长序列的受限注意力只作为未来工作提出。",
+    "source": "Table 1，Sec. 4"
+   },
+   {
+    "label": "作者解释",
+    "text": "选正弦位置编码，是因为它「可能」外推到训练时没见过的更长序列；本文没有对此做实验。",
+    "source": "Sec. 3.5"
+   },
+   {
+    "label": "原文结果",
+    "text": "Table 3 的每个设置只报告单次结果，没有方差；训练成本为估算值（训练时间 × GPU 数 × 估计算力）。",
+    "source": "Table 3，Sec. 6.1 脚注"
+   },
+   {
+    "label": "我的解读",
+    "text": "所有实验都是句子级文本任务，对图像、视频或长时序控制信号的适用性，本文没有证据。",
+    "source": "Sec. 6–7"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-attn-tokens",
+    "note": "论文只在 n < d 的文本任务上验证了速度优势；机器人多相机、多帧输入的 token 数常常远大于 d。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "读或设计任何 transformer 策略时，先列一张 token 预算表：每路相机多少 token、几帧历史、本体感受和动作块各占多少，算出 n，再和 d 比较，决定用全注意力、分块掩码还是受限注意力。前提：知道视觉编码器每张图输出多少 token。",
+  "uncertain": [
+   "venue：HTML 正文里没有核到会议页脚，按 arXiv 页面和参考文献惯例记为 NIPS 2017。",
+   "历史定位一段里关于后续模型（Pre-LN、RoPE、decoder-only）的概括没有在本次逐篇核对，标为我的解读。"
+  ],
+  "deepReadDate": "2026-12-05",
+  "issue": "2026-12-05",
+  "anchor": "paper-transformer",
+  "status": "已读"
  }
 ]

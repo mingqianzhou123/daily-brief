@@ -82,6 +82,7 @@ type Skim = {
 };
 type Paper = {
   id: string;
+  library?: unknown;
   short: string;
   title: string;
   orgs: string;
@@ -134,156 +135,131 @@ type Brief = {
 };
 
 const BRIEF: Brief = {
- "issueDate": "2026-12-04",
- "dateLabel": "2026年12月4日（星期五）",
- "weekday": "星期五",
+ "issueDate": "2026-12-05",
+ "dateLabel": "2026年12月5日（星期六）",
+ "weekday": "星期六",
  "timezone": "新加坡时间（Asia/Singapore，UTC+8）",
- "window": "新闻覆盖新加坡时间 12 月 3 日上午约 11:00 至 12 月 4 日上午约 10:45，入选条目都点开了原始报道或官方发布。aihot.news 今天返回反爬脚本页，没有能用作线索，改用 HN 首页、网页搜索和机器人新闻汇总找线索，再逐条打开原文核实。论文部分：12 月 4 日约 10:37 读取 arXiv cs.RO 12 月 3 日新批次（86 篇新投稿 + 26 篇交叉投稿），入选三篇逐篇读了 HTML 全文（Not Where You Think 读了正文和附录目录、Table 1–3）；精读 π0.5 读的是 arXiv HTML 全文和附录，定量结果只以柱状图给出，文中百分比标为图上读数。平台热榜：抖音用公开热榜接口（10:37），并与浏览器代理用已登录账号读取的 douyin.com/hot（约 10:40）核对；小红书网页版没有热搜榜，只记录「猜你想搜」和推荐流数字；HN 为 Algolia API 首页数据（约 10:38）。今天交付晚于 10:30。",
- "focus": "今日精读 π0.5：数据配方的受控消融；新论文三篇：VLA 最脆弱的时刻在抓取前、Amazon FAR 的安全条件全身跟踪、Runway 开源的视频世界动作模型 Praxis-1；工信部人形机器人伦理强制标准征求意见；开源模型扎堆发布。",
+ "window": "新闻覆盖新加坡时间 12 月 4 日上午约 10:45 至 12 月 5 日上午约 10:45（特斯拉股东大会为 12 月 3 日美国时间，报道在 12 月 4 日发出），入选条目都点开了原始报道或官方发布。AI 线索来自 aihot.news（10:41 读取）、HN 首页（Algolia API，约 10:45）和网页搜索，入选条目逐条打开原文核实。论文部分：10:41 读取 arXiv cs.RO 12 月 4 日新批次（106 篇新投稿 + 21 篇交叉投稿），入选三篇逐篇读了 HTML 全文；精读 Transformer 读的是 arXiv HTML v7 全文，并打开 π0、ACT、Diffusion Policy 核对图谱的边。平台：抖音用公开热榜接口（10:41 更新）；小红书没有可用的公开接口，用今日热榜聚合页转录的榜单（未标更新时间）；没有浏览器，评论区数据未能读取。今天交付晚于 10:30。",
+ "focus": "今日精读 Transformer：注意力到底在算什么、去掉循环的代价是什么，以及 π0、ACT、Diffusion Policy 各自在哪一层用它；新论文三篇：Thor2 用真实手部受力数据训练人形全身跟踪、ADLIB 让人形按需调用大模型、模仿学习的失败多在两次接触之间。AI 动态：特斯拉股东大会谈 Optimus、Anthropic 回应「用损失给前沿限速」、OpenAI 发布否定光滑四维庞加莱猜想的预印本。",
  "cover": {
-  "src": "asset:paper-1b",
-  "ratio": "1250/225",
-  "alt": "π0.5 在训练数据里没有的厨房执行四个子任务（arXiv:2504.16054 Fig. 2）：close the cabinets、put the items in the drawer、wipe the spill、place the dishes in the sink",
-  "credit": "arXiv:2504.16054 Figure 2（HTML 全文原图）",
-  "file": "paper-1b.png"
+  "src": "asset:paper-2b",
+  "ratio": "945/732",
+  "alt": "Thor2 在 Unitree G1 上通过 VR 实时遥操作完成五个接触任务（arXiv:2612.05666 Fig. 1）：拉载货推车、提水袋、开冰箱门、开微波炉门、开会议室重门",
+  "credit": "arXiv:2612.05666 Figure 1（HTML 全文原图）",
+  "file": "paper-2b.png"
  },
  "highlights": [
   {
    "lead": "1",
-   "title": "精读 π0.5：在没见过的家里干活，靠的是「别处的数据」",
-   "detail": "去掉其他机器人的数据，新家任务进度显著下降（p<0.001）；去掉网页数据在端到端分数上不显著（p=0.385），它的作用体现在认新物体上。",
-   "meta": "arXiv:2504.16054",
-   "target": "paper-pi05"
+   "title": "精读 Transformer：注意力在算什么，代价藏在哪",
+   "detail": "多头比单头好 0.9 BLEU，学习的位置编码和正弦几乎一样（Table 3）；只有序列长度 n 小于维度 d 时自注意力才比 RNN 快（Sec. 4）。",
+   "meta": "arXiv:1706.03762",
+   "target": "paper-transformer"
   },
   {
    "lead": "2",
-   "title": "VLA 最脆弱的时刻不是抓取，而是抓取前 0.7 秒",
-   "detail": "仿真里接近物体时推手约 4 cm，成功率损失 34.1 个点，抓取时只有 13.6 个点；原因是闭环纠偏太慢，夹爪不等对齐就合上。",
-   "meta": "arXiv:2612.03212",
-   "target": "paper-nwyt"
+   "title": "Thor2：用真实的手部受力数据训练人形全身跟踪",
+   "detail": "仿真带载 TSR 85.33%（HEFT 78.14%、SONIC 71.86%）；真机 40 kg 后拉 14/15 对 SONIC 2/15。",
+   "meta": "arXiv:2612.05666",
+   "target": "paper-thor2"
   },
   {
    "lead": "3",
-   "title": "工信部就 9 项人形机器人强制性国家标准征求意见",
-   "detail": "开机要声明机器身份，亲密接触前要用户确认，情感模式要能一键关闭；征求意见到 12 月 9 日。",
-   "meta": "China Daily / BBC",
-   "target": "industry-miit-humanoid"
+   "title": "特斯拉：Optimus 长期占营收约 80%，量产「约在明年四季度」",
+   "detail": "马斯克说规模化制造比设计难 10 倍，灵巧手寿命是难题；弗里蒙特产线设计年产 100 万台。",
+   "meta": "Humanoids Daily",
+   "target": "industry-tesla-optimus"
   },
   {
    "lead": "4",
-   "title": "开源模型扎堆：Qwen4、MiniMax-M4、Prelude 9B 同日发布",
-   "detail": "Raschka 的统计显示，中国开源领先者落后闭源前沿 93 天。",
-   "meta": "HN / Hugging Face",
-   "target": "industry-openweight-gap"
+   "title": "Anthropic 公开损失曲线：预训练损失看不到 RL 的能力提升",
+   "detail": "GPT-4o / o1 损失约 0.904，o3 为 0.902，AECI 却从 127 到 149。",
+   "meta": "Anthropic",
+   "target": "labs-anthropic-pacing"
   }
  ],
- "callout": "和你最相关：今天的 Not Where You Think 值得升级精读。π0.5 在 LIBERO-Long 上，接近阶段推扰的损失是 19.6 个点，抓取时是 11.0 个点；但在 RoboCasa、SimplerEnv 上差异不显著，精读时要追问这是策略的性质还是控制器跟踪太慢。π0.5 精读里，Fig. 8 / Fig. 10 那种「固定样本数、去掉某类数据」的消融，可以直接用来设计人形数据配方实验。",
- "papersIntro": "今天 arXiv cs.RO 有新批次（12 月 3 日公布，86 篇新投稿）。按三层筛选留下 3 篇，首屏按四问写：研究什么、改了什么、关键结果和条件、对你的阅读价值。精读 π0.5 围绕两个问题展开：子任务和动作怎样在同一个模型里先后生成，泛化该归功于哪几类数据。另外看过但没进前三的有：Asimov 1 开源人形的 sim-to-real 经验、人形羽毛球、AnyH 可变执行时域、Robots' Last Exam。",
+ "callout": "和你最相关：Thor2 值得升级精读。它在 G1 上的 Table I 有一行「错配力」对照：同样的力、配到别的片段上，TSR 从 89.82% 掉到 82.34%，这是「力和动作相位对齐」本身价值的直接证据；Table III 里抓把手阶段两者持平、拉推阶段才拉开差距。精读的 Transformer 末尾给了一个可直接用的习惯：设计人形 VLA 前先算 token 数，看自己在 Table 1 的哪一侧。",
+ "papersIntro": "今天 arXiv cs.RO 有新批次（12 月 4 日公布，106 篇新投稿）。按三层筛选留下 3 篇，首屏按四问写：研究什么、改了什么、关键结果和条件、对你的阅读价值。精读按精读计划表走 AI 基础线的 Transformer，围绕两个问题展开：注意力这一步在算什么，去掉循环之后词序和速度从哪来、代价是什么。另外看过但没进前三的有：Zero-Tracker（33 款仿真人形的零样本跨本体跟踪，只有仿真）、What Transfers to Action（VLM 能力与 VLA 表现的相关性，只有 5 个骨干、仿真 RoboTwin）、MotionRelay、Taming First-Order Gradients（SuperMimic 后续）。",
  "papers": [
   {
-   "id": "paper-pi05",
+   "id": "paper-transformer",
    "deepRead": true,
-   "short": "π0.5",
-   "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
-   "orgs": "Physical Intelligence（Kevin Black、Danny Driess、Chelsea Finn、Karol Hausman、Brian Ichter、Sergey Levine、Karl Pertsch 等），arXiv 2025-04",
-   "body": "今天精读 π0.5，只讲两件事：第一，同一个模型怎样先说出「下一步该干什么」，再把这句话变成 50 步连续动作；第二，「在没见过的家里能干活」这一结论，到底该归功于哪几类数据。论文的关键证据都在柱状图里，原文没有给出精确数值表，下面引用的 p 值和顺序都可以在图上核对。",
+   "short": "Transformer",
+   "title": "Attention Is All You Need",
+   "orgs": "Google Brain / Google Research / 多伦多大学（Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Aidan N. Gomez、Łukasz Kaiser、Illia Polosukhin）",
+   "body": "今天精读 AI 基础线的 Transformer，只讲两件事：注意力这一步到底在算什么（为什么除以 √d_k、为什么多头），以及去掉循环后顺序信息和训练速度从哪来、代价是什么。结尾点名 π0、ACT、Diffusion Policy 各自在哪一层用了它。",
    "tags": [
-    "VLA",
-    "cross-embodiment",
-    "mobile manipulation",
-    "co-training"
+    "architecture",
+    "foundation"
    ],
    "image": {
     "src": "asset:paper-1",
-    "ratio": "2028/844",
-    "alt": "π0.5 模型总览（arXiv:2504.16054 Fig. 3）：左为预训练，网页数据与多种机器人数据都写成离散 token（语言子任务、FAST 动作 token、开放词表描述、边界框）；右为后训练与推理，同一个 VLA 先输出子任务文本「pick up the pillow」，再由 300M 的 action expert 用 flow matching 从噪声生成连续动作",
-    "credit": "arXiv:2504.16054 Figure 3（HTML 全文原图）",
+    "ratio": "1520/2239",
+    "alt": "Transformer 整体结构（arXiv:1706.03762 Figure 1）：左半边是 N× 堆叠的编码器层（Multi-Head Attention、Add & Norm、Feed Forward），右半边是解码器层（Masked Multi-Head Attention、编码器-解码器注意力、Feed Forward），底部是输入/输出嵌入加位置编码，顶部是 Linear 和 Softmax",
+    "credit": "arXiv:1706.03762 Figure 1（HTML 全文原图）",
     "file": "paper-1.png"
    },
    "images": [
     {
      "src": "asset:paper-1",
-     "ratio": "2028/844",
-     "alt": "π0.5 模型总览（arXiv:2504.16054 Fig. 3）：左为预训练，网页数据与多种机器人数据都写成离散 token（语言子任务、FAST 动作 token、开放词表描述、边界框）；右为后训练与推理，同一个 VLA 先输出子任务文本「pick up the pillow」，再由 300M 的 action expert 用 flow matching 从噪声生成连续动作",
-     "credit": "arXiv:2504.16054 Figure 3（HTML 全文原图）",
+     "ratio": "1520/2239",
+     "alt": "Transformer 整体结构（arXiv:1706.03762 Figure 1）：左半边是 N× 堆叠的编码器层（Multi-Head Attention、Add & Norm、Feed Forward），右半边是解码器层（Masked Multi-Head Attention、编码器-解码器注意力、Feed Forward），底部是输入/输出嵌入加位置编码，顶部是 Linear 和 Softmax",
+     "credit": "arXiv:1706.03762 Figure 1（HTML 全文原图）",
      "file": "paper-1.png"
     },
     {
      "src": "asset:paper-1b",
-     "ratio": "1250/225",
-     "alt": "π0.5 在训练数据里没有的厨房执行四个子任务（arXiv:2504.16054 Fig. 2）：close the cabinets、put the items in the drawer、wipe the spill、place the dishes in the sink",
-     "credit": "arXiv:2504.16054 Figure 2（HTML 全文原图）",
+     "ratio": "445/884",
+     "alt": "Scaled Dot-Product Attention 的计算流程（arXiv:1706.03762 Figure 2 左）：Q 与 K 做 MatMul、Scale、可选 Mask、SoftMax，再与 V 做 MatMul",
+     "credit": "arXiv:1706.03762 Figure 2 左（HTML 全文原图）",
      "file": "paper-1b.png"
     },
     {
      "src": "asset:paper-5",
-     "ratio": "1576/966",
-     "alt": "训练地点数量与新家庭任务进度（arXiv:2504.16054 Fig. 8）：黄色折线为 3、12、22、53、82、104 个地点；右侧三根柱分别是用测试家庭数据训练、测试家庭数据但不预训练、104 地点但不预训练",
-     "credit": "arXiv:2504.16054 Figure 8（HTML 全文原图）",
+     "ratio": "835/1282",
+     "alt": "Multi-Head Attention（arXiv:1706.03762 Figure 2 右）：V、K、Q 各经过 h 组 Linear 投影，并行做 h 次 Scaled Dot-Product Attention，结果 Concat 后再经一次 Linear",
+     "credit": "arXiv:1706.03762 Figure 2 右（HTML 全文原图）",
      "file": "paper-5.png"
-    },
-    {
-     "src": "asset:paper-6",
-     "ratio": "2640/1540",
-     "alt": "数据配方消融（arXiv:2504.16054 Fig. 10）：π0.5、no WD、no CE、no ME、no CE or ME 的平均任务进度柱状图，柱上标注相对 π0.5 的 p 值（0.385、<0.001、<0.001、<0.001）",
-     "credit": "arXiv:2504.16054 Figure 10（HTML 全文原图）",
-     "file": "paper-6.png"
-    },
-    {
-     "src": "asset:paper-7",
-     "ratio": "2611/1986",
-     "alt": "高层推理消融（arXiv:2504.16054 Fig. 13）：π0.5、implicit HL、no HL、no VI、no WD、GPT-4 HL、human HL 的平均任务进度，p 值依次为 0.144、0.011、0.009、0.008、0.002、0.016",
-     "credit": "arXiv:2504.16054 Figure 13（HTML 全文原图）",
-     "file": "paper-7.png"
-    },
-    {
-     "src": "asset:news-11",
-     "ratio": "2407/1161",
-     "alt": "π0.5 与 π0 系列在四个任务上的对比（arXiv:2504.16054 Fig. 12）：dishes in sink、items in drawer、laundry basket、make bed，每组四根柱为 π0.5、π0-FAST+Flow（no HL）、π0 300k、π0 80k",
-     "credit": "arXiv:2504.16054 Figure 12（HTML 全文原图）",
-     "file": "news-11.png"
     }
    ],
-   "video": {
-    "title": "Physical Intelligence 官方博客：π0.5 在新家庭里收拾厨房和卧室的视频",
-    "href": "https://pi.website/blog/pi05",
-    "site": "pi.website",
-    "caption": "论文首页给出的项目链接；视频为作者发布的演示"
-   },
    "deep": {
-    "scope": "材料范围：arXiv:2504.16054 v1 HTML 全文，包括 Sec. I–VI、附录 A-B 评分规则、A-C 语言跟随实验、A-D 分任务结果、A-E 模型细节；逐张看了 Fig. 3、8、10、12、13 的原图。原文的定量结果只以柱状图给出（带误差条和 p 值），没有数值表，所以下面凡是具体百分比都标为「图上读数」，以 p 值和相对顺序为准。后续工作只读了 π*0.6（arXiv:2511.14759）的摘要，以及今天两篇把 π0.5 当被测策略的新论文。",
+    "scope": "材料范围：arXiv:1706.03762 v7 HTML 全文（Sec. 1–7、Table 1–4、Figure 1–2；附录注意力可视化只看了图注）。「与你的研究」一节另外打开核对了 π0（arXiv:2410.24164 Sec. IV、附录 A-B）、ACT（arXiv:2304.13705 Sec. IV-C、附录）和 Diffusion Policy（arXiv:2303.04137 Sec. 3.1）的 HTML 全文。没有读 tensor2tensor 代码。",
     "twoThings": [
-     "同一个模型怎样先说出「下一步：pick up the pillow」，再把这句话变成 50 步连续动作？训练时这两件事分别由谁监督？",
-     "「在没见过的家里能干活」这一结论，该归功于哪几类数据？哪些结论有受控消融，哪些只是作者解释？"
+     "一个词怎样在一层之内「看」完整句话：scaled dot-product attention 和多头到底在算什么，为什么要除以 √d_k？",
+     "去掉循环以后，词序和训练速度分别从哪里来，代价又是什么（Table 1、Table 3）？"
     ],
     "opening": [
-     "场景：一台双臂移动机械臂被推进一个训练里从没出现过的真实厨房（Sec. V-A、Fig. 2），只收到一句「place the dishes in the sink」。它要自己决定先拿哪只杯子、什么时候去开抽屉，整段任务持续 2 到 5 分钟，全程只靠四路相机和本体状态，底层由简单 PD 控制器跟踪目标位姿，没有轨迹规划和碰撞检测（Sec. IV-E）。这里的「泛化」具体指：新房子、新布局、新物体实例和部分新物体类别，但任务种类和机器人本体都在训练范围之内。",
-     "最自然的做法是像 π0 那样，在大量目标机器人数据上直接训练一个 VLA。卡在哪里：目标平台的移动操作数据只有约 400 小时、约 100 个家庭（Sec. IV-C），而一个新家里的抽屉把手、碗的样子都可能没见过。作者押注的是「混合训练」：第一阶段 97.6% 的训练样本不来自这台移动机械臂，而是别的机器人、实验室任务、网页图文和人工标注的子任务（Sec. I）。如果押对了，实验里应该看到：去掉这些「别处的数据」，新家里的表现明显下降；只靠目标平台数据，换了家就不行。"
+     "场景是 2017 年的 WMT 机器翻译：输入一句英文，逐词输出德文或法文。当时最强的做法是带注意力的 RNN / LSTM 编码器-解码器（如 GNMT），以及卷积的 ConvS2S、ByteNet。RNN 的问题写在 Sec. 1：隐藏状态 h_t 由 h_{t-1} 和第 t 个输入算出，同一句话里只能一个位置接一个位置地算，句子越长越没法在训练样本内部并行；而句首和句尾两个词之间的信号要走 O(n) 步（Table 1）。卷积可以并行，但一层只连到 k 个邻居，要 O(n/k) 层（或空洞卷积 O(log_k n) 层）才能连通任意两个位置。",
+     "作者押注：完全不要循环和卷积，只用注意力把任意两个位置在一层里直接连起来。如果这个想法成立，实验里应该同时看到两件事：翻译质量不降反升，训练成本明显下降。【原文结果】Table 2 给出的正是这两点：Transformer (big) 在 WMT14 英德上 28.4 BLEU，比包括集成模型在内的已有最好结果高 2 BLEU 以上；英法 41.8 BLEU，用 8 张 P100 训练 3.5 天（Abstract、Sec. 6.1）。"
     ],
     "method": [
      {
-      "q": "一句「把碗放进水槽」，怎样变成这一刻的两只手、底盘和升降柱的动作？",
+      "q": "一句英文进来，到第一个德文词出来，中间经过了哪些变换？",
       "blocks": [
        {
-        "p": "【原文结果】沿着 Fig. 3 右半边读：输入是四路相机图像（前、后、两只手腕）、本体状态和总指令 ℓ（如「clean the bedroom」）。模型先用自回归文本解码输出一个子任务 ℓ̂（如「pick up the pillow」），然后只以图像、状态和 ℓ̂ 为条件，由 action expert 做 10 步 flow-matching 去噪，输出 50 步的动作块 a_{t:t+H}（H=49，附录 A-E）。论文把分布写成 π(a|o, ℓ̂)·π(ℓ̂|o, ℓ)：动作只依赖子任务，不直接依赖总指令（Sec. IV-A）。"
+        "p": "【说明性示例】拿一句英德训练样本走一遍。英文先按共享源-目标词表（约 37000 个 BPE token，Sec. 5.1）切成 n 个 token，每个查嵌入得到 d_model=512 维向量，乘以 √d_model，再加上同维度的位置编码（Sec. 3.4–3.5）。得到的 n×512 矩阵就是编码器的输入。"
        },
        {
         "steps": [
          {
-          "k": "看",
-          "v": "高层推理用全部四路相机，低层推理只用两只腕部相机和前向相机（Sec. IV-E）。本体状态被离散化后当作文本 token 输入（Sec. IV-A）。"
+          "k": "编码器",
+          "v": "N=6 层相同的结构，每层两个子层，先是多头自注意力，再是逐位置的两层全连接（内层 d_ff=2048，ReLU）。每个子层外面包残差连接，再做 LayerNorm，即 LayerNorm(x + Sublayer(x))（Sec. 3.1、3.3）。输出是 n 个 512 维表示 z。"
          },
          {
-          "k": "想",
-          "v": "同一个 PaliGemma 骨干（2B VLM，附录 A-E）先说出子任务文本；预训练时它还会先输出相关物体的边界框，再输出子任务（Sec. IV-C）。"
+          "k": "解码器",
+          "v": "同样 6 层，但每层多一个子层：对编码器输出 z 做注意力（Query 来自解码器上一层，Key 和 Value 来自 z，Sec. 3.2.3）。它自己的自注意力加了掩码，第 i 个位置只能看 i 之前的位置（Sec. 3.1）。"
          },
          {
-          "k": "动",
-          "v": "一个约 300M 参数的 action expert 读取骨干的表示，用 flow matching 生成 18–19 维的连续目标（双臂关节、夹爪、底盘速度、升降柱），以 50 Hz 下发，由 PD 控制器跟踪（Sec. IV-E）。"
+          "k": "训练时的「正确答案」",
+          "v": "德文目标序列右移一位作为解码器输入（teacher forcing），每个位置预测下一个 token，交叉熵损失；标签平滑 ε_ls=0.1（Sec. 5.4）。因为有掩码，整句目标可以一次并行算完，这是训练快的来源之一。"
          },
          {
-          "k": "再看",
-          "v": "动作块执行一段后重新观测、重新推理子任务，所以子任务会随场景变化而切换。"
+          "k": "推理时",
+          "v": "解码器自回归地一次吐一个词，beam size 4、长度惩罚 α=0.6，最大输出长度为输入长度 +50（Sec. 6.1）。基础模型取最后 5 个检查点的平均，大模型取最后 20 个。"
+         },
+         {
+          "k": "输出层",
+          "v": "最后一层经过线性层和 softmax 得到词表上的分布；两个嵌入层和 softmax 前的线性层共享同一个权重矩阵（Sec. 3.4）。"
          }
         ]
        },
@@ -291,464 +267,827 @@ const BRIEF: Brief = {
         "figure": {
          "img": {
           "src": "asset:paper-1",
-          "ratio": "2028/844",
-          "alt": "π0.5 模型总览（arXiv:2504.16054 Fig. 3）：左为预训练，网页数据与多种机器人数据都写成离散 token（语言子任务、FAST 动作 token、开放词表描述、边界框）；右为后训练与推理，同一个 VLA 先输出子任务文本「pick up the pillow」，再由 300M 的 action expert 用 flow matching 从噪声生成连续动作",
-          "credit": "arXiv:2504.16054 Figure 3（HTML 全文原图）",
+          "ratio": "1520/2239",
+          "alt": "Transformer 整体结构（arXiv:1706.03762 Figure 1）：左半边是 N× 堆叠的编码器层（Multi-Head Attention、Add & Norm、Feed Forward），右半边是解码器层（Masked Multi-Head Attention、编码器-解码器注意力、Feed Forward），底部是输入/输出嵌入加位置编码，顶部是 Linear 和 Softmax",
+          "credit": "arXiv:1706.03762 Figure 1（HTML 全文原图）",
           "file": "paper-1.png"
          },
-         "read": "怎么读这张图：先看虚线左边，预训练时所有东西都被写成 token，包括动作（FAST 离散 token）、子任务、图像描述和边界框，它们只是同一个 VLM 的不同「问题」。再看右边，后训练加了一个独立的 action expert（框内 300M），它从噪声出发，经过几次迭代变成连续动作。注意中间那条虚线箭头：高层输出的子任务文本被喂回去，作为低层的条件。"
+         "read": "怎么读这张图：先看左右两半，左边是编码器、右边是解码器，各自标着 N×（论文里 N=6）。沿左边自下而上读：Inputs → Input Embedding → 加上 Positional Encoding → 一层 Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm。再看右边：比左边多一个夹在中间的 Multi-Head Attention，它有两根箭头来自左边编码器的输出（K 和 V），一根来自下面的 Masked Multi-Head Attention（Q）。最上面的 Linear + Softmax 输出下一个词的概率。"
         }
-       },
-       {
-        "p": "【原文结果】训练时的「正确答案」有三种来源：动作来自遥操作示教（归一化到 1%–99% 分位数，Sec. IV-C）；子任务标签是人工对机器人数据逐段标注的语义描述；后训练另外收集了「语言示教」（verbal instructions，VI），由专家用语言一步步指挥已经训练好的低层策略完成任务，相当于给高层策略的示教（Sec. IV-D）。"
        }
       ]
      },
      {
-      "q": "为什么先用离散 token 训练，后训练再换成 flow matching？",
+      "q": "注意力这一步具体算什么？为什么要除以 √d_k，为什么要分成多个头？",
       "blocks": [
        {
-        "p": "【作者解释】离散的 FAST token 训练更快、更稳，语言跟随也更好；但自回归解码动作 token 太慢，不适合实时控制（Sec. IV-B）。所以预训练 280k 步只用 next-token 预测（式 1 中 α=0）；后训练再加 80k 步，同时优化文本交叉熵和 flow-matching 损失（α=10），action expert 在后训练开始时随机初始化（Sec. IV-D）。注意力掩码让 action expert 看不到 FAST token，防止两种动作表示互相泄露（附录 A-E、Fig. 18）。"
+        "p": "【原文结果】每个位置算出三个向量：Query、Key、Value。一个位置的输出，是所有位置 Value 的加权和，权重是它的 Query 与各位置 Key 的点积经过 softmax：Attention(Q,K,V) = softmax(QKᵀ/√d_k)V（Eq. 1，Sec. 3.2.1）。所以「看完整句话」在实现上就是一次矩阵乘法：n×n 的权重矩阵一次算出来，句中任意两个位置之间只隔一步。"
        },
        {
-        "p": "【原文结果】有对照：π0-FAST+Flow 使用同样的混合离散/连续训练配方，但只用含动作的数据。论文报告，π0.5 显著优于 π0 和 π0-FAST+Flow；即使把 π0 训到 300k 步，结论仍然成立（Sec. V-D、Fig. 12）。【我的解读】这组对比同时改变了两件事：训练方式（FAST 预训练）和数据（是否加入 HL、WD）。Fig. 12 里 π0-FAST+Flow 普遍高于 π0，说明训练方式本身有贡献；π0.5 又高于 π0-FAST+Flow，则对应额外数据和高层推理的贡献。论文没有做「保持数据不变、只换训练方式」的完全单变量对照。"
+        "p": "为什么除以 √d_k：【作者解释】d_k 大时点积的数值会变得很大，把 softmax 推到梯度极小的区域。脚注给了理由：如果 q、k 的各分量独立、均值 0、方差 1，它们的点积均值为 0、方差为 d_k。作者还提到，不做缩放时，d_k 较小时点积注意力与加性注意力表现相近，d_k 较大时加性注意力更好（引用 [3]）；这一条是引用别人的结果，本文没有自己做「缩放 / 不缩放」的对照。"
        },
        {
         "figure": {
          "img": {
-          "src": "asset:news-11",
-          "ratio": "2407/1161",
-          "alt": "π0.5 与 π0 系列在四个任务上的对比（arXiv:2504.16054 Fig. 12）：dishes in sink、items in drawer、laundry basket、make bed，每组四根柱为 π0.5、π0-FAST+Flow（no HL）、π0 300k、π0 80k",
-          "credit": "arXiv:2504.16054 Figure 12（HTML 全文原图）",
-          "file": "news-11.png"
+          "src": "asset:paper-1b",
+          "ratio": "445/884",
+          "alt": "Scaled Dot-Product Attention 的计算流程（arXiv:1706.03762 Figure 2 左）：Q 与 K 做 MatMul、Scale、可选 Mask、SoftMax，再与 V 做 MatMul",
+          "credit": "arXiv:1706.03762 Figure 2 左（HTML 全文原图）",
+          "file": "paper-1b.png"
          },
-         "read": "怎么读这张图：每组四根柱，从左到右是 π0.5（黄）、π0-FAST+Flow（灰白，无高层推理）、π0 300k、π0 80k。第一眼会看到 π0.5 全面领先。第二眼看 items in drawer：π0 80k 的柱几乎贴底，π0-FAST+Flow 已经很高，说明这个任务里大部分差距来自训练方式；再看 dishes in sink，π0.5 和 π0-FAST+Flow 之间的差距最大，这里额外的数据和高层推理贡献更明显。"
+         "read": "怎么读这张图：自下而上，Q 和 K 先做 MatMul 得到 n×n 的打分，Scale 就是除以 √d_k，Mask (opt.) 只在解码器自注意力里用，把「未来位置」的打分设成 −∞，SoftMax 之后每一行加起来是 1，最后和 V 做 MatMul，得到每个位置的输出。"
         }
+       },
+       {
+        "p": "为什么多头：【原文结果】把 d_model=512 拆成 h=8 个头，每个头 d_k=d_v=64，各自做一遍注意力再拼接、线性投影（Sec. 3.2.2）。因为每个头维度变小，总计算量与一个 512 维的单头大致相同。【作者解释】单头时加权平均会把不同子空间、不同位置的信息揉在一起，多头让模型能同时关注几种关系。Table 3 (A) 给了部分证据：单头比最好的设置低 0.9 BLEU，但头数到 32 时又下降。"
+       },
+       {
+        "figure": {
+         "img": {
+          "src": "asset:paper-5",
+          "ratio": "835/1282",
+          "alt": "Multi-Head Attention（arXiv:1706.03762 Figure 2 右）：V、K、Q 各经过 h 组 Linear 投影，并行做 h 次 Scaled Dot-Product Attention，结果 Concat 后再经一次 Linear",
+          "credit": "arXiv:1706.03762 Figure 2 右（HTML 全文原图）",
+          "file": "paper-5.png"
+         },
+         "read": "怎么读这张图：最下面的 V、K、Q 各有 h 层叠起来的 Linear，表示 h 组不同的投影矩阵；中间的紫色块是 h 次并行的 Scaled Dot-Product Attention；上面 Concat 把 h 个 64 维结果拼回 512 维，再过一个 Linear。和上一张图对照，多头只是把同一个计算按子空间复制 h 份。"
+        }
+       },
+       {
+        "p": "同一个注意力在模型里用了三处（Sec. 3.2.3）：编码器自注意力（Q、K、V 都来自上一层编码器）、解码器带掩码的自注意力、解码器对编码器输出的注意力。掩码的实现是把非法位置在 softmax 之前设为 −∞。"
+       }
+      ]
+     },
+     {
+      "q": "没有循环，模型怎么知道词的先后顺序？这样做在计算上换来了什么？",
+      "blocks": [
+       {
+        "p": "【原文结果】注意力本身对输入顺序是不敏感的，所以要把位置信息加到嵌入上。论文用固定的正弦函数：PE(pos,2i)=sin(pos/10000^{2i/d_model})，PE(pos,2i+1)=cos(pos/10000^{2i/d_model})，每个维度对应一个波长，从 2π 到 10000·2π（Sec. 3.5）。【作者解释】选它是因为对固定偏移 k，PE_{pos+k} 可以写成 PE_pos 的线性函数，可能便于模型学习相对位置，并且「可能」外推到比训练时更长的序列。【原文结果】换成可学习的位置嵌入，结果几乎一样（Table 3 (E)：BLEU 25.7 对基础模型 25.8）。【待验证】外推更长序列这一条，本文没有做实验。"
+       },
+       {
+        "table": {
+         "caption": "Table 1：不同层类型的每层复杂度、顺序操作数和最大路径长度",
+         "source": "照 arXiv:1706.03762 Table 1 原文抄录；n 为序列长度，d 为表示维度，k 为卷积核宽度，r 为受限自注意力的邻域大小",
+         "columns": [
+          "层类型",
+          "每层复杂度",
+          "顺序操作数",
+          "最大路径长度"
+         ],
+         "rows": [
+          [
+           "Self-Attention",
+           "O(n²·d)",
+           "O(1)",
+           "O(1)"
+          ],
+          [
+           "Recurrent",
+           "O(n·d²)",
+           "O(n)",
+           "O(n)"
+          ],
+          [
+           "Convolutional",
+           "O(k·n·d²)",
+           "O(1)",
+           "O(log_k(n))"
+          ],
+          [
+           "Self-Attention (restricted)",
+           "O(r·n·d)",
+           "O(1)",
+           "O(n/r)"
+          ]
+         ],
+         "align": [
+          "start",
+          "start",
+          "start",
+          "start"
+         ]
+        },
+        "read": "怎么读这张表：先看后两列，自注意力的顺序操作数和最大路径长度都是 O(1)，这就是「可并行」和「远距离依赖只隔一步」的来源。再回到第一列修正第一眼：自注意力每层是 O(n²·d)，循环层是 O(n·d²)，所以只有在 n < d 时自注意力才更省（Sec. 4 原话，机器翻译的句子通常满足）。最后一行是作者为长序列留的退路：只看邻域 r，代价是路径长度变成 O(n/r)，本文没有实现。"
        }
       ]
      }
     ],
     "experiments": [
      {
-      "title": "Fig. 8：训练地点从 3 个增加到 104 个，新家里的表现怎样变化？",
-      "question": "要区分两种解释：新家里表现好，是因为见过足够多不同的家；还是只要数据量够，地点多少无所谓。",
-      "setup": "看 Fig. 8 左边的黄色折线：后训练的移动操作数据分别来自 3、12、22、53、82、104 个地点，训练步数固定为 40k，使每个模型看到的样本数相同（Sec. V-B）。为了节省算力，这组实验的预训练不含移动操作数据，和完整配方不同。右侧三根柱是对照：在测试家庭数据上训练（深绿）、测试家庭数据但不做预训练（浅绿）、104 个地点但不做预训练（浅黄）。评测在 mock 房间里进行，四个任务各 10 次（附录 A-B）。",
-      "observed": "【原文结果】平均任务进度大体随地点数增加而上升；104 个地点的模型与直接用测试家庭数据训练的对照接近（Sec. V-B）。两个「不预训练」的基线明显更差，其中「104 地点但不预训练」最低。【图上读数】折线从 3 个地点的不到 20% 升到 104 个地点的 80% 以上，82 个地点处有一次回落；「104 地点不预训练」不到 10%，「测试家庭数据不预训练」约 40%。",
-      "verdict": "在相同样本数下，地点越多，新家表现越好，而且这需要预训练配方配合；这说明「多样性」而不只是数据量起了作用，但只覆盖这四个家务任务和这一种移动平台。",
-      "lookAgain": "82 个地点低于 53 个地点（图上读数约 66% 对 75%），误差带有重叠；作者没有解释。别把这条曲线读成平滑的 scaling law。",
-      "figure": {
-       "img": {
-        "src": "asset:paper-5",
-        "ratio": "1576/966",
-        "alt": "训练地点数量与新家庭任务进度（arXiv:2504.16054 Fig. 8）：黄色折线为 3、12、22、53、82、104 个地点；右侧三根柱分别是用测试家庭数据训练、测试家庭数据但不预训练、104 地点但不预训练",
-        "credit": "arXiv:2504.16054 Figure 8（HTML 全文原图）",
-        "file": "paper-5.png"
-       },
-       "read": "怎么读这张图：先看黄色折线的两端（3 个地点和 104 个地点），再看水平虚线，它是「在测试家庭数据上训练」的水平，104 个地点的点已经碰到它。第二眼看右边最矮的浅黄柱：同样是 104 个地点的数据，不做预训练就几乎为零。这才是这张图最重要的信息，多样的目标数据必须和预训练配方一起用才有效。"
-      }
+      "title": "Table 2：翻译质量更高，是因为花了更多算力，还是结构本身更划算？",
+      "question": "要区分两种解释：Transformer 赢是因为比别人训练得更多，还是在相同或更低训练成本下也更好。",
+      "setup": "看 Table 2 的 BLEU 两列和训练成本（FLOPs）两列。把 Transformer (base) 和单模型 ConvS2S、GNMT+RL 比，把 Transformer (big) 和三个集成模型比。注意：FLOPs 是作者估算的（训练时间 × GPU 数 × 每种 GPU 的持续单精度算力估计，Sec. 6.1 脚注），不是实测。",
+      "observed": "【原文结果】英德：base 27.3 BLEU、3.3×10¹⁸ FLOPs，已高于所有单模型（最好的 MoE 26.03）和所有集成模型（最好的 ConvS2S Ensemble 26.36，7.7×10¹⁹）；big 28.4、2.3×10¹⁹。英法：big 41.8，高于 ConvS2S Ensemble 的 41.29；但 base 只有 38.1，低于 GNMT+RL（39.92）、ConvS2S（40.46）和 MoE（40.56）等单模型。",
+      "verdict": "在 WMT14 英德上，Transformer 用低一个数量级左右的估算成本拿到更高 BLEU，结构更划算这一点有直接证据；在英法上，要到 big 才超过已有最好结果，base 并不领先。",
+      "lookAgain": "英法那一列的 base 38.1 很容易被忽略；另外 big 的英法模型把 dropout 从 0.3 改成了 0.1（Sec. 6.1），两个语言对的超参并不完全相同。",
+      "table": {
+       "caption": "Table 2：WMT14 newstest2014 上的 BLEU 与估算训练成本（节选）",
+       "source": "照 arXiv:1706.03762 Table 2 原文抄录；空格表示原表未给出",
+       "columns": [
+        "模型",
+        "EN-DE BLEU",
+        "EN-FR BLEU",
+        "EN-DE FLOPs",
+        "EN-FR FLOPs"
+       ],
+       "rows": [
+        [
+         "ByteNet",
+         "23.75",
+         "",
+         "",
+         ""
+        ],
+        [
+         "GNMT + RL",
+         "24.6",
+         "39.92",
+         "2.3×10¹⁹",
+         "1.4×10²⁰"
+        ],
+        [
+         "ConvS2S",
+         "25.16",
+         "40.46",
+         "9.6×10¹⁸",
+         "1.5×10²⁰"
+        ],
+        [
+         "MoE",
+         "26.03",
+         "40.56",
+         "2.0×10¹⁹",
+         "1.2×10²⁰"
+        ],
+        [
+         "GNMT + RL Ensemble",
+         "26.30",
+         "41.16",
+         "1.8×10²⁰",
+         "1.1×10²¹"
+        ],
+        [
+         "ConvS2S Ensemble",
+         "26.36",
+         "41.29",
+         "7.7×10¹⁹",
+         "1.2×10²¹"
+        ],
+        [
+         "Transformer (base)",
+         "27.3",
+         "38.1",
+         "3.3×10¹⁸",
+         ""
+        ],
+        [
+         "Transformer (big)",
+         "28.4",
+         "41.8",
+         "2.3×10¹⁹",
+         ""
+        ]
+       ],
+       "align": [
+        "start",
+        "end",
+        "end",
+        "end",
+        "end"
+       ]
+      },
+      "read": "怎么读这张表：先看 EN-DE 一列，从上往下数字递增，最后两行 Transformer 最高；再看 FLOPs 一列，Transformer (base) 的 3.3×10¹⁸ 是全表最小。第二眼回到 EN-FR 一列修正：base 的 38.1 比上面好几个单模型都低，所以「全面领先」只对 big 成立。原表里 Transformer 的成本只给了一个数，放在 EN-DE 列。"
      },
      {
-      "title": "Fig. 10：去掉哪类「别处的数据」，新家里的表现掉得最多？",
-      "question": "要区分：泛化来自目标平台自己的数据，还是来自其他机器人（ME：别的家里的固定机械臂；CE：实验室里的多种机器人）和网页数据（WD）。",
-      "setup": "Fig. 10 比较完整 π0.5 和四个去掉部分数据的变体：no WD、no ME、no CE、no CE or ME。每个策略在 mock 家庭的四个任务上各测 10 次（图注）。柱上的 p 值是与完整 π0.5 的双侧 t 检验（附录 A-B）。条件一致：同样的评测房间、物品和交替执行顺序。",
-      "observed": "【原文结果】去掉 CE、去掉 ME、两者都去掉，p 值都小于 0.001，显著变差，两者都去掉时最差；去掉网页数据 p=0.385，不显著（Fig. 10）。但在语言跟随实验里，去掉网页数据会让分布外物体（训练中没有的物体类别）上的表现显著下降（Fig. 11、Sec. V-C）。【图上读数】π0.5 约 78%，no CE 约 51%，no ME 约 54%，no CE or ME 约 40%。",
-      "verdict": "对这四个家务任务的端到端完成度来说，其他机器人的数据是关键；网页数据的作用主要体现在认新物体和高层推理上，端到端分数里看不出来。",
-      "lookAgain": "附录 Fig. 16 按任务拆开后，Items in Drawer 对去掉 WD 也敏感，而 Dishes in Sink 几乎不受影响。平均分把这个差别抹平了。",
-      "read": "怎么读这张表：先看 p 值，而不是柱子的高低。no WD 的柱只比 π0.5 矮一点，p=0.385，按论文自己的标准不算差异；三个去掉机器人数据的变体都是 p<0.001。第二眼再看误差条：每根柱只有 40 次评测（4 个任务 × 10 次），误差条宽约 ±5 个点，所以 no CE 和 no ME 之间的差距不要细读。",
-      "figure": {
-       "img": {
-        "src": "asset:paper-6",
-        "ratio": "2640/1540",
-        "alt": "数据配方消融（arXiv:2504.16054 Fig. 10）：π0.5、no WD、no CE、no ME、no CE or ME 的平均任务进度柱状图，柱上标注相对 π0.5 的 p 值（0.385、<0.001、<0.001、<0.001）",
-        "credit": "arXiv:2504.16054 Figure 10（HTML 全文原图）",
-        "file": "paper-6.png"
-       },
-       "read": "怎么读这张图：最左黄柱是完整模型，后面四根绿柱各去掉一类数据。读法见上方「怎么读这张表」。"
-      }
+      "title": "Table 3：多头、d_k、模型大小、正则和位置编码，各自贡献多少？",
+      "question": "要区分：Transformer 的效果来自某个关键设计（多头、缩放的 d_k），还是只要模型够大、正则够好就行。",
+      "setup": "Table 3 在英德开发集 newstest2013 上，从基础模型出发每次只改表中列出的一项，其余与 base 相同；用 beam search 但不做检查点平均（Sec. 6.2）。比较各行与 base 的 PPL 和 BLEU。每个设置只报告一次结果，没有方差。",
+      "observed": "【原文结果】(A) 头数：h=1（d_k=512）24.9，h=16 25.8，h=32 25.4，base（h=8）25.8。(B) 把 d_k 降到 16 和 32：25.1、25.4。(C) 层数 N=2 为 23.7；d_model=1024 为 26.0；d_ff=4096 为 26.2。(D) dropout 设 0.0 为 24.6；不用标签平滑 PPL 降到 4.67，但 BLEU 降到 25.3。(E) 学习的位置嵌入 25.7。big 模型 26.4。",
+      "verdict": "在这个开发集上，单头、过小的 d_k、去掉 dropout 各会损失约 0.4–1.2 BLEU，层数太少损失最大；位置编码用正弦还是学习的几乎没有差别。这些都是单次运行，不到 0.5 BLEU 的差异不足以下结论。",
+      "lookAgain": "(D) 的标签平滑一行：PPL 更好（4.67）而 BLEU 更差（25.3），说明这里 PPL 和 BLEU 不一致，只看一个指标会得出相反结论。(B) 作者据此推测「判断兼容性不容易，可能需要比点积更复杂的函数」，这是作者解释，没有再做实验。",
+      "table": {
+       "caption": "Table 3：在 base 上逐项改动（英德开发集 newstest2013，节选）",
+       "source": "照 arXiv:1706.03762 Table 3 原文抄录；未列出的超参与 base 相同",
+       "columns": [
+        "行",
+        "改动",
+        "PPL (dev)",
+        "BLEU (dev)",
+        "参数量 ×10⁶"
+       ],
+       "rows": [
+        [
+         "base",
+         "N=6, d_model=512, d_ff=2048, h=8, d_k=d_v=64",
+         "4.92",
+         "25.8",
+         "65"
+        ],
+        [
+         "(A)",
+         "h=1, d_k=d_v=512",
+         "5.29",
+         "24.9",
+         ""
+        ],
+        [
+         "(A)",
+         "h=16, d_k=d_v=32",
+         "4.91",
+         "25.8",
+         ""
+        ],
+        [
+         "(A)",
+         "h=32, d_k=d_v=16",
+         "5.01",
+         "25.4",
+         ""
+        ],
+        [
+         "(B)",
+         "d_k=16",
+         "5.16",
+         "25.1",
+         "58"
+        ],
+        [
+         "(C)",
+         "N=2",
+         "6.11",
+         "23.7",
+         "36"
+        ],
+        [
+         "(C)",
+         "d_model=1024, d_k=d_v=128",
+         "4.66",
+         "26.0",
+         "168"
+        ],
+        [
+         "(C)",
+         "d_ff=4096",
+         "4.75",
+         "26.2",
+         "90"
+        ],
+        [
+         "(D)",
+         "P_drop=0.0",
+         "5.77",
+         "24.6",
+         ""
+        ],
+        [
+         "(D)",
+         "ε_ls=0.0",
+         "4.67",
+         "25.3",
+         ""
+        ],
+        [
+         "(E)",
+         "学习的位置嵌入替代正弦",
+         "4.92",
+         "25.7",
+         ""
+        ],
+        [
+         "big",
+         "N=6, d_model=1024, d_ff=4096, h=16, P_drop=0.3, 300K 步",
+         "4.33",
+         "26.4",
+         "213"
+        ]
+       ],
+       "align": [
+        "start",
+        "start",
+        "end",
+        "end",
+        "end"
+       ]
+      },
+      "read": "怎么读这张表：先找 base 那一行（25.8）当基准，再逐行看 BLEU 掉了多少：掉得最多的是 N=2（23.7）和去掉 dropout（24.6）。第二眼看参数量一列修正：BLEU 上升的几行（d_model=1024、d_ff=4096）参数量也变大了，所以它们说明的是「更大更好」，不是某个结构设计更好；真正在固定计算量下比较结构的是 (A) 头数那几行。"
      },
      {
-      "title": "Fig. 13：自己说出子任务，比用 GPT-4 或真人指挥更好吗？",
-      "question": "要区分：高层推理的收益来自「运行时先说出子任务」，还是来自「训练时见过子任务标注」；以及高层策略需不需要用机器人数据训练。",
-      "setup": "所有变体使用同一个 π0.5 低层策略，只换高层（Sec. V-E）：完整 π0.5、implicit HL（训练时有子任务数据，运行时不推理子任务）、no HL（训练和运行都没有）、no VI、no WD、GPT-4 HL（给任务描述和常用标签列表）、human HL（专家人工给子任务）。",
-      "observed": "【原文结果】完整 π0.5 最好，甚至高于 human HL（p=0.016）。第二名是 implicit HL（p=0.144，不显著）；no HL（p=0.011）、no VI（p=0.009）、no WD（p=0.008）显著更差，GPT-4 HL 最差（p=0.002）。语言示教 VI 只占高层移动操作样本的约 11%，去掉它影响却很明显（Sec. V-E）。",
-      "verdict": "高层收益的相当一部分在训练时就得到了：只把子任务预测放进训练数据，不在运行时推理，也拿回了大部分收益。零样本的通用大模型当高层不如在机器人数据上训练过的高层。",
-      "lookAgain": "「超过真人指挥」要谨慎理解：真人给的子任务不一定是这个低层策略最擅长执行的说法，所以这更像是在比「高层和低层是否配套」，而不是比谁的规划更聪明。论文没有分析人工指令为何更差。【待验证】让人工高层只从训练中出现过的子任务标签里选，再比一次，才能区分「规划差」和「说法不配套」。",
-      "figure": {
-       "img": {
-        "src": "asset:paper-7",
-        "ratio": "2611/1986",
-        "alt": "高层推理消融（arXiv:2504.16054 Fig. 13）：π0.5、implicit HL、no HL、no VI、no WD、GPT-4 HL、human HL 的平均任务进度，p 值依次为 0.144、0.011、0.009、0.008、0.002、0.016",
-        "credit": "arXiv:2504.16054 Figure 13（HTML 全文原图）",
-        "file": "paper-7.png"
-       },
-       "read": "怎么读这张图：先看第二根 implicit HL，它和最左的完整模型只差一点且不显著，这是这张图最反直觉的地方。再看最右两根：GPT-4 HL 最低，human HL 也明显低于 π0.5。"
-      }
+      "title": "Table 4：离开翻译，换一个输出强结构化的任务还能用吗？",
+      "question": "要区分：Transformer 只是对翻译调得好，还是在结构不同的任务上不做专门调整也有竞争力。",
+      "setup": "英文成分句法分析（WSJ Section 23，F1）。用 4 层、d_model=1024 的模型，只在 WSJ（约 4 万句）上训练，或加入约 1700 万句的半监督语料；只在开发集上调了 dropout、学习率和 beam size（Sec. 6.3）。",
+      "observed": "【原文结果】只用 WSJ：91.3，高于 Vinyals & Kaiser 的 88.3，低于 Dyer 等人 RNN Grammar 的 91.7。半监督：92.7，高于此前半监督最好的 92.1；多任务（93.0）和生成式（93.3）方法更高。",
+      "verdict": "在小数据的句法分析上，几乎没有针对任务调整的 Transformer 达到了有竞争力但不是最好的结果；这支持「结构能迁移到别的序列任务」，但只是一个任务上的证据。"
      }
     ],
     "failure": {
-     "title": "讨论一节的三类失败：认对了任务，卡在哪一步？",
-     "task": "【原文结果】Sec. VI 列出的持续性困难：陌生的抽屉把手、物理上很难打开的柜门；部分可观测（机械臂挡住了需要擦的污渍）；高层子任务推理容易「分心」，例如收东西时反复开关抽屉。",
-     "right": "【原文结果】在这些失败里，模型通常已经接受了正确的总任务，也能在新家里导航到相关位置；Fig. 7 的真实家庭评测显示，它在三套厨房和三套卧室中都能完成「物品进抽屉」「衣服进篮子」「碗进水槽」（按评分规则计分）。",
-     "wrong": "【原文结果】出错位置分两类：一类在接触和操作层（陌生把手、难开的柜门）；另一类在高层的时序决策（反复开关抽屉），也就是子任务没有推进。【我的解读】后一类和模型的上下文很短直接相关：作者自己写明模型只用「相对有限的上下文」，没有记忆（Sec. VI），它不记得自己刚刚已经开过抽屉。",
-     "cause": "【作者解释】作者把这些归因于数据和迁移还不够，并提出更好的混合训练、更大的数据，以及更长的上下文和记忆（Sec. VI）。这些原因没有被单独的实验验证，论文也没有给出失败类型的统计。【待验证】加长上下文能否减少反复开关抽屉，需要按失败类型统计后才能判断。",
-     "lesson": "这个案例提醒读者区分两种「没做完」：动作层没打开柜门，和高层不知道该进入下一步。附录 A-B 的评分规则按步骤给分，例如抽屉任务拿起 +1、开抽屉 +1、放入 +1、关上 +1，所以平均进度 70% 可能来自前几步都做好、卡在最后，也可能来自每次都在不同地方出错。",
-     "figure": {
-      "img": {
-       "src": "asset:paper-1b",
-       "ratio": "1250/225",
-       "alt": "π0.5 在训练数据里没有的厨房执行四个子任务（arXiv:2504.16054 Fig. 2）：close the cabinets、put the items in the drawer、wipe the spill、place the dishes in the sink",
-       "credit": "arXiv:2504.16054 Figure 2（HTML 全文原图）",
-       "file": "paper-1b.png"
-      },
-      "read": "怎么读这张图：这是论文里的成功示例（新厨房四个子任务）。把它和失败描述对照着看：「close the cabinets」和「put the items in the drawer」正是失败清单里把手和反复开关抽屉出问题的环节。原文没有提供失败帧，这里只能说明失败可能发生在哪个子任务上。"
-     }
+     "title": "原文没有失败案例：结论在什么条件下可能不再成立？",
+     "task": "【待验证】论文所有实验都是句子级的文本任务，序列长度在几十到一两百个 token。Sec. 4 自己写明：自注意力比循环层快的前提是序列长度 n 小于表示维度 d。",
+     "right": "【原文结果】在 n < d 的情况下，O(1) 的路径长度和可并行训练都兑现了，Table 2 的成本优势就是证据。",
+     "wrong": "【待验证】当 n 远大于 d 时（例如多帧、多相机的高分辨率图像被切成上千个 token），每层 O(n²·d) 的计算和 n×n 的注意力矩阵会成为主要成本；论文只提出了「受限自注意力」作为未来工作，没有实验。正弦位置编码能否外推到训练时没见过的长度，也没有测。",
+     "cause": "【作者解释】作者在 Sec. 4 和 Sec. 7 把长序列和图像、音频、视频等大输入列为下一步要研究的问题，并提到要研究局部、受限的注意力。这是作者自己承认的边界，不是被实验验证的失败。",
+     "lesson": "这个边界帮读者区分两件事：「任意两个位置一步相连」说的是信息传递的路径长度，不等于计算便宜。读具身论文时，看到「用 transformer 处理 N 帧历史」，要先数 token 数，再判断它是在 Table 1 的哪一侧。"
     },
     "takeaways": [
-     "在同样的移动操作数据量下，加入其他机器人在别处、别的任务上的数据，新家里的端到端完成度显著更高（Fig. 10，p<0.001）；网页数据主要帮助认新物体和高层推理（Fig. 11、13）。这个结论限定于四个家务任务、两种同构移动平台，每个设置 40 次评测。",
-     "把「子任务预测」放进训练数据，本身就带来大部分高层收益（implicit HL 与完整模型差异不显著，p=0.144）；在机器人数据上训练的高层，优于零样本 GPT-4 和人工指挥。"
+     "在 WMT14 英德翻译上，只用注意力、逐位置全连接、残差和 LayerNorm 的编码器-解码器，以低一个数量级左右的估算训练成本拿到了更高 BLEU（Table 2）；英法上要到 big 模型才超过已有最好结果。",
+     "Table 3 能支持的归因是：在固定计算量下，多头比单头好约 0.9 BLEU，d_k 太小会变差；位置编码用正弦还是学习的几乎没差别。「正弦编码能外推到更长序列」只是作者的假设，本文没有实验。"
     ],
-    "lookHere": "打开附录 Fig. 16 和 Fig. 17（分任务结果），带着这个问题看：平均分里的差距，主要是哪一个任务贡献的？Items in Drawer 对去掉网页数据和去掉高层都很敏感，Laundry Basket 几乎不敏感。看完会知道「数据配方很重要」这句话该加什么限定。",
-    "research": "和人形 loco-manipulation 最具体的联系是数据配方实验：如果手上只有少量目标人形数据，可以仿照 Fig. 8 / Fig. 10 做受控消融，固定样本数，分别去掉「其他本体数据」和「多场景数据」，看新场景下的表现变化。前提是有按步骤计分的评分规则（附录 A-B 那种），以及每个设置至少几十次评测；π0.5 的平台用的是 50 Hz 目标位姿加 PD 跟踪，人形全身控制通常还需要一个下层 WBC 来承接这些目标。",
-    "history": "【原文结果】π0.5 建立在 π0（同一团队，2024）之上，沿用 PaliGemma 骨干和 flow-matching action expert，新增的是异构数据混合训练、FAST 离散预训练和同一模型内的分层推理（Sec. III–IV）。论文摘要称，这是端到端学习系统在全新家庭中完成清理厨房、卧室这类长时程灵巧任务的首个展示。【我的解读】这类优先权说法以作者陈述为准，本简报没有核对；更可靠的贡献是那组受控的数据消融（Fig. 8、10、13）。",
+    "lookHere": "Table 3 加上 Sec. 3.2.1 的脚注。带着这个问题去看：(A) 那几行是在「总计算量不变」的前提下改头数，(C) 那几行是在改模型大小，哪几行真的在说结构设计，哪几行只是在说更大更好？",
+    "research": "它在 VLA 和机器人策略里出现在「主干网络」这一层，而且三篇已精读的论文用法各不相同。π0：骨干是从 PaliGemma 初始化的语言模型 transformer，action expert 是同一个 transformer 里的第二套权重，两套权重只通过自注意力交互；flow matching 时间步用正弦位置编码嵌入（π0 Sec. IV、附录 A-B）。ACT：CVAE 编码器是 BERT 式的 transformer encoder，策略用 ResNet 抽四路相机特征，再由 transformer encoder 融合、transformer decoder 一次生成整段动作块（ACT Sec. IV-C、Fig. 3）。Diffusion Policy：除了 CNN 版本，还提出基于 minGPT 的时序扩散 transformer，带噪动作作为 token，作者发现它对超参数更敏感，建议先试 CNN 版（Diffusion Policy Sec. 3.1）。【我的解读】做人形全身 VLA 时，最具体的迁移点是「数 token」：多相机 × 多帧历史 × 本体感受 × 动作块加起来的序列长度，决定了你站在 Table 1 的哪一侧，也决定了注意力掩码要怎么设计（π0 用分块掩码把动作 token 和图文 token 隔开）。",
+    "history": "【原文结果】论文发表于 2017 年，起点是机器翻译，arXiv 上的最新版本是 v7。【我的解读】今天回头看，被后来大量工作保留下来的是缩放点积注意力、多头、逐位置全连接层加残差这套组合；不少后续模型改掉了其中的细节，例如把 LayerNorm 移到子层之前、用相对或旋转位置编码替代绝对正弦编码、只保留解码器做语言模型、只保留编码器处理图像块（ViT）。这些改动各有各的论文依据，本文没有涉及，具体比较要以那些论文为准。",
     "followups": [
      {
-      "name": "π*0.6: a VLA That Learns From Experience（2025，arXiv:2511.14759）",
-      "href": "https://arxiv.org/abs/2511.14759",
-      "kept": "【原文结果】仍是 Physical Intelligence 的通用 VLA 路线，并沿用异构数据混合的思路，把示教、在线采集和专家干预数据都放进训练（摘要）。",
-      "changed": "【原文结果】加入 RECAP：用优势条件化（advantage conditioning）在真实部署中做强化学习，先离线 RL 预训练，再在机器人上采数据专门化；摘要报告在最难的任务上吞吐量提高到两倍以上、失败率约减半。只读了摘要，具体对比设置未核对。"
+      "name": "ACT / ALOHA: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware（arXiv:2304.13705）",
+      "href": "https://arxiv.org/abs/2304.13705",
+      "kept": "【原文结果】沿用编码器-解码器结构：transformer encoder 融合多相机图像特征、关节位置和风格变量 z，transformer decoder 生成动作（Sec. IV-C）。",
+      "changed": "【原文结果】解码器不再自回归逐个吐 token，而是用固定的正弦嵌入作为 query，一次输出整段 k 步动作；整个模型按 CVAE 训练（附录、Fig. 3）。"
      },
      {
-      "name": "今天的两篇新论文把 π0.5 当被测策略：Not Where You Think（arXiv:2612.03212）与 AnyH（arXiv:2612.04360）",
-      "href": "https://arxiv.org/abs/2612.03212",
-      "kept": "【原文结果】两篇都直接用 π0.5 的公开 LIBERO 检查点（或作为三个骨干之一）做实验，π0.5 已经成为测量类研究的常用基准策略。",
-      "changed": "【原文结果】Not Where You Think 发现 π0.5 在 LIBERO-Long 上，接近物体前约 4 cm 的推扰造成 19.6 个百分点的成功率损失，抓取时的同样推扰只造成 11.0 个点（Table 2）；AnyH 把执行时域变成运行时命令，π0.5 是被改造的骨干之一（摘要）。"
+      "name": "Diffusion Policy（arXiv:2303.04137）",
+      "href": "https://arxiv.org/abs/2303.04137",
+      "kept": "【原文结果】沿用 minGPT 的 transformer 解码器块，带因果注意力（Sec. 3.1）。",
+      "changed": "【原文结果】输入 token 是带噪的动作，第一个 token 是扩散步数的正弦嵌入，观测经共享 MLP 变成嵌入后通过交叉注意力进入；训练目标是预测噪声，而不是下一个 token。"
      }
     ],
     "corrections": [
-     "常见说法「π0.5 用的全是家庭数据」不对：第一阶段 97.6% 的训练样本不来自移动操作机器人做家务（Sec. I），目标平台数据约 400 小时。",
-     "常见说法「网页数据对泛化至关重要」需要拆开：在四个家务任务的端到端分数上，去掉网页数据不显著（p=0.385）；显著的是分布外物体的语言跟随（Fig. 11）和高层推理（Fig. 13）。"
+     "常见说法「Transformer 处理长序列比 RNN 更便宜」不准确：论文 Sec. 4 写的是，只有当序列长度 n 小于表示维度 d 时，自注意力层才比循环层快；n 很大时每层 O(n²·d) 反而更贵。"
     ]
    },
+   "links": [
+    {
+     "title": "arXiv:1706.03762",
+     "href": "https://arxiv.org/abs/1706.03762",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文（v7）",
+     "href": "https://arxiv.org/html/1706.03762v7",
+     "site": "arXiv"
+    },
+    {
+     "title": "π0 HTML 全文（核对用）",
+     "href": "https://arxiv.org/html/2410.24164",
+     "site": "arXiv"
+    },
+    {
+     "title": "ACT HTML 全文（核对用）",
+     "href": "https://arxiv.org/html/2304.13705",
+     "site": "arXiv"
+    },
+    {
+     "title": "Diffusion Policy HTML 全文（核对用）",
+     "href": "https://arxiv.org/html/2303.04137",
+     "site": "arXiv"
+    }
+   ],
    "library": {
-    "id": "pi0-5",
-    "short": "π0.5",
-    "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
-    "year": 2025,
-    "venue": "arXiv 2025（预印本）",
-    "orgs": "Physical Intelligence",
+    "id": "transformer",
+    "short": "Transformer",
+    "title": "Attention Is All You Need",
+    "year": 2017,
+    "venue": "NIPS 2017（arXiv v7）",
+    "orgs": "Google Brain / Google Research / 多伦多大学",
     "links": [
      {
-      "title": "arXiv:2504.16054",
-      "href": "https://arxiv.org/abs/2504.16054"
+      "title": "arXiv:1706.03762",
+      "href": "https://arxiv.org/abs/1706.03762"
      },
      {
-      "title": "官方博客",
-      "href": "https://pi.website/blog/pi05"
+      "title": "HTML 全文 v7",
+      "href": "https://arxiv.org/html/1706.03762v7"
      }
     ],
     "areas": [
      {
-      "area": "vla",
-      "sub": "vla-flow"
+      "area": "arch",
+      "sub": "arch-transformer"
      },
      {
-      "area": "vla",
-      "sub": "vla-cross-embodiment"
-     },
-     {
-      "area": "data",
-      "sub": "data-mixture"
-     },
-     {
-      "area": "loco",
-      "sub": "loco-mobile"
-     },
-     {
-      "area": "eval",
-      "sub": "eval-generalization"
+      "area": "arch",
+      "sub": "fnd-backbone"
      }
     ],
-    "whatItDoes": "在 π0 的基础上，用异构数据混合训练一个双臂移动机械臂的 VLA：目标平台约 400 小时家庭数据，加上其他机器人、实验室任务、网页图文和人工子任务标注，第一阶段 97.6% 的样本不来自目标平台。在训练中没出现过的真实家庭里，完成 2–5 分钟的收拾厨房、卧室等多步任务。",
-    "mechanism": "同一个 PaliGemma 骨干先自回归输出子任务文本（如 pick up the pillow），再由 300M 的 action expert 以子任务为条件、用 10 步 flow matching 生成 50 步连续动作。预训练 280k 步只用离散 FAST token 和 next-token 预测，后训练 80k 步再加入 flow-matching 损失；注意力掩码防止两种动作表示互相泄露。",
+    "whatItDoes": "提出只用注意力（不用循环和卷积）的编码器-解码器 Transformer，在 WMT14 英德、英法翻译上以更低的估算训练成本取得更高 BLEU，并迁移到英文句法分析。",
+    "mechanism": "每层由多头缩放点积注意力 softmax(QKᵀ/√d_k)V 和逐位置两层全连接组成，外加残差和 LayerNorm；位置信息靠加到嵌入上的正弦位置编码；解码器自注意力加因果掩码，训练时整句并行、推理时自回归。",
     "keyResults": [
      {
-      "text": "去掉 CE、ME 或两者，新家端到端任务进度都显著下降（p<0.001），两者都去掉时最差；去掉网页数据不显著（p=0.385），但分布外物体的语言跟随显著变差。",
-      "loc": "Fig. 10、Fig. 11，Sec. V-C"
+      "text": "WMT14 英德：Transformer (big) 28.4 BLEU，高于所有单模型和集成模型（最好的集成 26.36）；base 27.3，估算训练成本 3.3×10¹⁸ FLOPs，为全表最低。",
+      "loc": "Table 2，Sec. 6.1"
      },
      {
-      "text": "训练地点从 3 增到 104（样本数固定），平均进度大体上升，104 地点接近用测试家庭数据训练的对照；不做预训练的 104 地点基线几乎为零。",
-      "loc": "Fig. 8，Sec. V-B"
+      "text": "WMT14 英法：big 41.8 BLEU，8 张 P100 训练 3.5 天；base 38.1，低于 GNMT+RL、ConvS2S、MoE 等单模型。",
+      "loc": "Table 2，Sec. 5.2、6.1"
      },
      {
-      "text": "implicit HL 与完整模型差异不显著（p=0.144）；no HL p=0.011、no VI p=0.009、no WD p=0.008、GPT-4 HL p=0.002，human HL 也低于 π0.5（p=0.016）。",
-      "loc": "Fig. 13，Sec. V-E"
+      "text": "单头比最好的多头设置低 0.9 BLEU；d_k 降到 16 时 BLEU 25.1；学习的位置嵌入（25.7）与正弦编码（25.8）几乎相同。",
+      "loc": "Table 3 (A)(B)(E)，Sec. 6.2"
      },
      {
-      "text": "π0.5 显著优于 π0 和 π0-FAST+Flow，π0 训到 300k 步也一样。",
-      "loc": "Fig. 12，Sec. V-D"
+      "text": "WSJ 句法分析：只用 WSJ 训练 91.3 F1，半监督 92.7 F1。",
+      "loc": "Table 4，Sec. 6.3"
      }
     ],
     "limitations": [
      {
       "label": "原文结果",
-      "text": "作者列出的持续失败：陌生把手和难开的柜门、机械臂遮挡污渍造成的部分可观测、高层子任务推理分心（反复开关抽屉）；上下文较短，没有记忆。",
-      "source": "Sec. VI"
+      "text": "自注意力每层 O(n²·d)，只有在 n < d 时才比循环层快；长序列的受限注意力只作为未来工作提出。",
+      "source": "Table 1，Sec. 4"
+     },
+     {
+      "label": "作者解释",
+      "text": "选正弦位置编码，是因为它「可能」外推到训练时没见过的更长序列；本文没有对此做实验。",
+      "source": "Sec. 3.5"
      },
      {
       "label": "原文结果",
-      "text": "定量结果只以柱状图给出（每个设置约 40 次，4 任务 × 10 次），没有数值表；显著性用双侧 t 检验。",
-      "source": "附录 A-B，Fig. 8/10/13"
+      "text": "Table 3 的每个设置只报告单次结果，没有方差；训练成本为估算值（训练时间 × GPU 数 × 估计算力）。",
+      "source": "Table 3，Sec. 6.1 脚注"
      },
      {
       "label": "我的解读",
-      "text": "与 π0 的对比同时改变了训练方式和数据，没有完全的单变量对照；82 个地点低于 53 个地点，曲线不是平滑的 scaling law。",
-      "source": "Fig. 8、Fig. 12"
-     },
-     {
-      "label": "待验证",
-      "text": "按步骤计分的平均进度无法区分「每次卡在最后一步」和「每次在不同地方出错」；需要按失败类型和步骤统计。",
-      "source": "附录 A-B 评分规则"
+      "text": "所有实验都是句子级文本任务，对图像、视频或长时序控制信号的适用性，本文没有证据。",
+      "source": "Sec. 6–7"
      }
     ],
     "openQuestions": [
      {
-      "qid": "q-xemb",
-      "note": "π0.5 有去掉 ME / CE 的受控消融（Fig. 10），给出了跨本体正迁移的直接证据，但只在四个家务任务、同构移动平台上。",
-      "label": "原文结果"
-     },
-     {
-      "qid": "q-data-weight",
-      "note": "给出了「有 / 无某类数据」的消融，没有给出各类数据的比例怎样选。",
+      "qid": "q-attn-tokens",
+      "note": "论文只在 n < d 的文本任务上验证了速度优势；机器人多相机、多帧输入的 token 数常常远大于 d。",
       "label": "我的解读"
-     },
-     {
-      "qid": "q-semantic-vs-physical",
-      "note": "Sec. VI 的失败同时包含操作层（把手）和高层时序（反复开抽屉），评分规则按步骤给分但没有失败分类统计。",
-      "label": "我的解读"
-     },
-     {
-      "qid": "q-hl-implicit",
-      "note": "implicit HL 拿回大部分收益（p=0.144），运行时显式推理子任务的边际价值有多大？",
-      "label": "原文结果"
      }
     ],
     "newQuestions": {
-     "q-hl-implicit": {
-      "area": "vla",
-      "text": "分层 VLA 的高层收益，有多少来自训练时的子任务标注、有多少来自运行时显式推理子任务？π0.5 的 implicit HL 与完整模型差异不显著。"
+     "q-attn-tokens": {
+      "area": "arch",
+      "text": "机器人策略里观测历史和动作块变长后，自注意力 O(n²·d) 的代价与收益怎样权衡？多帧历史常常带不来提升，是注意力没用好、token 太多，还是数据不够？"
      }
     },
-    "borrow": "做人形数据配方时照搬它的受控消融方式：固定总样本数，分别去掉「其他本体」「多场景」「网页 / 语言标注」数据，用按步骤计分的评分规则在新场景测几十次，看哪一类数据真正影响泛化。前提：有一套可复现的新场景评测和每步的计分规则。",
+    "borrow": "读或设计任何 transformer 策略时，先列一张 token 预算表：每路相机多少 token、几帧历史、本体感受和动作块各占多少，算出 n，再和 d 比较，决定用全注意力、分块掩码还是受限注意力。前提：知道视觉编码器每张图输出多少 token。",
     "uncertain": [
-     "venue：论文 v1 只标为 arXiv 预印本，本次未核对是否在会议发表",
-     "后续工作 π*0.6 只读了摘要"
+     "venue：HTML 正文里没有核到会议页脚，按 arXiv 页面和参考文献惯例记为 NIPS 2017。",
+     "历史定位一段里关于后续模型（Pre-LN、RoPE、decoder-only）的概括没有在本次逐篇核对，标为我的解读。"
     ],
-    "nodes": [
-     {
-      "id": "pi0-fast",
-      "label": "FAST / π0-FAST",
-      "year": 2025,
-      "area": "vla",
-      "url": "https://arxiv.org/abs/2501.09747"
-     }
-    ],
+    "nodes": [],
     "edges": [
      {
-      "source": "pi0-5",
-      "target": "pi0",
-      "type": "作为基线",
-      "reason": "在同一套跨本体机器人数据、相近训练步数下，与 π0（80k / 300k 步）和改进版 π0-FAST+Flow 对比，π0.5 显著更好。",
-      "loc": "Sec. V-D，Fig. 12",
-      "label": "原文结果"
-     },
-     {
-      "source": "pi0-5",
-      "target": "pi0",
-      "type": "改掉",
-      "reason": "π0 全程用 action expert 训练；π0.5 改为先用离散 FAST token 预训练、后训练才加入随机初始化的 action expert，并用单独的 MLP + adaptive RMSNorm 注入 flow 时间步。",
-      "loc": "Sec. IV-B、IV-D，附录 A-E",
-      "label": "原文结果"
-     },
-     {
-      "source": "pi0-5",
-      "target": "pi0-fast",
+      "source": "act-aloha",
+      "target": "transformer",
       "type": "沿用",
-      "reason": "预训练阶段用 FAST 压缩式动作 tokenizer 把机器人动作写成离散 token 做 next-token 预测，作者引用其「离散训练更省算力」的结论。",
-      "loc": "Sec. IV-B、Fig. 3、Sec. V-D",
+      "reason": "ACT 的 CVAE 编码器是 BERT 式 transformer encoder，策略由 ResNet、transformer encoder 和 transformer decoder 组成，decoder 一次生成整段动作块。",
+      "loc": "ACT Sec. IV-C（Implementing ACT）、Fig. 3",
+      "label": "原文结果"
+     },
+     {
+      "source": "pi0",
+      "target": "transformer",
+      "type": "沿用",
+      "reason": "π0 的主体是语言模型 transformer 骨干（PaliGemma 初始化），action expert 是同一个 transformer 的第二套权重，两套权重只通过自注意力交互；时间步用正弦位置编码嵌入。",
+      "loc": "π0 Sec. IV（The Model）、附录 A-B",
+      "label": "原文结果"
+     },
+     {
+      "source": "diffusion-policy",
+      "target": "transformer",
+      "type": "沿用",
+      "reason": "Diffusion Policy 的时序扩散 transformer 沿用 minGPT 的 transformer 解码器块，带噪动作作为输入 token；作者同时指出它对超参数更敏感，建议先用 CNN 版。",
+      "loc": "Diffusion Policy Sec. 3.1（Network Architecture Options）",
       "label": "原文结果"
      }
     ]
-   },
-   "links": [
-    {
-     "title": "arXiv:2504.16054",
-     "href": "https://arxiv.org/abs/2504.16054",
-     "site": "arXiv"
-    },
-    {
-     "title": "HTML 全文",
-     "href": "https://arxiv.org/html/2504.16054v1",
-     "site": "arXiv"
-    },
-    {
-     "title": "Physical Intelligence 博客",
-     "href": "https://pi.website/blog/pi05",
-     "site": "pi.website"
-    },
-    {
-     "title": "π*0.6（后续工作）",
-     "href": "https://arxiv.org/abs/2511.14759",
-     "site": "arXiv"
-    },
-    {
-     "title": "FAST（沿用的 tokenizer）",
-     "href": "https://arxiv.org/abs/2501.09747",
-     "site": "arXiv"
-    }
-   ]
+   }
   },
   {
-   "id": "paper-nwyt",
-   "short": "推扰在哪一步最致命",
+   "id": "paper-thor2",
+   "short": "Thor2 力感知全身跟踪",
    "pick": true,
-   "title": "Not Where You Think: Which Steps Matter to Robot Policies",
-   "orgs": "清华大学等（Haoyun Yang、Ziheng Huang、Ruixi Zhou、Junhao Wu、Xueyang Zhou、Yi Ding、Yongchao Chen）",
-   "body": "在仿真 LIBERO 等八个任务套件上测四个 VLA 和两个 WAM：在接近物体时把手横向推开约 4 cm，成功率损失最大，大于抓取那一刻。原因是闭环纠偏太慢，夹爪又不等对齐就合上。限定：仿真为主，真机只有一个策略。",
+   "title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+   "orgs": "北京智源人工智能研究院（Gangyang Li、Weitao Zhang、Hongwu Wang、Hongzhe Shi、Chenhao Yu、Zhongyuan Wang、Shaqi Luo）",
+   "body": "用 VR 动捕加双手三轴力传感器同步采集人的动作和手部受力，训练 Unitree G1 的全身跟踪策略，部署时不需要力传感器。仿真带载跟踪成功率 85.3%，比 HEFT 高 7.2 个点；真机 40 kg 拉车 14/15 成功，SONIC 2/15。限定：VLA 闭环实验只在仿真，真机对照是回放同一条参考轨迹。",
    "tags": [
-    "VLA",
-    "world model",
-    "benchmark",
-    "failure analysis"
+    "humanoid",
+    "WBC",
+    "loco-manipulation",
+    "sim2real"
    ],
    "image": {
     "src": "asset:paper-2",
-    "ratio": "825/234",
-    "alt": "「Breaking / Fixing」方法图（arXiv:2612.03212 Fig. 2）：(a) 一次 OpenVLA-OFT rollout 被分成 free motion、approach、grasp、release 四个阶段；(b) 从同一个存档状态分出未推和被推 4.7 cm 的两支，被推的一支失败；(c) 残差策略只在一个窗口内（如 GRASP1）或全程（ALL）起作用",
-    "credit": "arXiv:2612.03212 Figure 2（HTML 全文原图）",
+    "ratio": "2009/874",
+    "alt": "Thor2 框架总览（arXiv:2612.05666 Fig. 2）：左为数据（VR 动捕 + 双手三轴力传感器采集动作-力配对，与带随机手部力的开源动作混合），中为四阶段训练（基础跟踪、外力适应与有界特征残差 0.05·tanh R(x)、状态估计器、策略微调），右为部署（冻结的估计器 + 学生策略，无力传感器）",
+    "credit": "arXiv:2612.05666 Figure 2（HTML 全文原图）",
     "file": "paper-2.png"
    },
+   "images": [
+    {
+     "src": "asset:paper-2",
+     "ratio": "2009/874",
+     "alt": "Thor2 框架总览（arXiv:2612.05666 Fig. 2）：左为数据（VR 动捕 + 双手三轴力传感器采集动作-力配对，与带随机手部力的开源动作混合），中为四阶段训练（基础跟踪、外力适应与有界特征残差 0.05·tanh R(x)、状态估计器、策略微调），右为部署（冻结的估计器 + 学生策略，无力传感器）",
+     "credit": "arXiv:2612.05666 Figure 2（HTML 全文原图）",
+     "file": "paper-2.png"
+    },
+    {
+     "src": "asset:paper-2b",
+     "ratio": "945/732",
+     "alt": "Thor2 在 Unitree G1 上通过 VR 实时遥操作完成五个接触任务（arXiv:2612.05666 Fig. 1）：拉载货推车、提水袋、开冰箱门、开微波炉门、开会议室重门",
+     "credit": "arXiv:2612.05666 Figure 1（HTML 全文原图）",
+     "file": "paper-2b.png"
+    },
+    {
+     "src": "asset:paper-6",
+     "ratio": "827/260",
+     "alt": "真机 40 kg 推车后拉对照（arXiv:2612.05666 Fig. 5）：(a) Thor2 顺利后拉，(b) SONIC 被阻力卡住",
+     "credit": "arXiv:2612.05666 Figure 5（HTML 全文原图）",
+     "file": "paper-6.png"
+    }
+   ],
    "skim": {
-    "problem": "闭环 VLA / WAM 执行任务时，哪一步出错代价最大、哪一步最值得纠正：抓取接触那一刻，还是接近物体的过程？",
-    "change": "不再整段报成功率，而是从同一存档状态分叉、只在某一阶段推手约 4 cm（Breaking），并训练只在 0.8 s 窗口内起作用的 RL 残差（Fixing）。",
-    "result": "仿真 LIBERO-Long、6 个官方检查点：接近时推扰损失 34.1 个百分点，抓取时 13.6（Table 2，p<0.001）；八个套件里六个显著。抓取窗口的残差 RL 最难学，比自由运动少 10.3 个点。",
-    "value": "值得升级精读，重点看 Sec. 5 的闭环模型：每步只恢复 ≤3.9% 偏移，夹爪按图像「看着够近」就合上。",
+    "problem": "人形机器人推车、开重门时手上受力随接触阶段变化，只用运动学示教或随机外力训练的全身跟踪器，带载时会漂移，不带载时又变差。",
+    "change": "改成用同步采集的人类动作-手部力数据，经动力学可行性缩放后回放到仿真里训练，并加一个有界的特征残差分支专门吸收负载。",
+    "result": "仿真 G1、官方检查点同协议：带载跟踪成功率 85.33%，HEFT 78.14%、SONIC 71.86%（Table II）；真机回放同一条 40 kg 后拉轨迹 15 次，Thor2 14 次成功，SONIC 2 次。",
+    "value": "值得升级精读，重点看 Table I 的「错配力」对照：力和动作的相位对齐本身值多少。",
     "qualifiers": [
-     "仿真为主（LIBERO、RoboCasa、SimplerEnv、VLABench）",
-     "横向推扰，竖直 / 旋转推扰结论不同",
-     "真机只有 π0.5、288 次 rollout",
-     "残差不能改夹爪命令"
+     "Unitree G1 单平台",
+     "VLA 闭环只在仿真 Isaac Lab",
+     "真机对照 = 回放同一参考轨迹，每控制器 15 次",
+     "只建模双手末端受力"
     ],
     "verdict": "升级精读",
-    "chase": "追这个问题：「接近阶段最脆弱」到底是策略的性质，还是 LIBERO 控制器跟踪太慢（每个控制步只执行 26.5% 的指令）造成的？去看 Sec. 5「Slow tracking」「Loop interventions」和附录 S5.6（改增益、换控制器），以及 Table 1 里 RoboCasa、SimplerEnv 上差异不显著的几行。",
+    "chase": "追这个问题：收益到底来自「真实的力-动作相位对齐」，还是只是多了一种力的分布？去看 Table I 的 Mismatched Forces 一行（同样的力、配错片段）和 Random Force Only 一行，再看 Fig. 4 的混合比例曲线（只用自采数据 ρ=1 反而变差），最后看 Table III 里 Stage 1 抓把手两者持平、Stage 2 拉推才拉开差距。",
     "signals": [
-     "Insight",
      "证据扎实",
+     "Insight",
      "可复用"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】Breaking：从同一存档状态跑一支不推、四支推（±x、±y），所有分支共享策略的随机种子，差值就是该阶段推扰的代价；LIBERO-Long 上共 11,254 个起点（Sec. 3.2）。Fixing：冻结策略，只在一个 16 步窗口内用 GRPO 训练一个小残差，减去未训练残差的「噪声救回」，得到学习到的救回量（Sec. 3.3）。阶段由仿真器状态定义：闭合 g 是物体在 12 cm 内时最早一次夹爪闭合指令，approach 起点在 g 前 0.5–0.85 s。"
+      "v": "【原文结果】采集：PICO 4 Ultra 头显、两手柄、腰部和双踝追踪器重建全身姿态，双手各装一个 1000 Hz 的三轴力传感器，统一时钟对齐（Sec. III-A）。用 GMR 重定向到 29 自由度 G1，每帧解两个线性规划，求在关节力矩和摩擦锥约束下可行的力缩放区间，再用限速线性规划平滑（Sec. III-B）。语料：自采 5000+ 片段、20 多小时，加 SEED、AMASS、OMOMO、LaFAN1 的 13000+ 片段、45 小时以上。训练分四阶段：无外力基础跟踪 → 加外力并插入有界特征残差 → 只训状态估计器 → 冻结估计器后 PPO 微调学生策略（Sec. III-C）。8 张 A100 训练 12 小时。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】Table 2：OpenVLA-OFT 接近 41.1 对抓取 16.2，π0 27.3 对 12.4，π0.5 19.6 对 11.0，GR00T N1.7 35.7 对 13.5，Cosmos Policy 27.3 对 11.0，RynnVLA-002 53.0 对 17.1。推扰损失在闭合前约 0.7 s 达到峰值（31.3 个点），闭合时降到 12.5。等位移对照下，接近仍比抓取多 13.1 个点（四个 VLA，p<0.001）。真机：双臂 Franka 上 π0.5 共 288 次，接近阶段扰动 96 次中失败 16 次，抓取 4 次；去掉「夹爪命令取反」这类扰动后，差异不再显著（p=0.17）。"
+      "v": "【原文结果】Table I（自采测试集）：回放示教力时，完整模型 TSR 89.82%，错配力 82.34%，只用随机力 70.36%；不加外力时完整模型 93.41%，接近只训无外力的上界 94.31%；去掉特征残差后，无外力 TSR 掉到 81.44%。VLA 闭环（Table III，每组 180 次，车重 60–150 kg）：GR00T 上层 + Thor2 拉车成功 81.11%，+ SONIC 54.44%；推车 73.33% 对 23.33%。两者抓把手阶段相近（87.78% 对 89.44%）。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】作者写明：Breaking 和 Fixing 都在仿真里做，用的是已发布检查点和规则定义的阶段；LIBERO 之外每个套件只测 1–3 个策略；闭环模型只覆盖 LIBERO-Long 和它的控制器（Sec. 6）。【我的解读】RoboCasa、SimplerEnv 上接近与抓取的差异不显著（p=0.21、0.43），说明结论可能和控制器或任务有关；真机部分只能给出方向，给不出大小。"
+      "v": "【原文结果】TSR 要求关键点误差在阈值内（上下身 75 mm、根部水平 300 mm、手 150 mm、朝向 30°），持续越界不超过 0.20 s。VLA 实验是两套各自用 100 条遥操作示教微调的上层策略，各配各的下层控制器，所以「下层更好」与「示教数据更好」两件事没有分开。作者写明只做了双手接触、单一平台，前臂和躯干多点接触留作后续（Sec. V）。"
      }
     ]
    },
    "table": {
-    "caption": "Table 1：约 4 cm 横向推扰造成的成功率损失（百分点）",
-    "source": "数字从论文原文抄录（arXiv:2612.03212 Table 1）",
+    "caption": "Table II：带载跟踪的控制器对比（固定混合测试集：50% 自采片段回放示教力 + 50% 开源片段加随机力）",
+    "source": "照 arXiv:2612.05666 Table II 原文抄录；所有基线用官方 G1 检查点和官方部署配置，在 mjlab 中同协议评测",
     "columns": [
-     "基准",
-     "策略",
-     "无推扰成功率",
-     "接近 A",
-     "抓取 G",
-     "A−G",
-     "p"
+     "方法",
+     "FATS (0–100)",
+     "SR (%)",
+     "TSR (%)",
+     "手部 95 分位误差 (mm)"
     ],
     "rows": [
      [
-      "LIBERO-Long",
-      "4 VLA + 2 WAM",
-      "91%",
-      "34.1",
-      "13.6",
-      "20.1",
-      "<0.001"
+      "SONIC",
+      "62.65",
+      "81.44",
+      "71.86",
+      "121.51"
      ],
      [
-      "LIBERO-Spatial",
-      "同上",
-      "98%",
-      "24.6",
-      "5.6",
-      "18.7",
-      "<0.001"
+      "TWIST2",
+      "56.80",
+      "76.05",
+      "68.86",
+      "138.62"
      ],
      [
-      "LIBERO-Object",
-      "同上",
-      "97%",
-      "23.7",
-      "4.5",
-      "18.5",
-      "<0.001"
+      "GMT",
+      "51.38",
+      "73.35",
+      "63.77",
+      "159.48"
      ],
      [
-      "LIBERO-Goal",
-      "同上",
-      "96%",
-      "26.2",
-      "5.2",
-      "21.1",
-      "<0.001"
+      "HEFT",
+      "72.28",
+      "86.83",
+      "78.14",
+      "109.57"
      ],
      [
-      "RoboCasa",
-      "Cosmos Policy、GR00T N1.6",
-      "63%",
-      "12.6",
-      "9.3",
-      "2.5",
-      "0.21"
-     ],
-     [
-      "RoboCasa365",
-      "π0、π0.5、GR00T N1.6",
-      "57%",
-      "7.4",
-      "4.8",
-      "2.3",
-      "0.013"
-     ],
-     [
-      "SimplerEnv",
-      "GR00T N1.7",
-      "62%",
-      "8.1",
-      "4.4",
-      "3.8",
-      "0.43"
-     ],
-     [
-      "VLABench",
-      "π0、π0.5",
-      "42%",
-      "18.6",
-      "6.4",
-      "11.0",
-      "<0.001"
+      "Thor2 (Ours)",
+      "83.26",
+      "92.81",
+      "85.33",
+      "104.67"
      ]
     ],
     "align": [
      "start",
+     "end",
+     "end",
+     "end",
+     "end"
+    ]
+   },
+   "links": [
+    {
+     "title": "arXiv:2612.05666",
+     "href": "https://arxiv.org/abs/2612.05666",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2612.05666v1",
+     "site": "arXiv"
+    }
+   ]
+  },
+  {
+   "id": "paper-adlib",
+   "short": "ADLIB 按需重想",
+   "title": "ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors",
+   "orgs": "佐治亚理工学院、Neuromeka（Wontaek Kim、Daesol Cho、Jeongeun Park、Minjung Kim、Chan Lee、Jennifer G. Kim、Sehoon Ha）",
+   "body": "人形 loco-manipulation 的智能体系统：慢的语言代理只负责从动作库里选动作，快的非生成式决策模型负责把动作编辑到场景里，场景变了就悄悄重编辑，编辑不了才叫语言代理重想。仿真 15 个任务成功率 80.7%，两个近期智能体基线最多 36.7%。限定：真机每个场景只报一次录制的 episode。",
+   "tags": [
+    "humanoid",
+    "loco-manipulation",
+    "agent",
+    "VLM"
+   ],
+   "image": {
+    "src": "asset:paper-3",
+    "ratio": "840/354",
+    "alt": "ADLIB 框架（arXiv:2612.05833 Fig. 2）：上方语言代理（LA）决定做什么，从动作库里选动作；决策模型（DM）决定怎么做、何时重想：把动作编辑到当前场景，场景变化时静默重编辑，没有可行编辑时才请 LA 重新思考",
+    "credit": "arXiv:2612.05833 Figure 2（HTML 全文原图）",
+    "file": "paper-3.png"
+   },
+   "images": [
+    {
+     "src": "asset:paper-3",
+     "ratio": "840/354",
+     "alt": "ADLIB 框架（arXiv:2612.05833 Fig. 2）：上方语言代理（LA）决定做什么，从动作库里选动作；决策模型（DM）决定怎么做、何时重想：把动作编辑到当前场景，场景变化时静默重编辑，没有可行编辑时才请 LA 重新思考",
+     "credit": "arXiv:2612.05833 Figure 2（HTML 全文原图）",
+     "file": "paper-3.png"
+    },
+    {
+     "src": "asset:paper-7",
+     "ratio": "408/444",
+     "alt": "ADLIB 在真实 Sprout 人形机器人上的示例（arXiv:2612.05833 Fig. 1），只用机载 RGB-D 感知，无任务专门训练",
+     "credit": "arXiv:2612.05833 Figure 1（HTML 全文原图）",
+     "file": "paper-7.png"
+    }
+   ],
+   "video": {
+    "title": "ADLIB 项目页（演示视频）",
+    "href": "https://dnjsxor999.github.io/Agentic-Motion-Adaptation/",
+    "site": "项目页",
+    "caption": "论文摘要给出的项目页，含真机演示视频"
+   },
+   "skim": {
+    "problem": "人形机器人在会变的场景里干活时，什么时候只需微调正在执行的动作，什么时候才值得停下来让慢的语言模型重新决策？",
+    "change": "不再预先写程序或每一步都问大模型，而是让一个快的决策模型持续判断「当前动作还有没有可行的编辑」，没有了才触发重想。",
+    "result": "仿真 MuJoCo、Sprout 人形、15 个任务各 10 次、只用机载 RGB-D：成功率 80.7%，写程序和智能体在环两类基线最多 36.7%；同一动作库下去掉静默重编辑降到 39.3%，快速任务从 73.3% 掉到 8.3%。",
+    "value": "收藏作参考：给人形任务层「何时调用大模型」提供了一个可复用的判据。",
+    "qualifiers": [
+     "仿真 15 任务，每任务 10 次",
+     "基线没有动作库",
+     "真机每场景 1 次录制",
+     "依赖闭源大模型（LA 与 DM）"
+    ],
+    "verdict": "收藏作参考",
+    "signals": [
+     "Insight",
+     "证据扎实"
+    ],
+    "more": [
+     {
+      "k": "方法要点",
+      "v": "【原文结果】LA 是在 Claude Code 中运行的大模型，按任务描述从动作库选动作并给出目标；DM 是一个非生成式的视觉语言模型，通过返回各候选编辑的概率来打分（Sec. III）。仿真中场景几何以 10 Hz 刷新，真机用 SAM 3 做开放词表分割替代仿真分割渲染，其余不变。上身关节目标和夹爪以 50 Hz 下发，行走、跪、爬用机器人自带策略。"
+     },
+     {
+      "k": "关键证据",
+      "v": "【原文结果】静默重编辑占所有改动的 79%（Track）、66%（Plan）、98%（Fast）；LA 每次回答中位数 6.5 s。去掉静默重编辑后，整体成功率从 80.7% 降到 39.3%，接近最好的基线 36.7%，LA 决策次数变成 2.6 倍；去掉重想后为 58.7%（Sec. V-E）。这组消融保留了动作库，所以优势不能只归于预先准备的动作。"
+     },
+     {
+      "k": "局限与判据",
+      "v": "【原文结果】基线（HuGo 写程序、AgP 智能体在环）不接收动作库，按各自原设计自己生成动作（Sec. IV）。成功按物理条件判定，例如物体抬高 5 cm 保持 1 秒，时限 5–6 分钟，仿真不为推理暂停。真机只在五个场景各报告一次录制的 episode（Sec. IV-C、附录 E），没有成功率统计。"
+     }
+    ]
+   },
+   "links": [
+    {
+     "title": "arXiv:2612.05833",
+     "href": "https://arxiv.org/abs/2612.05833",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2612.05833v1",
+     "site": "arXiv"
+    },
+    {
+     "title": "项目页",
+     "href": "https://dnjsxor999.github.io/Agentic-Motion-Adaptation/",
+     "site": "GitHub Pages"
+    }
+   ]
+  },
+  {
+   "id": "paper-demand",
+   "short": "失败多在两次接触之间",
+   "title": "Imitation Policies Fail Between Contacts: From Target Capability to Data Requirements",
+   "orgs": "独立研究者、北德克萨斯大学（Jiaqian Zhu、Yang Zhang）",
+   "body": "统计 784 个模仿学习和 VLA 策略的失败 rollout：74–95% 停在两次接触之间的自由空间，而不是接触时。据此用接触起点附近示教的最近邻覆盖度，在训练前预测成功率并规划数据量。限定：全部在仿真（robomimic、MimicGen、LIBERO）。",
+   "tags": [
+    "VLA",
+    "benchmark",
+    "data",
+    "imitation learning"
+   ],
+   "image": {
+    "src": "asset:paper-4",
+    "ratio": "420/315",
+    "alt": "DEMAND 总览（arXiv:2612.05635 Fig. 2）：在接触事件处切分示教，测每个接触起点到第 k 个最近训练帧的距离（熟悉度），经熟悉度定律映射到前一段自由空间的通过率，连乘得到任务成功率预测，再据此给出数据量和要加权的接触前帧",
+    "credit": "arXiv:2612.05635 Figure 2（HTML 全文原图）",
+    "file": "paper-4.png"
+   },
+   "skim": {
+    "problem": "模仿学习策略到底在任务的哪一段失败？能不能在训练前就预测要多少示教才能达到目标成功率？",
+    "change": "不再把数据和传感集中在接触环节，而是按接触事件切段，用接触起点处示教的最近邻覆盖度预测成功率。",
+    "result": "仿真、3 种模仿学习器加 5 个 VLA 共 784 个策略：最大数据量下 74–95% 的失败停在接触之间；训练前预测与实际成功率的 Spearman 为 0.84（留出任务族），数据量只有 0.35。",
+    "value": "了解结论即可，可和昨天的「接近阶段最脆弱」一起读。",
+    "qualifiers": [
+     "全部仿真",
+     "接触事件按 <1 mm 仿真接触检测",
+     "需要 200 条参考示教",
+     "熟悉度用低维任务状态"
+    ],
+    "verdict": "了解结论即可",
+    "signals": [
+     "Insight",
+     "证据扎实"
+    ],
+    "more": [
+     {
+      "k": "关键证据",
+      "v": "【原文结果】200 条示教时，去掉接触前 20 帧（约 1 s）比去掉接触帧多掉 7.5 个百分点，5 个任务族都如此（Fig. 5a）；加权接触前帧比加权接触帧多 6.7 个点（41.1% 对 34.3%，Fig. 5c）。在 4 种扰动下仍有 83–88% 的失败停在接触之间。按预测量起步，比从 25 条开始翻倍少用 53–54% 的训练轮次（Table IV）。"
+     },
+     {
+      "k": "局限与判据",
+      "v": "【原文结果】作者写明结果限于仿真和带参考示教的候选池（Sec. V）。熟悉度定律是经验拟合的 logistic 形式，作者说明它「受 scaling law 启发，而非推导」；把接触内通过率近似为 1 是建模假设。每个策略评 500 次（图像策略和扰动 200 次），3 个种子。"
+     }
+    ]
+   },
+   "table": {
+    "caption": "Table IV：45 个目标上的数据采集成本（5 个任务族，3 个种子）",
+    "source": "照 arXiv:2612.05635 Table IV 原文抄录；Reached 为 800 条以内达到的目标数（可达目标分别为 18 和 22 个）",
+    "columns": [
+     "策略",
+     "已发布配方 Reached",
+     "Rounds",
+     "Demos",
+     "缩短配方 Reached",
+     "Rounds",
+     "Demos"
+    ],
+    "rows": [
+     [
+      "从 25 条翻倍",
+      "18",
+      "224",
+      "26.1k",
+      "22",
+      "221",
+      "25.8k"
+     ],
+     [
+      "小样本外推",
+      "17",
+      "175",
+      "16.7k",
+      "18",
+      "159",
+      "13.0k"
+     ],
+     [
+      "固定 800 条",
+      "18",
+      "45",
+      "36.0k",
+      "21",
+      "45",
+      "36.0k"
+     ],
+     [
+      "按预测量起步（DEMAND）",
+      "18",
+      "103",
+      "24.1k",
+      "22",
+      "103",
+      "26.2k"
+     ]
+    ],
+    "align": [
      "start",
+     "end",
      "end",
      "end",
      "end",
@@ -758,397 +1097,133 @@ const BRIEF: Brief = {
    },
    "links": [
     {
-     "title": "arXiv:2612.03212",
-     "href": "https://arxiv.org/abs/2612.03212",
+     "title": "arXiv:2612.05635",
+     "href": "https://arxiv.org/abs/2612.05635",
      "site": "arXiv"
     },
     {
      "title": "HTML 全文",
-     "href": "https://arxiv.org/html/2612.03212v1",
+     "href": "https://arxiv.org/html/2612.05635v1",
      "site": "arXiv"
-    }
-   ]
-  },
-  {
-   "id": "paper-safetrack",
-   "short": "安全条件全身跟踪",
-   "title": "Safety-Conditioned Motion Tracking for Humanoid Robots",
-   "orgs": "Amazon FAR / Stanford / UC Berkeley / NVIDIA（Daniel Morton、Marco Pavone、Carmelo Sferrazza、Koushil Sreenath）",
-   "body": "给已经训练好的 G1 动作跟踪策略加一组「离障碍多近、往哪边安全」的观测，再经过惩罚和终止两段课程微调，仿真里八段 LAFAN1 动作的平均违例减少约 97%。真机避障靠动捕，只有定性演示。",
-   "tags": [
-    "humanoid",
-    "WBC",
-    "motion tracking",
-    "safety"
-   ],
-   "image": {
-    "src": "asset:paper-3",
-    "ratio": "801/319",
-    "alt": "上排：未修改的 LAFAN1 参考动作在障碍物和围栏附近直接跟踪会撞上；下排：Unitree G1 真机安全条件跟踪，分别演示工作区边界、避开锥桶和远离障碍时正常跟踪（arXiv:2612.03087 Fig. 1）",
-    "credit": "arXiv:2612.03087 Figure 1（HTML 全文原图）",
-    "file": "paper-3.png"
-   },
-   "skim": {
-    "problem": "人形全身动作跟踪策略看不见环境，跟踪舞蹈、格斗等参考动作时会撞到障碍物或冲出工作区。",
-    "change": "相对推理时套 CBF 安全滤波的 ConstrainedMimic，把安全写进策略：在已训好的 BeyondMimic 式跟踪器上加零初始化的安全观测，先惩罚、再按违例概率终止。",
-    "result": "仿真 MuJoCo、Unitree G1、8 段 LAFAN1 动作：球形障碍平均违例从 1.75 降到 0.06 m·s（97.35%，Table II），没见过的圆柱、盒子场景也降 97% 以上；sprint1 只降 86%。",
-    "value": "收藏作参考：想给 WBC 加避障又不想依赖精确接触模型时，这套观测设计可以直接借用。",
-    "qualifiers": [
-     "主要结果为仿真 sim-to-sim",
-     "真机障碍与机器人位置靠动捕",
-     "真机只有定性视频",
-     "无严格安全保证"
-    ],
-    "verdict": "收藏作参考",
-    "signals": [
-     "可复用",
-     "来源可信",
-     "证据扎实"
-    ],
-    "more": [
-     {
-      "k": "方法要点",
-      "v": "【原文结果】机器人用 10 个球近似（手、脚、膝、肘、骨盆、躯干），对最近 3 个障碍取 softmin 距离，再映射成接近度 p（无障碍时为 0，安全边界上为 1，进入不安全区后线性增长）；每个球观测 p、ṗ、∇p，以及按参考动作推演 0.5 s、1.0 s 后的 p（式 1–3）。障碍按「如果继续跟踪参考，2–4 s 后会在哪里」对抗采样（Table I）。第一层新增权重零初始化，所以空场景下输出与原策略完全一致（Sec. II-C2）。"
-     },
-     {
-      "k": "关键证据",
-      "v": "【原文结果】Table II 三个场景的平均违例：球形 1.75 → 0.46（惩罚）→ 0.06（终止），圆柱（分布外）1.95 → 0.07，盒子工作区（分布外）20.00 → 0.27。作者报告，只用惩罚时策略会「花一点违例换跟踪奖励」，终止阶段才接近零违例；先惩罚后终止比直接终止好约 5–10%。空场景下 MPJPE 只增加几个百分点（Fig. 3）。与 CBF 方法在 karate-chop 上对比：通用跟踪器加安全适配后穿透降到约 35%，再微调 1000 步（约 10 分钟）才完全避免碰撞，且比 CBF 更保守（Fig. 4）。"
-     },
-     {
-      "k": "局限与判据",
-      "v": "【原文结果】作者写明放弃严格安全保证以换取更少的建模假设；sprint1 这类前倾高速动作仍难保证安全；感知改为机载 RGBD / 激光雷达留作后续工作。【我的解读】评测指标是积分违例距离，没有报告接触力或损坏风险；真机没有量化数字。"
-     }
-    ]
-   },
-   "video": {
-    "title": "项目页：安全条件跟踪与盲跟踪的真机对比视频",
-    "href": "https://amazon-far.github.io/safe_motion_tracking",
-    "site": "amazon-far.github.io",
-    "caption": "论文摘要给出的代码与视频页（本次未打开项目页，视频内容未核对）"
-   },
-   "links": [
-    {
-     "title": "arXiv:2612.03087",
-     "href": "https://arxiv.org/abs/2612.03087",
-     "site": "arXiv"
-    },
-    {
-     "title": "HTML 全文",
-     "href": "https://arxiv.org/html/2612.03087v1",
-     "site": "arXiv"
-    }
-   ]
-  },
-  {
-   "id": "paper-praxis1",
-   "short": "Praxis-1（Runway）",
-   "title": "Praxis-1: From Video Pretraining to Robot Control",
-   "orgs": "Runway（Anastasis Germanidis 等 27 位作者）",
-   "body": "Runway 在 27B MoE 视频基础模型上接一个 314M 的动作专家，边想象未来视频边出动作。离线诊断显示，用真实未来读动作误差 1.14 cm，用自己想象的未来是 5.71 cm，瓶颈在视频预测。开源四个检查点，Apache 2.0。",
-   "tags": [
-    "world model",
-    "VLA",
-    "open-source",
-    "human video"
-   ],
-   "image": {
-    "src": "asset:paper-4",
-    "ratio": "780/360",
-    "alt": "Praxis-1 从同一张 DROID 场景首帧出发，按两条指令分别「想象」出 12.6 s 的未来：橙子放到盘子上，或放到砧板上；上为外部相机、下为腕部相机，首帧之后全部是生成画面（arXiv:2612.04352 Fig. 6）",
-    "credit": "arXiv:2612.04352 Figure 6（HTML 全文原图）",
-    "file": "paper-4.png"
-   },
-   "skim": {
-    "problem": "在视频生成模型上做机器人策略（world action model）时，剩下的动作误差主要来自哪里，下一份算力该投到哪？",
-    "change": "沿用 mimic-video 的做法，比较「从真实未来视频读动作」和「从模型自己想象的视频读动作」；视频骨干从不接收动作 token，动作专家只读它的中间层。",
-    "result": "32 个留出 DROID 窗口：真实未来 1.14 cm，想象未来 5.71 cm（约 5 倍，Sec. 1）。RoboLab-120 官方协议 555/1200（46.25%），高于 FLUX 3 Action 42.9%、π0.5 28.0%（Table 5）；真机 Franka 88/100 对 80/100，p=0.18。",
-    "value": "收藏作参考：「误差主要来自视频预测」这一诊断方法可以借用；真机对比只是持平。",
-    "qualifiers": [
-     "离线误差以遥操作示教为真值",
-     "真机领先不显著（p=0.18）",
-     "真机开发轮每任务 5 次",
-     "RoboLab 榜首为驱动前沿大模型的智能体"
-    ],
-    "verdict": "收藏作参考",
-    "signals": [
-     "可复用",
-     "Insight"
-    ],
-    "more": [
-     {
-      "k": "方法要点",
-      "v": "【原文结果】先把全注意力预训练的视频骨干改成 chunk-causal 世界模型，再接动作专家，两者对同一块视频和动作联合去噪（Sec. 2）。中期训练数据中第一视角人类视频约占 48% token，机器人视频 37%，通用视频 14%（Sec. 1）。DROID 和 YAM 检查点只需两步联合去噪；单张 H100 上一次调用返回 1.6 s 动作，往返 0.14–0.18 s（Sec. 9）。"
-     },
-     {
-      "k": "关键证据",
-      "v": "【原文结果】Table 5：RoboLab-120 555/1200，95% Wilson 区间 [43.4, 49.1]；MolmoSpaces 147/320（45.9%）；SimplerEnv Google robot 80.0，同数据微调的 FLUX 3 Action 为 39.7；Noble Machines 机器人只用 29 分钟数据微调，仿真 15/15。与 GPT-6 Astra 在同一台 YAM 上比较：完成一个任务 Astra 慢 16.4 倍、贵 58 倍（Table 8）。"
-     },
-     {
-      "k": "局限与判据",
-      "v": "【原文结果】作者写明：在测试规模内，更多预训练时长没有缩小想象与真实之间的差距；多步任务一句话指令 0/2；换一个相机位置成功率从 29/35 掉到 2/15；RoboLab 开发轮每任务只测 5 次（Sec. 13）。【我的解读】「瓶颈在视频预测」是离线代理指标上的结论，闭环成功率是否同样受它限制，还没有直接证明。"
-     }
-    ]
-   },
-   "table": {
-    "caption": "Table 5 主结果（成功数 / 总数）",
-    "source": "数字从论文原文抄录（arXiv:2612.04352 Table 5）",
-    "columns": [
-     "基准（协议）",
-     "Praxis-1",
-     "对照"
-    ],
-    "rows": [
-     [
-      "RoboLab-120（官方，每任务 10 次）",
-      "555/1200（46.25%）",
-      "FLUX 3 Action 42.9%，DreamZero 25.7%，π0.5 28.0%，GR00T N1.6 7.2%"
-     ],
-     [
-      "MolmoSpaces（320 回合）",
-      "147/320（45.9%）",
-      "FLUX 3 Action 24.1%，π0.5 17.8%"
-     ],
-     [
-      "真机 Franka FR3，10 任务 × 10 次",
-      "88/100",
-      "FLUX 3 Action 80/100"
-     ],
-     [
-      "SimplerEnv Google robot（RT-1 微调）",
-      "80.0",
-      "FLUX 3 Action 39.7，RT-1 52.4"
-     ]
-    ],
-    "align": [
-     "start",
-     "end",
-     "start"
-    ]
-   },
-   "links": [
-    {
-     "title": "arXiv:2612.04352",
-     "href": "https://arxiv.org/abs/2612.04352",
-     "site": "arXiv"
-    },
-    {
-     "title": "HTML 全文",
-     "href": "https://arxiv.org/html/2612.04352v1",
-     "site": "arXiv"
-    },
-    {
-     "title": "代码 runwayml/praxis-1-oss",
-     "href": "https://github.com/runwayml/praxis-1-oss",
-     "site": "GitHub"
     }
    ]
   }
  ],
  "labs": [
   {
-   "id": "labs-prelude",
-   "title": "欧盟资助的 OpenEuroLLM 发布首个开源模型 Prelude 9B：数据、代码、训练日志全部公开，登上 HN 首页第一（819 分）",
-   "body": "OpenEuroLLM 联盟发布 Prelude 9B，是一个稠密、纯文本的基座模型，架构基本沿用 Qwen 3（36 层）。它在意大利 CINECA 的 Leonardo 超算上用 1,024 块 GPU 训练了约 10T token，覆盖 35 种语言，其中 80% 是英语、数学和代码。随模型一起公开的还有退火前后的检查点、训练数据、配置与代码、W&B 日志和评测结果，许可证为 Apache 2.0。官方说明它还没有做指令微调和安全对齐，不能直接当聊天机器人用，后训练版本将在几周内发布。HN 上该帖 819 分、206 条评论，是 12 月 4 日上午首页第一。",
-   "image": {
-    "src": "asset:news-4",
-    "ratio": "1200/630",
-    "alt": "OpenEuroLLM 标志",
-    "credit": "OpenEuroLLM 官网 og:image",
-    "file": "news-4.jpg"
-   },
+   "id": "labs-openai-poincare",
+   "title": "OpenAI 在 GitHub 发布预印本，声称否定光滑四维庞加莱猜想",
+   "body": "OpenAI 的 openai/math 仓库 12 月 4 日新增预印本《Exotic Four-Spheres Detected by Khovanov Homology》，署名只有 OpenAI，摘要第一句是「We disprove the smooth four-dimensional Poincaré conjecture」。论文声称构造出一类同伦四球面，在有理 skein lasagna 模里给出线性无关的类，从而不微分同胚于标准 S⁴，并由此得到一个不能光滑嵌入标准 S⁴ 的奇异紧四球体。PDF 目录显示正文分四部分、超过 130 页；同一仓库此前已有 9 月以来的一系列数学预印本。截至抓取时 HN 上相关帖子只有 51 分、4 条评论，没有看到数学界的独立核验【待验证】。对你的意义：这和上月克雷研究所关于黎曼猜想证明的公告一样，属于「AI 产出需要人类花很长时间消化和验证」的新常态，评审和复现的成本正在成为瓶颈。",
    "links": [
     {
-     "title": "Prelude 9B: the first open model from OpenEuroLLM",
-     "href": "https://openeurollm.eu/blog/prelude-announcement",
-     "site": "OpenEuroLLM",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "HN 讨论（819 分）",
-     "href": "https://news.ycombinator.com/item?id=50749376",
-     "site": "Hacker News",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "labs-minimax-m4",
-   "title": "MiniMax 公布 M4 技术报告：2.74T 总参数、每 token 激活 66B、100 万上下文，KV cache 可以直接卸载到 SSD",
-   "body": "MiniMax 在 GitHub 发布 MiniMax-M4 技术报告，这是一个原生多模态的 MoE 模型，总参数 2.74T，每个 token 激活 66B，上下文 100 万 token。报告称，为了缓解多种加速卡上的 HBM 容量限制，团队提出 MiniMax Sparse Attention 2（MSA2）和 MFlashKV，让运行时的 KV cache 能卸载到 SSD 而不增加延迟；强化学习部分采用「先扩展、再收缩」的策略。仓库目前写着「We will release the weights soon」，权重尚未放出。HN 帖子 420 分、145 条评论。",
-   "links": [
-    {
-     "title": "MiniMax-AI/MiniMax-M4（技术报告）",
-     "href": "https://github.com/MiniMax-AI/MiniMax-M4",
-     "site": "GitHub",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "HN 讨论（420 分）",
-     "href": "https://news.ycombinator.com/item?id=50747624",
-     "site": "Hacker News",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "labs-qwen4",
-   "title": "Qwen4 开源系列首个模型上线：35B 总参数、激活 3B，线性注意力与稀疏注意力混合，原生 100 万上下文",
-   "body": "Qwen 团队在 Hugging Face 放出 Qwen4-35B-A3B 的后训练权重，模型卡称这是 Qwen4 开源系列的开端，旗舰为闭源的 Qwen4-Max。参数结构是 35B 总参数、3B 激活，另有 20B 的 n-gram embedding 和 2B 的 MTP 模块；40 层按「3 层 Gated DeltaNet + 1 层 Qwen Sparse Attention」交替排列，原生支持 100 万 token 上下文，并带视觉编码器。模型卡强调长时程智能体任务和 token 效率，每轮思考更短。可以用 Transformers、vLLM、SGLang 部署，Qwen Cloud 的 API 将随后上线。",
-   "links": [
-    {
-     "title": "Qwen/Qwen4-35B-A3B 模型卡",
-     "href": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-     "site": "Hugging Face",
+     "title": "Exotic Four-Spheres Detected by Khovanov Homology（PDF）",
+     "href": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+     "site": "GitHub · openai/math",
      "date": "2026-12-04"
+    },
+    {
+     "title": "Clay Mathematics Institute：Millennium Prize Problems Update",
+     "href": "https://www.claymath.org/news/millennium-prize-problems-update/",
+     "site": "Clay Mathematics Institute"
+    },
+    {
+     "title": "HN 讨论",
+     "href": "https://news.ycombinator.com/item?id=50769342",
+     "site": "Hacker News"
     }
    ]
   },
   {
-   "id": "labs-crashtral",
-   "title": "Mistral 发布首个物理基础模型 Crashtral：几秒内预测整车正面碰撞变形，明年 1 月开源权重",
-   "body": "Mistral 发布 Mistral Crash Dynamics（Crashtral），定位为「物理基础模型」，能在几秒内预测车辆结构在正面碰撞中的完整变形过程，并能在不同车型之间泛化。官方称模型在 8 款车型的 40,000 次整车碰撞仿真上预训练，并在研究中把类似 LLM 的 scaling law 带到了整车碰撞仿真里。目前是早期预览，权重计划于 2027 年 1 月在 Hugging Face 开放；企业可以通过 Mistral Forge 用自有碰撞数据微调。对具身方向的启发是：用大规模仿真数据训练替代型物理模型，这条路线正在从流体、气象扩展到结构力学。",
+   "id": "labs-anthropic-pacing",
+   "title": "Anthropic 公开自家预训练损失曲线，回应 OpenAI「用损失给前沿限速」的提议",
+   "body": "上月 OpenAI 首席科学家 Jakub Pachocki 公布了自 GPT-3.5 以来的预训练损失趋势，提议各实验室按损失等指标设「共同上限」，在对齐和监控能力达标前不越线。Anthropic 首席科学官 Jared Kaplan 12 月 4 日发文回应，并公开了 Anthropic 自己的预训练损失曲线和内部 AECI（Epoch 能力指数的内部版）。他指出损失作上限有三个缺陷：看不到 RL 带来的能力提升（例如 GPT-4o 与 o1 损失约 0.904 相同，o3 为 0.902，AECI 却从 127 升到 142.5、149）；容易被学习率收尾、辅助目标等正常训练选择「做差」；只限预训练会把各家推向更多 RL。文中还写到，Anthropic 今年发布的大多数 Claude 模型训练算力低于 1e26 FLOPs。对你的意义：「预训练损失不再代表能力，后训练和 RL 决定上限」这一判断，同样适用于机器人基础模型的评估。",
    "image": {
-    "src": "asset:news-5",
-    "ratio": "2400/1440",
-    "alt": "Mistral 博客题图：浅蓝底上的像素风小汽车图标",
-    "credit": "Mistral 官网新闻配图",
-    "file": "news-5.png"
+    "src": "asset:news-2",
+    "ratio": "2400/1260",
+    "alt": "Anthropic 文章题图",
+    "credit": "Anthropic 官网 og:image",
+    "file": "news-2.png"
    },
    "links": [
     {
-     "title": "Mistral Crash Dynamics (Crashtral)",
-     "href": "https://mistral.ai/news/mistral-crash-dynamics/",
-     "site": "Mistral AI",
-     "date": "2026-12-03"
+     "title": "Measuring model capabilities for pacing the frontier",
+     "href": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+     "site": "Anthropic",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "HN 讨论（147 分 / 69 评论）",
+     "href": "https://news.ycombinator.com/item?id=50765700",
+     "site": "Hacker News"
+    }
+   ]
+  },
+  {
+   "id": "labs-fantasticml",
+   "title": "Berkeley RDI 发布 FantasticML：48 个专家把关的 ML 研究任务，含机器人方向",
+   "body": "Berkeley RDI 发布 FantasticML 基准，48 个任务都是 2026 年各子领域最活跃的研究问题，覆盖语言模型预训练、机器人、AI for Science 等。和从单篇论文造任务的基准不同，每个任务在同一代码库里复现该问题上互相竞争的方法，中位数 10 个参考方法，并检查排名与领域共识一致；智能体只能改与问题相关的组件，评分在它接触不到的独立验证容器里进行。结果是前沿智能体在几乎所有任务上超过了已发表的最好方法，但专家评审认为大多是「广度多于深度」，很少诊断现有方法为什么不行。对你的意义：做机器人方向的读者可以去任务页看机器人那几题选了什么问题和设置，这也是「AI 做科研」能力的一个较可信的外部测量。",
+   "links": [
+    {
+     "title": "FantasticML（Berkeley RDI 博客）",
+     "href": "https://rdi.berkeley.edu/blog/fantasticml/",
+     "site": "Berkeley RDI",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Fantastic ML Discoveries and Where to Find Them（arXiv:2612.03329）",
+     "href": "https://arxiv.org/html/2612.03329",
+     "site": "arXiv"
     }
    ]
   }
  ],
  "industry": [
   {
-   "id": "industry-miit-humanoid",
-   "title": "工信部就 9 项人形机器人强制性国家标准征求意见：开机须声明机器身份，亲密接触前须用户确认，情感模式要能一键关闭",
-   "body": "中国日报报道，工信部发布人形机器人伦理设计要求的强制性国家标准草案，征求意见期从 12 月 3 日到 12 月 9 日。草案要求机器人开机时明确声明机器身份、限制过度情感陪伴、亲密肢体接触前获得用户明确确认、提供一键关闭情感模式，并禁止诱导用户产生情感依赖；数据方面要求采集前知情同意、生物特征加密存储，退役时不可逆销毁全部数据。这项伦理标准是同时发布征求意见的 9 项强制性国家标准之一，其余包括电气安全、机械安全、电磁兼容和敏感个人信息保护，起草单位包括中国电子技术标准化研究院、优必选、北京大学、宇树和智元，制定周期 18 个月。BBC 报道称，中国预计今年人形机器人产量超过 10 万台。",
+   "id": "industry-tesla-optimus",
+   "title": "特斯拉股东大会：马斯克称 Optimus 长期将占营收约 80%，规模化量产「约在明年第四季度」",
+   "body": "特斯拉 12 月 3 日（美国中部时间）在 Giga Texas 召开 2026 年股东大会。马斯克的粗略估计是：长期营收里 Optimus 约占 80%、Cybercab 约 15%、其余业务约 5%；他预计「大约明年第四季度」有一款很有用、并且规模化生产的机器人，弗里蒙特的产线最终设计产能为每年 100 万台。他说规模化制造「至少比设计难 10 倍」，因为几乎所有零件都是新的，并举灵巧手的耐久性为例：人手会自我修复，机器手不会。有提问者指出 100 万台需要约 1400 万个谐波减速器，约为全球产量的 6 倍；特斯拉目前没有披露 Optimus 营收和产量。对你的意义：「灵巧手寿命」和「部署可靠性」被当成头号难题，这和学术界报告的成功率之间仍有很大距离【我的解读】。",
    "image": {
     "src": "asset:news-1",
-    "ratio": "1024/576",
-    "alt": "戴蓝色护目镜的仿人机器人头部特写（BBC 报道题图）",
-    "credit": "BBC News 原文配图",
+    "ratio": "1920/1080",
+    "alt": "马斯克在特斯拉 2026 年股东大会上谈 Optimus",
+    "credit": "Humanoids Daily 原文配图（图源：Tesla）",
     "file": "news-1.jpg"
    },
    "links": [
     {
-     "title": "China proposes mandatory ethical rules for humanoid robots",
-     "href": "https://www.chinadaily.com.cn/a/202612/03/WS6b1149e5e4b03ebf851a0247.html",
-     "site": "China Daily",
+     "title": "Musk: Optimus Will Be 80% of Tesla's Revenue, Useful at Scale by Q4 2027",
+     "href": "https://www.humanoidsdaily.com/news/musk-optimus-80-percent-tesla-revenue-shareholder-meeting-2026",
+     "site": "Humanoids Daily",
      "date": "2026-12-03"
     },
     {
-     "title": "China seeks to regulate relationships between humans and robots",
-     "href": "https://www.bbc.com/news/articles/ckpdwyxg0nn7o",
-     "site": "BBC",
-     "date": "2026-12-03"
+     "title": "Tesla Shareholder Meeting: Optimus Is “Probably 80%” of Revenue",
+     "href": "https://evxnews.com/tesla-2026-shareholder-meeting-optimus-80-percent-cybercab-sale-fsd/",
+     "site": "EVX News",
+     "date": "2026-12-04"
     }
    ]
   },
   {
-   "id": "industry-agility-usaf",
-   "title": "Agility 的 Digit 人形机器人进入美国空军项目：在罗宾斯空军基地参与飞机检查，为期 18 个月",
-   "body": "The Robot Report 报道，Asylon Robotics 拿到美国空军数百万美元的 SBIR Direct-to-Phase II 合同，将把 Agility 的 Digit 接入自家 DroneIQ 指挥平台，在佐治亚州罗宾斯空军基地 Warner Robins 航空后勤中心参与飞机检查。Digit 负责无人机和四足机器人做不了的精细动手工作，和 Asylon 的 Guardian 无人机、DroneDog 四足机器人配合；合同还包括开发一个智能体式机队管理器，让一名操作员同时调度空中、地面和人形机器人，目标是把任务完成时间缩短最多 50%。这是 Digit 首次离开物流场景，此前它主要在 GXO、丰田加拿大等工厂搬运周转箱，累计真实运行超过 65,000 小时。Agility 上个月通过 SPAC 在纳斯达克上市，12 月 3 日收盘价 8.77 美元。",
+   "id": "industry-ecc-nsa",
+   "title": "NSA 要求立即迁移后量子密码，HN 热议「AI 重新发现了针对椭圆曲线的攻击」",
+   "body": "NSA 发布新闻稿，称「前沿 SI 公司」已向美国政府负责任地披露了影响部分现用密码系统安全的新发现，建议国家安全系统立即迁移到后量子密码。Bruce Schneier 在博客里分析，NSA 清单把 P-256 和 Ed25519 排除在外，暗示 256 位椭圆曲线被显著削弱，但「几乎可以肯定」还不是能直接攻破线上系统的那种破解。HN 上「Did AI rediscover a cryptographic attack NSA had known since 2015?」一帖 784 分、548 条评论，作者推测这是 LLM 重现了一个 NSA 早已掌握的弱点，这一点没有官方证实【猜测】。对你的意义：昨天的后量子迁移新闻今天有了直接后果（见「创业与商业」的加密货币下跌），而 Curve25519 是 SSH、WireGuard 的默认曲线，实验室服务器的密钥值得检查一遍。",
    "links": [
     {
-     "title": "U.S. Air Force to test Agility's Digit humanoid in aircraft inspections",
-     "href": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
-     "site": "The Robot Report",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "industry-cloudflare-pq",
-   "title": "Cloudflare 把「全面后量子」目标从 2029 年提前到 2027 年，理由之一是 AI 加速了密码分析研究",
-   "body": "Cloudflare 博客宣布，原定 2029 年完成的全面后量子迁移提前到 2027 年，所有依赖 RSA 或椭圆曲线的系统都要换掉。文章写明，提速的原因除了量子计算，还有「AI 加速的研究」，并引用前一天 NSA、CISA 与国家网络总监办公室的联合声明：新发现「影响部分在用密码的安全」，但目前「不构成迫在眉睫的普遍威胁」。Cloudflare 称目前 73% 的人类发起的连接已经使用后量子加密，下一步是用 Merkle Tree Certificates 等方案把身份认证也迁移到后量子。HN 上该帖 766 分、410 条评论；同一天 Tailscale 也发布了后量子密钥交换（324 分）。",
-   "image": {
-    "src": "asset:news-2",
-    "ratio": "1200/628",
-    "alt": "Cloudflare 博客题图：Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-    "credit": "Cloudflare 博客 og:image",
-    "file": "news-2.png"
-   },
-   "links": [
-    {
-     "title": "Cloudflare will be fully post-quantum in 2027",
-     "href": "https://blog.cloudflare.com/project-quantum-leap/",
-     "site": "Cloudflare",
-     "date": "2026-12-03"
+     "title": "Schneier on Security：NSA urging transition to post-quantum cryptography",
+     "href": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+     "site": "Schneier on Security",
+     "date": "2026-12-04"
     },
     {
-     "title": "Post-quantum key exchange in Tailscale v1.106",
-     "href": "https://tailscale.com/blog/pqc-key-exchange",
-     "site": "Tailscale",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "industry-openweight-gap",
-   "title": "Sebastian Raschka 量化开源与闭源差距：Kimi K3.1 Pro 落后 93 天，Amazon Ergo 落后 177 天",
-   "body": "Sebastian Raschka 用 Artificial Analysis Progress Index v1 画出 2024 年 5 月到 2026 年 12 月开源权重模型相对闭源前沿的「落后天数」：以开源模型权重公开当天为准，往回找第一个达到同等分数的闭源模型。截至 12 月 3 日，闭源前沿 Claude Fable 5.2 得 368 分；中国开源领先者 Kimi K3.1 Pro 337 分，相当于 9 月 1 日的 Claude Fable 5.1，落后 93 天；美国开源领先者 Amazon Ergo 323 分，落后 177 天。历史上 Llama 3.1 405B 落后 71 天，DeepSeek-R1 落后 130 天。作者提醒，各家实验室可能更早在内部模型上达到过这些分数。HN 532 分、440 条评论。",
-   "image": {
-    "src": "asset:news-3",
-    "ratio": "1410/1748",
-    "alt": "开源权重模型落后闭源前沿的时间线图，下方表格列出 Claude Fable 5.2（368 分）、Kimi K3.1 Pro（337 分，落后 93 天）、Amazon Ergo（323 分，落后 177 天）",
-    "credit": "Sebastian Raschka 博客原图",
-    "file": "news-3.png"
-   },
-   "table": {
-    "caption": "12 月 3 日的具体差距",
-    "source": "数字从原文配图表格抄录（sebastianraschka.com）",
-    "columns": [
-     "领先模型",
-     "分数",
-     "首个达到同分的闭源模型",
-     "落后"
-    ],
-    "rows": [
-     [
-      "Claude Fable 5.2（美国闭源）",
-      "368",
-      "基准",
-      "0 天"
-     ],
-     [
-      "Kimi K3.1 Pro（中国开源）",
-      "337",
-      "Claude Fable 5.1（2026-09-01）",
-      "93 天"
-     ],
-     [
-      "Amazon Ergo（美国开源）",
-      "323",
-      "Claude Fable 5（2026-06-09）",
-      "177 天"
-     ]
-    ],
-    "align": [
-     "start",
-     "end",
-     "start",
-     "end"
-    ]
-   },
-   "links": [
-    {
-     "title": "How Far Behind Are Open-Weight Models?",
-     "href": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-     "site": "Sebastian Raschka",
-     "date": "2026-12-03"
+     "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+     "href": "https://an.dywa.ng/ecc.html",
+     "site": "an.dywa.ng"
     },
     {
-     "title": "HN 讨论（532 分）",
-     "href": "https://news.ycombinator.com/item?id=50748168",
-     "site": "Hacker News",
-     "date": "2026-12-03"
+     "title": "HN 讨论（784 分 / 548 评论）",
+     "href": "https://news.ycombinator.com/item?id=50762585",
+     "site": "Hacker News"
     }
    ]
   }
@@ -1156,320 +1231,157 @@ const BRIEF: Brief = {
  "platforms": [
   {
    "id": "platforms-douyin",
-   "title": "抖音热榜：前 50 只有一条 AI 词条，「AI女主米珂穿搭走进现实」第 7（865.9 万）；对应视频 13.8 万赞",
-   "body": "抖音公开热榜接口在 10:37 返回的前 50 中，第 1 是「张安达6:1赵心童」1210.7 万；浏览器代理约 10:40 用已登录账号读取 douyin.com/hot，置顶多了一条「良法善治」（无热度），之后的排名整体后移一位，热度基本一致。直接和 AI 相关的只有第 7「AI女主米珂穿搭走进现实」865.9 万，搜索到的最热相关视频《没有不爱上米珂穿搭的义务！！》13.8 万赞、1.6 万评论，评论区高赞是「全世界都磕满分情侣姜叙臣米珂」（1,392 赞），讨论集中在角色 CP，而不是 AI 技术本身。其他上榜的有第 9「金正恩参观天津市有关企业」，以及短池世锦赛的两条（第 4、第 15）。第 18「科学修仙秘诀涨粉20万」可能和知识类账号有关，但没有读到对应视频。",
-   "table": {
-    "caption": "抖音热榜中与 AI / 时政 / 体育相关的条目（公开接口 10:37 排名）",
-    "source": "抖音公开热榜接口（iesdouyin billboard）；与浏览器代理 10:40 读取的 douyin.com/hot 核对，后者排名多 1 位",
-    "columns": [
-     "排名",
-     "词条",
-     "热度"
-    ],
-    "rows": [
-     [
-      "7",
-      "AI女主米珂穿搭走进现实",
-      "865.9 万"
-     ],
-     [
-      "9",
-      "金正恩参观天津市有关企业",
-      "859.3 万"
-     ],
-     [
-      "4",
-      "唐钱婷获短池世锦赛中国队首金",
-      "1120.3 万"
-     ],
-     [
-      "15",
-      "张展硕破男子400自世界纪录",
-      "781.7 万"
-     ],
-     [
-      "18",
-      "科学修仙秘诀涨粉20万",
-      "776.6 万"
-     ],
-     [
-      "33",
-      "金铲铲PC版正式上线",
-      "771.2 万"
-     ]
-    ],
-    "align": [
-     "end",
-     "start",
-     "end"
-    ]
-   },
+   "title": "抖音热榜：非农不及预期、比特币跌破 4.6 万美元上榜，AI 角色「米珂」仍在榜",
+   "body": "抖音热榜公开接口（2026-12-05 10:41 SGT 更新）前 50 条里，和科技、财经、职场相关的有：第 12 位「美国11月非农就业数据远低于预期」（773.8 万）、第 19 位「比特币跌破4.6万美元」（770.0 万）、第 3 位「中国电力装备提质出海」（1031.5 万）、第 41 位「AI女主米珂穿搭走进现实」（764.8 万，昨天在第 8 位）。第 1 位是吴宜泽 6:2 墨菲晋级四强（1217.3 万），第 2 位是俄罗斯核中心「严重意外」（1081.1 万），第 4 位是「福建隧道火灾已致26死」（985.5 万），本期没有找到这起火灾可核实的原始报道，所以没有写进时事版块。比特币和非农两条与今天的 AI 叙事直接相关，见选题 1、2。",
    "links": [
     {
-     "title": "抖音热榜",
-     "href": "https://www.douyin.com/hot",
-     "site": "抖音",
-     "date": "2026-12-04"
-    },
-    {
-     "title": "热榜第 7 相关视频：没有不爱上米珂穿搭的义务",
-     "href": "https://www.douyin.com/video/7715006057328764480",
-     "site": "抖音",
-     "date": "2026-12-03"
+     "title": "抖音热榜公开接口（只读）",
+     "href": "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/",
+     "site": "抖音"
     }
    ]
   },
   {
    "id": "platforms-xhs",
-   "title": "小红书：仍然读不到热搜榜；「猜你想搜」出现「黄仁勋审查」「剑桥大学phd」，推荐流里黄仁勋听证会笔记 1,441 赞",
-   "body": "浏览器代理打开小红书网页版，搜索框下只有历史记录和「猜你想搜」，没有热榜和热度值；公开聚合页 tophub 上的小红书榜仍停在 2026-06-07，不能当今天的数据。「猜你想搜」里和科技、学习相关的是「黄仁勋审查」和「剑桥大学phd」。推荐流里最集中的话题是黄仁勋国会听证会：《总觉得手头的杂活掉价？听听黄仁勋怎么回答》1,564 赞、602 收藏、169 评论；《黄仁勋听证会看了》1,441 赞、161 评论，评论区最高赞是「升职评审会的场景也差不多，帮忙的评委要尽可能把恶意评委发问时间挤掉」（1,420 赞）。以上都是页面上的互动数字，笔记内容本身没有逐条核实。",
+   "title": "小红书热榜（今日热榜聚合页）：前 20 条全是旅行、美食和手工，没有 AI 或职场话题",
+   "body": "今日热榜（tophub.today）转录的小红书热榜，前 20 条以旅行拍照和生活方式为主：第 1 位「用万能旅行拍照姿势美美出片」947.5w，第 2 位「耗时三年拍下古诗词里的中国」934.8w，第 3 位「我拍到了海鸥雨」903.2w，拼豆手工也有两条上榜。没有和 AI、科技、学习或职场直接相关的条目。聚合页没有标出这份榜单的更新时间，所以热度只作参考。对你的意义：小红书今天的流量在「旅行 / 手作 / 诗意」这类情绪内容上，AI 选题在这里要借这类场景切入，而不是硬讲新闻。",
    "links": [
     {
-     "title": "小红书 探索页",
-     "href": "https://www.xiaohongshu.com/explore",
-     "site": "小红书",
-     "date": "2026-12-04"
-    },
-    {
-     "title": "笔记：黄仁勋听证会看了",
-     "href": "https://www.xiaohongshu.com/explore/6b11d2e70000000028011d59",
-     "site": "小红书",
-     "date": "2026-12-04"
-    },
-    {
-     "title": "笔记：总觉得手头的杂活掉价？听听黄仁勋怎么回答",
-     "href": "https://www.xiaohongshu.com/explore/6b0faa8c000000002c019d71",
-     "site": "小红书",
-     "date": "2026-12-04"
+     "title": "小红书热榜 - 今日热榜",
+     "href": "https://tophub.today/n/L4MdA5ldxD",
+     "site": "tophub.today"
     }
    ]
   },
   {
    "id": "platforms-hn",
-   "title": "Hacker News 首页：开源模型扎堆，Prelude 9B 819 分、MiniMax-M4 420 分；黄仁勋听证会 99 分却有 287 条评论",
-   "body": "约 10:38 通过 HN Algolia API 读取首页：第一是 OpenEuroLLM 的 Prelude 9B（819 分、206 条评论），第二是 Cloudflare 后量子提前到 2027 年（766 分、410 条评论），Raschka「开源模型落后多少」532 分、440 条评论，MiniMax-M4 420 分。后量子仍是安全圈的主线，Tailscale 后量子密钥交换 324 分。AI 与工作类有「I quit big tech to build with AI」92 分；Politico 关于黄仁勋参议院听证的报道 99 分，但有 287 条评论，评论数与分数之比是首页最高的。「Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090」209 分。",
-   "table": {
-    "caption": "HN 首页 AI / 安全相关帖子（约 10:38 读取）",
-    "source": "HN Algolia API front_page 数据",
-    "columns": [
-     "帖子",
-     "分数",
-     "评论"
-    ],
-    "rows": [
-     [
-      "Prelude 9B open European model",
-      "819",
-      "206"
-     ],
-     [
-      "Cloudflare will be fully post-quantum in 2027",
-      "766",
-      "410"
-     ],
-     [
-      "How far behind are open-weight models?",
-      "532",
-      "440"
-     ],
-     [
-      "MiniMax-M4, an open-weight multimodal MoE",
-      "420",
-      "145"
-     ],
-     [
-      "Post-quantum key exchange in Tailscale v1.106",
-      "324",
-      "51"
-     ],
-     [
-      "DeepSeek-v4.1-Flash on one RTX 4090",
-      "209",
-      "45"
-     ],
-     [
-      "Jensen Huang's defiant approach before Senate committee",
-      "99",
-      "287"
-     ]
-    ],
-    "align": [
-     "start",
-     "end",
-     "end"
-    ]
-   },
+   "title": "HN 首页：加密学恐慌和「AI 带来的智力债务」占据讨论前列",
+   "body": "Hacker News 首页（Algolia API，2026-12-05 约 10:45 SGT）里，AI 相关讨论最热的是 ECC 攻击一帖（784 分、548 评论）和 Noema 的长文《Intellectual Debt After Generative AI》（491 分、345 评论），后者讨论人们用生成式 AI 得到能用但自己不理解的结论。其他 AI 帖子还有「Claude still falls for old jailbreak exploits」（IEEE Spectrum，317 分、178 评论）、「The spectrum between coding and vibe coding」（150 分、98 评论）和 Anthropic 损失曲线一文（147 分、69 评论）。OpenAI 否定光滑四维庞加莱猜想的预印本刚上 HN，只有 51 分。对你的意义：「AI 产出了结果但人类没理解」是今天海外讨论的共同线索，和选题 3 呼应。",
    "links": [
     {
-     "title": "Hacker News 首页",
-     "href": "https://news.ycombinator.com/",
-     "site": "Hacker News",
-     "date": "2026-12-04"
+     "title": "Intellectual Debt After Generative AI",
+     "href": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+     "site": "Noema"
     },
     {
-     "title": "Jensen Huang Senate hearing（HN 讨论）",
-     "href": "https://news.ycombinator.com/item?id=50753804",
-     "site": "Hacker News",
-     "date": "2026-12-03"
+     "title": "HN 讨论（491 分 / 345 评论）",
+     "href": "https://news.ycombinator.com/item?id=50757517",
+     "site": "Hacker News"
     }
    ]
   }
  ],
  "business": [
   {
-   "id": "business-cognition",
-   "title": "Cognition 三个月内估值从 480 亿涨到 780 亿美元：新融资超过 30 亿美元，年化收入超过 14 亿美元",
-   "body": "Devin 的开发商 Cognition 宣布完成超过 30 亿美元的新融资，估值 780 亿美元，投资方包括 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir。TechCrunch 指出，这距离它 9 月以 480 亿美元估值融资 20 亿美元只有三个月，而 9 月那轮距离 5 月的 260 亿美元估值又只有四个月。公司称年化收入从 9 月的近 9 亿美元增长到超过 14 亿美元，每日合并的 Devin PR 增长 95%。新资金将投向「像同事团队一样工作的 AI」和软件安全两个方向，理由是模型找漏洞的能力已经非常强。",
-   "image": {
-    "src": "asset:news-6",
-    "ratio": "1920/1080",
-    "alt": "Cognition 标志题图：深色纹理背景上的 Cognition 字样",
-    "credit": "Cognition 官方博客配图",
-    "file": "news-6.png"
-   },
-   "links": [
-    {
-     "title": "Cognition at $78B",
-     "href": "https://cognition.com/blog/cognition-at-78b",
-     "site": "Cognition",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "Cognition reaches $78B valuation just 3 months after hitting $48B",
-     "href": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
-     "site": "TechCrunch",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "business-baseten",
-   "title": "推理平台 Baseten 完成 30 亿美元 G 轮，分两档估值 260 亿和 300 亿美元，净收入留存超过 400%",
-   "body": "TechCrunch 报道，AI 推理基础设施公司 Baseten 完成 30 亿美元 G 轮融资，分两笔，估值分别为 260 亿和 300 亿美元，由 Sands Capital 和 Altimeter 领投，NVIDIA、CapitalG、Greylock 等参投。距离它 6 月以 110 亿、130 亿美元估值融资 15 亿美元只有半年。公司称年化收入比上一轮时增长到 3 倍，过去 12 个月净收入留存超过 400%，企业业务环比增长 6 倍，客户包括 Canva、Cognition、Coinbase。它的卖点之一是帮企业从闭源模型转向开源模型，并用自有数据做后训练。",
-   "links": [
-    {
-     "title": "Inference startup Baseten raises $3B at $30B valuation",
-     "href": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
-     "site": "TechCrunch",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "Baseten Raises $3 Billion（新闻稿）",
-     "href": "https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/baseten-raises-3-billion-to-help-companies-build-durable-intelligence.html",
-     "site": "GlobeNewswire",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "business-xpeng-iron",
-   "title": "何小鹏：IRON 人形机器人国内定价将超过 30 万元、毛利率约 50%，3–5 年内利润有望超过汽车业务",
-   "body": "CnEVPost 援引证券时报报道，小鹏汽车董事长何小鹏表示，人形机器人 IRON 在国内的定价将高于 30 万元，毛利率可能在 50% 左右，并预计机器人业务利润在 3 到 5 年内超过汽车业务。按现有计划，约 98% 的机器人将供给外部商业伙伴，现阶段导购、讲解等商业服务场景最有经济性，之后再逐步进入工业场景。IRON 计划 2027 年 1 月硬件量产、一季度进店实习、二季度正式发布。他也承认触觉感知仍是主要技术难点。小鹏高管此前确认，12 月 29 日生效的足式机器人出口管制不影响整机出口。",
+   "id": "business-openai-revenue",
+   "title": "OpenAI 内部备忘录：IPO 前把「时间折现收入」定为北极星，项目按 6 个月规划",
+   "body": "据 TNW 转述彭博社 12 月 4 日的独家报道，OpenAI 总裁 Greg Brockman 在内部备忘录里说，上市前公司最重要的指标从周活跃用户换成「时间折现收入」，员工在推进项目前要先评估它的营收影响，而不是追周活这类「还需要第二步才能变成收入的代理指标」。他还要求按 6 个月而不是 2 年做规划，理由是「在 AI 里两年就是永恒」。同一天《华尔街日报》报道 OpenAI 截至 11 月底的年化收入约 500 亿美元，比内部目标低近 20%，AI 股随之下跌。TNW 还写到 OpenAI 预计今年烧掉 450 亿美元现金，并在以 1.25 万亿美元估值推进 200 亿美元融资。对你的意义：头部实验室开始按收入而不是用户规模排优先级，面向企业、能直接收费的方向（包括机器人落地）会更受重视【我的解读】。",
    "image": {
     "src": "asset:news-7",
-    "ratio": "1600/900",
-    "alt": "小鹏展厅：两台 IRON 人形机器人与四足机器人并排展示",
-    "credit": "CnEVPost 原文配图",
+    "ratio": "1200/675",
+    "alt": "手机屏幕上的 OpenAI 标志",
+    "credit": "TNW 原文配图",
     "file": "news-7.jpg"
    },
    "links": [
     {
-     "title": "Xpeng humanoid robot to be priced over $44,740, CEO sees 50% margin",
-     "href": "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740/",
-     "site": "CnEVPost",
-     "date": "2026-12-03"
+     "title": "OpenAI makes revenue its ‘north star’ ahead of its planned IPO",
+     "href": "https://thenextweb.com/news/openai-brockman-memo-revenue-north-star-ipo",
+     "site": "TNW",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "business-bitcoin",
+   "title": "比特币一天跌约 15% 跌破 4.6 万美元：AI 股下跌、量子与 AI 密码学恐慌叠加",
+   "body": "IsCoinLegit 援引 CoinMarketCap 数据，比特币 12 月 4 日晚跌破 4.6 万美元，24 小时跌约 15%、一周跌近 20%，市值跌破 1 万亿美元，为 2024 年以来首次；24 小时内杠杆多头爆仓约 11 亿美元，美国现货比特币 ETF 自 11 月 30 日以来净流出 12.6 亿美元。FXStreet 把原因归为三件事叠加：《华尔街日报》报道 OpenAI 收入不及目标引发 AI 股抛售（纳指当天跌 2.3%）、不及预期的非农数据，以及「AI 实验室找到不依赖量子计算就能攻击椭圆曲线的方法」的传闻。NSA 官员表示新发现不构成直接、大范围的威胁，也没有发现任何区块链被攻破。对你的意义：这是 AI 能力进展第一次直接冲击一类大众资产的定价，也是今天最容易做成口播的话题（见选题 1）。",
+   "image": {
+    "src": "asset:news-8",
+    "ratio": "1280/720",
+    "alt": "比特币跌破 46,000 美元的行情示意题图",
+    "credit": "IsCoinLegit 原文题图",
+    "file": "news-8.jpg"
+   },
+   "links": [
+    {
+     "title": "Bitcoin Falls Below $46,000, Down 15% in a Day, as Crypto Sell-Off Deepens",
+     "href": "https://iscoinlegit.com/bitcoin-falls-below-46000-sell-off-deepens/",
+     "site": "IsCoinLegit",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Crypto Today: Bitcoin, Ethereum, XRP extend losses amid lingering quantum fears",
+     "href": "https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-extend-losses-amid-lingering-quantum-fears-202612042337",
+     "site": "FXStreet",
+     "date": "2026-12-04"
     }
    ]
   }
  ],
  "politics": [
   {
-   "id": "politics-huang-hearing",
-   "title": "黄仁勋出席参议院银行委员会芯片出口管制听证：称「直到最近才看清英伟达在地缘政治中的位置」，司法部已就出口管制向英伟达发出传票",
-   "body": "NPR 报道，美国参议院银行委员会 12 月 3 日举行题为「保护美国的 AI 优势：美国出口管制监督」的听证会，黄仁勋是唯一证人。他在开场陈述中说，自己「直到最近才看清英伟达在地缘政治中的位置」，公司正在加强防范。委员会主席 Tim Scott 和资深成员 Elizabeth Warren 分别追问先进芯片如何流入中国，以及他与客户公司高管 Alice Huang 的关系；美方官员称 Alice Huang 与中国情报机构有过接触，其公司正因涉嫌走私芯片接受调查。NPR 援引知情人士称，司法部已就可能违反出口管制向英伟达发出传票，公司在配合调查，且不被视为调查对象。这是黄仁勋本周第二次到国会，周二他已出席众议院两个委员会的闭门会议。",
-   "links": [
-    {
-     "title": "Nvidia CEO Jensen Huang testifies to Senate committee",
-     "href": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-     "site": "NPR",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "Protecting America's AI Advantage: Oversight of U.S. Export Controls（听证会页面）",
-     "href": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls%E2%81%A0",
-     "site": "US Senate Banking Committee",
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "politics-israel",
-   "title": "以色列组阁再生变数：贝内特拒绝依靠阿拉伯政党，他所在党团其余 6 名议员集体倒戈，直接与艾森科特谈判",
-   "body": "半岛电视台报道，10 月 27 日大选后受命组阁的艾森科特原计划组建少数派政府，靠两个阿拉伯政党在信任投票中支持。12 月 2 日，前总理贝内特宣布不支持依赖阿拉伯政党联盟 Joint List 的政府。12 月 3 日上午，贝内特党团的其余 6 名议员联名表示将「独立继续」与艾森科特的 Yashar 党谈判，贝内特在党内被孤立。两个阿拉伯政党此次共获创纪录的 19 席；没有贝内特一方的 7 席，艾森科特阵营即使加上阿拉伯政党也只有 60 席，差 1 席过半。总统赫尔佐格给艾森科特的组阁期限到本周日。",
+   "id": "politics-bolton",
+   "title": "特朗普前国家安全顾问博尔顿因泄露机密信息被判监禁 6 个月",
+   "body": "BBC 报道，78 岁的约翰·博尔顿 12 月 4 日在马里兰州联邦法院被判处 6 个月监禁，另有此前认罪协议中的 225 万美元罚款；检方曾求刑 5 年，博尔顿方面请求缓刑。他今年 6 月认罪，被指用非政府账户把含有绝密信息的日记式记录发给妻子和女儿，并很快把其中内容用于离任后的回忆录。法官 Theodore Chuang 说他「完全应该更清楚」，但也承认其情节不如一些获轻判的高官案件严重。博尔顿当庭为自己过去批评希拉里邮件门等言论的「双重标准」道歉。影响：这是特朗普第二任期内一位知名批评者被判实刑，会继续成为美国政治中「司法是否被政治化」争论的焦点。",
    "image": {
-    "src": "asset:news-8",
-    "ratio": "1920/1440",
-    "alt": "贝内特（左）与艾森科特（右）交谈（路透社照片）",
-    "credit": "半岛电视台原文配图（Reuters）",
-    "file": "news-8.jpg"
+    "src": "asset:news-4",
+    "ratio": "1200/675",
+    "alt": "博尔顿抵达法院",
+    "credit": "BBC News 原文配图（图源：Reuters）",
+    "file": "news-4.jpg"
    },
    "links": [
     {
-     "title": "Israel's Bennett rejects an Eisenkot government backed by Arab parties",
-     "href": "https://www.aljazeera.com/news/2026/12/3/israels-bennett-rejects-an-eisenkot-government-backed-by-arab-led-parties",
-     "site": "Al Jazeera",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "Bennett's party dumps him: What it means for Eisenkot, Israel gov't talks",
-     "href": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks",
-     "site": "Al Jazeera",
-     "date": "2026-12-03"
+     "title": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
+     "href": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
+     "site": "BBC News",
+     "date": "2026-12-04"
     }
    ]
   },
   {
-   "id": "politics-kyiv",
-   "title": "俄军空袭基辅，德国驻乌大使馆外立面受损、国家歌剧院一名乐手遇难，德国召见俄大使",
-   "body": "BBC 报道，12 月 2 日俄军对乌克兰多地发动空袭，基辅至少 10 人死亡；德国驻基辅大使馆外立面受损，但无人受伤。俄军无人机还击中正在排练圣诞演出的乌克兰国家歌剧院，80 岁的低音提琴手 Oleksandr Melnyk 遇难，他自 1980 年起在该团演奏，剧院暂停全部演出。同一天哈尔科夫汽车总站遇袭，6 人死亡、34 人受伤，全国受伤人数超过 90 人。德国随后召见俄罗斯驻德大使，泽连斯基称这是「蓄意、公然而卑劣的俄罗斯恐怖行为」。",
+   "id": "politics-fake-call",
+   "title": "俄罗斯公布所谓「英法领导人通话记录」并召见两国大使，英法斥为「拙劣的虚假信息」",
+   "body": "BBC 报道，俄罗斯媒体广泛传播一份所谓英国首相安迪·伯纳姆与法国总统马克龙的通话记录，称两人在 10 月 16 日同意乌克兰要打到 2029 年，并让俄罗斯失去加里宁格勒和克里米亚；俄外交部随后召见了英法两国大使。英法发表联合声明，称通话从未发生，是「克里姆林宫的新低」和「拙劣的虚假信息」，意在转移对乌克兰和平努力的注意力；欧盟委员会发言人称其「出自俄罗斯宣传教科书」。这份记录最早以日文出现在 Medium 上，发帖账号此前没有任何发布记录。影响：克里姆林宫称这让欧洲参与和谈「非常困难」，在美方推动谈判之际，欧洲的谈判角色可能进一步被边缘化。",
    "image": {
-    "src": "asset:news-9",
-    "ratio": "1024/576",
-    "alt": "基辅遇袭后建筑起火冒出浓烟，街头民众神情凝重（BBC 报道题图）",
+    "src": "asset:news-5",
+    "ratio": "1200/675",
+    "alt": "英法领导人相关新闻配图",
     "credit": "BBC News 原文配图",
-    "file": "news-9.jpg"
+    "file": "news-5.jpg"
    },
    "links": [
     {
-     "title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine",
-     "href": "https://www.bbc.com/news/articles/cx7v2m90p87qo",
-     "site": "BBC",
-     "date": "2026-12-02"
+     "title": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
+     "href": "https://www.bbc.co.uk/news/articles/ck987p066nllo",
+     "site": "BBC News",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "UK, France ambassadors summoned by Russia after ‘fake’ call: What we know",
+     "href": "https://www.aljazeera.com/news/2026/12/4/uk-france-ambassadors-summoned-by-russia-after-fake-call-what-we-know",
+     "site": "Al Jazeera",
+     "date": "2026-12-04"
     }
    ]
   },
   {
-   "id": "politics-kim-tianjin",
-   "title": "金正恩结束三天两夜国事访华，最后一站天津：参观乳品企业和天津港，抖音热榜第 9",
-   "body": "澎湃新闻 12 月 3 日发布视频，金正恩当天参观天津市有关企业。据韩国《今日亚洲》中文版报道，天津考察是这次为期三天两夜的国事访问的最后一站：3 日上午他与夫人李雪主参观国企天津海河乳品有限公司，随后参观天津港；前一天由全国政协主席王沪宁陪同参观城市规划展览馆和古文化街。中国外交部发言人毛宁 3 日下午表示「此次访问已经结束」。报道称，朝鲜最高领导人上一次以国事访问形式访华是 1982 年。这条在抖音热榜排第 9，热度 859.3 万。",
+   "id": "politics-sarov",
+   "title": "俄罗斯萨罗夫核武器研究中心发生爆炸致 5 人死亡，官方称与无人机无关",
+   "body": "BBC 报道，俄罗斯联邦核中心（VNIIEF，隶属俄罗斯国家原子能公司）12 月 3 日晚在一处非核生产区发生事故，中心先称计划内作业造成「严重后果」，后确认实验装配区有员工死亡，并称是一枚「火药装药」在常规弹药生产区自爆。中心表示没有涉及裂变材料的设施受威胁，对人员和环境无危险；虽然当地夜间遭到乌克兰袭击，发言人称事故「与无人机袭击无关」，但没有说明原因。萨罗夫是苏联原子弹的诞生地，至今是封闭城市，外界只能依靠官方说法。影响：事故发生在俄罗斯核武器研发的核心设施，抖音热榜也在第 2 位，后续原因调查和是否涉及战争因素值得关注。",
    "image": {
-    "src": "asset:news-10",
-    "ratio": "700/589",
-    "alt": "金正恩一行夜间步行参观天津古文化街",
-    "credit": "韩国《今日亚洲》中文版原文配图",
-    "file": "news-10.jpg"
+    "src": "asset:news-6",
+    "ratio": "1200/675",
+    "alt": "萨罗夫核中心相关配图",
+    "credit": "BBC News 原文配图",
+    "file": "news-6.jpg"
    },
    "links": [
     {
-     "title": "视频丨金正恩参观天津市有关企业",
-     "href": "https://www.thepaper.cn/newsDetail_forward_34615263",
-     "site": "澎湃新闻",
-     "date": "2026-12-03"
-    },
-    {
-     "title": "金正恩结束首次国事访华启程回国 天津考察为行程收官",
-     "href": "https://cn.asiatoday.co.kr/view.php?key=20261204000934581",
-     "site": "今日亚洲",
+     "title": "Five killed in explosion at Russian nuclear centre, officials say",
+     "href": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo",
+     "site": "BBC News",
      "date": "2026-12-04"
     }
    ]
@@ -1477,14 +1389,63 @@ const BRIEF: Brief = {
  ],
  "world": [
   {
-   "id": "world-swim",
-   "title": "短池游泳世锦赛「水立方」一日双金：19 岁张展硕 3 分 31 秒 81 打破尘封 14 年的 400 米自由泳世界纪录",
-   "body": "新华社报道，12 月 3 日在国家游泳中心「水立方」进行的 2026 年短池游泳世锦赛上，中国队一天拿下两金。张展硕以 3 分 31 秒 81 夺得男子 400 米自由泳冠军，打破保持了 14 年的 3 分 32 秒 25 世界纪录；唐钱婷以 1 分 02 秒 62 卫冕女子 100 米蛙泳，为中国队拿下本届首金，她前一晚的半决赛游出 1 分 02 秒 17，打破了保持 13 年的世界纪录。当天美国女子 4×200 米自由泳接力以 7 分 27 秒 66 夺冠，把本队的世界纪录缩短了 2.47 秒。抖音热榜上，唐钱婷首金排第 4（1120.3 万），张展硕破纪录排第 15。",
+   "id": "world-us-jobs",
+   "title": "美国 11 月非农意外减少 6000 人，远低于预期的增加 8.6 万",
+   "body": "CNBC 报道，美国劳工统计局 12 月 4 日公布，11 月非农就业经季调后减少 6000 人，道琼斯调查的市场预期是增加 8.6 万；10 月数据下修至 14.4 万，9 月也大幅下修，三个月平均新增只有 4.7 万。失业率从 4.1% 降到 4.0%，但这是因为劳动力减少了 17.8 万人，参与率降到 61.8%；时薪环比增 0.2%、同比 3%。报告出炉时距美联储议息会议不到一周，市场仍主要押注加息 25 个基点。对你的意义：原文没有把就业放缓归因于 AI，但它和「AI 抢工作」的讨论同时登上了抖音热榜（见选题 2），讲的时候要分清数据和猜测。",
+   "image": {
+    "src": "asset:news-3",
+    "ratio": "1920/1080",
+    "alt": "美国招聘相关配图",
+    "credit": "CNBC 原文配图（Getty Images）",
+    "file": "news-3.jpg"
+   },
+   "table": {
+    "caption": "美国非农就业关键数字（CNBC 报道）",
+    "source": "数字照 CNBC 2026-12-04 报道原文抄录",
+    "columns": [
+     "指标",
+     "数值"
+    ],
+    "rows": [
+     [
+      "11 月非农变化",
+      "−6,000"
+     ],
+     [
+      "市场预期（道琼斯）",
+      "+86,000"
+     ],
+     [
+      "10 月（修正后）",
+      "+144,000"
+     ],
+     [
+      "近三个月平均",
+      "47,000"
+     ],
+     [
+      "失业率",
+      "4.0%（10 月 4.1%）"
+     ],
+     [
+      "劳动参与率",
+      "61.8%"
+     ],
+     [
+      "时薪同比",
+      "3%"
+     ]
+    ],
+    "align": [
+     "start",
+     "end"
+    ]
+   },
    "links": [
     {
-     "title": "短池游泳世锦赛：张展硕破世界纪录 唐钱婷卫冕",
-     "href": "https://www.xinhuanet.com/sports/20261204/2f86aaa932ae435881570c9529928b97/c.html",
-     "site": "新华网",
+     "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November",
+     "href": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+     "site": "CNBC",
      "date": "2026-12-04"
     }
    ]
@@ -1492,59 +1453,55 @@ const BRIEF: Brief = {
  ],
  "videos": [
   {
-   "title": "「升职答辩也是这样」：黄仁勋在参议院被连番追问，普通人能从中学到怎样回答尖锐问题？",
-   "detail": "切入点：小红书推荐流今天最集中的话题是黄仁勋国会听证，《黄仁勋听证会看了》1,441 赞，评论区最高赞是「升职评审会的场景也差不多，帮忙的评委要尽可能把恶意评委发问时间挤掉」（1,420 赞），另一条「毕业论文评审也一样」（264 赞）；「猜你想搜」里出现「黄仁勋审查」。海外：HN 上 Politico 报道 99 分、287 条评论，NPR 报道他开场就承认「直到最近才看清英伟达在地缘政治中的位置」。热点来源：小红书推荐流和猜你想搜（浏览器代理读取，12 月 4 日约 10:40），NPR 12 月 3 日报道。评论区在吵什么：大家把听证会当成「答辩现场」，讨论怎样在被围攻时控制节奏，也有人只记住了他早年刷厕所的经历。戳中的痛点：读研答辩、升职评审、面试被追问时不知道怎么接。和 AI 交叉：听证会的核心是 AI 芯片出口管制和走私，背后是中美 AI 竞争；可以顺带讲清楚这件事为什么影响国内买卡和用模型。你的视角：作为准备 PhD 申请和组会汇报的研究者，可以对照学术答辩讲三种回答技巧。关键数字：1,441 赞 / 1,420 赞评论；HN 287 条评论；本周第二次到国会。结构：1）念高赞评论开场：「这不就是答辩现场吗」 2）30 秒讲清听证会在问什么：芯片怎么流到中国 3）他用了哪几种回答方式：承认事实、划定边界、表态配合 4）对应到答辩：先承认局限，再讲你能保证什么 5）AI 芯片管制对普通开发者的实际影响"
+   "title": "「AI 把比特币算法破了？」一天跌 15% 背后，到底发生了什么",
+   "detail": "切入点：抖音热榜第 19 位「比特币跌破4.6万美元」（770.0 万热度，12 月 5 日 10:41 SGT），海外同一天 HN「AI 重新发现了 NSA 早知道的密码学攻击？」784 分、548 条评论。热点来源：抖音热榜公开接口；NSA 新闻稿经 Schneier 博客转述；IsCoinLegit、FXStreet 的行情报道。评论区在吵什么：HN 上在争这到底是「AI 发现新攻击」还是「NSA 早就知道、现在藏不住了」，以及 Curve25519 还能不能用；国内讨论未核实。戳中的痛点：普通人手里的数字资产和账户安全，以及「AI 进步会不会突然让我的钱不安全」的焦虑。和 AI 交叉：这是 AI 能力进展第一次直接冲击一类大众资产的价格，而官方说法是「不构成直接、大范围威胁」。你的视角：作为剑桥 CS 出身的研究者，可以用 1 分钟讲清「密码学家说的破解」和「黑客能偷你钱」是两回事（Schneier 原话的区别）。关键数字：24 小时约 −15%、一周近 −20%；市值跌破 1 万亿美元；爆仓约 11 亿美元；HN 784 分。结构：1）开场：一天跌 15%，传闻说是 AI 干的 2）NSA 到底说了什么、没说什么 3）「破解」在密码学里是什么意思，Schneier 怎么判断 4）为什么市场会把 AI 股下跌、非农和这件事一起卖 5）普通人该做什么：别慌、看官方迁移建议"
   },
   {
-   "title": "AI 角色「米珂」的穿搭走进现实冲上热榜，工信部同一天出草案：机器人要「限制过度情感陪伴」",
-   "detail": "切入点：抖音热榜第 7「AI女主米珂穿搭走进现实」865.9 万热度，最热相关视频 13.8 万赞、1.6 万评论，评论区高赞「全世界都磕满分情侣姜叙臣米珂，姜叙臣米珂就是天生一对！！！」（1,392 赞）、「结婚！原地结婚！」（444 赞）。同一天，工信部发布人形机器人伦理强制性国家标准草案：开机要声明机器身份，要限制过度情感陪伴，要能一键关闭情感模式，还不得诱导情感依赖（征求意见到 12 月 9 日）。热点来源：抖音公开热榜接口（12 月 4 日 10:37）和浏览器代理读取的相关视频；中国日报、BBC 12 月 3 日报道。海外讨论：BBC 以「中国要管人和机器人之间的关系」为题报道。评论区在吵什么：观众把 AI 角色当真人嗑 CP；米珂具体出自哪部 AI 作品，本次没有核实【待验证】。戳中的痛点：对虚拟角色的情感投入、AI 陪伴的边界。和 AI 交叉：同样的情感投射放到有实体的人形机器人上，监管已经开始划线。你的视角：做人形机器人的研究者，可以讲清楚现在的人形机器人能做什么、不能做什么，「情感模式」技术上是怎么实现的。关键数字：865.9 万热度；13.8 万赞；9 项强制性国家标准；征求意见期 7 天。结构：1）米珂热榜开场：大家在嗑一个 AI 角色 2）同一天的工信部草案，四条要求念给观众听 3）为什么要管：中国今年预计产量超过 10 万台（BBC） 4）研究者视角：今天的人形机器人离「陪伴」还差什么 5）提问观众：你能接受机器人陪伴家里的老人吗"
+   "title": "美国 11 月就业不增反减：是经济降温，还是 AI 开始抢饭碗了？",
+   "detail": "切入点：抖音热榜第 12 位「美国11月非农就业数据远低于预期」（773.8 万热度）。热点来源：抖音热榜；CNBC 12 月 4 日报道（−6000 人，预期 +8.6 万）。评论区在吵什么：海外讨论集中在美联储下周要不要加息，以及数据为什么被大幅下修；国内讨论未核实。戳中的痛点：留学生和应届生找工作难、职场裁员焦虑。和 AI 交叉：同一天 OpenAI 被曝收入低于目标、AI 股下跌，大家会把「AI 抢工作」和「AI 泡沫」两种说法放在一起讲，但 CNBC 原文没有把就业放缓归因于 AI，这一点要明说，不能把相关当因果【猜测】。你的视角：作为在新加坡做研究、正在申 PhD 的人，可以讲「看数据前先问清楚口径」：失业率下降是因为劳动力减少了 17.8 万。关键数字：−6000 对 +8.6 万；三个月平均 4.7 万；失业率 4.0%；参与率 61.8%。结构：1）一个反直觉的数字：就业减少，失业率却下降 2）拆开看：劳动参与率和下修 3）AI 抢工作的说法，这份报告支持到哪一步 4）对找工作的人，真正该看的三个指标 5）结尾：别被单一数字带节奏"
   },
   {
-   "title": "开源模型只比最强闭源晚 3 个月？一天之内 Qwen4、MiniMax-M4、欧洲 Prelude 扎堆发布",
-   "detail": "切入点：Sebastian Raschka 12 月 3 日的统计，中国开源领先者 Kimi K3.1 Pro 只落后闭源前沿 93 天，美国开源领先者 Amazon Ergo 落后 177 天；同一天 Qwen4-35B-A3B（激活 3B、原生 100 万上下文）上线，MiniMax-M4 公布 2.74T 参数的技术报告，欧盟资助的 Prelude 9B 登上 HN 第一（819 分）。热点来源：HN 首页（Algolia API，12 月 4 日约 10:38）：Raschka 文章 532 分 / 440 条评论，MiniMax-M4 420 分。国内热榜：抖音前 50 没有对应词条，小红书推荐流有 DeepSeek 相关内容（浏览器代理旁证），热度以海外数据为准。评论区在吵什么：开源到底是「追上了」还是「永远慢半拍」，以及作者提醒的实验室内部模型可能更早达到这些分数。戳中的痛点：普通人和小团队该用闭源 API 还是自己部署开源模型。和 AI 交叉：Baseten 刚融 30 亿美元，卖点就是帮企业从闭源转到开源。你的视角：在实验室自己部署过模型，可以讲 3B 激活的模型在一张消费级显卡上意味着什么。关键数字：93 天 / 177 天；368 对 337 分；Qwen4 激活 3B；HN 819 分。结构：1）一张图看懂「落后多少天」 2）同一天的三个开源发布各有什么不同 3）为什么分数接近不等于好用：上下文、工具调用、中文 4）普通人怎么选：三种场景 5）研究者提醒：基准分是代理指标"
+   "title": "OpenAI 想给 AI「限速」，Anthropic 说你这把尺子不准：谁来决定 AI 跑多快？",
+   "detail": "切入点：AI Hot 热点榜第 5 位「OpenAI 提超级智能设限，Anthropic 回应指标争议」，Kaplan 一文 HN 147 分、69 条评论。热点来源：aihot.news 热点榜（只作线索）；Anthropic 官网原文。评论区在吵什么：HN 上主要在讨论自愿限速有没有约束力，以及实验室公开的损失曲线能不能信；国内讨论未核实。戳中的痛点：普通人对「AI 失控」和「没人管得了大公司」的担心。和 AI 交叉：这是两家头部实验室第一次公开拿各自的训练数据讨论怎么给自己设上限。你的视角：用研究者能懂的方式讲清「预训练损失」和「能力」为什么不是一回事：GPT-4o 和 o1 损失几乎一样，能力指数却从 127 到 142.5，差别来自 RL。关键数字：损失 0.904 对 0.902；AECI 127 → 142.5 → 149；Anthropic 今年多数模型训练算力低于 1e26 FLOPs。结构：1）开场：AI 公司主动说要给自己限速 2）OpenAI 的尺子：预训练损失 3）Anthropic 指出的三个漏洞 4）为什么 RL 让「限速」更难 5）结尾：真正的问题是谁来做裁判"
   }
  ],
  "sources": [
   "https://arxiv.org/list/cs.RO/new",
-  "https://arxiv.org/abs/2504.16054",
-  "https://arxiv.org/html/2504.16054v1",
-  "https://pi.website/blog/pi05",
-  "https://arxiv.org/abs/2511.14759",
-  "https://arxiv.org/abs/2501.09747",
-  "https://arxiv.org/html/2612.03212v1",
-  "https://arxiv.org/html/2612.03087v1",
-  "https://arxiv.org/html/2612.04352v1",
-  "https://github.com/runwayml/praxis-1-oss",
+  "https://arxiv.org/abs/1706.03762",
+  "https://arxiv.org/html/1706.03762v7",
+  "https://arxiv.org/html/2410.24164",
+  "https://arxiv.org/html/2304.13705",
+  "https://arxiv.org/html/2303.04137",
+  "https://arxiv.org/abs/2612.05666",
+  "https://arxiv.org/html/2612.05666v1",
+  "https://arxiv.org/abs/2612.05833",
+  "https://arxiv.org/html/2612.05833v1",
+  "https://dnjsxor999.github.io/Agentic-Motion-Adaptation/",
+  "https://arxiv.org/abs/2612.05635",
+  "https://arxiv.org/html/2612.05635v1",
+  "https://arxiv.org/html/2612.05699v1",
   "https://aihot.news/",
-  "https://news.ycombinator.com/",
+  "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+  "https://www.claymath.org/news/millennium-prize-problems-update/",
+  "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "https://rdi.berkeley.edu/blog/fantasticml/",
+  "https://arxiv.org/html/2612.03329",
+  "https://www.humanoidsdaily.com/news/musk-optimus-80-percent-tesla-revenue-shareholder-meeting-2026",
+  "https://evxnews.com/tesla-2026-shareholder-meeting-optimus-80-percent-cybercab-sale-fsd/",
+  "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+  "https://an.dywa.ng/ecc.html",
   "https://hn.algolia.com/api/v1/search?tags=front_page",
-  "https://openeurollm.eu/blog/prelude-announcement",
-  "https://github.com/MiniMax-AI/MiniMax-M4",
-  "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-  "https://mistral.ai/news/mistral-crash-dynamics/",
-  "https://www.chinadaily.com.cn/a/202612/03/WS6b1149e5e4b03ebf851a0247.html",
-  "https://www.bbc.com/news/articles/ckpdwyxg0nn7o",
-  "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
-  "https://blog.cloudflare.com/project-quantum-leap/",
-  "https://tailscale.com/blog/pqc-key-exchange",
-  "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-  "https://www.douyin.com/hot",
   "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/",
-  "https://www.douyin.com/video/7715006057328764480",
-  "https://www.xiaohongshu.com/explore",
-  "https://www.xiaohongshu.com/explore/6b11d2e70000000028011d59",
-  "https://www.xiaohongshu.com/explore/6b0faa8c000000002c019d71",
-  "https://cognition.com/blog/cognition-at-78b",
-  "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
-  "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
-  "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740/",
-  "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-  "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls%E2%81%A0",
-  "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks",
-  "https://www.bbc.com/news/articles/cx7v2m90p87qo",
-  "https://www.thepaper.cn/newsDetail_forward_34615263",
-  "https://cn.asiatoday.co.kr/view.php?key=20261204000934581",
-  "https://www.xinhuanet.com/sports/20261204/2f86aaa932ae435881570c9529928b97/c.html"
+  "https://tophub.today/n/L4MdA5ldxD",
+  "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+  "https://thenextweb.com/news/openai-brockman-memo-revenue-north-star-ipo",
+  "https://iscoinlegit.com/bitcoin-falls-below-46000-sell-off-deepens/",
+  "https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-extend-losses-amid-lingering-quantum-fears-202612042337",
+  "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
+  "https://www.bbc.co.uk/news/articles/ck987p066nllo",
+  "https://www.aljazeera.com/news/2026/12/4/uk-france-ambassadors-summoned-by-russia-after-fake-call-what-we-know",
+  "https://www.bbc.co.uk/news/articles/c8zx9325q13eo",
+  "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
  ]
 };
 

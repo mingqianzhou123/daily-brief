@@ -2134,6 +2134,20 @@
     "roboarena"
    ],
    "addedAt": "2026-12-03"
+  },
+  {
+   "id": "thor2",
+   "label": "Thor2",
+   "title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.05666",
+   "why": "用同步采集的人类动作-双手受力数据训练 G1 全身跟踪，带错配力消融（Table I）和真机 40 kg 拉车对照（15 次），主要对照 SONIC、HEFT。",
+   "after": [
+    "sonic",
+    "falcon"
+   ],
+   "addedAt": "2026-12-05"
   }
  ]
 }

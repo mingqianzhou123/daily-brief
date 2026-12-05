@@ -5,11 +5,13 @@
   "pi0": [
    "flow-matching",
    "paligemma",
-   "siglip"
+   "siglip",
+   "transformer"
   ],
   "diffusion-policy": [
    "ddpm",
-   "ddim"
+   "ddim",
+   "transformer"
   ],
   "act-aloha": [
    "transformer",
