@@ -20,6 +20,9 @@
   "rt-2": [
    "vit",
    "clip"
+  ],
+  "rt-1": [
+   "transformer"
   ]
  },
  "items": [

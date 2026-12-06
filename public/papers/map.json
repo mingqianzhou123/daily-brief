@@ -1566,19 +1566,11 @@
  "edges": [
   {
    "source": "rt-2",
-   "target": "rt-1"
-  },
-  {
-   "source": "rt-2",
    "target": "pali-x"
   },
   {
    "source": "rt-2",
    "target": "palm-e"
-  },
-  {
-   "source": "octo",
-   "target": "rt-1"
   },
   {
    "source": "octo",
@@ -1954,10 +1946,6 @@
   },
   {
    "source": "open-x",
-   "target": "rt-1"
-  },
-  {
-   "source": "open-x",
    "target": "rt-2"
   },
   {
@@ -2035,10 +2023,6 @@
   {
    "source": "egoscale",
    "target": "egomimic"
-  },
-  {
-   "source": "simpler",
-   "target": "rt-1"
   },
   {
    "source": "simpler",
@@ -2148,6 +2132,34 @@
     "falcon"
    ],
    "addedAt": "2026-12-05"
+  },
+  {
+   "id": "adc",
+   "label": "Agentic Data Curation",
+   "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+   "year": 2026,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2612.06252",
+   "why": "编码智能体诊断并改写特权脚本的示教生成代码，13 个仿真单任务设定的学生策略平均从基准数据 34.5% 升到 98.0%（Table 2），覆盖 robomimic、MimicGen、RoboTwin、LIBERO 等基准和 ACT、DP、SmolVLA、π0.5 等学生策略；最终配方同时改了示教数和训练时长。",
+   "after": [
+    "mimicgen",
+    "robomimic"
+   ],
+   "addedAt": "2026-12-06"
+  },
+  {
+   "id": "vicol",
+   "label": "ViCoL",
+   "title": "The Camera Changes the Image, Not the Physics: Learning Robot Policies from View-Independent Consequences",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2612.05956",
+   "why": "用动作条件视频世界模型和评判器监督跨视角一致的动作后果，RoboCasa 随机 6D 机位下 π0 新视角 14.6% → 39.2%、GR00T N1.6 47.4% → 60.3%（Table 2），Franka 真机每组 50 次。",
+   "after": [
+    "gr00t-n1",
+    "pi0"
+   ],
+   "addedAt": "2026-12-06"
   }
  ]
 }

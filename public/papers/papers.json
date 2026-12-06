@@ -647,5 +647,116 @@
   "issue": "2026-12-05",
   "anchor": "paper-transformer",
   "status": "已读"
+ },
+ {
+  "id": "rt-1",
+  "short": "RT-1",
+  "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+  "year": 2022,
+  "venue": "arXiv 2212.06817（v2）",
+  "orgs": "Robotics at Google / Everyday Robots / Google Research",
+  "links": [
+   {
+    "title": "arXiv:2212.06817",
+    "href": "https://arxiv.org/abs/2212.06817"
+   },
+   {
+    "title": "HTML 全文 v2",
+    "href": "https://arxiv.org/html/2212.06817v2"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/google-research/robotics_transformer"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-token"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-cross-embodiment"
+   }
+  ],
+  "whatItDoes": "用 13 台机器人 17 个月采集的约 13 万条真机示教（744 条指令）训练一个 35M 参数的语言条件 Transformer 策略，在见过的指令上 97%、没见过 76%，并能吸收仿真和另一种机器人（Kuka）的数据而基本不伤原任务。",
+  "mechanism": "6 帧图像经 FiLM 调制的 EfficientNet-B3（指令由 USE 编码、早融合）得到每帧 81 个 token，TokenLearner 压到 8 个，共 48 个 token 进 8 层 decoder-only Transformer；11 维动作每维离散成 256 个 bin，非自回归地一次输出，3 Hz 闭环。",
+  "keyResults": [
+   {
+    "text": "同一份数据训练的对照：见过 / 没见过 / 干扰物 / 背景 = 97 / 76 / 83 / 59，Gato（37M）65 / 52 / 43 / 35，BC-Z 72 / 19 / 47 / 41。",
+    "loc": "Table 2，Sec. 6.2"
+   },
+   {
+    "text": "连续高斯动作替代离散 bin：见过 68、没见过 43、困难干扰物 0；自回归动作无提升且推理从 15 ms 增到 36 ms；去掉历史时困难干扰物 14。",
+    "loc": "Table 13，附录 D.4"
+   },
+   {
+    "text": "删 25% 任务（数据量仍 97%）泛化平均 54，保留全部任务、数据量 51% 时为 50。",
+    "loc": "Table 7，Sec. 6.5"
+   },
+   {
+    "text": "混入 51.8 万条仿真轨迹：仿真物体没见过的技能 7 → 33，真实物体 92 → 90；混入 Kuka 数据：料箱抓取 22 → 39，教室 92 → 90。",
+    "loc": "Table 4、Table 5，附录 D.2"
+   },
+   {
+    "text": "SayCan 长时程：Kitchen2 执行成功率 RT-1 67%，BC-Z 13%，Gato 0%。",
+    "loc": "Table 6，Sec. 6.4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "模仿学习，性能上限是示教者；不能做出示教里没有的新动作，只能组合已有技能和物体；操作不够灵巧。",
+    "source": "Sec. 7"
+   },
+   {
+    "label": "原文结果",
+    "text": "9 个干扰物且目标被遮挡时 64%，真实厨房 L3 为 50%；背景鲁棒性（59%）弱于干扰物。",
+    "source": "Table 3、Table 13，Sec. 7"
+   },
+   {
+    "label": "原文结果",
+    "text": "消融与数据实验每个设置只报告一次结果，没有方差；每个设置的试验次数没有逐项列出。",
+    "source": "Table 7、Table 13"
+   },
+   {
+    "label": "我的解读",
+    "text": "各维独立分类不显式建模维度间相关性，论文没有检验这一点。",
+    "source": "Sec. 5.1、附录 D.4"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-multimodal-needed",
+    "note": "RT-1 的 Table 13 给出一个直接数据点：同一份多样的人类示教上，逐维离散（能多峰）比单峰高斯在困难干扰物上 64 对 0；但没有和 CVAE / 扩散类连续多峰方法比较。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-attn-tokens",
+    "note": "RT-1 用 TokenLearner 把 6 帧 × 81 个 token 压到 48 个，去掉 6 帧历史时困难干扰物从 64 降到 14，是「历史帧有用」的一个正例；前提是先把 token 压少。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-new-skills",
+    "note": "作者自己写明 RT-1 不能产生示教里没有的新动作（Sec. 7），这正是 RT-2 想用网页知识去补的那一块。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "全文 3000 多次真机试验，但每个设置的次数没有列出，Table 7 第三、四行出现数据更少、见过任务反而更高的情况（55 对 59）。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "设计或复现人形 VLA 的评测时，照 RT-1 附录 D.1 把泛化拆成「没见过的指令 / 干扰物数量 / 遮挡 / 背景 / 真实场景分级」几档分别报告，并在消融表里加一列推理时间。前提：有足够的真机试验预算，每档至少能报告试验次数。",
+  "uncertain": [
+   "Sec. 6.1 写评测了「200 多个任务」和 21 条没见过的指令，附录 D.1 写 744 个见过的任务和 53 条没见过的任务，本文按附录记录，两处不一致。",
+   "附录 D.4 一处写模型从 35M 缩到 21M，另一处写从 31M 缩到 25M，原文自相矛盾。",
+   "Octo 对比的是 RT-1-X 而不是 RT-1，所以 map.json 里 octo → rt-1 的虚线已删，没有写成边。",
+   "Figure 12 图注与附录 D.1 对训练集干扰物数量的描述（2–4 个对 0–4 个）不一致，本文按 D.1 写 0–4。"
+  ],
+  "deepReadDate": "2026-12-06",
+  "issue": "2026-12-06",
+  "anchor": "paper-rt1",
+  "status": "已读"
  }
 ]

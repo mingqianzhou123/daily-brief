@@ -47,7 +47,7 @@
    "year": 2022,
    "area": "vla",
    "url": "https://arxiv.org/abs/2212.06817",
-   "deepRead": false
+   "deepRead": true
   },
   {
    "id": "openvla",
@@ -111,6 +111,20 @@
    "area": "arch",
    "url": "https://arxiv.org/abs/1706.03762",
    "deepRead": true
+  },
+  {
+   "id": "open-x",
+   "label": "Open X-Embodiment",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2310.08864"
+  },
+  {
+   "id": "simpler",
+   "label": "SIMPLER",
+   "year": 2024,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2405.05941"
   }
  ],
  "edges": [
@@ -336,6 +350,38 @@
    "type": "沿用",
    "reason": "Diffusion Policy 的时序扩散 transformer 沿用 minGPT 的 transformer 解码器块，带噪动作作为输入 token；作者同时指出它对超参数更敏感，建议先用 CNN 版。",
    "loc": "Diffusion Policy Sec. 3.1（Network Architecture Options）",
+   "label": "原文结果"
+  },
+  {
+   "source": "rt-1",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "RT-1 的策略主体是 8 层自注意力的 decoder-only Transformer（19M 参数），48 个图像-语言 token 加位置编码输入，带因果掩码训练。",
+   "loc": "RT-1 Sec. 5.1、Fig. 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "open-x",
+   "target": "rt-1",
+   "type": "沿用",
+   "reason": "RT-1-X 与 RT-1 网络结构相同（FiLM 调制的 EfficientNet 加 Transformer，输出离散末端动作），只把训练数据换成多机器人混合数据；作者据此把小数据集上平均 50% 的提升归因于混合数据联合训练。",
+   "loc": "Open X-Embodiment Sec. IV-B、Fig. 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "open-x",
+   "target": "rt-1",
+   "type": "作为基线",
+   "reason": "Table I 在 Bridge 和 RT-1 原数据上比较 RT-1、RT-1-X 和 RT-2-X：Google Robot 上 RT-1 92%、RT-1-X 73%，作者说明 RT-1-X 在大数据集上欠拟合。",
+   "loc": "Open X-Embodiment Table I",
+   "label": "原文结果"
+  },
+  {
+   "source": "simpler",
+   "target": "rt-1",
+   "type": "作为基线",
+   "reason": "SIMPLER 以 RT 系列的 Google Robot 评测为原型搭建仿真环境，并用 RT-1 收敛、15% 训练步、训练开始三个检查点检验仿真与真机成功率的相关性。",
+   "loc": "SIMPLER Sec. I、Sec. V",
    "label": "原文结果"
   }
  ]

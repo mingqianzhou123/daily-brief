@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T10:54:27",
+  "generatedAt": "2026-12-06T10:54:21",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-05",
+  "latest": "2026-12-06",
   "issues": [
     {
       "date": "2026-11-26",
@@ -122,6 +122,18 @@
       "politics": 3,
       "ai": 5,
       "more": 12
+    },
+    {
+      "date": "2026-12-06",
+      "label": "2026年12月6日（星期日）",
+      "weekday": "星期日",
+      "focus": "今日精读 RT-1：35M 参数的 Transformer 怎样在 3 Hz 真机闭环里用离散动作跑 700 多条指令，以及「数据多样性比数据量重要」到底有多少证据；新论文三篇：编码智能体改写示教生成代码把学生策略训到接近特权脚本、ViCoL 用视频世界模型让策略不怕换机位、HuGEM 人形双粒度指令数据集。本周 AI 精选 4 篇。AI 动态：Anthropic 与 OpenAI 的密码学联合声明、地平线机器人基础模型三件套、Counterpoint 三季度人形出货。",
+      "papers": 4,
+      "news": 13,
+      "videos": 2,
+      "politics": 3,
+      "ai": 4,
+      "more": 11
     }
   ],
   "assets": {
@@ -367,6 +379,30 @@
       ],
       "missing": [],
       "refs": 17
+    },
+    "2026-12-06": {
+      "presentSlots": [
+        "news-1",
+        "news-10",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-1b__full",
+        "paper-2",
+        "paper-3",
+        "paper-4",
+        "paper-5",
+        "paper-5__full",
+        "paper-6",
+        "paper-7"
+      ],
+      "missing": [],
+      "refs": 16
     }
   }
 }

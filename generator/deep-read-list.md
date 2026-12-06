@@ -12,3 +12,4 @@
 | 2026-12-03 | RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control（Google DeepMind） | https://arxiv.org/abs/2307.15818 |
 | 2026-12-04 | π0.5: a Vision-Language-Action Model with Open-World Generalization（Physical Intelligence） | https://arxiv.org/abs/2504.16054 |
 | 2026-12-05 | Attention Is All You Need（Transformer，Google Brain / Google Research；线：基础） | https://arxiv.org/abs/1706.03762 |
+| 2026-12-06 | RT-1: Robotics Transformer for Real-World Control at Scale（RT-1，Robotics at Google / Everyday Robots；线：具身） | https://arxiv.org/abs/2212.06817 |
