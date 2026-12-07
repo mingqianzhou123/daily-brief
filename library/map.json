@@ -1561,6 +1561,17 @@
    "url": "https://arxiv.org/abs/2510.17950",
    "why": "大规模真机在线评测。",
    "tier": "B"
+  },
+  {
+   "id": "aware",
+   "label": "AWARE",
+   "title": "Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models",
+   "year": 2026,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2612.05733",
+   "why": "从 ECoT 式完整推理策略出发，用动作误差挑出与动作相关的推理并自蒸馏，WidowX 真机少生成 40.85% 推理原语、成功率与完整推理相当，并用干预实验检验推理是否影响控制。",
+   "tier": "A",
+   "addedAt": "2026-12-07"
   }
  ],
  "edges": [
@@ -2039,6 +2050,10 @@
   {
    "source": "roboarena",
    "target": "droid"
+  },
+  {
+   "source": "aware",
+   "target": "ecot"
   }
  ],
  "candidates": [

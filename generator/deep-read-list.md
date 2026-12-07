@@ -13,3 +13,4 @@
 | 2026-12-04 | π0.5: a Vision-Language-Action Model with Open-World Generalization（Physical Intelligence） | https://arxiv.org/abs/2504.16054 |
 | 2026-12-05 | Attention Is All You Need（Transformer，Google Brain / Google Research；线：基础） | https://arxiv.org/abs/1706.03762 |
 | 2026-12-06 | RT-1: Robotics Transformer for Real-World Control at Scale（RT-1，Robotics at Google / Everyday Robots；线：具身） | https://arxiv.org/abs/2212.06817 |
+| 2026-12-07 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT，Google Research Brain Team；线：基础） | https://arxiv.org/abs/2010.11929 |

@@ -125,6 +125,14 @@
    "year": 2024,
    "area": "eval",
    "url": "https://arxiv.org/abs/2405.05941"
+  },
+  {
+   "id": "vit",
+   "label": "ViT",
+   "year": 2020,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2010.11929",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -382,6 +390,30 @@
    "type": "作为基线",
    "reason": "SIMPLER 以 RT 系列的 Google Robot 评测为原型搭建仿真环境，并用 RT-1 收敛、15% 训练步、训练开始三个检查点检验仿真与真机成功率的相关性。",
    "loc": "SIMPLER Sec. I、Sec. V",
+   "label": "原文结果"
+  },
+  {
+   "source": "vit",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "ViT 尽量原样沿用 Vaswani 等人的 Transformer 编码器（多头自注意力 + MLP + 残差 + LayerNorm），只把图像 patch 当作 token 输入。",
+   "loc": "ViT Sec. 3、Sec. 3.1",
+   "label": "原文结果"
+  },
+  {
+   "source": "rt-2",
+   "target": "vit",
+   "type": "沿用",
+   "reason": "RT-2 的 PaLI-X 用 ViT-22B 处理图像，n 张图得到 n×k 个 patch token；PaLM-E-12B 用 ViT-4B 把图像投影到语言嵌入空间。",
+   "loc": "RT-2 附录 D",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0",
+   "target": "vit",
+   "type": "沿用",
+   "reason": "π0 主模型和 π0-small 都使用预训练 ViT 图像编码器，π0-small 用的是 R26-S-32 ResNet-ViT 混合结构。",
+   "loc": "π0 附录 A-C",
    "label": "原文结果"
   }
  ]

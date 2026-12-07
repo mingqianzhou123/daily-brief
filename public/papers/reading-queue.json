@@ -6,7 +6,8 @@
    "flow-matching",
    "paligemma",
    "siglip",
-   "transformer"
+   "transformer",
+   "vit"
   ],
   "diffusion-policy": [
    "ddpm",

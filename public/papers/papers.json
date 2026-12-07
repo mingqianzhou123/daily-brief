@@ -758,5 +758,111 @@
   "issue": "2026-12-06",
   "anchor": "paper-rt1",
   "status": "已读"
+ },
+ {
+  "id": "vit",
+  "short": "ViT",
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "year": 2020,
+  "venue": "ICLR 2021（arXiv v2）",
+  "orgs": "Google Research, Brain Team",
+  "links": [
+   {
+    "title": "arXiv:2010.11929",
+    "href": "https://arxiv.org/abs/2010.11929"
+   },
+   {
+    "title": "HTML 全文 v2",
+    "href": "https://arxiv.org/html/2010.11929v2"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/google-research/vision_transformer"
+   }
+  ],
+  "areas": [
+   {
+    "area": "arch",
+    "sub": "fnd-backbone"
+   },
+   {
+    "area": "arch",
+    "sub": "arch-transformer"
+   }
+  ],
+  "whatItDoes": "把图像切成 16×16 的 patch 当作 token，几乎不改地套用 NLP 的标准 Transformer 编码器做图像分类；在 ImageNet-21k 或 JFT-300M 上预训练后迁移，以明显更少的预训练算力达到或超过 BiT 等 ResNet 的结果。",
+  "mechanism": "N = HW/P² 个展平的 patch 经线性投影得到 D 维嵌入，前面加可学习的 [class] token，加一维可学习位置嵌入，进入 Pre-LN 的多头自注意力 + GELU MLP 编码器；取 [class] 输出做分类。高分辨率微调时 patch 不变、序列变长，位置嵌入按二维坐标插值。",
+  "keyResults": [
+   {
+    "text": "同在 JFT-300M 上预训练：ViT-L/16 的 ImageNet 87.76，BiT-L 87.54，预训练成本 0.68k 对 9.9k TPUv3-core-days；ViT-H/14 为 88.55（2.5k）。VTAB 上 ViT-L/16 与 BiT-L 打平（76.28 对 76.29）。",
+    "loc": "Table 2，Sec. 4.2"
+   },
+   {
+    "text": "只用 ImageNet 预训练时 ViT-L/16 76.53，低于 ViT-B/16 的 77.91；到 JFT-300M，L/16 87.12、H/14 88.04。",
+    "loc": "Table 5，Sec. 4.3"
+   },
+   {
+    "text": "JFT 子集固定超参只改数据量：9M 上 ViT-B/32 明显差于 ResNet50，90M 以上反超。",
+    "loc": "Figure 4，Sec. 4.3"
+   },
+   {
+    "text": "同等迁移性能下 ViT 约省 2–4 倍预训练算力；混合模型小算力时更好（84.90 对 80.73），大算力时与 ViT 打平（87.12 对 87.12）。",
+    "loc": "Table 6、Figure 5，Sec. 4.4"
+   },
+   {
+    "text": "位置编码：无 0.61382，一维 0.64206，二维 0.64001，相对 0.64032（ImageNet 5-shot 线性）。",
+    "loc": "Table 8，附录 D.4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "在 ImageNet 规模上不如同等大小的 ResNet，大模型还不如小模型。",
+    "source": "Sec. 1、Table 5"
+   },
+   {
+    "label": "作者解释",
+    "text": "把小数据上的劣势归因于缺少平移等变和局部性等归纳偏置；实验没有单独操纵这个变量。",
+    "source": "Sec. 1、Sec. 4.3"
+   },
+   {
+    "label": "原文结果",
+    "text": "自监督（masked patch prediction）的 ViT-B/16 在 ImageNet 上 79.9%，比从头训练高 2%，但比有监督预训练低 4%。",
+    "source": "Sec. 4.6"
+   },
+   {
+    "label": "原文结果",
+    "text": "主结果依赖内部 JFT-300M；Table 5、Table 8 每格只有一次预训练，没有方差。",
+    "source": "Sec. 4.1、Table 5、Table 8"
+   },
+   {
+    "label": "我的解读",
+    "text": "只做了图像分类；检测、分割等任务在 Sec. 5 列为未来工作，论文对密集预测和机器人控制没有证据。",
+    "source": "Sec. 5"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-attn-tokens",
+    "note": "ViT 的序列长度由 patch 大小和分辨率决定（N = HW/P²）；附录 D.2 显示减小 patch、加长序列能稳健涨点，这与机器人多相机多帧下 token 爆炸的代价直接冲突。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-vit-small-data",
+    "note": "ViT 在 ImageNet 规模上不如 ResNet（Table 5），而机器人数据量远小于此；具身策略里视觉编码器该冻结、微调还是换成带卷积前端的混合结构，本文没有回答。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "读或设计 VLA 时，先写下视觉编码器的 patch 大小、输入分辨率和每路相机的 token 数（224/16 → 196 个），再决定多相机、多帧时用全注意力还是先压缩 token。想提高分辨率看清接触时，记得位置嵌入要插值、token 数按分辨率平方增长。前提：用的是预训练 ViT，而不是在机器人数据上从头训。",
+  "uncertain": [
+   "Figure 3、Figure 5 在 HTML 中没有图像，只有图注，相关数字按附录 Table 5、Table 6 记录。",
+   "venue 按 arXiv 页面与常见引用记为 ICLR 2021，HTML 正文里没有核到会议页脚。",
+   "π0 主模型的视觉编码器在 π0 论文里只写了「预训练 ViT 图像编码器」和「从 PaliGemma 初始化」，具体是哪个 ViT 没有在 π0 原文核到。",
+   "RT-1 用的是 EfficientNet + TokenLearner 而不是 ViT，二者是否算「同一问题的不同路线」需要 RT-1 原文对 ViT 的讨论作依据，本次没有核对，未加边。"
+  ],
+  "deepReadDate": "2026-12-07",
+  "issue": "2026-12-07",
+  "anchor": "paper-vit",
+  "status": "已读"
  }
 ]
