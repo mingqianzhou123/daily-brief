@@ -24,6 +24,14 @@
   ],
   "rt-1": [
    "transformer"
+  ],
+  "openvla": [
+   "siglip",
+   "dinov2",
+   "llava",
+   "lora",
+   "vit",
+   "transformer"
   ]
  },
  "items": [

@@ -864,5 +864,120 @@
   "issue": "2026-12-07",
   "anchor": "paper-vit",
   "status": "已读"
+ },
+ {
+  "id": "openvla",
+  "short": "OpenVLA",
+  "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+  "year": 2024,
+  "venue": "arXiv 2406.09246（v3）",
+  "orgs": "Stanford / UC Berkeley / TRI / Google DeepMind / Physical Intelligence / MIT",
+  "links": [
+   {
+    "title": "arXiv:2406.09246",
+    "href": "https://arxiv.org/abs/2406.09246"
+   },
+   {
+    "title": "HTML 全文 v3",
+    "href": "https://arxiv.org/html/2406.09246v3"
+   },
+   {
+    "title": "项目页",
+    "href": "https://openvla.github.io"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-open"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-token"
+   }
+  ],
+  "whatItDoes": "在 Prismatic-7B（SigLIP + DINOv2 视觉编码器、Llama 2 7B）上，用清洗过的 970k 条 Open X-Embodiment 轨迹训练一个开源 VLA，开箱评测不弱于 55B 的 RT-2-X，并能用 LoRA 在单卡上微调到新机器人。",
+  "mechanism": "单张 224×224 图像经两路视觉编码器、2 层 MLP 投影后与指令 token 一起进入 Llama 2；7 维动作每维按 1%–99% 分位离散成 256 个 bin，覆盖词表最后 256 个 token，用只算动作 token 的交叉熵训练，部署时每步自回归输出 7 个 token。",
+  "keyResults": [
+   {
+    "text": "开箱评测平均成功率：BridgeData V2 上 RT-1-X 18.5%、Octo 20.0%、RT-2-X 50.6%、OpenVLA 70.6%；Google robot 上 33.3%、26.7%、78.3%、85.0%（后两者误差重叠）。",
+    "loc": "Table 4、Table 6，Sec. 5.1"
+   },
+   {
+    "text": "Franka 微调平均：Tabletop 上 Diffusion Policy 48.5%、OpenVLA (scratch) 43.4%、OpenVLA 67.2%；DROID 上 35.0%、21.7%、58.3%。单指令任务 Diffusion Policy 更好。",
+    "loc": "Table 7，Sec. 5.2"
+   },
+   {
+    "text": "LoRA r=32 用 97.6M 可训练参数达到 68.2%，全量微调 69.7%；int4 推理 71.9%（7.0 GB），bf16 71.3%（16.8 GB），int8 因只能跑 1.2 Hz 降到 58.1%。",
+    "loc": "Table 1、Table 2，Sec. 5.3–5.4"
+   },
+   {
+    "text": "去掉 OpenX、只用 Bridge 训练：76.3% → 45.6%；再去掉 DINOv2：40.6%。冻结视觉编码器 46.7%，微调 80.0%。",
+    "loc": "Table 9、Table 10，附录 D"
+   },
+   {
+    "text": "LIBERO 微调平均：Diffusion Policy 72.4%、Octo 75.1%、OpenVLA 76.5%。",
+    "loc": "Table 12，附录 E"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "只支持单张图像输入，没有本体状态和观测历史；推理约 6 Hz（RTX 4090），不足以支撑 ALOHA 这类 50 Hz 控制；多数测试任务成功率低于 90%。",
+    "source": "Sec. 3.5、Sec. 6"
+   },
+   {
+    "label": "原文结果",
+    "text": "语义泛化（新物体、网络概念）平均 36.3%，低于 RT-2-X 的 38.8%。",
+    "source": "Figure 3、Table 4"
+   },
+   {
+    "label": "作者解释",
+    "text": "语义泛化落后归因于没有和网页数据联合微调；精细任务落后归因于没有 action chunking 和时间平滑。两点都没有对照实验。",
+    "source": "Sec. 5.1、Sec. 5.2"
+   },
+   {
+    "label": "我的解读",
+    "text": "与 RT-2-X 的 Bridge 对比里，RT-2-X 因数据未清洗只能取概率第二高的动作，这部分对差距的贡献无法从论文拆出；单任务真机试验只有 5–12 次。",
+    "source": "附录 C、附录 B.3.1"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-vit-small-data",
+    "note": "OpenVLA 给出一个正例：在 Bridge 量级的机器人数据上，冻结 SigLIP / DINOv2 类视觉编码器平均 46.7%，微调 80.0%（Table 10）；但这是早期评测配置，且只比较了两个 Prismatic 底座。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-cotrain-forgetting",
+    "note": "OpenVLA 不做联合训练，语义泛化略低于联合训练的 RT-2-X（36.3% 对 38.8%）；作者把这归因于没有 co-training，但两者数据、规模、查询方式都不同，不能作为直接证据。",
+    "label": "作者解释"
+   },
+   {
+    "qid": "q-xemb",
+    "note": "Table 9 是一个少见的受控消融：同一底座只用 Bridge 训练与用 OpenX 训练，8 个 Bridge 任务上 45.6% 对 76.3%；但只测了 WidowX 一个本体，语言 grounding 一类没有变化。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "Franka 微调每个任务分布内 10–12 次、分布外 5–6 次，单任务差距常常只差一两次成功。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-infer-rate",
+    "note": "int8 推理只有 1.2 Hz，偏离 5 Hz 的采集条件后成功率从 71.3% 降到 58.1%，阻塞式控制下差距消失（Table 2、Table 11）。",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "给自己的 VLA 或人形策略做评测时，照 OpenVLA 的 Table 9 和 Table 7 做两件事：一是同一底座只换训练数据（全部混合数据 / 只用目标数据集），量化混合数据的贡献；二是把任务按「单指令精细 / 多物体按指令选」分组报告，避免平均值把两类结论混在一起。前提：每组任务至少有十次以上真机试验。",
+  "uncertain": [
+   "摘要说 29 个任务上高 16.5 个点，正文按 Bridge 17 个、Google robot 12 个任务分别报告，本文没有自己重算合并值。",
+   "Table 1 和 Table 2 用的是只含 SigLIP、预训练数据较小的变体（Sec. 5.3 脚注 4），不是最终的 DinoSigLIP 模型，结论能否直接套到最终模型，原文没有单独验证。",
+   "map.json 里 pi0 → openvla、openvla → rt-2 两条虚线在 graph.json 里已经有核过的边，本次删除虚线、不重复加边。"
+  ],
+  "deepReadDate": "2026-12-08",
+  "issue": "2026-12-08",
+  "anchor": "paper-openvla",
+  "status": "已读"
  }
 ]

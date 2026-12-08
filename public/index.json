@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T10:53:00",
+  "generatedAt": "2026-12-08T10:53:10",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-07",
+  "latest": "2026-12-08",
   "issues": [
     {
       "date": "2026-11-26",
@@ -145,6 +145,18 @@
       "videos": 3,
       "politics": 3,
       "ai": 4,
+      "more": 12
+    },
+    {
+      "date": "2026-12-08",
+      "label": "2026年12月8日（星期二）",
+      "weekday": "星期二",
+      "focus": "今天的论文都在问「动作接口怎么设计」。精读 OpenVLA：一张图加一句指令在 Llama 2 里变成 7 个离散动作 token，它比 RT-2-X 强的地方在视觉和物理泛化，微调优势主要来自 OpenX 预训练、集中在多物体听指令的任务。泛读里 Ψ0.1 用一张预测的未来图像给人形 VLA 当中间目标，FAR 说明冻结视觉特征直接回归动作在已见任务上就够强，CURRY 只学视觉残差。AI 动态看千寻 Spirit v1.8 开源、亚马逊 FAR-1 和 AMD 收购 Robotec.ai。",
+      "papers": 4,
+      "news": 14,
+      "videos": 3,
+      "politics": 3,
+      "ai": 5,
       "more": 12
     }
   ],
@@ -441,6 +453,27 @@
       ],
       "missing": [],
       "refs": 17
+    },
+    "2026-12-08": {
+      "presentSlots": [
+        "news-1",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "paper-1",
+        "paper-1b",
+        "paper-1b__full",
+        "paper-2",
+        "paper-2__full",
+        "paper-3",
+        "paper-4",
+        "paper-4__full",
+        "paper-5",
+        "paper-6"
+      ],
+      "missing": [],
+      "refs": 12
     }
   }
 }

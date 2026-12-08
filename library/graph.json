@@ -55,7 +55,7 @@
    "year": 2024,
    "area": "vla",
    "url": "https://arxiv.org/abs/2406.09246",
-   "deepRead": false
+   "deepRead": true
   },
   {
    "id": "pi0-5",
@@ -133,6 +133,76 @@
    "area": "arch",
    "url": "https://arxiv.org/abs/2010.11929",
    "deepRead": true
+  },
+  {
+   "id": "octo",
+   "label": "Octo",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2405.12213"
+  },
+  {
+   "id": "fast",
+   "label": "FAST",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2501.09747"
+  },
+  {
+   "id": "rdt-1b",
+   "label": "RDT-1B",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.07864"
+  },
+  {
+   "id": "openvla-oft",
+   "label": "OpenVLA-OFT",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2502.19645"
+  },
+  {
+   "id": "lapa",
+   "label": "LAPA",
+   "year": 2024,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2410.11758"
+  },
+  {
+   "id": "ecot",
+   "label": "ECoT",
+   "year": 2024,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2407.08693"
+  },
+  {
+   "id": "siglip",
+   "label": "SigLIP",
+   "year": 2023,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2303.15343"
+  },
+  {
+   "id": "dinov2",
+   "label": "DINOv2",
+   "year": 2023,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2304.07193"
+  },
+  {
+   "id": "llava",
+   "label": "LLaVA",
+   "year": 2023,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2304.08485"
+  },
+  {
+   "id": "lora",
+   "label": "LoRA",
+   "year": 2021,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2106.09685"
   }
  ],
  "edges": [
@@ -414,6 +484,102 @@
    "type": "沿用",
    "reason": "π0 主模型和 π0-small 都使用预训练 ViT 图像编码器，π0-small 用的是 R26-S-32 ResNet-ViT 混合结构。",
    "loc": "π0 附录 A-C",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "open-x",
+   "type": "沿用",
+   "reason": "训练数据取自 Open X-Embodiment，过滤为至少一个第三人称相机、单臂末端控制的操作数据集，共 970k 条轨迹。",
+   "loc": "OpenVLA Sec. 3.3、附录 A",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "octo",
+   "type": "沿用",
+   "reason": "数据混合权重沿用 Octo 的启发式配比（降权或删掉多样性低的数据集）。",
+   "loc": "OpenVLA Sec. 3.3",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "octo",
+   "type": "作为基线",
+   "reason": "开箱评测与 Franka 微调实验都以 Octo 为对照：Bridge 20.0% 对 70.6%，Franka-Tabletop 微调 43.4% 对 67.2%。",
+   "loc": "OpenVLA Table 4、Table 7",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "siglip",
+   "type": "沿用",
+   "reason": "视觉编码器由预训练 SigLIP 与 DINOv2 组成，同一组 patch 分别编码后按通道拼接。",
+   "loc": "OpenVLA Sec. 3.1、Fig. 2",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "dinov2",
+   "type": "沿用",
+   "reason": "在 SigLIP 之外拼接 DINOv2 特征；去掉 DINOv2 后 Bridge 8 任务从 45.6% 降到 40.6%（只用 Bridge 训练的版本）。",
+   "loc": "OpenVLA Sec. 3.1、Table 9",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "llava",
+   "type": "沿用",
+   "reason": "底座 Prismatic-7B 采用 LLaVA 式「视觉编码器 + MLP 投影 + LLM」结构，并在 LLaVA 1.5 数据混合上微调；设计阶段 LLaVA 底座在语言 grounding 任务上比 IDEFICS-1 高 35 个点。",
+   "loc": "OpenVLA Sec. 3.1、Sec. 3.4",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "lora",
+   "type": "沿用",
+   "reason": "用 LoRA（rank 32，作用于所有线性层）微调，97.6M 可训练参数达到 68.2%，全量微调 69.7%。",
+   "loc": "OpenVLA Sec. 5.3、Table 1",
+   "label": "原文结果"
+  },
+  {
+   "source": "fast",
+   "target": "openvla",
+   "type": "改掉",
+   "reason": "用 DCT 压缩的 FAST tokenizer 替换 OpenVLA 的逐维分箱；在高频 T 恤折叠数据上改造 OpenVLA（多图输入、1 秒 chunk）对比两种 tokenizer。",
+   "loc": "FAST Fig. 2、Sec. VI-D",
+   "label": "原文结果"
+  },
+  {
+   "source": "rdt-1b",
+   "target": "openvla",
+   "type": "作为基线",
+   "reason": "把 OpenVLA 作为最大的开源离散化 VLA 基线，与 ACT、Octo 一起在双臂任务上比较。",
+   "loc": "RDT-1B Sec. 5.1、Table 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla-oft",
+   "target": "openvla",
+   "type": "改掉",
+   "reason": "以 OpenVLA 为底座，把自回归解码、离散动作和 next-token 目标换成并行解码 + action chunking、连续动作和 L1 回归。",
+   "loc": "OpenVLA-OFT Sec. I、Fig. 2",
+   "label": "原文结果"
+  },
+  {
+   "source": "lapa",
+   "target": "openvla",
+   "type": "作为基线",
+   "reason": "真机实验中微调 OpenVLA 作对照；LAPA 不用动作标签预训练，在 3 个任务中 2 个上更好、抓放任务上落后。",
+   "loc": "LAPA Sec. 4.2、Sec. 4.4、Table 2",
+   "label": "原文结果"
+  },
+  {
+   "source": "ecot",
+   "target": "openvla",
+   "type": "沿用",
+   "reason": "直接以 OpenVLA 模型为策略主体，在动作前加入具身推理 token；对照组是同数据训练的 OpenVLA (Bridge)。",
+   "loc": "ECoT Sec. 3、Fig. 2、Sec. 5.1",
    "label": "原文结果"
   }
  ]

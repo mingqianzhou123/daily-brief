@@ -1592,24 +1592,8 @@
    "target": "diffusion-policy"
   },
   {
-   "source": "openvla",
-   "target": "rt-2"
-  },
-  {
-   "source": "openvla",
-   "target": "open-x"
-  },
-  {
-   "source": "openvla",
-   "target": "octo"
-  },
-  {
    "source": "pi0",
    "target": "act-aloha"
-  },
-  {
-   "source": "pi0",
-   "target": "openvla"
   },
   {
    "source": "pi0",
@@ -1618,10 +1602,6 @@
   {
    "source": "fast",
    "target": "pi0"
-  },
-  {
-   "source": "fast",
-   "target": "openvla"
   },
   {
    "source": "pi0-5",
@@ -1653,19 +1633,11 @@
   },
   {
    "source": "rdt-1b",
-   "target": "openvla"
-  },
-  {
-   "source": "rdt-1b",
    "target": "octo"
   },
   {
    "source": "gr-2",
    "target": "gr-1"
-  },
-  {
-   "source": "openvla-oft",
-   "target": "openvla"
   },
   {
    "source": "openvla-oft",
@@ -1690,10 +1662,6 @@
   {
    "source": "gemini-robotics",
    "target": "rt-2"
-  },
-  {
-   "source": "lapa",
-   "target": "openvla"
   },
   {
    "source": "lapa",
@@ -1778,10 +1746,6 @@
   {
    "source": "rt-h",
    "target": "rt-2"
-  },
-  {
-   "source": "ecot",
-   "target": "openvla"
   },
   {
    "source": "hi-robot",
@@ -2175,6 +2139,34 @@
     "pi0"
    ],
    "addedAt": "2026-12-06"
+  },
+  {
+   "id": "psi-0-1",
+   "label": "Ψ0.1",
+   "title": "Ψ0.1: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.06431",
+   "why": "用预测的未来图像作为人形 VLA 的中间目标，经 SONIC 全身控制器执行；G1 真机消融显示加入未来图像 3/20 → 11/20（Table 1）。",
+   "after": [
+    "sonic",
+    "gr00t-n1"
+   ],
+   "addedAt": "2026-12-08"
+  },
+  {
+   "id": "far-wam",
+   "label": "FAR（简单 WAM）",
+   "title": "A Simple World Action Model",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2612.07966",
+   "why": "冻结预训练视觉特征、L1 一次回归 action chunk，在 LIBERO（98.50%）和 RoboTwin 2.0（93.00%）已见任务上与领先 WAM 持平，可作 WAM 的强基线。",
+   "after": [
+    "fast-wam",
+    "cosmos-policy"
+   ],
+   "addedAt": "2026-12-08"
   }
  ]
 }
