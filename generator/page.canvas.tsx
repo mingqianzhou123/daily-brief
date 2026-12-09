@@ -481,16 +481,16 @@ const BRIEF: Brief = {
     "history": "【原文结果】arXiv 2021 年 2 月挂出，HTML 版为 v1；作者写明它是 ConVIRT 的简化版，从头训练、不用 ImageNet 初始化、只用线性投影（Sec. 1、Sec. 2.3）。【我的解读】今天仍在用的是「双塔编码器 + 图文对比预训练 + 用文字定义分类器」这套接口，以及用它产出的视觉编码器作为多模态模型的眼睛；WIT 数据集本身没有公开，损失函数在 SigLIP 里被改成 sigmoid。各后续模型具体比 CLIP 好多少，要看各自论文，本文没有涉及。",
     "followups": [
      {
-      "title": "SigLIP: Sigmoid Loss for Language Image Pre-Training（arXiv:2303.15343）",
       "href": "https://arxiv.org/abs/2303.15343",
       "kept": "【原文结果】沿用图文双编码器和对比式语言-图像预训练这一框架（摘要）。",
-      "changed": "【原文结果】把需要全局归一化的 softmax 对比损失换成只看单个图文对的 sigmoid 损失，使损失与 batch 大小解耦；作者报告 batch 增大到 32k 以后收益很快递减（摘要）。"
+      "changed": "【原文结果】把需要全局归一化的 softmax 对比损失换成只看单个图文对的 sigmoid 损失，使损失与 batch 大小解耦；作者报告 batch 增大到 32k 以后收益很快递减（摘要）。",
+      "name": "SigLIP: Sigmoid Loss for Language Image Pre-Training（arXiv:2303.15343）"
      },
      {
-      "title": "OpenVLA: An Open-Source Vision-Language-Action Model（arXiv:2406.09246）",
       "href": "https://arxiv.org/abs/2406.09246",
       "kept": "【原文结果】沿用图文对比预训练得到的视觉编码器（SigLIP）作为 VLA 的视觉入口（Sec. 3.1）。",
-      "changed": "【作者解释】不只用 CLIP 或 SigLIP 一路，而是再拼一路自监督的 DinoV2 特征，理由是改善空间推理（Sec. 3.1）。"
+      "changed": "【作者解释】不只用 CLIP 或 SigLIP 一路，而是再拼一路自监督的 DinoV2 特征，理由是改善空间推理（Sec. 3.1）。",
+      "name": "OpenVLA: An Open-Source Vision-Language-Action Model（arXiv:2406.09246）"
      }
     ],
     "corrections": [
