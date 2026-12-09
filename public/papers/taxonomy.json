@@ -70,6 +70,10 @@
     {
      "id": "sys2-memory",
      "label": "记忆与长时程"
+    },
+    {
+     "id": "sys2-rua",
+     "label": "Robot-use agent / 代码工具调用"
     }
    ]
   },

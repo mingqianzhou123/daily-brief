@@ -218,6 +218,14 @@
    "area": "arch",
    "url": "https://arxiv.org/abs/2103.00020",
    "deepRead": true
+  },
+  {
+   "id": "fast-rua",
+   "label": "Fast-RUA",
+   "year": 2026,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2612.06021",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -636,6 +644,14 @@
    "reason": "OpenVLA 不用更常见的单一 CLIP 或 SigLIP 编码器，而是拼接 SigLIP 与 DinoV2 两路特征，理由是 DinoV2 有助于空间推理。",
    "loc": "OpenVLA Sec. 3.1",
    "label": "作者解释"
+  },
+  {
+   "source": "fast-rua",
+   "target": "pi0-5",
+   "type": "作为基线",
+   "reason": "RoboLab-120 零样本对比里把 π0.5（28.0%）列为 VLA 基线，数字引自 RoboLab 排行榜；9B 的 SFT 模型 30.8% 已高于它。",
+   "loc": "Fast-RUA Figure 4b、Sec. 4.3",
+   "label": "原文结果"
   }
  ]
 }

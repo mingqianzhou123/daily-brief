@@ -62,5 +62,13 @@
  "q-clip-spatial": {
   "area": "arch",
   "text": "图文对比预训练的视觉特征里，机器人需要的度量信息（距离、落脚点、接触位置）和计数信息保留了多少？要不要额外拼自监督或深度特征，在人形操作上有没有受控对照？"
+ },
+ "q-rua-reasoning-budget": {
+  "area": "sys2",
+  "text": "robot-use agent 什么时候需要长推理、什么时候一两句就够？短推理换来的实时性，代价主要落在失败恢复上吗？按轮自适应分配思考 token 有没有受控对照？"
+ },
+ "q-rua-whole-body": {
+  "area": "sys2",
+  "text": "把全身控制器、导航和学到的操作策略包成可调用工具后，robot-use agent 能不能做人形 loco-manipulation？离散工具调用和连续全身控制之间的接口该放在哪一层？"
  }
 }

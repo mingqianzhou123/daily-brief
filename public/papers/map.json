@@ -2195,6 +2195,35 @@
     "omniretarget"
    ],
    "addedAt": "2026-12-09"
+  },
+  {
+   "id": "locomanilab",
+   "label": "LocoManiLab",
+   "title": "LocoManiLab: Benchmarking Humanoid Loco-Manipulation Policies and Whole-Body Controllers",
+   "year": 2026,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2610.30876",
+   "why": "G1 仿真 234 个任务上同协议评 12 个策略和 SONIC、AMO、HEFT、ALMI、ScaleBFM 五个全身控制器：XR-1 见过的任务 80.2%、未见场景 8.2%；成功率最高的控制器未必动作最好（Table 2、Sec. 4.3）。",
+   "after": [
+    "sonic",
+    "gr00t-n1",
+    "pi0-5"
+   ],
+   "addedAt": "2026-12-09"
+  },
+  {
+   "id": "locoman-bench",
+   "label": "LocoMan（人形基准）",
+   "title": "LocoMan: A Simulation Benchmark and Dataset for Humanoid Whole-Body Loco-Manipulation",
+   "year": 2026,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2612.01678",
+   "why": "用 SONIC 遥操作采集 121 个任务、14,510 条 G1 全身示教，同协议比较 VLA 与 WAM：WB-WAM 62.95%、π0.5 48.02%；控制器换成 ScaleBFM 后 WB-WAM 降到 21.32%（Table 3、Table 4）。",
+   "after": [
+    "sonic",
+    "pi0-5"
+   ],
+   "addedAt": "2026-12-09"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T10:57:11",
+  "generatedAt": "2026-12-09T11:20:27",
   "timezone": "Asia/Singapore",
   "latest": "2026-12-09",
   "issues": [
@@ -163,8 +163,8 @@
       "date": "2026-12-09",
       "label": "2026年12月9日（星期三）",
       "weekday": "星期三",
-      "focus": "今天的论文都在问「视觉表征和示教数据里藏着什么」。精读 CLIP：一个 batch 的图文对怎样变成 N×N 相似度矩阵，零样本分类器怎样由一句提示造出来；它在通用物体上追平有监督线性探针，但在距离和计数上明显落后，这正是 OpenVLA 加 DinoV2 的理由。泛读里 WE-Dream 用人类视频的潜在动作预训练 16B 人形 WAM，同数据下比手部位姿目标高 20 个点；Who Moved the Robot 发现重定向后的 G1 轨迹仍能认出操作者；Illusion of Success 说明示教里一段够长的停顿就能让 π0.5 原地冻住。AI 动态看 Memories.ai 的第一人称视频标注模型、成都 2.05 米的鸿鹄贰号，以及 Anthropic 的密码学禁令。",
-      "papers": 4,
+      "focus": "今天的论文按你点的四篇重做。精读 Fast-RUA：开源 Qwen3.8-27B 每轮写一小段 Python、调 3D 工具控制机械臂，先短推理 SFT 再做 LIBERO 上的 GRPO；要分清 LIBERO 训练套件 88.76%、held-out 的 RoboLab-120 50.8%、真机 70%（每任务 10 次）三个数。CLIP 精读照常保留在后面。泛读三篇都是人形 loco-manipulation 的基准和数据：LocoManiLab 把 12 个策略和 5 个全身控制器放进同一协议，LocoMan 给出 121 个任务的 SONIC 遥操作数据集，HuScale 不靠遥操作批量合成示教。AI 动态看 Memories.ai 的第一人称视频标注模型、成都 2.05 米的鸿鹄贰号，以及 Anthropic 的密码学禁令。",
+      "papers": 5,
       "news": 15,
       "videos": 3,
       "politics": 4,
@@ -509,10 +509,11 @@
         "paper-3",
         "paper-4",
         "paper-5",
-        "paper-6"
+        "paper-6",
+        "paper-7"
       ],
       "missing": [],
-      "refs": 19
+      "refs": 20
     }
   }
 }

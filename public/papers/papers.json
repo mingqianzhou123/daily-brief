@@ -981,6 +981,131 @@
   "status": "已读"
  },
  {
+  "id": "fast-rua",
+  "short": "Fast-RUA",
+  "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+  "year": 2026,
+  "venue": "arXiv 2612.06021（v2）",
+  "orgs": "RobotEra",
+  "links": [
+   {
+    "title": "arXiv:2612.06021",
+    "href": "https://arxiv.org/abs/2612.06021"
+   },
+   {
+    "title": "HTML 全文 v2",
+    "href": "https://arxiv.org/html/2612.06021v2"
+   },
+   {
+    "title": "项目页",
+    "href": "https://roboterax.github.io/Fast-RUA/"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/roboterax/Fast-RUA"
+   }
+  ],
+  "areas": [
+   {
+    "area": "sys2",
+    "sub": "sys2-rua"
+   },
+   {
+    "area": "sys2",
+    "sub": "sys2-reasoning"
+   },
+   {
+    "area": "arch",
+    "sub": "fnd-rl"
+   }
+  ],
+  "whatItDoes": "把开源的 Qwen3.8-27B 后训练成 robot-use agent：模型每轮写一小段 Python，调用 3D 感知（find、measure）和运动工具，读回执行反馈再决定下一轮；先用 GPT-6 Astra 在四个模拟器里的简短示教做非思考模式 SFT，再在 LIBERO 上做 GRPO，部署时每轮决策不到 1 秒。",
+  "mechanism": "持久 Python 会话的 harness 把相机几何、深度测量和 IK 做成工具，模型只输出一两句计划加代码；SFT 只监督空思考块之后的 token，并以 1:1 混入基础模型自己生成的 VQA 回答防遗忘；RL 用 0/1 终局奖励、每组 8 条 rollout、只保留有成有败的组，同一 rollout 的所有生成 token 共用一个优势值。",
+  "keyResults": [
+   {
+    "text": "LIBERO 四个套件上第 30 次 RL 更新训练成功率 88.76%，约 650 GPU 小时；PEAR 直接 RL 74.4%，GPT-6 Astra 参考 80.6%。",
+    "loc": "Sec. 4.2，Figure 5a、5c"
+   },
+   {
+    "text": "held-out 的 RoboLab-120：基础模型带工具 20.0%，SFT 42.1%，SFT + RL 50.8%；不经 SFT 直接 RL 45.0%；同样 SFT 数据下 4B / 9B / 27B 为 18.3% / 30.8% / 42.1%。",
+    "loc": "Figure 4c，Sec. 4.2、Sec. 4.3"
+   },
+   {
+    "text": "只加 3D 工具：未训练的基础模型 RoboLab-120 从 5.4% 到 20.0%，LIBERO 第 0 步从 1.6% 到约 20%；第 30 次更新时 PEAR+Harness 约 65%，原接口 PEAR 不到 20%。",
+    "loc": "Sec. 4.3，Figure 1、Figure 4"
+   },
+   {
+    "text": "平均回复长度 Fast-RUA 106 token、加长度惩罚的直接 RL 164、PEAR+Harness 4,574；每轮延迟约 1 / 1 / 14.0 秒。",
+    "loc": "Figure 5b、5d"
+   },
+   {
+    "text": "Franka Research 3 真机 5 个未见任务、每任务 10 次：Fast-RUA 35/50（70%），同一 harness 的基础模型 9/50（18%）。",
+    "loc": "Table 2，Sec. 4.4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "88.76% 是 RL 训练所用的 LIBERO 套件上的成功率，Figure 5 没有误差带；held-out 证据只有 RoboLab-120 的 240 个 episode 和 50 次真机试验。",
+    "source": "Sec. 4.2、Figure 5、Table 2"
+   },
+   {
+    "label": "原文结果",
+    "text": "外部基线（π0.5、Cosmos3-Nano-Policy、PEAR）的 RoboLab 数字引自 PEAR 和排行榜，不是同一协议下重跑；真机没有和 VLA 或闭源模型对比。",
+    "source": "Figure 4 图注、Sec. 4.4"
+   },
+   {
+    "label": "作者解释",
+    "text": "离散的 Python 调用不适合连续力控、动态或灵巧技能；对 3D 感知的依赖使执行对 RGB-D 噪声、遮挡、反光和标定漂移敏感；难的规划和失败恢复可能需要更多推理。",
+    "source": "Sec. 5 Limitations"
+   },
+   {
+    "label": "我的解读",
+    "text": "开抽屉时模型反复以水平姿态接近把手、触发 IK 报错，要人给提示才改过来，说明短推理下的失败恢复是薄弱环节；真机抽屉任务 50% 是五项里最低。",
+    "source": "Sec. 4.4、Table 2"
+   },
+   {
+    "label": "待验证",
+    "text": "PEAR 训练成本在 Sec. 1（约 30,000 GPU 小时）和 Figure 5c（约 20,000）不一致；Hugging Face 上 RL 模型写的是 44 次更新，正文是 30 次。",
+    "source": "Sec. 1、Figure 5c、Hugging Face 模型卡"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-rua-reasoning-budget",
+    "note": "Fast-RUA 关掉思考换来了不到 1 秒的决策，但开抽屉的失败要人提示才能恢复；作者提出按轮自适应分配思考 token，没有给出实验。",
+    "label": "作者解释"
+   },
+   {
+    "qid": "q-cotrain-forgetting",
+    "note": "Fast-RUA 直接测了通用能力：VQA 联合训练的 SFT checkpoint 在 MMMU 上与基础模型相差 0.1 个点以内，RealWorldQA −2.27、ERQA −4.25；但测的是单独训练的 SFT checkpoint，不是 RL 后的模型。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "真机每任务 10 次、RoboLab 每任务 2 个种子，RoboLab 上 45.0% 对 50.8% 约为 240 个 episode 中 14 个的差别，原文没有置信区间。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-rua-whole-body",
+    "note": "作者建议把学到的视觉运动策略作为可调用技能接进 harness；人形上这意味着把全身控制器和导航包成工具，测量工具还要随机体移动更新外参。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "如果要做或评估「VLM 调工具控制机器人」：先像 Figure 4c 那样把三个数分开报告——只加工具、SFT 之后、RL 之后，并把 held-out 基准和 RL 训练环境分开；延迟和长度要和「直接对 RL 加长度惩罚」这个简单基线比（Figure 5）。设计 RL 时可以照抄它的组采样规则：每组 8 条 rollout，只保留有成有败的组，全成功的初始状态降采样。评测时单独统计「收到工具报错之后是否换了策略」，不要只看成功率。",
+  "uncertain": [
+   "PEAR 原文没有打开，PEAR 的成本、曲线和 74.4% / 21.9% 都来自本文转述；Sec. 1 与 Figure 5c 的 GPU 小时口径不一致。",
+   "Figure 4 和 Figure 5 的数字从图上的数值标签读出（项目页高清版），正文只给了部分数字。",
+   "真机 checkpoint（Hugging Face 上的 27B-Real）是否经过 RL，正文没有写明；README 的模型表在抓取时被 GitHub 速率限制截断，没读全。",
+   "Sec. 3.1 文字写测量的是「6 号牌」，Figure 3 图中是 7，两者不一致，精读里以图为准。",
+   "π0.5 → Fast-RUA 的边只依据 Fast-RUA Figure 4b 把 π0.5 列为 RoboLab 基线；π0.5 原文此前已精读，但 RoboLab 上 28.0% 这个数字没有在 π0.5 原文里出现。"
+  ],
+  "deepReadDate": "2026-12-09",
+  "issue": "2026-12-09",
+  "anchor": "paper-fastrua",
+  "status": "已读"
+ },
+ {
   "id": "clip",
   "short": "CLIP",
   "title": "Learning Transferable Visual Models From Natural Language Supervision",
