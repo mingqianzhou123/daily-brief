@@ -32,6 +32,10 @@
    "lora",
    "vit",
    "transformer"
+  ],
+  "clip": [
+   "vit",
+   "transformer"
   ]
  },
  "items": [

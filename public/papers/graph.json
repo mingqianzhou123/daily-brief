@@ -203,6 +203,21 @@
    "year": 2021,
    "area": "arch",
    "url": "https://arxiv.org/abs/2106.09685"
+  },
+  {
+   "id": "convirt",
+   "label": "ConVIRT",
+   "year": 2020,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2010.00747"
+  },
+  {
+   "id": "clip",
+   "label": "CLIP",
+   "year": 2021,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2103.00020",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -581,6 +596,46 @@
    "reason": "直接以 OpenVLA 模型为策略主体，在动作前加入具身推理 token；对照组是同数据训练的 OpenVLA (Bridge)。",
    "loc": "ECoT Sec. 3、Fig. 2、Sec. 5.1",
    "label": "原文结果"
+  },
+  {
+   "source": "clip",
+   "target": "vit",
+   "type": "沿用",
+   "reason": "CLIP 的图像编码器之一是 ViT（B/32、B/16、L/14），基本照原实现，只在 patch 与位置嵌入之后多加一层 LayerNorm。",
+   "loc": "CLIP Sec. 2.4",
+   "label": "原文结果"
+  },
+  {
+   "source": "clip",
+   "target": "transformer",
+   "type": "沿用",
+   "reason": "文本编码器是 63M 参数、12 层、宽 512、8 头的 Transformer，取 [EOS] 位置的最高层激活作为文本特征。",
+   "loc": "CLIP Sec. 2.4",
+   "label": "原文结果"
+  },
+  {
+   "source": "clip",
+   "target": "convirt",
+   "type": "改掉",
+   "reason": "CLIP 自称是 ConVIRT 的简化版：从头训练两个编码器、去掉非线性投影头和文本变换函数，并把训练规模扩大到 4 亿对网页图文。",
+   "loc": "CLIP Sec. 1、Sec. 2.3",
+   "label": "原文结果"
+  },
+  {
+   "source": "siglip",
+   "target": "clip",
+   "type": "改掉",
+   "reason": "SigLIP 把需要全局归一化的 softmax 对比损失换成只看单个图文对的 sigmoid 损失，使损失与 batch 大小解耦。",
+   "loc": "SigLIP 摘要",
+   "label": "原文结果"
+  },
+  {
+   "source": "openvla",
+   "target": "clip",
+   "type": "改掉",
+   "reason": "OpenVLA 不用更常见的单一 CLIP 或 SigLIP 编码器，而是拼接 SigLIP 与 DinoV2 两路特征，理由是 DinoV2 有助于空间推理。",
+   "loc": "OpenVLA Sec. 3.1",
+   "label": "作者解释"
   }
  ]
 }

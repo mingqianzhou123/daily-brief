@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T10:53:10",
+  "generatedAt": "2026-12-09T10:54:43",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-08",
+  "latest": "2026-12-09",
   "issues": [
     {
       "date": "2026-11-26",
@@ -157,6 +157,18 @@
       "videos": 3,
       "politics": 3,
       "ai": 5,
+      "more": 12
+    },
+    {
+      "date": "2026-12-09",
+      "label": "2026年12月9日（星期三）",
+      "weekday": "星期三",
+      "focus": "今天的论文都在问「视觉表征和示教数据里藏着什么」。精读 CLIP：一个 batch 的图文对怎样变成 N×N 相似度矩阵，零样本分类器怎样由一句提示造出来；它在通用物体上追平有监督线性探针，但在距离和计数上明显落后，这正是 OpenVLA 加 DinoV2 的理由。泛读里 WE-Dream 用人类视频的潜在动作预训练 16B 人形 WAM，同数据下比手部位姿目标高 20 个点；Who Moved the Robot 发现重定向后的 G1 轨迹仍能认出操作者；Illusion of Success 说明示教里一段够长的停顿就能让 π0.5 原地冻住。AI 动态看 Memories.ai 的第一人称视频标注模型、成都 2.05 米的鸿鹄贰号，以及 Anthropic 的密码学禁令。",
+      "papers": 4,
+      "news": 15,
+      "videos": 3,
+      "politics": 4,
+      "ai": 6,
       "more": 12
     }
   ],
@@ -474,6 +486,33 @@
       ],
       "missing": [],
       "refs": 12
+    },
+    "2026-12-09": {
+      "presentSlots": [
+        "news-1",
+        "news-10",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-7__full",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-1c",
+        "paper-2",
+        "paper-2b",
+        "paper-2b__full",
+        "paper-3",
+        "paper-4",
+        "paper-5",
+        "paper-6"
+      ],
+      "missing": [],
+      "refs": 19
     }
   }
 }

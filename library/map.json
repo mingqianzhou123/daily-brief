@@ -2167,6 +2167,34 @@
     "cosmos-policy"
    ],
    "addedAt": "2026-12-08"
+  },
+  {
+   "id": "we-dream",
+   "label": "WE-Dream",
+   "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
+   "year": 2026,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2612.10741",
+   "why": "16B 人形 WAM，用人类第一人称视频的 32 维潜在动作做预训练目标、输出交给 SONIC；G1 九任务分布内 90.0%（每任务 10 次），同 2k 小时数据潜在动作比手部位姿高 20 个点（Table I、Fig. 5）。",
+   "after": [
+    "sonic",
+    "dreamzero"
+   ],
+   "addedAt": "2026-12-09"
+  },
+  {
+   "id": "unveil",
+   "label": "UNVEIL（操作者泄露）",
+   "title": "Who Moved the Robot? Humanoid Datasets Remember Their Operators",
+   "year": 2026,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2612.08583",
+   "why": "重定向后的 G1 轨迹仍能认出操作者：BONES-SEED 上身份 Top-1 97.2%、没见过的人性别 83.4%；匿名化会让 SONIC 跟踪成功率 91.8%→72.3%（Table 1、Table 4），涉及人形数据发布和众包。",
+   "after": [
+    "sonic",
+    "omniretarget"
+   ],
+   "addedAt": "2026-12-09"
   }
  ]
 }
