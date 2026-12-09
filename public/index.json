@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T11:20:27",
+  "generatedAt": "2026-12-09T11:20:58",
   "timezone": "Asia/Singapore",
   "latest": "2026-12-09",
   "issues": [
@@ -505,7 +505,6 @@
         "paper-1c",
         "paper-2",
         "paper-2b",
-        "paper-2b__full",
         "paper-3",
         "paper-4",
         "paper-5",
