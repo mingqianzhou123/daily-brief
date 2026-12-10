@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T11:20:58",
+  "generatedAt": "2026-12-10T10:56:14",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-09",
+  "latest": "2026-12-10",
   "issues": [
     {
       "date": "2026-11-26",
@@ -170,6 +170,18 @@
       "politics": 4,
       "ai": 6,
       "more": 12
+    },
+    {
+      "date": "2026-12-10",
+      "label": "2026年12月10日（星期四）",
+      "weekday": "星期四",
+      "focus": "今天的论文围绕「人形全身任务到底有多难」和「robot-use agent 的 harness 能不能自己进化」。精读 GR00T N1：冻结的 Eagle-2 加按本体拆开的 flow-matching DiT，平均优势主要来自与预训练最近的 GR-1 任务，数据金字塔四层各自贡献多少论文没有回答。泛读里 HumanoidDojo 用 SONIC 做底层、40 个任务最好也只有 30.8%，Robota-RSI 不训权重只改 harness 把 Opus 5.5 从 9.1% 拉到 49.4%，Motion Atlas 主张按「预测的执行结果」选指令。AI 动态看 Skild AI 的真机 RL 后训练和 World Mechanics 的物理 AI 可解释性融资。",
+      "papers": 4,
+      "news": 15,
+      "videos": 2,
+      "politics": 3,
+      "ai": 6,
+      "more": 11
     }
   ],
   "assets": {
@@ -513,6 +525,31 @@
       ],
       "missing": [],
       "refs": 20
+    },
+    "2026-12-10": {
+      "presentSlots": [
+        "news-1",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "paper-1",
+        "paper-1b",
+        "paper-1b__full",
+        "paper-2",
+        "paper-2b",
+        "paper-2b__full",
+        "paper-3",
+        "paper-3__full",
+        "paper-4",
+        "paper-5",
+        "paper-6",
+        "paper-6__full"
+      ],
+      "missing": [],
+      "refs": 15
     }
   }
 }

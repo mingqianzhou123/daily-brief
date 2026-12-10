@@ -36,6 +36,12 @@
   "clip": [
    "vit",
    "transformer"
+  ],
+  "gr00t-n1": [
+   "flow-matching",
+   "siglip",
+   "transformer",
+   "vit"
   ]
  },
  "items": [

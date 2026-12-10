@@ -1616,18 +1616,6 @@
    "target": "hi-robot"
   },
   {
-   "source": "gr00t-n1",
-   "target": "diffusion-policy"
-  },
-  {
-   "source": "gr00t-n1",
-   "target": "lapa"
-  },
-  {
-   "source": "gr00t-n1",
-   "target": "mimicgen"
-  },
-  {
    "source": "rdt-1b",
    "target": "diffusion-policy"
   },
@@ -1697,10 +1685,6 @@
   },
   {
    "source": "dreamgen",
-   "target": "gr00t-n1"
-  },
-  {
-   "source": "dreamgen",
    "target": "lapa"
   },
   {
@@ -1718,10 +1702,6 @@
   {
    "source": "cosmos-policy",
    "target": "openvla-oft"
-  },
-  {
-   "source": "gr00t-2",
-   "target": "gr00t-n1"
   },
   {
    "source": "gr00t-2",
@@ -1993,10 +1973,6 @@
   },
   {
    "source": "egoscale",
-   "target": "gr00t-n1"
-  },
-  {
-   "source": "egoscale",
    "target": "egomimic"
   },
   {
@@ -2224,6 +2200,33 @@
     "pi0-5"
    ],
    "addedAt": "2026-12-09"
+  },
+  {
+   "id": "humanoiddojo",
+   "label": "HumanoidDojo（人形基准）",
+   "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+   "year": 2026,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2612.11989",
+   "why": "G1 + SONIC 底层上的 40 个全身任务（基础 / 扩展 / 耦合三档），同协议评 7 种策略：Xiaomi-Robotics-1 30.8%、Fast-WAM 27.0%、π0.5 21.5%、GR00T N1.7 1.9%；耦合一档几乎全为 0（Table 1、Table 2）。",
+   "after": [
+    "sonic",
+    "pi0-5"
+   ],
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "motion-atlas",
+   "label": "Motion Atlas",
+   "title": "Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.12968",
+   "why": "按预测的 1 秒执行结果而不是指令本身选动作：BFM-Zero 的 16 个奖励上平均回报 0.89 对 0.69，只按指令打分的消融在组合任务上从 0.70 掉到 0.17（Table 2）。",
+   "after": [
+    "bfm-zero"
+   ],
+   "addedAt": "2026-12-10"
   }
  ]
 }

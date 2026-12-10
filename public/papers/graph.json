@@ -226,6 +226,42 @@
    "area": "sys2",
    "url": "https://arxiv.org/abs/2612.06021",
    "deepRead": true
+  },
+  {
+   "id": "mimicgen",
+   "label": "MimicGen",
+   "year": 2023,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2310.17596"
+  },
+  {
+   "id": "dreamgen",
+   "label": "DreamGen",
+   "year": 2025,
+   "area": "wam",
+   "url": "https://arxiv.org/abs/2505.12705"
+  },
+  {
+   "id": "egoscale",
+   "label": "EgoScale",
+   "year": 2026,
+   "area": "data",
+   "url": "https://arxiv.org/abs/2602.16710"
+  },
+  {
+   "id": "flow-matching",
+   "label": "Flow Matching",
+   "year": 2022,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/2210.02747"
+  },
+  {
+   "id": "gr00t-n1",
+   "label": "GR00T N1",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2503.14734",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -651,6 +687,70 @@
    "type": "作为基线",
    "reason": "RoboLab-120 零样本对比里把 π0.5（28.0%）列为 VLA 基线，数字引自 RoboLab 排行榜；9B 的 SFT 模型 30.8% 已高于它。",
    "loc": "Fast-RUA Figure 4b、Sec. 4.3",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "diffusion-policy",
+   "type": "作为基线",
+   "reason": "仿真三套基准和真机 GR-1 都以从头训练的 Diffusion Policy 为主要基线：100 条示教平均 33.4% 对 45.0%，真机全量 46.4% 对 76.8%。",
+   "loc": "GR00T N1 Sec. 4.3，Table 2、Table 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "lapa",
+   "type": "沿用",
+   "reason": "潜在动作沿用 LAPA 的 VQ-VAE 做法（引 Ye et al. 2025），预训练时把潜在动作当作一种单独的「LAPA 本体」，人类视频全部用它补标。",
+   "loc": "GR00T N1 Sec. 2.2 Latent Actions",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "mimicgen",
+   "type": "沿用",
+   "reason": "仿真轨迹用 MimicGen 系列的 DexMimicGen 从少量人工示教自动扩增，预训练用 54 万条（共生成 78 万条、约 6,500 小时）。",
+   "loc": "GR00T N1 Sec. 2.2、Sec. 3.2",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "pi0",
+   "type": "沿用",
+   "reason": "动作编码器同时编码扩散时间步，训练时 τ 按 Beta 分布采样，原文写明「as in Black et al. 2024」（π0）；同样用 flow matching 生成动作块。",
+   "loc": "GR00T N1 Sec. 2.1",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "act-aloha",
+   "type": "沿用",
+   "reason": "一次生成 H=16 步的动作块，原文写明「as in Zhao et al. 2023」（ACT 的 action chunking）。",
+   "loc": "GR00T N1 Sec. 2.1",
+   "label": "原文结果"
+  },
+  {
+   "source": "gr00t-n1",
+   "target": "flow-matching",
+   "type": "沿用",
+   "reason": "动作模块用 flow matching 损失训练（引 Lipman et al.），推理用 K=4 步前向 Euler 积分。",
+   "loc": "GR00T N1 Sec. 2.1",
+   "label": "原文结果"
+  },
+  {
+   "source": "dreamgen",
+   "target": "gr00t-n1",
+   "type": "沿用",
+   "reason": "伪动作标注流程写明「following GR00T N1」，下游策略直接用 GR00T N1 训练和评测。",
+   "loc": "DreamGen Sec. 2.3、Table 1",
+   "label": "原文结果"
+  },
+  {
+   "source": "egoscale",
+   "target": "gr00t-n1",
+   "type": "沿用",
+   "reason": "策略架构写明与 GR00T N1 相似，保留按本体区分的 MLP 适配层。",
+   "loc": "EgoScale Sec. 2.3",
    "label": "原文结果"
   }
  ]

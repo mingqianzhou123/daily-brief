@@ -1211,5 +1211,121 @@
   "issue": "2026-12-09",
   "anchor": "paper-clip",
   "status": "已读"
+ },
+ {
+  "id": "gr00t-n1",
+  "short": "GR00T N1",
+  "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+  "year": 2025,
+  "venue": "arXiv 2503.14734（v2）",
+  "orgs": "NVIDIA",
+  "links": [
+   {
+    "title": "arXiv:2503.14734",
+    "href": "https://arxiv.org/abs/2503.14734"
+   },
+   {
+    "title": "HTML 全文 v2",
+    "href": "https://arxiv.org/html/2503.14734v2"
+   },
+   {
+    "title": "代码",
+    "href": "https://github.com/NVIDIA/Isaac-GR00T"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-flow"
+   },
+   {
+    "area": "vla",
+    "sub": "vla-cross-embodiment"
+   },
+   {
+    "area": "data",
+    "sub": "data-mixture"
+   }
+  ],
+  "whatItDoes": "面向人形的双系统 VLA：冻结语言部分的 Eagle-2 VLM 提供第 12 层特征，按本体拆开输入输出 MLP 的 flow-matching DiT 生成 16 步动作块；预训练混合真机、人类视频（LAPA 潜在动作）、DexMimicGen 仿真和视频生成的神经轨迹。",
+  "mechanism": "System 2：Eagle-2（SmolLM2 + SigLIP-2），224×224 图像每帧 64 token，取 LLM 第 12 层特征，约 10 Hz。System 1：DiT 交替自注意力与读 VLM 特征的交叉注意力，flow matching 训练，H=16、τ 按 Beta 分布采样，K=4 步 Euler，约 63.9 ms 一块、120 Hz 输出。状态与动作编解码器按本体各一套 MLP；无动作视频用 VQ-VAE 潜在动作（当作 LAPA 本体）或 IDM 补标。",
+  "keyResults": [
+   {
+    "text": "三套仿真基准、每任务 100 条示教：平均 BC-T 26.4%、Diffusion Policy 33.4%、GR00T 45.0%；GR-1 上 50.0% 对 32.7%，RoboCasa 上 32.1% 对 25.6%。",
+    "loc": "Table 2，Sec. 4.3"
+   },
+   {
+    "text": "真机 GR-1 四类任务平均：Diffusion Policy 10% 数据 10.2%、全量 46.4%；GR00T 10% 数据 42.6%、全量 76.8%（每任务 10 次）。",
+    "loc": "Table 3、Table 5"
+   },
+   {
+    "text": "神经轨迹联合训练：RoboCasa 30/100/300 条示教分别 +4.2、+8.8、+6.8 个点，真机 8 个任务 +5.8 个点；LAPA 只在 30 条时略好于 IDM。",
+    "loc": "Sec. 4.4，Figure 9"
+   },
+   {
+    "text": "预训练模型真机泛化：左手递右手 11.5/15（76.6%），新物体放进没见过的容器 11/15（73.3%）。",
+    "loc": "Sec. 4.3，Figure 8"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "只做短时域桌面操作，长时域 loco-manipulation 留给后续；合成数据仍难以生成多样、反事实又符合物理的轨迹。",
+    "source": "Sec. 4.6"
+   },
+   {
+    "label": "原文结果",
+    "text": "后训练只用右手数据后，预训练学会的左手递右手能力丢失。",
+    "source": "Sec. 4.5，Figure 11"
+   },
+   {
+    "label": "待验证",
+    "text": "附录 Table 4 中 100 条示教的 DexMG 平均（GR00T 58.5、DP 46.9）与 Table 2（66.5、56.1）不一致，论文未解释。",
+    "source": "Table 2、Table 4"
+   },
+   {
+    "label": "我的解读",
+    "text": "没有去掉某一层数据（人类视频、仿真、神经轨迹）的预训练对照，四类数据的配比和贡献无法从论文判断；平均优势主要来自与预训练分布最近的 GR-1 任务。",
+    "source": "Table 2、Table 7"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-xemb",
+    "note": "GR00T N1 混了 GR-1、单臂、双臂和 LAPA 潜在动作，但没有去掉跨本体数据的受控对照；RoboCasa（单臂）上只比从头训练高 6.5 个点。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-data-weight",
+    "note": "预训练数据金字塔四层共 8,375.7 小时，论文没有给出采样权重，也没有逐层消融。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-trials",
+    "note": "真机每任务 10 次、部分计分，Machinery Packing 只做 5 次；Dark Cabinet 上 10% 数据 86.6% 高于全量 69.7%。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-cotrain-forgetting",
+    "note": "Figure 11 是后训练遗忘的一个直接例子：只用右手数据后训练，换手能力消失；论文没有测混入预训练数据能否保住。",
+    "label": "作者解释"
+   },
+   {
+    "qid": "q-synthetic-data",
+    "note": "神经轨迹在 RoboCasa 和真机低数据设置上 +4–9 个点，增益随 IDM 质量变化；高数据量真机与 GR-1 仿真套件上没有测。",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "做人形策略后训练时可以照搬两样：一是 Figure 11 式的「偏离示教分布的探针」，后训练前后各测一次换手、换侧摆放，单独报告；二是按本体拆输入输出 MLP 的接口，把上身操作数据和全身数据当两种本体混训。报结果时避免它在 Table 2 的做法：平均按任务数加权会掩盖分布远近不同的基准，要分基准报，并说明取最高 checkpoint 的方式。",
+  "uncertain": [
+   "GR00T 2 → GR00T N1 的虚线已删除：GR00T 2 白皮书只提到 GR00T N1.7 和「从 GR00T 1 翻到 2」，没有找到对 N1 论文的引用或具体沿用说明。",
+   "SigLIP 节点：GR00T N1 用的是 Eagle-2 内部的 SigLIP-2，不是 arXiv:2303.15343 的 SigLIP，本期不画 gr00t-n1 → siglip 的边。",
+   "MimicGen 这条边依据 Sec. 2.2 / 3.2 引用 Mandlekar et al. 2023 并使用其后续 DexMimicGen；DexMimicGen 论文本身没有单独打开。",
+   "Table 2 与 Table 4 的 DexMG 数字不一致，精读里两处都按原文抄录。"
+  ],
+  "deepReadDate": "2026-12-10",
+  "issue": "2026-12-10",
+  "anchor": "paper-gr00t-n1",
+  "status": "已读"
  }
 ]
