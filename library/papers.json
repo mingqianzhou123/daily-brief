@@ -1327,5 +1327,88 @@
   "issue": "2026-12-10",
   "anchor": "paper-gr00t-n1",
   "status": "已读"
+ },
+ {
+  "id": "ddpm",
+  "short": "DDPM",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "year": 2020,
+  "venue": "NeurIPS 2020（arXiv v2）",
+  "orgs": "UC Berkeley",
+  "links": [
+   {
+    "title": "arXiv:2006.11239",
+    "href": "https://arxiv.org/abs/2006.11239"
+   }
+  ],
+  "areas": [
+   {
+    "area": "arch",
+    "sub": "fnd-gen"
+   }
+  ],
+  "whatItDoes": "把数据用固定的 1000 步高斯加噪过程变成纯噪声，再训练一个共享参数的 U-Net 学反向去噪；生成时从纯高斯噪声出发逐步去噪得到样本。",
+  "mechanism": "前向 q(x_t|x_0) 有闭式解，训练时随机取 t 一步加噪；网络预测加进去的噪声 ε，损失是不加权的均方误差 L_simple；反向方差固定为 β_t。采样按 Algorithm 2 走 T 步，每步调用一次网络。",
+  "keyResults": [
+   {
+    "text": "CIFAR10 无条件：L_simple 版本 IS 9.46、FID 3.17，NLL ≤3.75 bits/dim；加权变分下界版本 FID 13.51、NLL ≤3.70。",
+    "loc": "Table 1"
+   },
+   {
+    "text": "消融：只有「预测 ε + L_simple」组合 FID 3.17；ε 配加权下界 13.51，μ̃ 配固定方差 13.22；学习方差不稳定或更差。",
+    "loc": "Table 2，Sec. 4.2"
+   },
+   {
+    "text": "LSUN 256×256 FID：Bedroom 6.36（大模型 4.90）、Church 7.89、Cat 19.75。",
+    "loc": "Table 3"
+   },
+   {
+    "text": "码长中 rate 1.78、distortion 1.97 bits/dim（RMSE 0.95），超过一半的码长描述人眼看不出的失真。",
+    "loc": "Sec. 4.3，Table 4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "对数似然不如自回归模型（NLL 3.75 对 Sparse Transformer 2.80）。",
+    "source": "Table 1、Sec. 4.3"
+   },
+   {
+    "label": "原文结果",
+    "text": "采样要 T=1000 次网络前向；CIFAR10 生成 256 张约 17 秒、256×256 生成 128 张约 300 秒（TPU v3-8）。",
+    "source": "附录 B"
+   },
+   {
+    "label": "原文结果",
+    "text": "学习反向方差会导致训练不稳定或样本质量变差。",
+    "source": "Table 2、Sec. 3.2"
+   },
+   {
+    "label": "原文结果",
+    "text": "隐空间插值能平滑改变姿态、肤色等属性，但眼镜除外。",
+    "source": "Sec. 4.3、Figure 8"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-inference-cost",
+    "note": "DDPM 原版 1000 步去噪是这个问题的起点；后续 DDIM、少步 flow 和 action chunk 都是在压它。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-multimodal-needed",
+    "note": "DDPM 一类扩散模型能表示多峰分布，Diffusion Policy 把这一点列为选择扩散的首要理由（Diffusion Policy Sec. 4.1）。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "读机器人扩散或 flow 策略时，先问三件事：预测目标是什么（ε / x_0 / 速度），损失有没有按 t 加权，推理用几步。DDPM 的 Table 2 说明这几个选择会让结果差好几倍。",
+  "uncertain": [
+   "正文按 ar5iv HTML 读，个别公式编号以 HTML 版为准；venue 按 arXiv 页面和论文页脚记为 NeurIPS 2020。",
+   "π0 的 followup 中「保留的思路」是我的归纳，π0 原文没有直接把自己表述为 DDPM 的后续。"
+  ],
+  "deepReadDate": "2026-12-12",
+  "issue": "2026-12-12",
+  "anchor": "paper-ddpm",
+  "status": "已读"
  }
 ]

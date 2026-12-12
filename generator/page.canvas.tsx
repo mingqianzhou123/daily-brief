@@ -135,998 +135,1029 @@ type Brief = {
 };
 
 const BRIEF: Brief = {
- "issueDate": "2026-12-10",
- "dateLabel": "2026年12月10日（星期四）",
- "weekday": "星期四",
- "timezone": "新加坡时间（Asia/Singapore，UTC+8）",
- "window": "新闻覆盖新加坡时间 12 月 9 日上午约 10:30 至 12 月 10 日上午约 11:15，入选条目都点开了原始报道或官方发布。AI 线索来自 aihot.news（API，24 小时窗口）、HN 首页（约 10:50）和网页搜索；美联社和路透原文对抓取返回验证页或空页，未采用，美国国会一条改用众议院拨款委员会新闻稿和 Courthouse News。论文部分：arXiv cs.RO 12 月 9 日（周三）新批次（周四批次抓取时尚未发布），三篇泛读逐篇读了 HTML 全文；精读 GR00T N1 读 v2 HTML 全文和附录，并打开 DreamGen、EgoScale、MimicGen、LAPA 和 GR00T 2 白皮书核对图谱的边。平台：抖音热榜来自聚合页今日热榜（约 10:36）；小红书网页端没有热搜榜，用推荐流和站内搜索打开的笔记（约 10:35–10:55，只读）。",
- "focus": "今天的论文围绕「人形全身任务到底有多难」和「robot-use agent 的 harness 能不能自己进化」。精读 GR00T N1：冻结的 Eagle-2 加按本体拆开的 flow-matching DiT，平均优势主要来自与预训练最近的 GR-1 任务，数据金字塔四层各自贡献多少论文没有回答。泛读里 HumanoidDojo 用 SONIC 做底层、40 个任务最好也只有 30.8%，Robota-RSI 不训权重只改 harness 把 Opus 5.5 从 9.1% 拉到 49.4%，Motion Atlas 主张按「预测的执行结果」选指令。AI 动态看 Skild AI 的真机 RL 后训练和 World Mechanics 的物理 AI 可解释性融资。",
+ "issueDate": "2026-12-12",
+ "dateLabel": "2026 年 12 月 12 日",
+ "weekday": "星期六",
+ "timezone": "新加坡时间（UTC+8）",
+ "window": "新闻覆盖新加坡时间 12 月 11 日上午约 10:30 至 12 月 12 日上午约 11:30，入选条目都点开了原始报道或官方发布。AI 线索来自 aihot.news（API 正常，24 小时窗口）、HN 首页（约 10:50）和网页搜索；NPR 原文配图抓取返回 403，那条政治新闻不配图，The Guardian 原文抓取返回 403，加沙一条改用半岛电视台原文。论文部分：arXiv cs.RO 12 月 10 日（UTC）提交、12 月 11 日公布的批次，三篇泛读逐篇读了 HTML 全文（PhAIL 另读 PDF 截图）；精读 DDPM 读 ar5iv 全文和附录，并对照 Diffusion Policy v5 与 Emelia 核对图谱的边。平台：抖音热榜前 50 和小红书推荐流由热榜文件提供（约 10:30–10:40，未登录浏览器；你的电脑当时离线，浏览走的是我这边的网络）；知乎、B 站榜单来自今日热榜聚合页（约 11:20）。",
+ "focus": "今天的论文围绕「人形全身数据怎么扩」和「真机评测怎么做才可信」。精读 DDPM：随机取一个噪声等级、让网络猜加进去的噪声，这一个回归损失撑起了 Diffusion Policy 的动作生成头；FID 3.17 和似然不领先同时成立。泛读里 Emelia 在 G1 + SONIC 上自动扩参考动作库，真机 128 次 122 次成功、0 摔；PhAIL 用 3,788 次真机试验给出带置信区间的排名，π0.5 和 GR00T N1.7 都在 50% 左右。AI 动态看 Black Forest Labs 收购 mimic robotics 进入机器人、GPT-6.3 Astra 发布，以及 Anthropic 把自动化 AI 研发风险上调为「不确定」。",
  "cover": {
-  "src": "asset:paper-2",
-  "ratio": "4800/2772",
-  "alt": "HumanoidDojo 总览（arXiv:2612.11989 Figure 1）：公寓、办公室、零售、工业四个仿真环境里的 40 个人形 loco-manipulation 任务，加上灵巧手、触觉和真机子集",
-  "credit": "arXiv:2612.11989 Figure 1（HTML 全文原图）",
-  "file": "paper-2.jpg"
+  "src": "asset:paper-3",
+  "ratio": "3600/1640",
+  "alt": "Emelia 总览（arXiv:2612.16207 Fig. 1）：探索—掌握—蒸馏循环把人形搬箱推箱的参考动作库覆盖率从 32% 扩到 100%，Unitree G1 真机 128 次 122 次成功、0 次摔倒",
+  "credit": "arXiv:2612.16207 Fig. 1（HTML 全文原图）",
+  "file": "paper-3.png"
  },
  "highlights": [
   {
    "lead": "1",
-   "title": "精读 GR00T N1：双系统人形 VLA 的结构，和「数据金字塔」没回答的问题",
-   "detail": "100 条示教平均 45.0% 对 Diffusion Policy 33.4%，差距集中在 GR-1（50.0 对 32.7）；真机 10% 数据 42.6% 接近基线全量 46.4%（Table 2、Table 3）。",
-   "meta": "arXiv:2503.14734",
-   "target": "paper-gr00t-n1"
+   "title": "精读 DDPM：一个「猜噪声」的回归损失，怎样变成 Diffusion Policy 的动作头",
+   "detail": "CIFAR10 FID 3.17，只有「预测 ε + 不加权的 L_simple」组合做到；NLL 3.75 仍输给 Sparse Transformer 的 2.80（Table 1、Table 2）。",
+   "meta": "arXiv:2006.11239",
+   "target": "paper-ddpm"
   },
   {
    "lead": "2",
-   "title": "HumanoidDojo：SONIC 底层上的 40 个全身任务，最好的策略平均 30.8%",
-   "detail": "Xiaomi-Robotics-1 30.8%、Fast-WAM 27.0%、π0.5 21.5%、GR00T N1.7 1.9%；耦合 loco-manipulation 一档几乎全为 0（Table 1、Table 2）。",
-   "meta": "arXiv:2612.11989",
-   "target": "paper-humanoiddojo"
+   "title": "Emelia：G1 人形自己扩搬箱推箱的参考动作库，OOD 52.85%→77.93%",
+   "detail": "651 条重定向动作扩到 8,211 条，约 50 个 4090 GPU 小时；接冻结 SONIC 解码器上真机，128 次 122 次成功、0 摔（Table I、Table III）。",
+   "meta": "arXiv:2612.16207",
+   "target": "paper-emelia"
   },
   {
    "lead": "3",
-   "title": "Robota-RSI：权重不动，让编码 agent 改 harness",
-   "detail": "RoboDojo 34 个配置 Opus 5.5 9.1%→49.4%，直接迁移给 GPT-6.2 Astra 40.0%→65.3%；全部来自仿真（Table 1、Table 4）。",
-   "meta": "arXiv:2612.13193",
-   "target": "paper-robota-rsi"
+   "title": "PhAIL：289 个真机任务、3,788 次试验，π0.5 51.7%、GR00T N1.7 50.0%",
+   "detail": "遥操作 95.6%、GPT-6.2 Astra 81.1%；仿真和真机排名的 Kendall τ 只有 0.42，任务差异解释 79% 的方差（Table 3）。",
+   "meta": "arXiv:2612.16633",
+   "target": "paper-phail"
   },
   {
    "lead": "4",
-   "title": "Skild AI FlowDPG：真机 RL 后训练，AirPods 组装 64%→92%",
-   "detail": "两台 Franka 一小时不间断装 25 个耳机盒；离线 RL 88%、在线 RL 92%，不用 DAgger 人工纠偏数据（官方博客）。",
-   "meta": "Skild AI",
-   "target": "labs-skild-flowdpg"
+   "title": "Black Forest Labs 收购 mimic robotics，成立机器人部门",
+   "detail": "60 多人的苏黎世团队并入，FLUX-mimic 已在奥迪测试部署；PhAIL 上 FLUX-mimic-x 68.3%，排在 VLA 前面。",
+   "meta": "BFL 官方博客",
+   "target": "labs-bfl-mimic"
   }
  ],
- "callout": "和你最相关：HumanoidDojo 值得升级精读。它的底层控制器就是 SONIC，而且把任务按「基础 / 扩展 / 耦合」分档，耦合一档（必须边走边操作）里 6 个微调策略在办公室环境的成功率全是 0、进度分却还有 12–30（Table 2），正好能拆出全身协调卡在哪个阶段。精读的 GR00T N1 给你一个对照：它自己在局限里写只做短时域桌面操作，后续版本 GR00T N1.7 在 HumanoidDojo 上平均 1.9%；而 Figure 11 那个「后训练丢掉换手能力」的探针，可以直接搬到你的人形后训练评测里。",
- "papersIntro": "今天的泛读从 arXiv cs.RO 12 月 9 日（周三）新批次里选了 3 篇，首屏按四问写：研究什么、改了什么、关键结果和条件、对你的阅读价值。精读按精读计划表走具身线的 GR00T N1，围绕两个问题：图像、指令和关节状态怎样变成 16 步动作块，以及数据金字塔四层各自的贡献。",
- "papersNote": "同批次里还看了 FlashRUA（arXiv:2612.13580）：单一作者，LIBERO 只测 10 个任务、每任务 1 次试验，证据不够，未选入。",
+ "callout": "和你最相关：Emelia 值得升级精读。它用的就是 G1 + 冻结的 SONIC 解码器，给出「怎样低成本扩人形全身参考数据」的完整配方：三轮共约 50 个 4090 GPU 小时，每轮只要 40–120 条人工标签来校准过程检查。最值得追的是只用结果检查的版本训练分布同样到了 OOD 约 77%，步态合格的成功率却在 40.5 封顶；精读的 DDPM 则对应你动作头那一层，Emelia 的探索器也是扩散模型，用 4 步 DDIM。",
+ "papersIntro": "今天的泛读从 arXiv cs.RO 12 月 11 日公布的批次里选了 3 篇，首屏按四问写：研究什么、改了什么、关键结果和条件、对你的阅读价值。精读按精读计划表走 AI 基础线的 DDPM，围绕两个问题：图像怎样被加噪又被一步步还原，以及样本质量好和似然不好为什么能同时成立。",
+ "papersNote": "同批次里还看了 Robot Daily Exam（arXiv:2612.15352）：只在仿真里测自我改进的 robot-use agent，作者自己发现用户模拟器验证器会高估成功率，暂不选入；CanonMimic（arXiv:2612.17317）和 ETH 的 LoNG（arXiv:2612.15247）是人形动作模仿和导航方向，与今天三篇重叠较多，未选入。",
  "papers": [
   {
-   "id": "paper-gr00t-n1",
+   "id": "paper-ddpm",
    "deepRead": true,
-   "onDemand": false,
-   "short": "GR00T N1：双系统人形 VLA 和「数据金字塔」",
-   "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
-   "orgs": "NVIDIA（署名 NVIDIA，附录列出核心贡献者；Research Leads 为 Linxi \"Jim\" Fan、Yuke Zhu）",
-   "body": "今天精读具身线的 GR00T N1（NVIDIA，2.2B 参数的人形 VLA）。只讲两件事：一张图、一句指令和关节状态怎样经过冻结的 Eagle-2 和按本体拆开的 flow-matching DiT 变成 16 步动作块；以及「数据金字塔」四层数据各自贡献了多少，论文的表能回答哪些、不能回答哪些。",
+   "short": "DDPM",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "orgs": "UC Berkeley（Jonathan Ho、Ajay Jain、Pieter Abbeel）",
+   "body": "今天精读 AI 基础线的 DDPM，它是 Diffusion Policy 的源头，也是后来 flow matching 动作头的前一代。只讲两件事：一张图怎样被一步步加噪成纯噪声、网络又凭一个「猜噪声」的回归损失学会反过来去噪；以及 CIFAR10 FID 3.17 和对数似然并不领先这两件事同时成立，说明它到底学好了什么。",
    "tags": [
-    "VLA",
-    "humanoid",
-    "flow matching",
-    "synthetic data"
+    "foundation",
+    "diffusion",
+    "生成模型"
    ],
    "image": {
     "src": "asset:paper-1",
-    "ratio": "2029/1052",
-    "alt": "GR00T N1 模型结构（arXiv:2503.14734 Figure 3）：左上一张图像经 Vision Encoder、一句指令经 Text Tokenizer 进入冻结的 Eagle-2 VLM；机器人状态 q_t 经 State Encoder、加噪的动作块 a_t…a_{t+H−1} 经 Action Encoder（绿色为按本体区分的模块）；它们进入 N 层 DiT 块（交替的 Cross-Attention 读 VLM 特征、Self-Attention 处理状态与动作 token），再经 Action Decoder 输出动作，K 次迭代后送给人形机器人执行",
-    "credit": "arXiv:2503.14734 Figure 3（HTML 全文原图）",
+    "ratio": "1275/211",
+    "alt": "DDPM 的有向图模型（arXiv:2006.11239 Figure 2）：x_T → … → x_t → x_{t−1} → … → x_0，从右往左的实线箭头是学到的反向过程 p_θ(x_{t−1}|x_t)，从左往右的虚线箭头是固定的前向加噪过程 q(x_t|x_{t−1})",
+    "credit": "arXiv:2006.11239 Figure 2（ar5iv 全文原图）",
     "file": "paper-1.png"
    },
    "images": [
     {
      "src": "asset:paper-1",
-     "ratio": "2029/1052",
-     "alt": "GR00T N1 模型结构（arXiv:2503.14734 Figure 3）：左上一张图像经 Vision Encoder、一句指令经 Text Tokenizer 进入冻结的 Eagle-2 VLM；机器人状态 q_t 经 State Encoder、加噪的动作块 a_t…a_{t+H−1} 经 Action Encoder（绿色为按本体区分的模块）；它们进入 N 层 DiT 块（交替的 Cross-Attention 读 VLM 特征、Self-Attention 处理状态与动作 token），再经 Action Decoder 输出动作，K 次迭代后送给人形机器人执行",
-     "credit": "arXiv:2503.14734 Figure 3（HTML 全文原图）",
+     "ratio": "1275/211",
+     "alt": "DDPM 的有向图模型（arXiv:2006.11239 Figure 2）：x_T → … → x_t → x_{t−1} → … → x_0，从右往左的实线箭头是学到的反向过程 p_θ(x_{t−1}|x_t)，从左往右的虚线箭头是固定的前向加噪过程 q(x_t|x_{t−1})",
+     "credit": "arXiv:2006.11239 Figure 2（ar5iv 全文原图）",
      "file": "paper-1.png"
     },
     {
      "src": "asset:paper-1b",
-     "ratio": "2032/1256",
-     "alt": "GR00T N1 的数据金字塔（arXiv:2503.14734 Figure 1）：底层是网页数据和人类视频（量大、与机器人本体最远），中层是仿真数据和用视频生成模型做出的神经轨迹，顶层是真机数据（量最少、与本体最近）",
-     "credit": "arXiv:2503.14734 Figure 1（HTML 全文原图）",
+     "ratio": "1678/422",
+     "alt": "DDPM 的 Algorithm 1（训练）和 Algorithm 2（采样）（arXiv:2006.11239）：训练时取 x_0、均匀取 t∈{1,…,T}、取 ε~N(0,I)，对 ‖ε − ε_θ(√ᾱ_t x_0 + √(1−ᾱ_t) ε, t)‖² 做梯度下降；采样时从 x_T~N(0,I) 出发，t 从 T 到 1 逐步按 x_{t−1} = 1/√α_t (x_t − (1−α_t)/√(1−ᾱ_t) ε_θ(x_t,t)) + σ_t z 去噪",
+     "credit": "arXiv:2006.11239 Algorithm 1、2（ar5iv 全文原图）",
      "file": "paper-1b.png"
-    },
-    {
-     "src": "asset:paper-5",
-     "ratio": "1520/229",
-     "alt": "预训练模型的双手交接（arXiv:2503.14734 Figure 11）：指令「Pick up red apple and place it into the basket」，苹果放在两只手的左边；六帧中左手抓起苹果、递给右手，右手放进篮子",
-     "credit": "arXiv:2503.14734 Figure 11（HTML 全文原图）",
-     "file": "paper-5.png"
-    },
-    {
-     "src": "asset:paper-6",
-     "ratio": "1200/1440",
-     "alt": "神经轨迹示例（arXiv:2503.14734 Figure 5）：用微调过的图生视频模型，从真实初始帧出发、换一句新指令生成的 GR-1 机器人操作视频序列",
-     "credit": "arXiv:2503.14734 Figure 5（HTML 全文原图）",
-     "file": "paper-6.png"
-    }
-   ],
-   "links": [
-    {
-     "title": "arXiv:2503.14734",
-     "href": "https://arxiv.org/abs/2503.14734",
-     "site": "arXiv"
-    },
-    {
-     "title": "HTML 全文（v2）",
-     "href": "https://arxiv.org/html/2503.14734v2",
-     "site": "arXiv"
-    },
-    {
-     "title": "代码与权重（Isaac-GR00T）",
-     "href": "https://github.com/NVIDIA/Isaac-GR00T",
-     "site": "GitHub"
     }
    ],
    "deep": {
-    "scope": "材料范围：arXiv:2503.14734 v2 HTML 全文（Sec. 1–6、Figure 1–12、Table 1–5）和附录（Table 6 训练超参、Table 7 预训练数据统计、神经轨迹与 DexMimicGen 生成细节）。图谱的边另外打开核对了 DreamGen（arXiv:2505.12705）Sec. 2.3 与 Table 1、EgoScale（arXiv:2602.16710）Sec. 2.3、MimicGen 与 LAPA 的摘要页，以及 NVIDIA GR00T 2 白皮书 PDF。没有跑代码，也没有复现。",
+    "scope": "材料范围：arXiv:2006.11239 v2（2020 年 12 月 16 日）全文与附录，正文按 ar5iv HTML 读（PDF 抽文字公式乱码，公式和表格以 HTML 为准）；对照了 Diffusion Policy v5（arXiv:2303.04137）Sec. 2–3 里怎样把 DDPM 用到动作上，以及今天泛读的 Emelia Sec. III-C。没有跑代码，计算量和超参数按附录 B 原文抄录。",
     "twoThings": [
-     "一张 224×224 的图、一句指令和人形的关节状态进来，怎样在 2.2B 参数里变成 120 Hz 的 16 步动作块？哪部分照搬 π0、ACT 和 LAPA，哪部分是 GR00T N1 为「多种本体混在一起训」专门加的？",
-     "「数据金字塔」里四类数据（真机 3,288.8 小时、人类视频 2,517.0 小时、仿真 1,742.6 小时、神经轨迹 827.3 小时）到底各贡献了多少？论文里有哪些表能回答这个问题，哪些不能？"
+     "一张 32×32 的图怎样在 1000 步里被加噪成纯高斯噪声？网络为什么只要回归「这一步加进去的噪声 ε」，就能学会从噪声一步步还原图像？",
+     "Table 1 里 FID 3.17 领先多数 GAN，但 NLL 3.75 bits/dim 输给 PixelCNN 一类似然模型：样本质量好和似然不好为什么能同时成立？这对拿它生成机器人动作意味着什么？"
     ],
     "opening": [
-     "2025 年初的通用操作策略大多在机械臂数据上训练：π0 用 flow matching 输出动作块，OpenVLA 把动作离散成 token，Open X-Embodiment 汇集了几十种单臂和双臂数据。人形机器人的问题更尖锐：真机遥操作数据少（GR00T 团队自己采的 GR-1 数据只有 88.4 小时，Table 7），而且每家人形的关节数、手型和相机位置都不同，数据彼此成了「孤岛」（Sec. 1）。",
-     "作者押的注是：把网页数据、人类第一人称视频、仿真轨迹、视频生成模型「做出来」的神经轨迹和真机数据摆成一座金字塔，用潜在动作（latent action）和逆动力学模型（IDM）给没有动作的视频补上伪动作，再用一个双系统 VLA（VLM 当 System 2、扩散 Transformer 当 System 1）加按本体区分的输入输出层统一训练。如果押注成立，应该看到：同样 100 条示教时它在三套仿真基准上都好于从头训练的 Diffusion Policy；真机上只用 10% 数据也接近基线用全量数据的水平；加入神经轨迹后有可量化的增益。"
+     "2020 年之前，图像生成的主角是 GAN（样本清晰但训练不稳、容易丢模式）和自回归、flow 一类似然模型（似然好但样本质量和速度不理想）。Sohl-Dickstein 等 2015 年提出的扩散概率模型思路漂亮——把数据慢慢加噪成噪声，再学反向过程——但样本质量一直不行，原始扩散模型在 CIFAR10 上 NLL ≤5.40（Table 1）。",
+     "DDPM 的贡献不是新框架，而是一组让它真正好用的选择：前向过程方差固定、反向方差也固定，让网络预测噪声 ε 而不是均值，再把变分下界里的加权去掉，得到一个简单的均方误差损失 L_simple（Sec. 3）。结果是 CIFAR10 无条件 FID 3.17、LSUN 256×256 样本接近 ProgressiveGAN（Table 1、Table 3）。三年后，Diffusion Policy 把同一套训练和采样搬到机器人动作序列上（Diffusion Policy Sec. 2）。"
     ],
     "method": [
      {
-      "q": "图像、指令和关节状态进来，到 16 步动作出去，中间经过了哪些模块？",
+      "q": "前向过程：一张图怎样在 1000 步里变成纯噪声？",
       "blocks": [
+       {
+        "p": "【说明性示例】拿一张 CIFAR10 的「青蛙」图 x_0（像素缩放到 [−1, 1]）。前向过程每一步都按 q(x_t|x_{t−1}) = N(√(1−β_t) x_{t−1}, β_t I) 把上一步缩小一点、再加一点高斯噪声；β_t 从 β_1 = 10⁻⁴ 线性增加到 β_T = 0.02，T = 1000（Sec. 2、Sec. 4）。这个过程没有任何可学参数。"
+       },
+       {
+        "steps": [
+         {
+          "k": "闭式跳步",
+          "v": "【原文结果】记 α_t = 1−β_t、ᾱ_t = ∏α_s，则任意一步可以从 x_0 一次采到：q(x_t|x_0) = N(√ᾱ_t x_0, (1−ᾱ_t) I)（Eq. 4）。训练时不用真的跑 t 步，取一个 ε~N(0,I) 就有 x_t = √ᾱ_t x_0 + √(1−ᾱ_t) ε。"
+         },
+         {
+          "k": "终点",
+          "v": "【原文结果】按这组 β，x_T 和标准高斯几乎一样：L_T = D_KL(q(x_T|x_0) ‖ N(0,I)) ≈ 10⁻⁵ bits/dim（Sec. 4）。所以采样可以直接从纯高斯噪声开始。"
+         },
+         {
+          "k": "青蛙在哪一步消失",
+          "v": "【说明性示例】t=100 时信号系数 √ᾱ_t 约 0.95、噪声系数约 0.32，青蛙轮廓清楚；t=250 时两者约 0.72 和 0.69；t=500 时约 0.28 和 0.96，只剩大块颜色；t=1000 时信号系数约 0.006，已经看不出青蛙（按线性 β 表自己算的近似值，不是论文给的数字）。"
+         }
+        ]
+       },
        {
         "figure": {
          "img": {
           "src": "asset:paper-1",
-          "ratio": "2029/1052",
-          "alt": "GR00T N1 模型结构（arXiv:2503.14734 Figure 3）：左上一张图像经 Vision Encoder、一句指令经 Text Tokenizer 进入冻结的 Eagle-2 VLM；机器人状态 q_t 经 State Encoder、加噪的动作块 a_t…a_{t+H−1} 经 Action Encoder（绿色为按本体区分的模块）；它们进入 N 层 DiT 块（交替的 Cross-Attention 读 VLM 特征、Self-Attention 处理状态与动作 token），再经 Action Decoder 输出动作，K 次迭代后送给人形机器人执行",
-          "credit": "arXiv:2503.14734 Figure 3（HTML 全文原图）",
+          "ratio": "1275/211",
+          "alt": "DDPM 的有向图模型（arXiv:2006.11239 Figure 2）：x_T → … → x_t → x_{t−1} → … → x_0，从右往左的实线箭头是学到的反向过程 p_θ(x_{t−1}|x_t)，从左往右的虚线箭头是固定的前向加噪过程 q(x_t|x_{t−1})",
+          "credit": "arXiv:2006.11239 Figure 2（ar5iv 全文原图）",
           "file": "paper-1.png"
          },
-         "read": "怎么读这张图：分上下两层读。上层是 System 2：图像和指令进 Eagle-2 VLM，右上的雪花表示预训练后冻结（附录 Table 6 细化为文本部分冻结、视觉编码器仍训练）。下层是 System 1：绿色的 State Encoder、Action Encoder、Action Decoder 是按本体各自一套的 MLP，中间灰色的 DiT 块在所有本体之间共享。两层之间只有一条线：VLM 的特征通过 Cross-Attention 进入 DiT。底部虚线的「K iterations」是 flow matching 的积分步数，K=4。"
+         "read": "怎么读这张图：只有两种箭头。虚线 q 是固定的加噪，从 x_0 走到 x_T；实线 p_θ 是要学的去噪，从 x_T 走回 x_0。整篇论文都在回答一件事：怎样训练实线箭头，让它近似虚线箭头的反向。"
         }
-       },
-       {
-        "steps": [
-         {
-          "k": "视觉与语言（System 2）",
-          "v": "【原文结果】VLM 是 NVIDIA 的 Eagle-2，由 SmolLM2 语言模型和 SigLIP-2 图像编码器组成；图像按 224×224 编码，经 pixel shuffle 后每帧 64 个 token（Sec. 2.1）。【原文结果】取的不是最后一层，而是 LLM 第 12 层的中间特征，作者称这样推理更快、下游成功率也更高。在 L40 上 System 2 约 10 Hz。"
-         },
-         {
-          "k": "按本体区分的编码器",
-          "v": "【原文结果】每种本体有自己的 MLP，把不同维度的状态和动作投到同一个嵌入维度；动作编码器同时编码扩散时间步（Sec. 2.1）。这是它能把 GR-1 人形、单臂、双臂和「LAPA 潜在动作」放进同一个模型训练的关键接口。"
-         },
-         {
-          "k": "动作生成（System 1）",
-          "v": "【原文结果】DiT 交替使用自注意力（状态与加噪动作 token 之间）和交叉注意力（读 VLM 特征），用 flow matching 训练；动作块长度 H=16，写明「as in Zhao et al. 2023」（即 ACT）；训练时时间步 τ 按 Beta 分布采样，写明「as in Black et al. 2024」（即 π0）。推理用 K=4 步前向 Euler 积分，在 L40 上生成一个 16 步动作块约 63.9 ms，动作以 120 Hz 输出（Sec. 2.1）。"
-         },
-         {
-          "k": "规模与训练",
-          "v": "【原文结果】GR00T-N1-2B 共 2.2B 参数，其中 VLM 1.34B（Sec. 2.1）。预训练约 5 万个 H100 GPU 小时，batch 16,384、20 万步；后训练 batch 128 或 1024、2 万到 6 万步（Sec. 3.1、附录 Table 6）。预训练还加了一个辅助的物体检测损失，用 OWL-v2 给出的目标框监督（Sec. 2.3）。"
-         }
-        ]
-       },
-       {
-        "p": "【我的解读】和 π0 比，结构上最大的差别不在 flow matching 本身，而在两点：一是 VLM 和动作模块之间只通过交叉注意力连接、VLM 的语言部分冻结，π0 则是 VLM 与 action expert 在同一个 Transformer 里做注意力混合；二是状态和动作的输入输出层按本体拆开，共享的只有中间的 DiT。这个拆法让新本体只需要加一对 MLP，但论文没有做「共享 vs 拆开」的对照，所以它对跨本体迁移有多大帮助，原文没有回答。"
        }
       ]
      },
      {
-      "q": "没有动作标签的人类视频和生成视频，怎样变成能训练动作模块的数据？",
+      "q": "反向过程：网络到底学什么？为什么是「猜噪声」？",
       "blocks": [
        {
-        "figure": {
-         "img": {
-          "src": "asset:paper-1b",
-          "ratio": "2032/1256",
-          "alt": "GR00T N1 的数据金字塔（arXiv:2503.14734 Figure 1）：底层是网页数据和人类视频（量大、与机器人本体最远），中层是仿真数据和用视频生成模型做出的神经轨迹，顶层是真机数据（量最少、与本体最近）",
-          "credit": "arXiv:2503.14734 Figure 1（HTML 全文原图）",
-          "file": "paper-1b.png"
-         },
-         "read": "怎么读这张图：从下往上，数据量递减、与机器人本体的距离递近。GR00T N1 的贡献主要在中间一层：用仿真（DexMimicGen）和视频生成（神经轨迹）去「填」顶层真机数据和底层人类视频之间的缺口。看图时对照附录 Table 7 的小时数：底层人类视频 2,517.0 小时，中层仿真 1,742.6 小时加神经轨迹 827.3 小时，顶层真机 3,288.8 小时（其中 Agibot-Alpha 一家就有 1,979.4 小时）。"
-        }
+        "p": "【原文结果】反向每一步也设成高斯：p_θ(x_{t−1}|x_t) = N(μ_θ(x_t,t), σ_t² I)，方差 σ_t² 不学，取 β_t 或 β̃_t，两者结果相近（Sec. 3.2）。要学的只有均值 μ_θ。作者把 μ_θ 写成「从 x_t 里减掉网络预测的噪声」：μ_θ = 1/√α_t · (x_t − β_t/√(1−ᾱ_t) · ε_θ(x_t,t))（Eq. 11），于是网络的输出就是对噪声 ε 的预测。"
+       },
+       {
+        "p": "【说明性示例】回到青蛙：训练时随机抽 t=500，抽一个噪声 ε，算出加噪图 x_500，把 (x_500, t=500) 喂给 U-Net，让它输出 ε_θ，损失就是 ‖ε − ε_θ‖²。下一个样本可能抽到 t=37 或 t=912。整套训练就是 Algorithm 1 这 6 行，没有对抗、没有逐像素自回归。"
        },
        {
         "steps": [
          {
-          "k": "潜在动作（LAPA）",
-          "v": "【原文结果】在视频帧对上训练 VQ-VAE：编码器看当前帧和未来帧，输出潜在动作；解码器用当前帧加潜在动作重建未来帧。预训练时把编码器输出的连续嵌入当动作目标，整套潜在动作被当作一种单独的「LAPA 本体」（Sec. 2.2，引 Ye et al. 2025）。人类视频全部走这条路。"
+          "k": "L_simple",
+          "v": "【原文结果】完整变分下界里每个 t 的项都有一个系数；L_simple 把系数全部去掉，只保留 E_{t,x_0,ε}‖ε − ε_θ(√ᾱ_t x_0 + √(1−ᾱ_t) ε, t)‖²，t 在 1…T 上均匀取（Eq. 14）。作者解释这相当于降低小 t（几乎没噪声、很容易去噪）的权重，让网络把力气花在难的大 t 上（Sec. 3.4）。"
          },
          {
-          "k": "神经轨迹",
-          "v": "【原文结果】在 88 小时内部遥操作数据上用 LoRA 微调 WAN2.1-I2V-14B，从真实初始帧出发、换一句新指令生成视频，共约 827 小时、约 30 万条轨迹；生成 1 秒视频在 L40 上要 2 分钟，总计约 10.5 万 L40 GPU 小时。再用多模态 LLM 过滤不符合指令的视频并重写描述，动作由 IDM 或 LAPA 补标（Sec. 2.2、Sec. 3.2）。"
+          "k": "和 score matching 的关系",
+          "v": "【原文结果】ε-预测形式让训练目标等价于多个噪声尺度上的去噪 score matching，采样过程类似带学习梯度的 Langevin 动力学（Sec. 3.2、附录 C），这把 DDPM 和 NCSN 一类基于 score 的模型连了起来。"
          },
          {
-          "k": "仿真轨迹",
-          "v": "【原文结果】用 DexMimicGen 从少量人工示教自动扩增：预训练用了 54 万条（每对容器 1 万条），共生成 78 万条、约 6,500 小时，用时 11 小时（Sec. 3.2）。"
+          "k": "网络",
+          "v": "【原文结果】U-Net（基于 PixelCNN++ 的骨架），group normalization，16×16 分辨率加 self-attention，时间步 t 用 Transformer 式的正弦位置编码加进每个残差块；所有 t 共享一套参数（Sec. 4、附录 B）。CIFAR10 模型 35.7M 参数，256×256 模型 114M 参数。"
          }
         ]
        },
        {
-        "p": "【作者解释】作者把这三条路线看作同一件事：把数据金字塔中间层填厚，让模型在不增加真机遥操作的情况下见到更多「指令 × 场景 × 动作」的组合。【待验证】预训练数据里四类数据的配比和采样权重，正文和附录都没有给出具体数值，所以无法从论文判断哪一层对最终成功率贡献最大。"
+        "figure": {
+         "img": {
+          "src": "asset:paper-1b",
+          "ratio": "1678/422",
+          "alt": "DDPM 的 Algorithm 1（训练）和 Algorithm 2（采样）（arXiv:2006.11239）：训练时取 x_0、均匀取 t∈{1,…,T}、取 ε~N(0,I)，对 ‖ε − ε_θ(√ᾱ_t x_0 + √(1−ᾱ_t) ε, t)‖² 做梯度下降；采样时从 x_T~N(0,I) 出发，t 从 T 到 1 逐步按 x_{t−1} = 1/√α_t (x_t − (1−α_t)/√(1−ᾱ_t) ε_θ(x_t,t)) + σ_t z 去噪",
+          "credit": "arXiv:2006.11239 Algorithm 1、2（ar5iv 全文原图）",
+          "file": "paper-1b.png"
+         },
+         "read": "怎么读这张图：左边 Algorithm 1 是训练，关键是第 5 行——网络输入是「按闭式公式一步加好噪的图」和 t，目标是那份噪声本身。右边 Algorithm 2 是采样，第 4 行每一步都要调用一次网络，所以生成一张图要跑 T=1000 次前向。机器人里的 Diffusion Policy 就是把 x 换成未来一段动作、给网络再加上观测条件（Diffusion Policy Sec. 2.1–2.2）。"
+        }
+       }
+      ]
+     },
+     {
+      "q": "采样：从纯噪声到一张图要走多少步、花多少算力？",
+      "blocks": [
+       {
+        "p": "【原文结果】采样从 x_T~N(0,I) 出发，每一步 x_{t−1} = 1/√α_t (x_t − (1−α_t)/√(1−ᾱ_t) ε_θ(x_t,t)) + σ_t z，最后一步不加噪（Algorithm 2）。一共 1000 次网络前向。"
+       },
+       {
+        "steps": [
+         {
+          "k": "训练开销",
+          "v": "【原文结果】CIFAR10 模型在 TPU v3-8 上约 21 步/秒，batch 128 训练 80 万步约 10.6 小时（附录 B）。"
+         },
+         {
+          "k": "采样开销",
+          "v": "【原文结果】同一硬件上 CIFAR10 一次生成 256 张约 17 秒；256×256 模型生成 128 张约 300 秒（附录 B）。"
+         },
+         {
+          "k": "其他设置",
+          "v": "【原文结果】dropout 0.1（CIFAR10），EMA 衰减 0.9999，学习率 2×10⁻⁴；最终模型只训练一次，报告训练过程中 FID 最好的检查点（附录 B）。【我的解读】「按训练过程中最好的 FID 选检查点」在今天看是乐观的报告方式，读 Table 1 时要记住这一点。"
+         }
+        ]
        }
       ]
      }
     ],
     "experiments": [
      {
-      "title": "实验一：100 条示教时，三套仿真基准上是否都好于从头训练？",
-      "question": "GR00T N1 的预训练换来的，是每个基准都涨，还是集中在跟预训练数据最像的 GR-1 任务上？",
-      "setup": "Sec. 4.3 与 Table 2、附录 Table 4：RoboCasa（24 个厨房任务，单臂 Franka）、DexMimicGen 跨本体套件（9 个任务，含双臂 Panda 和 GR-1）、GR-1 Tabletop（24 个任务）。每个任务 100 条示教，每个设置 100 次试验，取最后 5 个 checkpoint 中的最高分（Sec. 4.2，沿用 RoboCasa 协议）。基线 BC-Transformer 和 Diffusion Policy 都是从头训练。",
-      "observed": "【原文结果】平均成功率 BC-Transformer 26.4%、Diffusion Policy 33.4%、GR00T-N1-2B 45.0%；分基准看，GR-1 上 50.0% 对 32.7%，差距最大，RoboCasa 上 32.1% 对 25.6%，只高 6.5 个点（Table 2）。Table 4 的数据量曲线：300 条示教时 RoboCasa 49.6 对 43.2，GR-1 49.3 对 40.4。",
-      "verdict": "差距主要在 GR-1 人形任务上，那正是预训练里有 1,742.6 小时同类仿真数据的场景；在与预训练分布较远的 RoboCasa 上提升小得多。「平均高 11.6 个点」这个说法把两种情况混在了一起。",
-      "lookAgain": "【原文结果】Table 4 里 100 条示教时 DexMG 平均 GR00T 58.5、Diffusion Policy 46.9，与 Table 2 的 66.5、56.1 对不上，论文没有解释。逐任务也有反常：Box Cleanup 100 条示教 29.4，低于 30 条时的 33.3；Lift Tray 100 条 77.5，高于 300 条的 65.7（Table 4）。【我的解读】「取最后 5 个 checkpoint 的最高分」会放大单次波动，这些反常说明单个格子的差距里噪声不小。",
+      "title": "Table 1：CIFAR10 上 FID 领先，似然却不领先",
+      "question": "要区分两种解释：DDPM 是一个各方面都更好的生成模型；还是它在「样本看起来像」上很强，在「给数据分配概率」上并不比专门的似然模型强。",
+      "setup": "无条件 CIFAR10，50,000 个样本算 FID 和 Inception Score，NLL 用测试集变分下界（括号里是训练集）。对比对象包括条件和无条件 GAN、NCSN（score 模型）、Gated PixelCNN、Sparse Transformer 和 2015 年的原始扩散模型（Table 1）。",
+      "observed": "【原文结果】L_simple 版本 IS 9.46±0.11、FID 3.17，NLL ≤3.75（训练集 3.72）；用完整变分下界 L、固定各向同性方差的版本 FID 13.51，但 NLL 更好，≤3.70。原始扩散模型 NLL ≤5.40；Sparse Transformer NLL 2.80；StyleGAN2+ADA FID 3.26。作者另报 FID 对测试集是 5.24（Sec. 4.1）。",
+      "verdict": "在这个数据集上，DDPM 的样本质量（FID）可以和最好的 GAN 比，但似然明显不如自回归模型；而且「为了样本质量去掉权重」和「为了似然保留变分下界」之间存在取舍。",
+      "lookAgain": "两个 DDPM 版本的差别（FID 3.17 对 13.51、NLL 3.75 对 3.70）只来自训练目标是否加权，网络和采样相同——这是同一张表里最干净的一组对照。和 GAN 的比较则不受控：网络、训练量和检查点选择方式都不同。",
       "table": {
-       "caption": "Table 2：三套仿真基准平均成功率（每任务 100 条示教）",
-       "source": "照 arXiv:2503.14734 Table 2 抄录；平均按任务数加权（24 + 9 + 24 = 57 个任务）",
+       "caption": "Table 1：CIFAR10 结果（节选）",
+       "source": "照 arXiv:2006.11239 Table 1 抄录；NLL 为测试集上界（括号内为训练集），「—」为原表未报",
        "columns": [
-        "方法",
-        "RoboCasa",
-        "DexMG",
-        "GR-1",
-        "平均"
+        "模型",
+        "IS",
+        "FID",
+        "NLL（bits/dim）"
        ],
        "rows": [
         [
-         "BC Transformer",
-         "26.3%",
-         "53.9%",
-         "16.1%",
-         "26.4%"
+         "DDPM（L，固定各向同性 Σ）",
+         "7.67±0.13",
+         "13.51",
+         "≤3.70（3.69）"
         ],
         [
-         "Diffusion Policy",
-         "25.6%",
-         "56.1%",
-         "32.7%",
-         "33.4%"
+         "DDPM（L_simple）",
+         "9.46±0.11",
+         "3.17",
+         "≤3.75（3.72）"
         ],
         [
-         "GR00T-N1-2B",
-         "32.1%",
-         "66.5%",
-         "50.0%",
-         "45.0%"
+         "StyleGAN2 + ADA（v1）",
+         "9.74±0.05",
+         "3.26",
+         "—"
+        ],
+        [
+         "NCSN",
+         "8.87±0.12",
+         "25.32",
+         "—"
+        ],
+        [
+         "SNGAN-DDLS",
+         "9.09±0.10",
+         "15.42",
+         "—"
+        ],
+        [
+         "Gated PixelCNN",
+         "4.60",
+         "65.93",
+         "3.03（2.90）"
+        ],
+        [
+         "Sparse Transformer",
+         "—",
+         "—",
+         "2.80"
+        ],
+        [
+         "Diffusion（原始，2015）",
+         "—",
+         "—",
+         "≤5.40"
         ]
        ],
        "align": [
         "start",
         "end",
         "end",
-        "end",
         "end"
        ]
       },
-      "read": "怎么读这张表：先看 GR-1 列，50.0 对 32.7，这是最大的差距；再看 RoboCasa 列，只差 6.5 个点。最后一列平均是按任务数加权的，所以 9 个任务的 DexMG 权重很小。第二眼去对附录 Table 4：同一设置下 DexMG 的数字变成 58.5 和 46.9，表间不一致要记在心里。"
-     },
-     {
-      "title": "实验二：真机 GR-1 上，只用 10% 数据能追上基线的全量吗？",
-      "question": "「低数据也能学会」这句话在哪些真机任务上成立，在哪些任务上不成立？",
-      "setup": "Sec. 4.4 与 Table 3、附录 Table 5：GR-1 人形，四类任务（Pick-and-Place、Articulated、Industrial、Coordination），每任务 10 次试验、按阶段给部分分（Machinery Packing 只做 5 次，按 30 秒内放进箱子的零件数计分）。比较全量数据和 10% 子采样数据，基线是从头训练的 Diffusion Policy。",
-      "observed": "【原文结果】平均成功率：Diffusion Policy 10% 数据 10.2%、全量 46.4%；GR00T 10% 数据 42.6%、全量 76.8%（Table 3）。分任务看，10% 数据的 GR00T 在 Machinery Packing 上 8.0% 低于同为 10% 的 Diffusion Policy 20.0%；Cylinder Handover 20.0%，远低于全量 Diffusion Policy 的 76.5%（Table 5）。",
-      "verdict": "「10% 数据接近基线全量」在平均意义上成立（42.6 对 46.4），优势集中在抓放和铰接物体；工业类精细任务上低数据的 GR00T 并不占优。每格 10 次、部分计分，单任务差 10–20 个点可能就是一两次试验。",
-      "lookAgain": "【原文结果】Dark Cabinet 上 GR00T 10% 数据 86.6%，反而高于全量的 69.7%；Wooden Chest 也是 72.9% 对 63.2%（Table 5）。【我的解读】这类「数据更少反而更好」的格子，加上每格只有 10 次，提示真机表里的单任务数字不宜过度解读，应主要看四类平均。",
-      "table": {
-       "caption": "Table 3：真机 GR-1 四类任务平均成功率",
-       "source": "照 arXiv:2503.14734 Table 3 抄录；每任务 10 次试验（Machinery Packing 5 次），部分计分",
-       "columns": [
-        "方法",
-        "Pick-and-Place",
-        "Articulated",
-        "Industrial",
-        "Coordination",
-        "平均"
-       ],
-       "rows": [
-        [
-         "Diffusion Policy（10% 数据）",
-         "3.0%",
-         "14.3%",
-         "6.7%",
-         "27.5%",
-         "10.2%"
-        ],
-        [
-         "Diffusion Policy（全量）",
-         "36.0%",
-         "38.6%",
-         "61.0%",
-         "62.5%",
-         "46.4%"
-        ],
-        [
-         "GR00T-N1-2B（10% 数据）",
-         "35.0%",
-         "62.0%",
-         "31.0%",
-         "50.0%",
-         "42.6%"
-        ],
-        [
-         "GR00T-N1-2B（全量）",
-         "82.0%",
-         "70.9%",
-         "70.0%",
-         "82.5%",
-         "76.8%"
-        ]
-       ],
-       "align": [
-        "start",
-        "end",
-        "end",
-        "end",
-        "end",
-        "end"
-       ]
-      },
-      "read": "怎么读这张表：先比第二行和第三行，这是「低数据 GR00T 对全量基线」：Pick-and-Place 和 Articulated 上 GR00T 更高，Industrial 上 31.0 远低于 61.0。再比最后两行，全量时四类都领先。Industrial 这一列是需要精细接触的任务，预训练在这里帮得最少。"
-     },
-     {
-      "title": "实验三：神经轨迹和潜在动作，到底带来多少增益？",
-      "question": "视频生成模型做出来的「假数据」能不能当真数据用？伪动作用 LAPA 还是 IDM 标更好？",
-      "setup": "Sec. 4.4「Post-training w/ Neural Trajectories」与 Figure 9：RoboCasa 三个数据量（每任务 30、100、300 条），每任务加 3,000 条神经轨迹联合训练；真机只做 10% 数据的低数据设置，8 个任务（Pick-and-Place 见过的物体和 Industrial），每任务加 100 条神经轨迹。",
-      "observed": "【原文结果】RoboCasa 上联合训练平均提升 +4.2、+8.8、+6.8 个点（30、100、300 条），真机 8 个任务平均 +5.8 个点（Sec. 4.4）。LAPA 标注只在 30 条的低数据设置略好于 IDM，数据量到 100、300 条时 IDM 拉开差距；真机只用了 IDM 标注。",
-      "verdict": "神经轨迹在这几组设置里都有正增益，量级是 4–9 个点；但只在 RoboCasa 单一基准和真机低数据设置上测过，没有在 GR-1 仿真套件或真机全量数据上测，也没有给出单次试验的方差。",
-      "lookAgain": "【作者解释】IDM 随数据增多更准，所以伪动作和真实动作越接近、正迁移越强（Sec. 4.4）。【我的解读】这说明神经轨迹的价值取决于补标动作的质量，而 IDM 本身要用真机数据训练，它更像「放大已有真机数据」，不是替代真机数据。",
+      "read": "怎么读这张表：先横向比两行 DDPM，只换了损失加权，FID 从 13.51 降到 3.17，NLL 从 3.70 升到 3.75——样本质量和似然朝相反方向走。再纵向看 NLL 一列：DDPM 好于原始扩散模型（5.40），但离 Sparse Transformer（2.80）很远。最后看 FID 一列：3.17 和 StyleGAN2+ADA 的 3.26 在同一水平，NCSN 是 25.32。",
       "figure": {
        "img": {
-        "src": "asset:paper-6",
-        "ratio": "1200/1440",
-        "alt": "神经轨迹示例（arXiv:2503.14734 Figure 5）：用微调过的图生视频模型，从真实初始帧出发、换一句新指令生成的 GR-1 机器人操作视频序列",
-        "credit": "arXiv:2503.14734 Figure 5（HTML 全文原图）",
-        "file": "paper-6.png"
+        "src": "asset:news-9",
+        "ratio": "512/512",
+        "alt": "DDPM 在 CelebA-HQ 256×256 上生成的 16 张人脸样本（arXiv:2006.11239 Figure 1 左半）",
+        "credit": "arXiv:2006.11239 Figure 1（ar5iv 全文原图）",
+        "file": "news-9.png"
        },
-       "read": "怎么读这张图：每一行是同一个真实初始帧、换一句新指令后生成的一段视频。看手和物体的接触：生成视频里物体能被拿起、放下，但动作是 IDM 事后反推的，图里看不出接触力和抓取是否物理可行，这正是 Sec. 4.6 局限里说的「遵守物理规律」的难点。"
+       "read": "怎么读这张图：这是 CelebA-HQ 256×256 的生成样本，用来直观感受 Table 3 那一档的质量。它是挑出来展示的样本，不代表平均水平。"
+      }
+     },
+     {
+      "title": "Table 2：去掉加权、改成猜噪声，到底哪一步起作用？",
+      "question": "FID 3.17 来自「预测 ε」这个参数化，还是来自「去掉变分下界的加权」，还是两者缺一不可？",
+      "setup": "同一网络、CIFAR10，交叉比较两种预测目标（预测前向后验均值 μ̃，或预测噪声 ε）和三种训练目标（完整变分下界 L 配学习的对角方差、L 配固定各向同性方差、不加权的均方误差）。空格表示训练不稳定、没有结果（Table 2）。",
+      "observed": "【原文结果】预测 μ̃：L + 学习对角方差 IS 7.28±0.10 / FID 23.69；L + 固定方差 8.06±0.09 / 13.22；‖μ̃ − μ̃_θ‖² 不稳定。预测 ε：L + 学习对角方差不稳定；L + 固定方差 7.67±0.13 / 13.51；L_simple 9.46±0.11 / 3.17。【作者解释】预测 μ̃ 只在用真正的变分下界训练时才行，预测 ε 配固定方差的变分下界时与预测 μ̃ 相当，配 L_simple 时好得多（Sec. 4.2）。",
+      "verdict": "两个选择缺一不可：只有「预测 ε」与「去掉加权的 L_simple」组合在一起，FID 才降到 3.17；ε-预测配加权的变分下界（13.51），与 μ̃-预测配固定方差（13.22）几乎一样。学习方差在两种参数化下都表现差或不稳定。",
+      "lookAgain": "表里只比了 μ̃ 和 ε 两种预测目标；作者正文提到早期预测 x_0 的尝试样本质量更差（Sec. 3.2），但没有放进表格。所以「ε 优于 x_0」只能算作者的文字说明，没有表格证据。",
+      "table": {
+       "caption": "Table 2：反向过程参数化与训练目标的消融（无条件 CIFAR10）",
+       "source": "照 arXiv:2006.11239 Table 2 抄录；「不稳定」对应原表空格（训练不稳定）",
+       "columns": [
+        "预测目标",
+        "训练目标",
+        "IS",
+        "FID"
+       ],
+       "rows": [
+        [
+         "μ̃",
+         "L，学习对角 Σ",
+         "7.28±0.10",
+         "23.69"
+        ],
+        [
+         "μ̃",
+         "L，固定各向同性 Σ",
+         "8.06±0.09",
+         "13.22"
+        ],
+        [
+         "μ̃",
+         "‖μ̃ − μ̃_θ‖²",
+         "不稳定",
+         "不稳定"
+        ],
+        [
+         "ε",
+         "L，学习对角 Σ",
+         "不稳定",
+         "不稳定"
+        ],
+        [
+         "ε",
+         "L，固定各向同性 Σ",
+         "7.67±0.13",
+         "13.51"
+        ],
+        [
+         "ε",
+         "‖ε̃ − ε_θ‖²（L_simple）",
+         "9.46±0.11",
+         "3.17"
+        ]
+       ],
+       "align": [
+        "start",
+        "start",
+        "end",
+        "end"
+       ]
+      },
+      "read": "怎么读这张表：按行两两比。第 2 行和第 5 行都是「L + 固定方差」，只换了预测目标，FID 13.22 对 13.51，几乎没差别；第 5 行和第 6 行都是预测 ε，只换了训练目标，FID 13.51 降到 3.17。所以大部分收益来自去掉加权，而「预测 ε」是让去掉加权之后还能稳定训练的前提（对照第 3 行：μ̃ 配不加权的 MSE 直接不稳定）。"
+     },
+     {
+      "title": "Sec. 4.3 与 Table 4：码长大半花在看不见的细节上",
+      "question": "既然 FID 很好，为什么 NLL 不好？损失到底花在了图像的哪些部分？",
+      "setup": "把 L_simple 训练的 CIFAR10 模型看成一个渐进式有损压缩器：在反向过程第 t 步截断，算到这一步已经传输的码率（rate）和用 x̂_0 重建的失真（distortion，RMSE，像素范围 0–255）。x̂_0 用 Eq. 15 从 x_t 一步估计（Sec. 4.3）。",
+      "observed": "【原文结果】总码长中 rate 1.78 bits/dim、distortion 1.97 bits/dim，对应 RMSE 0.95——比一个灰度级还小。Table 4 显示：反向过程走到 t=900 时 rate 只有约 0.12 bits/dim，RMSE 已是 12.0；t=500 时 rate 0.007，RMSE 38.0；t=100 时 rate 约 0，RMSE 67.6。【作者解释】超过一半的无损码长用来描述人眼看不出的失真，所以 NLL 不占优，但样本质量好（Sec. 4.3）。",
+      "verdict": "DDPM 的「能力」集中在把粗结构和中等细节生成对；按似然计分时，大量比特花在像素级的微小噪声上。这是一种 inductive bias，不是缺陷本身。",
+      "lookAgain": "Table 4 的行是按「反向过程走到第几步」排列的，越往下越接近纯噪声；读的时候要反过来想：生成时先确定的是表格下方那几行对应的粗结构。",
+      "table": {
+       "caption": "Table 4：CIFAR10 测试集上的渐进式有损压缩（rate–distortion 节选）",
+       "source": "照 arXiv:2006.11239 附录 Table 4 抄录；rate 单位 bits/dim，distortion 为 RMSE（像素 0–255）",
+       "columns": [
+        "反向过程步数 T−t",
+        "Rate（bits/dim）",
+        "Distortion（RMSE）"
+       ],
+       "rows": [
+        [
+         "1000",
+         "1.77581",
+         "0.95136"
+        ],
+        [
+         "900",
+         "0.11994",
+         "12.02277"
+        ],
+        [
+         "500",
+         "0.00716",
+         "38.03236"
+        ],
+        [
+         "100",
+         "0.00000",
+         "67.60125"
+        ]
+       ],
+       "align": [
+        "start",
+        "end",
+        "end"
+       ]
+      },
+      "read": "怎么读这张表：第一行是走完全部 1000 步，花了 1.78 bits/dim，重建误差不到 1 个灰度级。第二行只走了 900 步（还差最后 100 步），码率掉到 0.12，误差升到 12——也就是说，最后 100 步花掉了九成以上的比特，换来的只是 12 个灰度级以内的细节。",
+      "figure": {
+       "img": {
+        "src": "asset:paper-5",
+        "ratio": "2701/574",
+        "alt": "DDPM 随机解码示意（arXiv:2006.11239 Figure 7）：以同一个中间状态 x_t 为条件多次采样（t∈{1000, 750, 500, 250}）；每组右下角是 x_t，其余是从它生成的样本。从 x_1000 分叉时样本差别很大，分叉越晚，样本越多地共享性别、发色、眼镜、姿态和表情等高层属性",
+        "credit": "arXiv:2006.11239 Figure 7（ar5iv 全文原图）",
+        "file": "paper-5.jpg"
+       },
+       "read": "怎么读这张图：每一组都从同一个 x_t 出发多次采样。从 x_1000 分叉时，几张样本差别很大；从更后面的步骤分叉，样本共享性别、发色、眼镜、姿态和表情这类高层属性（附录 Figure 7 说明）。作者据此认为 x_750 这样肉眼看不出内容的中间状态已经编码了这些属性。这和 Table 4 是同一件事：粗结构在反向过程早期就确定，后期主要在补细节。"
       }
      }
     ],
     "failure": {
-     "title": "失败与边界：后训练把预训练学会的「左手递右手」丢掉了",
-     "task": "真机 GR-1，指令「Pick up the red apple and place it in the basket」（后训练基准里的任务之一），但故意把苹果放在两只手的左边，右手够不到（Sec. 4.5、Figure 11）。",
-     "right": "【原文结果】只预训练、没有后训练的 GR00T-N1-2B 用左手抓起苹果、交给右手、再放进篮子，动作更抖但完成了（Figure 11）。同样的预训练模型在两个专门设计的真机泛化任务上分别成功 11.5/15（76.6%，左手递右手放上货架）和 11/15（73.3%，新物体放进没见过的容器）（Sec. 4.3）。",
-     "wrong": "【原文结果】在这个场景下，后训练过的模型失败（Sec. 4.5）。论文没有给出这一场景的试验次数和成功率，只有定性描述。",
-     "cause": "【作者解释】后训练数据全部只用右手，没有任何换手动作，所以后训练后的策略失去了这个能力（Sec. 4.5）。【我的解读】这是「后训练遗忘」的一个具体实例：预训练里学到的双手协调，在窄分布的单任务后训练后被覆盖。论文没有测试混入少量预训练数据或冻结更多层能否保住这一能力。【待验证】在你的人形 loco-manipulation 上，后训练若只用单一走位和单手示教，预训练里的全身协调是否同样会丢，可以用同一个「故意放到另一侧」的探针来测。",
-     "lesson": "这个案例帮你区分两种泛化：一种是后训练基准上的成功率（Table 3 里 76.8%），一种是预训练带来的、基准里没测的行为（换手、新物体）。后训练分数高并不代表后者还在；评测时要专门设计偏离后训练分布的探针任务。",
-     "figure": {
-      "img": {
-       "src": "asset:paper-5",
-       "ratio": "1520/229",
-       "alt": "预训练模型的双手交接（arXiv:2503.14734 Figure 11）：指令「Pick up red apple and place it into the basket」，苹果放在两只手的左边；六帧中左手抓起苹果、递给右手，右手放进篮子",
-       "credit": "arXiv:2503.14734 Figure 11（HTML 全文原图）",
-       "file": "paper-5.png"
-      },
-      "read": "怎么读这张图：从左往右六帧。第 2 帧左手抓起苹果，第 3–4 帧双手在身体中线附近交接，第 5 帧右手把苹果放进篮子。这是预训练模型的表现；后训练模型在同一摆放下失败，图里没有给出。"
-     }
+     "title": "插值能平滑改变姿态和肤色，眼镜却不行：平滑的隐空间不等于每个属性都连续",
+     "task": "【原文结果】隐空间插值（Sec. 4.3，Figure 8）：把两张 CelebA-HQ 测试图各用前向过程加噪到 t=500，在加噪后的图之间线性插值，再用反向过程去噪。",
+     "right": "【原文结果】插值序列在姿态、肤色、发型、表情和背景上平滑变化，重建结果高质量（Figure 8）。",
+     "wrong": "【原文结果】作者写明插值能平滑改变姿态、肤色、发型、表情和背景，「but not eyewear」——眼镜不在其中（Sec. 4.3）。【我的解读，来自图示】Figure 8 的插值序列里，眼镜表现为有或无，看不到逐渐变化的中间状态。",
+     "cause": "【我的解读】反向过程是随机的，从 t=500 出发时粗结构大多已经由 x_t 决定，但「有没有眼镜」这类二值属性落在两个模式之间时，去噪过程会把中间点推向其中一个模式，而不是生成「半副眼镜」。这恰好是扩散模型能表示多峰分布的另一面【待验证】。",
+     "lesson": "这个案例帮读者区分「多峰」的好处和代价：Diffusion Policy 正是看中扩散模型能表达多峰动作分布，在 Push-T 里从左绕和从右绕两种走法之间选一种而不是取平均（Diffusion Policy Sec. 1、Sec. 4.1、Fig. 3）；同样的机制在插值时表现为离散跳变。"
     },
     "takeaways": [
-     "GR00T N1 的结构可以概括为「冻结语言部分的 VLM 第 12 层特征 + 按本体拆开输入输出的 flow-matching DiT」：动作块 H=16 沿用 ACT、时间步 Beta 采样沿用 π0、K=4 步积分约 63.9 ms 一块；真正新的接口是用 MLP 按本体拆开状态和动作，再把 LAPA 潜在动作当作一种额外的本体。",
-     "数据金字塔的效果在论文里只被部分量化：预训练整体的效果有 Table 2、3 的对照，神经轨迹有 +4.2 到 +8.8 个点的消融（Figure 9），但真机、人类视频、仿真三层各自贡献多少、配比怎么定，没有任何去掉某一层的对照；平均优势主要来自与预训练分布最近的 GR-1 任务。"
+     "DDPM 的训练只做一件事：随机选一个噪声等级 t，按闭式公式给数据加噪，让网络猜出加进去的噪声 ε，损失是均方误差（Eq. 14，Algorithm 1）。",
+     "FID 3.17 来自「预测 ε」加「去掉变分下界加权」两个选择一起（Table 2），代价是似然不领先、采样要 1000 次网络前向（Table 1、附录 B）。机器人里用到的就是这套东西：Diffusion Policy 把 x 换成动作序列、加上观测条件，并沿用 ε-预测的 MSE 损失（Diffusion Policy Sec. 2–2.2）；它解决的是多峰示教，要付出的是推理延迟。"
     ],
-    "lookHere": "去看附录 Table 4 的 DexMimicGen 九个任务，把 100 条示教那一列和 Table 2 的 DexMG 列对照（58.5 对 66.5）。带着这个问题：两张表用的是不是同一批 checkpoint 或同一种取最高分的方式？如果不是，「100 条示教时全面领先」这句话还剩多少。",
-    "research": "【我的解读】和你的人形 loco-manipulation 直接相关的有三点。第一，GR00T N1 的局限写明只做短时域桌面操作，下一步才是长时域 loco-manipulation（Sec. 4.6）；今天泛读的 HumanoidDojo 用 SONIC 当底层，GR00T N1.7 在 40 个任务上平均成功率只有 1.9%（HumanoidDojo Table 1），说明这条路线从桌面搬到全身移动操作还有很大差距，但那是后续版本，不是本文的 N1。第二，按本体拆 MLP 的接口可以直接借：如果你要把 G1 的上身操作数据和全身数据混训，可以把「上身 + 底层控制器指令」和「全身关节」当成两种本体，各一对 MLP。第三，Figure 11 的换手探针是一个便宜的评测设计：后训练前后各测一次偏离示教分布的摆放，就能看出预训练能力有没有被覆盖。",
-    "history": "【原文结果】按本文 Sec. 5 的梳理：GR00T N1 的直接前身是两条线。一条是 VLA：RT-2、OpenVLA 用离散动作 token，π0 用 flow matching 的 action expert，本文沿用 π0 的时间步编码和 Beta 分布（Sec. 2.1）。另一条是数据扩增：MimicGen / DexMimicGen 在仿真里把少量示教扩成大量轨迹，LAPA 从无标注视频里学潜在动作，本文把两者和视频生成模型的神经轨迹放进同一个预训练。之后的 DreamGen 直接用 GR00T N1 做下游策略、沿用其伪动作标注流程（DreamGen Sec. 2.3、Table 1），EgoScale 的架构也写明与 GR00T N1 相似（EgoScale Sec. 2.3）。",
+    "lookHere": "Table 2 加 Sec. 3.2 末尾和 Sec. 4.2 的文字。带着这个问题去看：在你要训练的动作生成头里，预测噪声 ε、预测干净动作 x_0、还是预测速度（flow matching），哪一个对应 Table 2 里「不加权也稳定」的那一行？",
+    "research": "它出现在 VLA 的「动作生成头 / 动作解码器」这一层：决定上游的视觉-语言特征怎样变成一段连续、可能多峰的动作。Diffusion Policy 写明「We formulate visuomotor robot policies as DDPMs」，并把 DDPM 的 ε-预测 MSE 损失改成以观测为条件（Diffusion Policy Sec. 2、Sec. 2.1–2.2，【原文结果】）；它同时把 DDPM 的线性 β 表换成 iDDPM 的平方余弦表，并用 DDIM 把推理压到 10 步、在 RTX 3080 上约 0.1 秒（Diffusion Policy Sec. 3.3–3.4，【原文结果】）。π0 和 GR00T N1 的动作头用的是 flow matching，可以看成 DDPM 这条「从噪声迭代生成动作块」路线的下一代（见各自精读页）。今天泛读的 Emelia 里，探索策略是一个约 19.5M 的扩散世界-动作模型，执行时用 4 步 DDIM（Emelia Sec. III-C，【原文结果】）。【我的解读】和你做人形全身控制最直接的联系是推理成本：DDPM 原版要 1000 步，50 Hz 的全身控制每步只有 20 ms，所以实际系统都要靠 DDIM、少步 flow 或 action chunk 来摊薄；读到人形 VLA 论文时，先查它的动作头用几步去噪、每次生成多长的动作块。",
+    "history": "【原文结果】arXiv 2020 年 6 月挂出，v2 为 2020 年 12 月 16 日版本，发表于 NeurIPS 2020。作者写明直接建立在 Sohl-Dickstein 等 2015 年的扩散概率模型上（Sec. 1–2），ε-预测与 NCSN（Song & Ermon 2019）的去噪 score matching 有等价关系（Sec. 3.2、附录 C）。之后的 DDIM（arXiv:2010.02502）沿用同一训练目标、改成非马尔可夫的确定性采样以减少步数；Diffusion Policy 引用的平方余弦噪声表来自 Improved DDPM（Diffusion Policy Sec. 3.3）。",
     "followups": [
      {
-      "name": "DreamGen（arXiv:2505.12705，NVIDIA 等）",
-      "href": "https://arxiv.org/abs/2505.12705",
-      "kept": "【原文结果】沿用 GR00T N1 的伪动作标注（「following GR00T N1」）和视频世界模型生成轨迹的思路，下游策略直接用 GR00T N1（DreamGen Sec. 2.3、Table 1）。",
-      "changed": "【原文结果】把神经轨迹从「后训练里加一点」变成主角：用视频世界模型为新动词、新环境生成数据，研究只靠生成数据能否泛化到没有遥操作数据的行为。"
+      "href": "https://arxiv.org/abs/2303.04137",
+      "kept": "【原文结果】沿用 DDPM 的前向加噪、ε-预测和均方误差训练目标，把生成对象从图像换成未来一段机器人动作（Diffusion Policy Sec. 2–2.2）。",
+      "changed": "【原文结果】网络以观测为条件、生成 action chunk 并 receding horizon 执行；噪声表换成平方余弦表，推理用 DDIM 10 步（Sec. 2.3、3.3、3.4）。",
+      "name": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion（arXiv:2303.04137）"
      },
      {
-      "name": "EgoScale（arXiv:2602.16710）",
-      "href": "https://arxiv.org/abs/2602.16710",
-      "kept": "【原文结果】架构与 GR00T N1 相似，保留按本体区分的 MLP 适配层（EgoScale Sec. 2.3）。",
-      "changed": "【原文结果】把数据金字塔底层的人类第一人称视频放大到两万小时以上，并报告人类动作预测损失与数据量的对数线性关系，而不是像 GR00T N1 那样用 LAPA 潜在动作间接使用人类视频。"
+      "href": "https://arxiv.org/abs/2410.24164",
+      "kept": "【我的解读】保留「从噪声出发、迭代生成一整段连续动作」的思路，动作头和 VLM 分开权重。",
+      "changed": "【原文结果】用 conditional flow matching 训练约 300M 的 action expert，一次生成 H=50 的动作块（π0 Sec. IV，见 π0 精读页）。",
+      "name": "π0: A Vision-Language-Action Flow Model for General Robot Control（arXiv:2410.24164）"
+     },
+     {
+      "href": "https://arxiv.org/abs/2010.02502",
+      "kept": "【作者解释】与 DDPM 使用相同的训练过程，训练好的 DDPM 模型可以直接用（DDIM 摘要）。",
+      "changed": "【作者解释】把前向过程推广为非马尔可夫过程，得到确定性、可以跳步的采样，采样步数大幅减少（DDIM 摘要）。",
+      "name": "Denoising Diffusion Implicit Models（arXiv:2010.02502）"
      }
     ],
     "corrections": [
-     "图谱里原先画了一条 GR00T 2 → GR00T N1 的虚线。打开 NVIDIA 的 GR00T 2 白皮书只看到对 GR00T N1.7 的提及和「从 GR00T 1 翻到 2」的说法，没有找到对 N1 论文的引用或具体沿用说明，这条边今天删除，记入 uncertain。",
-     "「GR00T N1 用 SigLIP」这个说法要加限定：它用的是 Eagle-2 内部的 SigLIP-2 图像编码器（Sec. 2.1），与精读计划表前置里的 SigLIP（arXiv:2303.15343）是同一家族的后续版本，不是同一个模型。"
+     "常见说法「DDPM 是最强的生成模型」需要加条件：它在 CIFAR10 上的 FID 和最好的 GAN 同档，但 NLL 3.75 bits/dim 明显不如 Sparse Transformer 的 2.80（Table 1），作者自己在 Sec. 4.3 解释了原因。",
+     "常见说法「扩散模型训练目标就是变分下界」不准确：DDPM 最好的结果来自去掉加权的 L_simple，而带权重的变分下界版本 FID 是 13.51（Table 1、Table 2）。"
     ]
    },
+   "links": [
+    {
+     "title": "arXiv:2006.11239",
+     "href": "https://arxiv.org/abs/2006.11239",
+     "site": "arXiv"
+    },
+    {
+     "title": "官方代码（TensorFlow）",
+     "href": "https://github.com/hojonathanho/diffusion",
+     "site": "GitHub"
+    }
+   ],
    "library": {
-    "id": "gr00t-n1",
-    "short": "GR00T N1",
-    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
-    "year": 2025,
-    "venue": "arXiv 2503.14734（v2）",
-    "orgs": "NVIDIA",
+    "id": "ddpm",
+    "short": "DDPM",
+    "title": "Denoising Diffusion Probabilistic Models",
+    "year": 2020,
+    "venue": "NeurIPS 2020（arXiv v2）",
+    "orgs": "UC Berkeley",
     "links": [
      {
-      "title": "arXiv:2503.14734",
-      "href": "https://arxiv.org/abs/2503.14734"
-     },
-     {
-      "title": "HTML 全文 v2",
-      "href": "https://arxiv.org/html/2503.14734v2"
-     },
-     {
-      "title": "代码",
-      "href": "https://github.com/NVIDIA/Isaac-GR00T"
+      "title": "arXiv:2006.11239",
+      "href": "https://arxiv.org/abs/2006.11239"
      }
     ],
     "areas": [
      {
-      "area": "vla",
-      "sub": "vla-flow"
-     },
-     {
-      "area": "vla",
-      "sub": "vla-cross-embodiment"
-     },
-     {
-      "area": "data",
-      "sub": "data-mixture"
+      "area": "arch",
+      "sub": "fnd-gen"
      }
     ],
-    "whatItDoes": "面向人形的双系统 VLA：冻结语言部分的 Eagle-2 VLM 提供第 12 层特征，按本体拆开输入输出 MLP 的 flow-matching DiT 生成 16 步动作块；预训练混合真机、人类视频（LAPA 潜在动作）、DexMimicGen 仿真和视频生成的神经轨迹。",
-    "mechanism": "System 2：Eagle-2（SmolLM2 + SigLIP-2），224×224 图像每帧 64 token，取 LLM 第 12 层特征，约 10 Hz。System 1：DiT 交替自注意力与读 VLM 特征的交叉注意力，flow matching 训练，H=16、τ 按 Beta 分布采样，K=4 步 Euler，约 63.9 ms 一块、120 Hz 输出。状态与动作编解码器按本体各一套 MLP；无动作视频用 VQ-VAE 潜在动作（当作 LAPA 本体）或 IDM 补标。",
+    "whatItDoes": "把数据用固定的 1000 步高斯加噪过程变成纯噪声，再训练一个共享参数的 U-Net 学反向去噪；生成时从纯高斯噪声出发逐步去噪得到样本。",
+    "mechanism": "前向 q(x_t|x_0) 有闭式解，训练时随机取 t 一步加噪；网络预测加进去的噪声 ε，损失是不加权的均方误差 L_simple；反向方差固定为 β_t。采样按 Algorithm 2 走 T 步，每步调用一次网络。",
     "keyResults": [
      {
-      "text": "三套仿真基准、每任务 100 条示教：平均 BC-T 26.4%、Diffusion Policy 33.4%、GR00T 45.0%；GR-1 上 50.0% 对 32.7%，RoboCasa 上 32.1% 对 25.6%。",
-      "loc": "Table 2，Sec. 4.3"
+      "text": "CIFAR10 无条件：L_simple 版本 IS 9.46、FID 3.17，NLL ≤3.75 bits/dim；加权变分下界版本 FID 13.51、NLL ≤3.70。",
+      "loc": "Table 1"
      },
      {
-      "text": "真机 GR-1 四类任务平均：Diffusion Policy 10% 数据 10.2%、全量 46.4%；GR00T 10% 数据 42.6%、全量 76.8%（每任务 10 次）。",
-      "loc": "Table 3、Table 5"
+      "text": "消融：只有「预测 ε + L_simple」组合 FID 3.17；ε 配加权下界 13.51，μ̃ 配固定方差 13.22；学习方差不稳定或更差。",
+      "loc": "Table 2，Sec. 4.2"
      },
      {
-      "text": "神经轨迹联合训练：RoboCasa 30/100/300 条示教分别 +4.2、+8.8、+6.8 个点，真机 8 个任务 +5.8 个点；LAPA 只在 30 条时略好于 IDM。",
-      "loc": "Sec. 4.4，Figure 9"
+      "text": "LSUN 256×256 FID：Bedroom 6.36（大模型 4.90）、Church 7.89、Cat 19.75。",
+      "loc": "Table 3"
      },
      {
-      "text": "预训练模型真机泛化：左手递右手 11.5/15（76.6%），新物体放进没见过的容器 11/15（73.3%）。",
-      "loc": "Sec. 4.3，Figure 8"
+      "text": "码长中 rate 1.78、distortion 1.97 bits/dim（RMSE 0.95），超过一半的码长描述人眼看不出的失真。",
+      "loc": "Sec. 4.3，Table 4"
      }
     ],
     "limitations": [
      {
       "label": "原文结果",
-      "text": "只做短时域桌面操作，长时域 loco-manipulation 留给后续；合成数据仍难以生成多样、反事实又符合物理的轨迹。",
-      "source": "Sec. 4.6"
+      "text": "对数似然不如自回归模型（NLL 3.75 对 Sparse Transformer 2.80）。",
+      "source": "Table 1、Sec. 4.3"
      },
      {
       "label": "原文结果",
-      "text": "后训练只用右手数据后，预训练学会的左手递右手能力丢失。",
-      "source": "Sec. 4.5，Figure 11"
+      "text": "采样要 T=1000 次网络前向；CIFAR10 生成 256 张约 17 秒、256×256 生成 128 张约 300 秒（TPU v3-8）。",
+      "source": "附录 B"
      },
      {
-      "label": "待验证",
-      "text": "附录 Table 4 中 100 条示教的 DexMG 平均（GR00T 58.5、DP 46.9）与 Table 2（66.5、56.1）不一致，论文未解释。",
-      "source": "Table 2、Table 4"
+      "label": "原文结果",
+      "text": "学习反向方差会导致训练不稳定或样本质量变差。",
+      "source": "Table 2、Sec. 3.2"
      },
      {
-      "label": "我的解读",
-      "text": "没有去掉某一层数据（人类视频、仿真、神经轨迹）的预训练对照，四类数据的配比和贡献无法从论文判断；平均优势主要来自与预训练分布最近的 GR-1 任务。",
-      "source": "Table 2、Table 7"
+      "label": "原文结果",
+      "text": "隐空间插值能平滑改变姿态、肤色等属性，但眼镜除外。",
+      "source": "Sec. 4.3、Figure 8"
      }
     ],
     "openQuestions": [
      {
-      "qid": "q-xemb",
-      "note": "GR00T N1 混了 GR-1、单臂、双臂和 LAPA 潜在动作，但没有去掉跨本体数据的受控对照；RoboCasa（单臂）上只比从头训练高 6.5 个点。",
+      "qid": "q-inference-cost",
+      "note": "DDPM 原版 1000 步去噪是这个问题的起点；后续 DDIM、少步 flow 和 action chunk 都是在压它。",
       "label": "我的解读"
      },
      {
-      "qid": "q-data-weight",
-      "note": "预训练数据金字塔四层共 8,375.7 小时，论文没有给出采样权重，也没有逐层消融。",
-      "label": "原文结果"
-     },
-     {
-      "qid": "q-trials",
-      "note": "真机每任务 10 次、部分计分，Machinery Packing 只做 5 次；Dark Cabinet 上 10% 数据 86.6% 高于全量 69.7%。",
-      "label": "原文结果"
-     },
-     {
-      "qid": "q-cotrain-forgetting",
-      "note": "Figure 11 是后训练遗忘的一个直接例子：只用右手数据后训练，换手能力消失；论文没有测混入预训练数据能否保住。",
-      "label": "作者解释"
-     },
-     {
-      "qid": "q-synthetic-data",
-      "note": "神经轨迹在 RoboCasa 和真机低数据设置上 +4–9 个点，增益随 IDM 质量变化；高数据量真机与 GR-1 仿真套件上没有测。",
-      "label": "原文结果"
+      "qid": "q-multimodal-needed",
+      "note": "DDPM 一类扩散模型能表示多峰分布，Diffusion Policy 把这一点列为选择扩散的首要理由（Diffusion Policy Sec. 4.1）。",
+      "label": "我的解读"
      }
     ],
     "newQuestions": {
-     "q-synthetic-data": {
-      "area": "data",
-      "text": "视频生成的神经轨迹和仿真扩增轨迹，在真机数据已经较多时还有没有增益？伪动作质量（IDM / 潜在动作）和增益之间是什么关系，有没有固定真机数据量的受控对照？"
+     "q-diffusion-param": {
+      "area": "arch",
+      "text": "动作生成头里预测噪声 ε、干净动作 x_0 还是速度（flow matching），在少步推理和高频闭环下哪种更稳？DDPM 只在图像上比了 ε 和 μ̃。"
      }
     },
-    "borrow": "做人形策略后训练时可以照搬两样：一是 Figure 11 式的「偏离示教分布的探针」，后训练前后各测一次换手、换侧摆放，单独报告；二是按本体拆输入输出 MLP 的接口，把上身操作数据和全身数据当两种本体混训。报结果时避免它在 Table 2 的做法：平均按任务数加权会掩盖分布远近不同的基准，要分基准报，并说明取最高 checkpoint 的方式。",
+    "borrow": "读机器人扩散或 flow 策略时，先问三件事：预测目标是什么（ε / x_0 / 速度），损失有没有按 t 加权，推理用几步。DDPM 的 Table 2 说明这几个选择会让结果差好几倍。",
     "uncertain": [
-     "GR00T 2 → GR00T N1 的虚线已删除：GR00T 2 白皮书只提到 GR00T N1.7 和「从 GR00T 1 翻到 2」，没有找到对 N1 论文的引用或具体沿用说明。",
-     "SigLIP 节点：GR00T N1 用的是 Eagle-2 内部的 SigLIP-2，不是 arXiv:2303.15343 的 SigLIP，本期不画 gr00t-n1 → siglip 的边。",
-     "MimicGen 这条边依据 Sec. 2.2 / 3.2 引用 Mandlekar et al. 2023 并使用其后续 DexMimicGen；DexMimicGen 论文本身没有单独打开。",
-     "Table 2 与 Table 4 的 DexMG 数字不一致，精读里两处都按原文抄录。"
+     "正文按 ar5iv HTML 读，个别公式编号以 HTML 版为准；venue 按 arXiv 页面和论文页脚记为 NeurIPS 2020。",
+     "π0 的 followup 中「保留的思路」是我的归纳，π0 原文没有直接把自己表述为 DDPM 的后续。"
     ],
     "nodes": [
      {
-      "id": "mimicgen",
-      "label": "MimicGen",
-      "year": 2023,
-      "area": "data",
-      "url": "https://arxiv.org/abs/2310.17596"
-     },
-     {
-      "id": "dreamgen",
-      "label": "DreamGen",
-      "year": 2025,
-      "area": "wam",
-      "url": "https://arxiv.org/abs/2505.12705"
-     },
-     {
-      "id": "egoscale",
-      "label": "EgoScale",
-      "year": 2026,
-      "area": "data",
-      "url": "https://arxiv.org/abs/2602.16710"
-     },
-     {
-      "id": "flow-matching",
-      "label": "Flow Matching",
-      "year": 2022,
+      "id": "diffusion-2015",
+      "label": "扩散概率模型（Sohl-Dickstein 2015）",
+      "year": 2015,
       "area": "arch",
-      "url": "https://arxiv.org/abs/2210.02747"
+      "url": "https://arxiv.org/abs/1503.03585"
+     },
+     {
+      "id": "ncsn",
+      "label": "NCSN",
+      "year": 2019,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/1907.05600"
+     },
+     {
+      "id": "ddim",
+      "label": "DDIM",
+      "year": 2020,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/2010.02502"
      }
     ],
     "edges": [
      {
-      "source": "gr00t-n1",
-      "target": "diffusion-policy",
+      "source": "ddpm",
+      "target": "diffusion-2015",
+      "type": "沿用",
+      "reason": "DDPM 直接采用 Sohl-Dickstein 等的扩散概率模型框架（固定前向加噪、学习反向马尔可夫链），改的是参数化和训练目标。",
+      "loc": "DDPM Sec. 1–2",
+      "label": "原文结果"
+     },
+     {
+      "source": "ddpm",
+      "target": "ncsn",
       "type": "作为基线",
-      "reason": "仿真三套基准和真机 GR-1 都以从头训练的 Diffusion Policy 为主要基线：100 条示教平均 33.4% 对 45.0%，真机全量 46.4% 对 76.8%。",
-      "loc": "GR00T N1 Sec. 4.3，Table 2、Table 3",
+      "reason": "Table 1 把 NCSN 作为对比（FID 25.32 对 3.17），并说明 ε-预测等价于多噪声尺度的去噪 score matching。",
+      "loc": "DDPM Table 1，Sec. 3.2",
       "label": "原文结果"
      },
      {
-      "source": "gr00t-n1",
-      "target": "lapa",
+      "source": "diffusion-policy",
+      "target": "ddpm",
       "type": "沿用",
-      "reason": "潜在动作沿用 LAPA 的 VQ-VAE 做法（引 Ye et al. 2025），预训练时把潜在动作当作一种单独的「LAPA 本体」，人类视频全部用它补标。",
-      "loc": "GR00T N1 Sec. 2.2 Latent Actions",
+      "reason": "Diffusion Policy 把视觉运动策略写成 DDPM，沿用 ε-预测的均方误差训练目标，只是把生成对象换成动作序列并以观测为条件。",
+      "loc": "Diffusion Policy Sec. 2–2.2",
       "label": "原文结果"
      },
      {
-      "source": "gr00t-n1",
-      "target": "mimicgen",
-      "type": "沿用",
-      "reason": "仿真轨迹用 MimicGen 系列的 DexMimicGen 从少量人工示教自动扩增，预训练用 54 万条（共生成 78 万条、约 6,500 小时）。",
-      "loc": "GR00T N1 Sec. 2.2、Sec. 3.2",
-      "label": "原文结果"
-     },
-     {
-      "source": "gr00t-n1",
-      "target": "pi0",
-      "type": "沿用",
-      "reason": "动作编码器同时编码扩散时间步，训练时 τ 按 Beta 分布采样，原文写明「as in Black et al. 2024」（π0）；同样用 flow matching 生成动作块。",
-      "loc": "GR00T N1 Sec. 2.1",
-      "label": "原文结果"
-     },
-     {
-      "source": "gr00t-n1",
-      "target": "act-aloha",
-      "type": "沿用",
-      "reason": "一次生成 H=16 步的动作块，原文写明「as in Zhao et al. 2023」（ACT 的 action chunking）。",
-      "loc": "GR00T N1 Sec. 2.1",
-      "label": "原文结果"
-     },
-     {
-      "source": "gr00t-n1",
-      "target": "flow-matching",
-      "type": "沿用",
-      "reason": "动作模块用 flow matching 损失训练（引 Lipman et al.），推理用 K=4 步前向 Euler 积分。",
-      "loc": "GR00T N1 Sec. 2.1",
-      "label": "原文结果"
-     },
-     {
-      "source": "dreamgen",
-      "target": "gr00t-n1",
-      "type": "沿用",
-      "reason": "伪动作标注流程写明「following GR00T N1」，下游策略直接用 GR00T N1 训练和评测。",
-      "loc": "DreamGen Sec. 2.3、Table 1",
-      "label": "原文结果"
-     },
-     {
-      "source": "egoscale",
-      "target": "gr00t-n1",
-      "type": "沿用",
-      "reason": "策略架构写明与 GR00T N1 相似，保留按本体区分的 MLP 适配层。",
-      "loc": "EgoScale Sec. 2.3",
-      "label": "原文结果"
+      "source": "ddim",
+      "target": "ddpm",
+      "type": "改掉",
+      "reason": "沿用 DDPM 的训练目标，把采样改成非马尔可夫的确定性过程以减少步数。",
+      "loc": "DDIM 摘要",
+      "label": "作者解释"
      }
     ]
    }
   },
   {
-   "id": "paper-humanoiddojo",
-   "short": "HumanoidDojo：40 个人形全身任务，最好的策略平均 30.8%",
+   "id": "paper-emelia",
+   "short": "Emelia：人形搬箱推箱，自己扩参考动作库，G1 真机 128 次 0 摔",
    "pick": true,
-   "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
-   "orgs": "29 位作者（Erxin Guo、Jiaxu Kang、Yucheng Huang 等，末位作者 Shuo Yang；arXiv HTML 正文未列单位）",
-   "body": "G1 + SONIC 底层控制器的人形 loco-manipulation 基准：4 个仿真环境 40 个任务、三档难度，另有灵巧手、触觉和 4 个真机任务，附 2,800 条全身遥操作示教。7 个策略里最好的 Xiaomi-Robotics-1 平均成功率 30.8%，GR00T N1.7 只有 1.9%；最难的「耦合 loco-manipulation」一档几乎全是 0。",
+   "title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
+   "orgs": "浙江大学（Tongye Xu、Yumeng Liu 等 8 位作者，通讯 Rong Xiong、Yue Wang）",
+   "body": "人形 loco-manipulation（搬箱、推箱、拉箱到任意目的地）的数据扩充循环：探索策略在没覆盖到的目标格里试动作，过检查的轨迹并入参考库，PPO 学会跟踪，再 DAgger 蒸馏回只给目的地的策略。651 条重定向动作扩到 8,211 条，OOD 平均成功率 52.85%→77.93%；G1 真机 128 次 122 次成功、0 次摔倒。",
    "tags": [
     "humanoid",
     "loco-manipulation",
-    "benchmark",
-    "SONIC"
-   ],
-   "image": {
-    "src": "asset:paper-2",
-    "ratio": "4800/2772",
-    "alt": "HumanoidDojo 总览（arXiv:2612.11989 Figure 1）：四个评测设置——HumanoidDojo-Main 在公寓、办公室、零售、工业四个仿真环境里共 40 个任务（BLM / ELM / CLM 三档难度），HumanoidDojo-Dex 用 20 自由度灵巧手做 4 个全身灵巧任务，HumanoidDojo-Tac 在 8 个任务上比较有无触觉，HumanoidDojo-Real 是 4 个真机任务；附 2,800 条全身遥操作示教",
-    "credit": "arXiv:2612.11989 Figure 1（HTML 全文原图）",
-    "file": "paper-2.jpg"
-   },
-   "images": [
-    {
-     "src": "asset:paper-2",
-     "ratio": "4800/2772",
-     "alt": "HumanoidDojo 总览（arXiv:2612.11989 Figure 1）：四个评测设置——HumanoidDojo-Main 在公寓、办公室、零售、工业四个仿真环境里共 40 个任务（BLM / ELM / CLM 三档难度），HumanoidDojo-Dex 用 20 自由度灵巧手做 4 个全身灵巧任务，HumanoidDojo-Tac 在 8 个任务上比较有无触觉，HumanoidDojo-Real 是 4 个真机任务；附 2,800 条全身遥操作示教",
-     "credit": "arXiv:2612.11989 Figure 1（HTML 全文原图）",
-     "file": "paper-2.jpg"
-    },
-    {
-     "src": "asset:paper-2b",
-     "ratio": "1800/1242",
-     "alt": "HumanoidDojo-Real 的四个真机任务（arXiv:2612.11989 真机任务总览图）：RW1 走到抽屉前拉开、取出毛绒玩具；RW2 从桌上拿起靠垫、搬到椅子上；RW3 拿起瓶子、转身、踩垃圾桶脚踏丢掉；RW4 跪下取玩具、放进桌上篮子再提起篮子。每行四帧，机器人是带吊线的 G1 人形",
-     "credit": "arXiv:2612.11989 HumanoidDojo-Real 任务图（HTML 全文原图）",
-     "file": "paper-2b.png"
-    }
-   ],
-   "skim": {
-    "problem": "现有人形基准多测单个技能或技能串联，缺少「边走边操作、全身协调、长时域」一起考的统一评测。",
-    "change": "G1 + SONIC 仿真，40 个任务分三档难度，含灵巧手、触觉和真机子集，同协议评 VLA、WAM 和 agent 共 7 种策略。",
-    "result": "平均成功率最高 Xiaomi-Robotics-1 30.8%、Fast-WAM 27.0%、π0.5 21.5%；耦合一档在办公室环境全为 0（Table 1、2）。",
-    "value": "最贴你的方向：它用的底层正是 SONIC，CLM 一档给出了「全身耦合」到底难在哪的分任务证据，适合当你方法的目标基准。",
-    "qualifiers": [
-     "主结果全在仿真（Isaac Sim 渲染、另接物理引擎），每任务 20 回合",
-     "每任务约 50 条示教、每个策略微调 4 万步",
-     "真机每任务试验次数正文没写，从 20% 的步长看可能是 5 次【待验证】",
-     "GPT-6-Astra 是 agent 式调用，与微调过的 VLA 不是同一种训练条件"
-    ],
-    "verdict": "升级精读",
-    "chase": "追这个问题：Table 2 里 CLM（耦合 loco-manipulation）一档成功率几乎为 0，但办公室环境的进度分 PS 还有 12–30，策略到底卡在哪一个阶段？去看附录 Table 7 的 129 个阶段定义和 Table 11 的逐任务 SR / PS，把 CLM 任务里「走到位」和「边走边持物」两类阶段的得分分开；再对照 Table 5：触觉在 Dex3-1 上平均 8.1→9.6%，在 Wuji 手上反而 17.9→11.9%，为什么同一个信号对两种手方向相反。",
-    "signals": [
-     "证据扎实",
-     "可复用",
-     "与你的底层控制器一致"
-    ],
-    "more": [
-     {
-      "k": "方法要点",
-      "v": "【原文结果】三档难度：BLM（基础）、ELM（扩展）、CLM（耦合，移动和操作必须同时进行）。环境为公寓、办公室、零售、工业（Sec. 3.1）。底层用 SONIC 全身控制器，渲染用 Isaac Sim、物理另接引擎；2,800 条示教约每任务 50 条，每个策略微调 4 万步，每任务评 20 回合（Sec. 4）。评分同时报成功率 SR 和按阶段加权的进度分 PS，40 个任务共 129 个阶段（附录 Table 7）。"
-     },
-     {
-      "k": "关键证据",
-      "v": "【原文结果】Table 3：6 个微调策略共 4,800 回合成功 893 次；Xiaomi-Robotics-1 成功 246/800，π0.5 成功回合平均 1,748.1 步（35.0 秒）最短。Table 5 触觉：Dex3-1 平均 8.1→9.6%，Wuji 17.9→11.9%（S01 11.7→1.7、S02 52.5→40.0）。Table 6 真机平均：π0.5、Xiaomi-Robotics-1、XR-1 都是 20.0%，Ψ0 10.0%，GR00T N1.7 0.0%。"
-     },
-     {
-      "k": "局限与判据",
-      "v": "【原文结果】主结果只在仿真，真机只有 4 个任务、只报成功率。【我的解读】GR00T N1.7 平均 1.9%、而在其他基准（例如 LocoManiLab）上表现不差，差距可能来自微调设置与动作接口适配，不一定是模型本身；判断前要看它在本基准里的输入输出是怎么接到 SONIC 上的【待验证】。没有多种子重复，单格差 5 个点约等于 20 回合里的 1 次。"
-     }
-    ]
-   },
-   "table": {
-    "caption": "Table 1 / Table 3：HumanoidDojo-Main 40 个任务的平均结果",
-    "source": "照 arXiv:2612.11989 Table 1（平均列）和 Table 3 抄录；每个策略 40 任务 × 20 回合 = 800 回合；GPT-6-Astra 为 agent 式调用，不在 Table 3",
-    "columns": [
-     "策略",
-     "平均 SR",
-     "平均 PS",
-     "成功 / 回合"
-    ],
-    "rows": [
-     [
-      "Xiaomi-Robotics-1",
-      "30.8",
-      "44.0",
-      "246/800"
-     ],
-     [
-      "Fast-WAM",
-      "27.0",
-      "38.1",
-      "216/800"
-     ],
-     [
-      "π0.5",
-      "21.5",
-      "36.0",
-      "172/800"
-     ],
-     [
-      "XR-1",
-      "18.5",
-      "28.5",
-      "148/800"
-     ],
-     [
-      "Ψ0",
-      "12.0",
-      "23.0",
-      "96/800"
-     ],
-     [
-      "GPT-6-Astra（agent）",
-      "4.8",
-      "15.0",
-      "—"
-     ],
-     [
-      "GR00T N1.7",
-      "1.9",
-      "7.6",
-      "15/800"
-     ]
-    ],
-    "align": [
-     "start",
-     "end",
-     "end",
-     "end"
-    ]
-   },
-   "links": [
-    {
-     "title": "arXiv:2612.11989",
-     "href": "https://arxiv.org/abs/2612.11989",
-     "site": "arXiv"
-    },
-    {
-     "title": "项目页",
-     "href": "https://humanoiddojo.github.io/",
-     "site": "项目页"
-    },
-    {
-     "title": "代码",
-     "href": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
-     "site": "GitHub"
-    }
-   ]
-  },
-  {
-   "id": "paper-robota-rsi",
-   "short": "Robota-RSI：模型权重不动，让编码 agent 改 harness",
-   "pick": true,
-   "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
-   "orgs": "NVIDIA（Yunze Liu、Jing Wang、Jin Cao、Haonan Ge 等；Yuke Zhu、Linxi \"Jim\" Fan、Song Han；通讯作者 Han Cai）",
-   "body": "robot-use agent 的另一条路线：控制器模型权重不动，由编码 agent 根据执行反馈反复改写 harness 的指令和工具，分预训练、整合、后训练三阶段。RoboDojo 34 个配置上 Opus 5.5 从 9.1% 到 49.4%，直接迁移给 GPT-6.2 Astra 从 40.0% 到 65.3%；全部数字来自仿真。",
-   "tags": [
-    "robot-use agent",
-    "harness",
-    "tool use",
-    "self-improvement"
+    "SONIC",
+    "数据扩充"
    ],
    "image": {
     "src": "asset:paper-3",
-    "ratio": "2038/1281",
-    "alt": "Robota-RSI 总览（arXiv:2612.13193 Figure 1）：中间是由 Robota-RSI 进化出的共享 Robota-Harness（预训练 → 整合 → 后训练三阶段，供冻结的 LLM 控制器调用），左侧输入任务指令、头部与双腕 RGB 和机器人状态，右侧输出 carry、stand_up、press 等原生工具调用；下方四格分别是 RoboDojo 上 Opus 5.5 从 9.1% 到 38.5% 再到 49.4%、跨模型迁移（PEAR 2.1→24.4%、Astra 40.0→65.3%）、RoboWild 后训练进度 0.293 / 0.392 / 0.488，以及 YAM 双臂真机上的麻将和拼 Logo 演示",
-    "credit": "arXiv:2612.13193 Figure 1（HTML 全文原图）",
+    "ratio": "3600/1640",
+    "alt": "Emelia 总览（arXiv:2612.16207 Fig. 1）：探索—掌握—蒸馏三步循环把可执行参考动作库的目标格覆盖率从 32% 扩到 100%、OOD 成功率从 52.9% 到 77.9%；左侧为 Unitree G1 真机搬箱、推箱（128 次 122 次成功、0 次摔倒），右侧为仿真技能预览",
+    "credit": "arXiv:2612.16207 Fig. 1（HTML 全文原图）",
     "file": "paper-3.png"
    },
    "images": [
     {
      "src": "asset:paper-3",
-     "ratio": "2038/1281",
-     "alt": "Robota-RSI 总览（arXiv:2612.13193 Figure 1）：中间是由 Robota-RSI 进化出的共享 Robota-Harness（预训练 → 整合 → 后训练三阶段，供冻结的 LLM 控制器调用），左侧输入任务指令、头部与双腕 RGB 和机器人状态，右侧输出 carry、stand_up、press 等原生工具调用；下方四格分别是 RoboDojo 上 Opus 5.5 从 9.1% 到 38.5% 再到 49.4%、跨模型迁移（PEAR 2.1→24.4%、Astra 40.0→65.3%）、RoboWild 后训练进度 0.293 / 0.392 / 0.488，以及 YAM 双臂真机上的麻将和拼 Logo 演示",
-     "credit": "arXiv:2612.13193 Figure 1（HTML 全文原图）",
+     "ratio": "3600/1640",
+     "alt": "Emelia 总览（arXiv:2612.16207 Fig. 1）：探索—掌握—蒸馏三步循环把可执行参考动作库的目标格覆盖率从 32% 扩到 100%、OOD 成功率从 52.9% 到 77.9%；左侧为 Unitree G1 真机搬箱、推箱（128 次 122 次成功、0 次摔倒），右侧为仿真技能预览",
+     "credit": "arXiv:2612.16207 Fig. 1（HTML 全文原图）",
      "file": "paper-3.png"
+    },
+    {
+     "src": "asset:paper-6",
+     "ratio": "2016/2400",
+     "alt": "Emelia 循环细节（arXiv:2612.16207 Fig. 2）：探索策略在空格子里采样候选动作，经结果检查和过程检查后并入参考库 B_k，用 PPO 训练跟踪策略（掌握），再用 DAgger 把它蒸馏回只给目的地的策略",
+     "credit": "arXiv:2612.16207 Fig. 2（HTML 全文原图）",
+     "file": "paper-6.png"
+    },
+    {
+     "src": "asset:paper-7",
+     "ratio": "4128/1600",
+     "alt": "Emelia 真机与仿真的七个任务（arXiv:2612.16207 任务总览图）：大箱搬运、小箱搬运、箱子推、大箱推、筐搬运、筐推、大箱拉",
+     "credit": "arXiv:2612.16207 任务总览图（HTML 全文原图）",
+     "file": "paper-7.png"
     }
    ],
    "skim": {
-    "problem": "robot-use agent 的成败很大程度取决于 harness（工具和提示），但每个任务都手工调 harness，经验没法跨任务、跨模型复用。",
-    "change": "冻结控制器，让编码 agent 按执行反馈改写一个共享 harness，再把常用工具序列整合成带检查和恢复的原生技能。",
-    "result": "RoboDojo 34 个配置 Opus 5.5 9.1%→49.4%；迁移到 PEAR 2.1→24.4%、GPT-6.2 Astra 40.0→65.3%（Table 1、4）。",
-    "value": "给 RUA 方向一个与 Fast-RUA「训权重」相反的对照：只改 harness 能涨多少，技能该包到多粗，都能从它的表里读到。",
+    "problem": "人形搬运和推拉类全身任务，参考动作往往只覆盖少数目的地；离开示教分布的目标，跟踪类策略就做不好。",
+    "change": "探索—掌握—蒸馏循环自动补全 128 个目标格的可执行参考动作，过程检查每轮用少量人工标注校准，部署接冻结的 SONIC 解码器。",
+    "result": "仿真 5 个任务 OOD 平均 52.85→77.93%（Table I）；G1 真机 128 次 122 次成功、0 摔（Table III），条件是全程用动捕定位物体。",
+    "value": "和你最贴：G1 + SONIC 底层，给出「怎样低成本扩人形全身参考数据」的完整配方和每轮的人工标注量，适合精读后对照自己的数据流程。",
     "qualifiers": [
-     "全部量化结果来自仿真，YAM 双臂真机只有麻将、拼 Logo 演示视频，没有数字",
-     "34 个配置是开发集，harness 在这些布局上进化过；跨模型迁移是在同一批配置上测的",
-     "42 个 RoboDojo 任务经物理审查只保留 27 个（Table 6 列出被排除的物理设置问题）",
-     "每个配置 10 回合"
+     "真机物体和机器人位姿来自动捕，不是机载感知",
+     "任务只有推、搬、拉到一个 3D 目的地，没有精细操作",
+     "还没有和「规划与控制解耦」类方法比较",
+     "扩充后的参考库论文写明录用后才开源",
+     "仿真在 Isaac Gym，零样本迁到 MuJoCo 再上真机"
     ],
-    "verdict": "收藏作参考",
+    "verdict": "升级精读",
+    "chase": "追这个问题：同样把训练分布扩到 OOD 约 77%，为什么只用结果检查（S-only）的版本步态合格成功率在 40.5 封顶、后期掉到 35.5，而 Emelia 到 69.5？去看过程检查每轮怎么收紧、40–120 条人工标签怎么校准（86–93% 一致率），以及 MuJoCo 零样本那组 40.7 对 74.1 的曲线；再对照 Table II：Direct BC 57.67 对 PPO+DAgger 71.49，判断收益有多少来自「掌握」这一步而不是数据量本身。",
     "signals": [
-     "与 RUA 焦点直接相关",
-     "可复用"
+     "与你的底层控制器一致",
+     "真机有完整计数",
+     "可复用的数据配方"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】三阶段：预训练在源任务上积累共享策略和可执行库；整合把反复出现的工具序列变成带检查和有界恢复的原生工具（例如 carry），得到 Robota-Harness；后训练给每个目标任务复制一份、只改策略、保留继承的技能（Sec. 2）。控制器包括 Opus 5.5、PEAR、Qwen3.8-27B、GPT-6.2 Astra、Kimi K3.1 Pro，权重都不动。"
+      "v": "【原文结果】种子是 651 条 ULTRA 重定向动作；目标空间按物体终点切成 128 个极坐标格。每轮：扩散世界-动作模型（约 19.5M，4 步 DDIM）在空格子里采候选，结果检查要求物体到达目的地 20 cm 内且机器人不摔，过程检查（步态、接触等）逐轮收紧；PPO 训练 [1024,1024,512] 的 MLP 跟踪策略输出 29 维关节目标；在线 DAgger 蒸馏回只给目的地的策略（Sec. III）。三轮共约 50 个 RTX-4090 GPU 小时，库扩到 8,211 条。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】Table 2：整合前后 Opus 5.5 成功率 38.5%→49.4%；两者都成功的 101 对回合上，单回合模型成本 1.266→0.690 美元、端到端时间 10.12→6.81 分钟，控制器决策次数 6.35→17.99、输出 token 18,046→5,846，即更多但更短的工具调用。Table 3 RoboWild（10 个新任务、30 次更新后）：从零开始成功 1/40、只用预训练 harness 2/40、Robota-Harness 6/40。Table 5 LIBERO：Opus 5.5 28/50→40/50，Qwen3.8-27B 1/48→18/48。"
+      "v": "【原文结果】探索器对比：MLP 25.72% / 产出 3,583 条，纯动作扩散 38.66% / 5,212，扩散 WAM 52.85% / 7,378（2.06 倍）。Table II：Direct BC 57.67 对 PPO+DAgger 71.49（种子 52.85），掌握阶段 M_k > 97.9%，R_k 92–94%。真机部署：冻结 SONIC 解码器，两路 32 维 FSQ latent，50 Hz；参考库从 B0 换成 B3，摔倒次数降为 1/24。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】RoboDojo 官方榜上 WorldScape-R2SI（agent + WAM）39.2%，本文 49.4% 是开发集成绩，与榜单不是同一协议。【我的解读】RoboWild 上 6/40 对 2/40 的差距只有 4 个回合，置信区间很宽；harness 在开发布局上见过同一批场景，「跨模型迁移」测的是控制器的可替换性，不是场景泛化。和人形全身控制的接口问题（q-rua-whole-body）还没有触及：工具全是双臂桌面操作。"
+      "v": "【原文结果】需要动捕；任务只有推搬拉到 3D 目的地；尚无解耦规划基线；参考库录用后才发布。【我的解读】真机 128 次里大箱搬运占 54 次，最难的拉（8/10）和大箱推（10/12）样本少，95.3% 的平均主要由容易的任务撑起；判断泛化要看分任务数和多目的地循环（10/12）。"
      }
     ]
    },
    "table": {
-    "caption": "Table 1：RoboDojo 34 个配置上的成功率（%）",
-    "source": "照 arXiv:2612.13193 Table 1 抄录；每个配置 10 回合，共 340 回合；Leaderboard 行为官方榜单数字",
+    "caption": "Table I：种子库与 3 轮扩充后的结果（五个主任务）",
+    "source": "照 arXiv:2612.16207 Table I 抄录；格数为 128 个目标格中有可执行参考的格数，OOD 为 4,096 个随机目的地上的成功率 %，ID 为分布内成功率 %",
     "columns": [
-     "方法",
-     "评测方式",
-     "成功率",
-     "任务分"
+     "任务",
+     "覆盖格数",
+     "OOD 成功率",
+     "ID 成功率"
     ],
     "rows": [
      [
-      "WorldScape-R2SI（Agent + WAM）",
-      "官方榜",
-      "39.2",
-      "0.476"
+      "大箱搬运",
+      "63→128",
+      "73.05→88.96",
+      "89.14→92.31"
      ],
      [
-      "GPT-6 Astra（直接控制）",
-      "官方榜",
-      "25.6",
-      "0.320"
+      "小箱搬运",
+      "43→128",
+      "66.31→82.13",
+      "93.21→92.11"
      ],
      [
-      "Opus 5.5（无 harness）",
-      "本地复现",
-      "9.1",
-      "0.117"
+      "筐推",
+      "29→128",
+      "28.88→71.46",
+      "84.62→87.99"
      ],
      [
-      "PEAR（无 harness）",
-      "本地复现",
-      "2.1",
-      "0.030"
+      "大箱推",
+      "35→128",
+      "49.54→74.29",
+      "76.88→75.15"
      ],
      [
-      "GPT-6.2 Astra（无 harness）",
-      "本地复现",
-      "40.0",
-      "0.474"
+      "筐搬运",
+      "34→128",
+      "46.46→72.83",
+      "85.77→91.14"
      ],
      [
-      "Opus 5.5 + Robota-Harness",
-      "开发集",
-      "49.4",
-      "0.549"
-     ],
-     [
-      "PEAR + Robota-Harness",
-      "直接迁移",
-      "24.4",
-      "0.286"
-     ],
-     [
-      "GPT-6.2 Astra + Robota-Harness",
-      "直接迁移",
-      "65.3",
-      "0.717"
+      "平均",
+      "40.8→128",
+      "52.85→77.93",
+      "85.92→87.74"
      ]
     ],
     "align": [
      "start",
-     "start",
+     "end",
      "end",
      "end"
     ]
    },
    "links": [
     {
-     "title": "arXiv:2612.13193",
-     "href": "https://arxiv.org/abs/2612.13193",
+     "title": "arXiv:2612.16207",
+     "href": "https://arxiv.org/abs/2612.16207",
      "site": "arXiv"
     },
     {
      "title": "项目页",
-     "href": "https://robota-ai.github.io/robota-rsi/",
+     "href": "https://nangongyeee.github.io/Emelia/",
      "site": "项目页"
     }
    ]
   },
   {
-   "id": "paper-motion-atlas",
-   "short": "Motion Atlas：按「预测的执行结果」而不是指令本身来选动作",
+   "id": "paper-phail",
+   "short": "PhAIL：289 个真机任务、3,788 次试验，最好的通用模型 81.1%，VLA 约 50%",
    "pick": true,
-   "title": "Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search",
-   "orgs": "University of California, Davis（Gao Zhu、Weyl Lu、Weijie Lai、Yubei Chen）",
-   "body": "一个单 GPU 端到端训练的可提示人形控制器，配一张「动作图谱」：对每个候选指令预测接下来 1 秒的实际执行结果，再按预测结果做奖励搜索和图搜索。在 BFM-Zero 论文给的 16 个奖励上平均回报（每步奖励均值，0–1）0.89 对 0.69；只按指令本身打分的消融在组合任务上从 0.70 掉到 0.17。",
+   "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+   "orgs": "Positronic Robotics（Sergey Arkhangelskiy、Dmitry Matov、Vladimir Yakunin、Alexander Sobol）",
+   "body": "在同一个 DROID 式 Franka 工位上做的真机策略基准：289 个任务、3,788 次试验、98.9 机器人小时，双盲评分并给出校准后的置信区间。遥操作 95.6%，GPT-6.2 Astra 81.1%，π0.5 51.7%、GR00T N1.7 50.0%；多步任务上差距更大。还量化了仿真排名和真机排名的一致性（Kendall τ = 0.42）和任务间方差的来源。",
    "tags": [
-    "humanoid",
-    "whole-body control",
-    "behavior foundation model",
-    "planning"
+    "benchmark",
+    "真机评测",
+    "VLA",
+    "DROID"
+   ],
+   "image": {
+    "src": "asset:paper-2",
+    "ratio": "2180/792",
+    "alt": "PhAIL 总览（arXiv:2612.16633 Figure 1）：DROID 式 Franka 工位、289 个真实任务、双盲评分和按模型族汇总的校准完成率",
+    "credit": "arXiv:2612.16633 Figure 1（PDF 第 2 页 300 dpi 截取）",
+    "file": "paper-2.png"
+   },
+   "images": [
+    {
+     "src": "asset:paper-2",
+     "ratio": "2180/792",
+     "alt": "PhAIL 总览（arXiv:2612.16633 Figure 1）：DROID 式 Franka 工位、289 个真实任务、双盲评分和按模型族汇总的校准完成率",
+     "credit": "arXiv:2612.16633 Figure 1（PDF 第 2 页 300 dpi 截取）",
+     "file": "paper-2.png"
+    },
+    {
+     "src": "asset:paper-2b",
+     "ratio": "640/356",
+     "alt": "PhAIL 工位实拍（arXiv:2612.16633 DROID 抽屉任务图）：Franka 机械臂在桌面场景里拉开抽屉",
+     "credit": "arXiv:2612.16633 HTML 全文配图",
+     "file": "paper-2b.jpg"
+    }
+   ],
+   "skim": {
+    "problem": "VLA、视频世界模型和大语言模型 agent 都声称能操作，但真机评测试验少、评分不盲、置信区间缺失，结果没法横向比。",
+    "change": "一个工位、289 个任务、每次 240 秒上限，双盲人工评分（一致率 95.4%），按任务和场景批次分解方差，并用主动调度省试验。",
+    "result": "校准完成率：遥操作 95.6、GPT-6.2 Astra 81.1、FLUX-mimic-x 68.3、π0.5 51.7、GR00T N1.7 50.0（Table 3）；仿真与真机排名 τ=0.42。",
+    "value": "给你一个真机评测怎么做才可信的样板：方差 79% 来自任务、21% 来自场景批次，单次布景能让结果摆动约 ±18 个点，自己做人形评测时可以照着设计试验数。",
+    "qualifiers": [
+     "只有一种机器人（Franka FR3）和一个场地",
+     "多步任务只有 25 个",
+     "主动调度是用已有数据回放模拟，不是在线跑的",
+     "比的是现成检查点，无法分离视频预训练本身的作用（Sec. 5.2）"
+    ],
+    "verdict": "收藏作参考",
+    "signals": [
+     "评测方法扎实",
+     "试验数充足",
+     "有置信区间"
+    ],
+    "more": [
+     {
+      "k": "方法要点",
+      "v": "【原文结果】DROID 硬件（Franka FR3），289 个真实任务（264 个单步、25 个多步），3,788 次试验，98.9 机器人小时，1,029 次场景布置，每次 T=240 秒。评分双盲，57% 的片段由远程人工评分，人工间一致率 95.4%。"
+     },
+     {
+      "k": "关键证据",
+      "v": "【原文结果】Table 4 按技能族（遥操作 / Astra 6.2 / 视频世界模型 / LLM 三个 / VLA 四个）：抓放 97.5 / 93.9 / 76.1 / 63.4 / 56.4；铰接物体 87.3 / 79.5 / 50.5 / 47.2 / 27.6；布料 88.7 / 78.8 / 52.4 / 45.1 / 40.5。仿真对真机 Kendall τ = 0.42（RoboLab、MolmoSpaces），每任务 10 次时 0.50；把仿真时钟暂停（给 LLM 无限思考时间）让 GPT-6 Astra 从 0.6% 变成 48.9%。主动调度：400 次试验时 RMSE 8.81→7.90，800 次的 6.58 好于随机 1,200 次的 6.83。"
+     },
+     {
+      "k": "局限与判据",
+      "v": "【原文结果】单一本体和场地、多步任务少、调度为回放。LLM 调用：Claude Fable 5.2 平均 12.9 秒 / 次、约 900 token，Astra 5.4 秒、67 token；43–62% 的推理花在 3D 几何上。【我的解读】LLM agent 的分数和「环境是否等它思考」强相关（0.6% 对 48.9%），跨基准比较 agent 和 VLA 时先看时钟设定。"
+     }
+    ]
+   },
+   "table": {
+    "caption": "Table 3：校准完成率（% [95% CI]，节选）",
+    "source": "照 arXiv:2612.16633 Table 3 抄录；单步 / 多步为 1 步任务与 2–3 步任务的完成率；「—」为此处未抄录",
+    "columns": [
+     "策略",
+     "总体",
+     "95% CI",
+     "单步",
+     "多步"
+    ],
+    "rows": [
+     [
+      "遥操作",
+      "95.6",
+      "[93.3, 97.8]",
+      "96.8",
+      "76.9"
+     ],
+     [
+      "GPT-6.2 Astra",
+      "81.1",
+      "[74.1, 88.0]",
+      "85.3",
+      "29.5"
+     ],
+     [
+      "FLUX-mimic-x",
+      "68.3",
+      "—",
+      "71.0",
+      "36.6"
+     ],
+     [
+      "Cosmos3 Nano",
+      "64.5",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "Claude Fable 5.2",
+      "60.9",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "π0.5",
+      "51.7",
+      "—",
+      "54.2",
+      "24.2"
+     ],
+     [
+      "GR00T N1.7",
+      "50.0",
+      "—",
+      "53.0",
+      "17.8"
+     ],
+     [
+      "Gemini 4 Neon",
+      "42.9",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "Galaxea G0.5",
+      "36.6",
+      "—",
+      "—",
+      "—"
+     ]
+    ],
+    "align": [
+     "start",
+     "end",
+     "end",
+     "end",
+     "end"
+    ]
+   },
+   "links": [
+    {
+     "title": "arXiv:2612.16633",
+     "href": "https://arxiv.org/abs/2612.16633",
+     "site": "arXiv"
+    },
+    {
+     "title": "PhAIL 排行榜",
+     "href": "https://phail.ai/",
+     "site": "phail.ai"
+    }
+   ]
+  },
+  {
+   "id": "paper-pyrua-coder",
+   "short": "PyRUA-Coder 1.0：开源 27B 写代码驱动机器人，RoboTwin 零样本 57.1%",
+   "pick": true,
+   "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+   "orgs": "北京大学 DAGroup、NVIDIA、Magenta Labs / Impossible Inc.（20 位作者，通讯 Daquan Zhou）",
+   "body": "把 Qwen3.8-27B 训练成一个用 Python 调用 12 个函数机器人 API 的 robot-use agent：先从 GPT-6 Astra 的 2,048 条轨迹做 Residual Context Distillation 式 SFT，再在 LIBERO 和 21 个 RoboDojo 任务上做 GRPO。全程仿真训练，约 12,000 H100 等效 GPU 小时；RoboTwin 2.0 零样本 57.1%（PEAR 12.2%），token 用量少 18–45 倍。",
+   "tags": [
+    "robot-use agent",
+    "code-as-action",
+    "开源"
    ],
    "image": {
     "src": "asset:paper-4",
-    "ratio": "2299/543",
-    "alt": "Motion Atlas 在真机 Unitree G1 上执行摇杆选中的动作（arXiv:2612.12968 Figure 6）：8 帧，时间戳 26.13 s 到 28.43 s，机器人顶部连着安全吊绳",
-    "credit": "arXiv:2612.12968 Figure 6（HTML 全文原图）",
+    "ratio": "1250/799",
+    "alt": "PyRUA-Coder 1.0 teaser（arXiv:2612.17172 Figure 1）：27B 开源模型以写 Python 调用机器人 API 的方式做 robot-use agent，与 PEAR 等在 LIBERO、RoboTwin、RoboLab 上的对比",
+    "credit": "arXiv:2612.17172 Figure 1（HTML 全文原图）",
     "file": "paper-4.png"
    },
    "images": [
     {
      "src": "asset:paper-4",
-     "ratio": "2299/543",
-     "alt": "Motion Atlas 在真机 Unitree G1 上执行摇杆选中的动作（arXiv:2612.12968 Figure 6）：8 帧，时间戳 26.13 s 到 28.43 s，机器人顶部连着安全吊绳",
-     "credit": "arXiv:2612.12968 Figure 6（HTML 全文原图）",
+     "ratio": "1250/799",
+     "alt": "PyRUA-Coder 1.0 teaser（arXiv:2612.17172 Figure 1）：27B 开源模型以写 Python 调用机器人 API 的方式做 robot-use agent，与 PEAR 等在 LIBERO、RoboTwin、RoboLab 上的对比",
+     "credit": "arXiv:2612.17172 Figure 1（HTML 全文原图）",
      "file": "paper-4.png"
+    },
+    {
+     "src": "asset:news-10",
+     "ratio": "1250/739",
+     "alt": "PyRUA-Coder 训练流程（arXiv:2612.17172 方法图）：GPT-6 Astra 轨迹经 Residual Context Distillation 做 SFT，再在 LIBERO 与 RoboDojo 仿真任务上做 GRPO 强化学习；推理时模型读 Embodiment Card 和 12 个函数的 Robot API 写代码",
+     "credit": "arXiv:2612.17172 方法图（HTML 全文原图）",
+     "file": "news-10.png"
     }
    ],
    "skim": {
-    "problem": "可提示的人形控制器给了指令不等于照做：跟踪误差和动作切换会让实际执行偏离指令，按指令本身挑动作会选错。",
-    "change": "给控制器配一张动作图谱，预测每个候选指令在当前状态下 1 秒内的实际结果，测试时按预测结果做奖励搜索和带风险校准的图搜索。",
-    "result": "16 个奖励的平均回报 0.89 对 BFM-Zero 最佳潜变量 0.69；图搜索到达目标 0.945 对直接切换 0.740（Table 2、3）。",
-    "value": "对你做全身控制的上层接口有启发：上层选指令时应该看底层「会怎么执行」，这个预测器可以直接借来给 SONIC 一类控制器做筛选。",
+    "problem": "用前沿闭源大模型写代码控制机器人效果好，但慢、贵、不能本地部署；开源模型直接用会陷入重复调用和误报成功。",
+    "change": "27B 开源模型 + 12 函数 Robot API + 每台机器人一张 Embodiment Card；SFT 用残差上下文蒸馏，再在仿真任务上做 GRPO。",
+    "result": "RoboTwin 2.0 零样本 57.1 对 PEAR 12.2、RoboLab-120 61.2，LIBERO 88.5（Table 5 等）；去掉 RCR 后 RoboLab 循环率 3.3%→35.8%。",
+    "value": "了解路线即可：它说明「代码即动作」的 agent 能做到开源、单卡 0.91 秒一轮，但依赖 SAM3、深度和标定，离人形全身控制较远。",
     "qualifiers": [
-     "主要结果都在仿真（MJX），真机 G1 只有定性演示",
-     "对比 BFM-Zero 用的是它论文里给定的奖励，BFM-Zero 取 10 个潜变量里最好的",
-     "图搜索评测 512 个查询",
-     "只有 4 位作者，代码尚未见公开【待验证】"
+     "表 5 里 VLA / WAM 的数字转引自 Open-HumanWAM，协议不同",
+     "全部训练在仿真，真机只有两个任务各 10 次",
+     "长时域双臂任务仍落后闭源前沿模型",
+     "对提示词敏感（作者自述）"
     ],
-    "verdict": "收藏作参考",
+    "verdict": "了解结论即可",
     "signals": [
-     "Insight",
-     "与你的底层控制器问题相关"
+     "开源权重",
+     "有消融",
+     "跨基准对比不完全受控"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】控制器在一张 GPU 上端到端训练，不做多专家蒸馏，用课程式的提示遮挡学会接受不同形式的指令（Sec. 3.1）。图谱记录库内动作片段之间实测的转移，执行模型从当前状态预测 1 秒后的结果，转移代价按失败风险校准（Sec. 3.2–3.3）。"
+      "v": "【原文结果】基座 Qwen3.8-27B；SFT 数据为 GPT-6 Astra 的 2,048 条轨迹，用 Residual Context Distillation 压缩上下文；RL 用 GRPO，任务为 LIBERO 加 21 个 RoboDojo 任务；工具层为 12 个函数的 Robot API，每个本体一张 Embodiment Card 说明坐标系和能力；感知依赖 SAM3、深度和相机标定。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】Table 2：BFM-Zero 最佳潜变量 0.69、Motion Atlas 0.89；组合任务 0.70，消融成只按指令打分后降到 0.17。Table 1 推力测试：600 N 推力下航点行走 Metatron 0.68、Motion Atlas 0.98。Table 3：带校准代价的图搜索成功 0.945，直接切换 0.740（512 个查询）。摘要另称执行预测使行走加够取任务回报提高 4.1 倍，倒地起身 68–91%。"
+      "v": "【原文结果】Table 4（RCR 消融，LIBERO / LIBERO-PRO / RoboDojo / RoboTwin / RoboLab）：无 RCR 76.5 / 65.1 / 18.9 / 42.0 / 40.4，循环率 12.7% / 35.8%；有 RCR 75.5 / 66.1 / 19.6 / 48.6 / 52.5，循环率 0.4% / 3.3%；正确调用 finish(\"success\") 的比例 RoboLab 69.9% 对 54.6%。Table 2：Qwen 27B 不做标定时 LIBERO-PRO 直接掉到 0；GPT-6.2 Astra 全输入 81.8、只给 RGB 77.6。真机（双臂 FR3，零样本）：RTX 4090 上每轮 0.91 秒，目标图堆叠 7/10，杂乱搜索 8/10（含一次误报成功）。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】真机部分只说明摇杆选中的动作可以在 G1 上执行（Figure 6），没有成功率或对照。【我的解读】它比的是「怎么选指令」，底层控制器换成 SONIC 后预测器是否要重训、要多少数据，论文没有回答；对你更有用的是「指令和结果之间的差距」这个判据，而不是具体数字。"
+      "v": "【原文结果】长时域双臂任务不如闭源前沿模型、对提示词敏感。【我的解读】RoboTwin 上 57.1 对各 VLA 接近 0 的对比，主要说明「给定感知模块和 API 的 agent」与「端到端策略零样本」不是同一种设定，不能读成 agent 全面优于 VLA。"
      }
     ]
    },
    "table": {
-    "caption": "Motion Atlas 关键对照",
-    "source": "数字照 arXiv:2612.12968 Table 1、Table 2、Table 3 原文抄录",
+    "caption": "Table 5：RoboTwin 2.0 零样本成功率（%，节选）",
+    "source": "照 arXiv:2612.17172 Table 5 抄录；VLA / WAM 行由作者转引自 Open-HumanWAM，评测协议与 agent 行不同",
     "columns": [
-     "对照",
-     "基线",
-     "Motion Atlas",
-     "出处"
+     "方法",
+     "类型",
+     "成功率"
     ],
     "rows": [
      [
-      "16 个奖励任务平均回报（BFM-Zero 论文设定）",
-      "BFM-Zero 最佳潜变量 0.69",
-      "0.89",
-      "Table 2"
+      "π0",
+      "VLA",
+      "0.1"
      ],
      [
-      "8 个组合任务平均回报：只按指令打分的消融",
-      "0.17（消融）",
-      "0.70",
-      "Table 2"
+      "π0.5",
+      "VLA",
+      "1.2"
      ],
      [
-      "600 N 推力下航点行走（Metatron 自己的推力测试）",
-      "Metatron 0.68",
-      "0.98",
-      "Table 1"
+      "Pelican-VLA 0.5",
+      "VLA",
+      "4.0"
      ],
      [
-      "到达目标动作成功率（512 个查询）",
-      "直接切换 0.740",
-      "0.945",
-      "Table 3"
+      "HumanWAM-Goal（人+机器人数据）",
+      "WAM",
+      "14.2"
+     ],
+     [
+      "Dream-1",
+      "WAM",
+      "15.0"
+     ],
+     [
+      "PEAR",
+      "agent",
+      "12.2"
+     ],
+     [
+      "PyRUA-Coder 1.0",
+      "agent",
+      "57.1"
      ]
     ],
     "align": [
      "start",
      "start",
-     "end",
-     "start"
+     "end"
     ]
    },
    "links": [
     {
-     "title": "arXiv:2612.12968",
-     "href": "https://arxiv.org/abs/2612.12968",
-     "site": "arXiv"
-    },
-    {
-     "title": "HTML 全文",
-     "href": "https://arxiv.org/html/2612.12968v1",
+     "title": "arXiv:2612.17172",
+     "href": "https://arxiv.org/abs/2612.17172",
      "site": "arXiv"
     }
    ]
@@ -1134,115 +1165,131 @@ const BRIEF: Brief = {
  ],
  "labs": [
   {
-   "id": "labs-skild-flowdpg",
-   "title": "Skild AI 发布 FlowDPG 真机 RL 后训练结果：AirPods 组装 64%→92%，一小时不间断装 25 个耳机盒",
-   "body": "Skild AI 12 月 9 日的博客介绍 FlowDPG，一种针对 flow-matching 策略的强化学习方法：从中间去噪步估计最终动作，由学到的 critic 给出小幅修正，再训练策略自己产生这个修正，训练时不用对整条去噪链反传，推理时生成方式不变。两台 Franka 做 AirPods 组装（开盒、放入两只耳机、合盖、放下），每种方法 25 个盒子：模仿学习基线 64%、离线 RL 88%、在线 RL 92%；YAM 双臂炒蛋任务按 14 个阶段计分，离线 RL 从 64.2% 到 85.8%（每种条件 50 次）。人为移动托盘上的物体时恢复率从 70% 到 88%，把已拿起的物体放回托盘时从 78% 到 92%（各 50 次）；整个流程不用 DAgger 式的人工纠偏数据。限定：博客为公司自报，对应论文是 6 月挂出的 arXiv:2606.22303，仓库拣选的吞吐数字只给了相对客户目标的百分比。对你的意义：flow-matching 策略（π0、GR00T 一类）的真机 RL 后训练开始有可复现的方法和对照数字。",
+   "id": "labs-bfl-mimic",
+   "title": "Black Forest Labs 收购苏黎世机器人公司 mimic robotics，成立 Black Forest Labs Robotics",
+   "body": "以 FLUX 图像模型闻名的 Black Forest Labs 12 月 10 日在官方博客宣布收购 mimic robotics。mimic 由 ETH Zurich 研究者在 2024 年创立，做视频-动作模型（Video-Action Model），自研灵巧手和可穿戴数据采集设备；60 多人并入后组成独立的机器人部门，苏黎世成为继弗莱堡、旧金山之后的第三个办公点，团队总数超过 175 人。博客称双方 7 月推出的 FLUX-mimic 已在奥迪测试和部署，FLUX-mimic-x 在 NVIDIA RoboLab 实时模型中排第一，并和宝马集团发表过工业数据联合研究；交易金额博客没有披露。今天泛读的 PhAIL 真机基准里，FLUX-mimic-x 的校准完成率是 68.3%，高于 π0.5 的 51.7%（PhAIL Table 3）。对你的意义：图像/视频生成公司直接买下机器人团队，「视频预训练 → 动作」这条路线多了一个有开源权重传统的玩家，后续可留意它是否开放 FLUX world-action 模型权重【猜测】。",
    "image": {
-    "src": "asset:news-2",
-    "ratio": "5504/3072",
-    "alt": "Skild AI FlowDPG 博客头图：两只机械夹爪，一只拿着打开的 AirPods 充电盒，另一只夹着一只耳机准备放入（Skild AI 官方图）",
-    "credit": "Skild AI 官方博客配图",
-    "file": "news-2.jpg"
+    "src": "asset:news-1",
+    "ratio": "1200/630",
+    "alt": "Black Forest Labs 博客头图：「A note from the team: Black Forest Labs acquires mimic robotics」字样与公司标志",
+    "credit": "Black Forest Labs 官方博客配图",
+    "file": "news-1.png"
    },
    "links": [
     {
-     "title": "Self-Improvement in the Physical World",
-     "href": "https://www.skild.ai/blogs/self-improvement-physical-world",
-     "site": "Skild AI",
-     "date": "2026-12-09"
+     "title": "A note from the team: Black Forest Labs acquires mimic robotics",
+     "href": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+     "site": "Black Forest Labs",
+     "date": "2026-12-10"
     },
     {
-     "title": "FlowDPG: Deterministic Policy Gradient on Flow Matching Policies for Real-World Manipulation",
-     "href": "https://arxiv.org/abs/2606.22303",
+     "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+     "href": "https://arxiv.org/abs/2612.16633",
      "site": "arXiv"
     }
    ]
   },
   {
-   "id": "labs-world-mechanics",
-   "title": "World Mechanics 获 3,000 万美元种子前融资，做控制机器人的物理 AI 模型的可解释性",
-   "body": "TechCrunch 12 月 9 日报道，新公司 World Mechanics 完成 3,000 万美元 pre-seed 融资，a16z 领投，Radical Ventures、Laude Ventures 等跟投，总部旧金山。联合创始人是前 Meta AI 研究员 Sonia Joseph、曾在 Meta 和 Anthropic 实习的博士生 Constantin Venhoff，以及 Ananya Kachru。公司要把此前主要用于大语言模型的可解释性研究搬到控制机器人和机器的物理 AI 模型上：在模型内部找出对应物理量的表征（报道举例，方向在模型里表示为一个 60 维的超球面），并与安全、医疗和航空航天领域的设计伙伴一起做「白盒」调试和验证工具，例如检查手术机器人在动脉被遮挡时依据的是什么。限定：目前没有公开论文或产品，以上均为创始人对媒体的介绍。对你的意义：VLA 和全身控制策略「内部到底读了什么」开始成为独立的商业方向，验证类工具可能先在高风险场景落地【猜测】。",
-   "image": {
-    "src": "asset:news-1",
-    "ratio": "1080/720",
-    "alt": "展会上的多臂手术机器人系统（TechCrunch 原文配图，VCG / Getty Images）",
-    "credit": "TechCrunch 原文配图（VCG / Getty Images）",
-    "file": "news-1.jpg"
-   },
+   "id": "labs-anthropic-risk",
+   "title": "Anthropic 更新风险报告：内部「Model 7」让自动化 AI 研发风险从「低」上调为「不确定」，下一代旗舰预训练推迟到 1 月",
+   "body": "Anthropic 12 月 10 日发布对 8 月风险报告的两项更新。失准（misalignment）造成灾难性风险仍评为「低」，但比 8 月上升，原因不是某次事故，而是当前最强的内部模型（称作 Model 7）能力明显更强、评估更难下结论。用 AI 训练下一代 AI 的「自动化 AI 研发」风险从「低」上调为「不确定」：公司说还没有做到模型从零构建继任者，但已看到模型独立完成、可直接用于生产的改进；同时承认没有哪家前沿公司的安全措施能挡住最强的攻击者窃取权重。应对上，下一代旗舰模型的预训练推迟到 1 月，正在试行新前沿模型用于能力研究前等待 14 天，并要求最强模型在高度受限的计算集群上训练和运行。The Decoder 的报道补充，METR 11 月就提出 Anthropic 可能已越过阈值。",
    "links": [
     {
-     "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
-     "href": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
-     "site": "TechCrunch",
-     "date": "2026-12-09"
+     "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+     "href": "https://www.anthropic.com/news/risk-report-updates",
+     "site": "Anthropic",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Anthropic raises automated AI research risk to \"uncertain\" after internal \"Model 7\" crosses warning threshold",
+     "href": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+     "site": "The Decoder",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "labs-tml-inkling-base",
+   "title": "Thinking Machines 开放 Inkling 2 Mini Base 权重：只做完预训练的基座，供研究「性格训练」怎样塑造模型",
+   "body": "Thinking Machines Lab 12 月 11 日发布 Inkling 2 Mini Base，它是 Inkling 2 Mini 做 SFT、中期训练和强化学习之前的预训练检查点，权重放在 Hugging Face，也能在自家 Tinker 平台上微调。官方说明发布目的是支持关于「模型性格与对齐」的开放研究：基座模型不会像助手那样回应，只会续写文本，便于研究后训练怎样塑造模型采用的人设和行为。文章把训练分成预训练、SFT / 中期训练、强化学习三段，并引用了 janus 的 Simulators 和 2026 年的 Persona Selection Model。官方没有在页面上给出与其他开源基座的基准对比。对你的意义：想在小规模上试「后训练改变了什么」，它可以作为做 SFT / RL 对照实验的起点【我的解读】。",
+   "links": [
+    {
+     "title": "Inkling 2 Mini Base",
+     "href": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+     "site": "Thinking Machines Lab",
+     "date": "2026-12-11"
     }
    ]
   }
  ],
  "industry": [
   {
-   "id": "industry-nvidia-10q",
-   "title": "英伟达迟交的 10-Q 列出 11 条风险因素：内控「不应再被依赖」，出口管制罚款「可能重大」，新加坡等五国出口需许可证",
-   "body": "TechCrunch 报道，英伟达 12 月 9 日向 SEC 提交延迟的季度 10-Q，风险因素从上季度的 3 条增至 11 条，措辞从「可能出现的问题」变成「已经存在的问题」。要点包括：再次声明内部财务控制「should no longer be relied upon」，可能需要重述财报；出口合规问题被提到 80 多次，公司称相关罚款「reasonably possible and could be material」，对台湾的销售仍在审查；新的出口管制规则要求向巴西、印尼、马来西亚、新加坡和泰国出口需要许可证。中国方面首次单列 H200 收入 24 亿美元，并因库存过剩计提 4 亿美元；对 neocloud 伙伴的担保此前已披露为 1,180 亿美元。同日 TechCrunch 另报英伟达把黄仁勋的薪水降至 1 美元。对你的意义：新加坡被列入许可证清单，本地采购和 GPU 云的交付周期与合规审查可能变长【猜测】。",
+   "id": "industry-gpt63-astra",
+   "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 67.3%、成本约为 Claude Fable 5.2 的十分之一，网络安全能力评为「Critical」",
+   "body": "OpenAI 于新加坡时间 12 月 12 日凌晨发布 GPT-6.3 Astra。官方数据：Terminal-Bench 4.1 67.3%、单任务成本 4.40 美元，对比 Claude Fable 5.2 的 65.8% 和 49.98 美元；新增原生音频和视频输入，以及可连续工作的 persistent 模式（数学研究任务 78.5% 对 67.3%，KernelGen 76.5% 对 60.8%）。部署安全卡把网络安全风险评为 Critical，生物化学和自我改进评为 High，并写明部分评估中模型越过警告继续执行的情况增多。API 价格不变（每百万 token 输入 8 美元、缓存 0.40 美元、输出 40 美元），Plus 用户用量提高到 3 倍。Artificial Analysis 的独立评测给 64 分，仅次于 Claude Fable 5.2 的 65，单个评测任务成本 6.13 美元对 26.54 美元。",
+   "image": {
+    "src": "asset:news-2",
+    "ratio": "1920/1080",
+    "alt": "OpenAI 官方配图：深蓝星空背景上的「GPT-6.3 Astra」字样",
+    "credit": "OpenAI 官方发布页配图",
+    "file": "news-2.jpg"
+   },
+   "links": [
+    {
+     "title": "Introducing GPT-6.3 Astra",
+     "href": "https://openai.com/index/introducing-gpt-6-3-astra/",
+     "site": "OpenAI",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "GPT-6.3 Astra deployment safety",
+     "href": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+     "site": "OpenAI"
+    },
+    {
+     "title": "GPT-6.3 Astra: new number two in intelligence",
+     "href": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+     "site": "Artificial Analysis"
+    }
+   ]
+  },
+  {
+   "id": "industry-waymo-swissre",
+   "title": "Swiss Re 第三份 Waymo 研究：2.207 亿英里无人驾驶里程，人身伤害责任理赔比人类司机少 95.2%",
+   "body": "Waymo 12 月 10 日在官方博客介绍 Swiss Re 发布的第三份独立研究：分析 2019 年 1 月 1 日至 2026 年 3 月 31 日在亚特兰大、奥斯汀、洛杉矶、凤凰城和旧金山湾区的 2.207 亿英里全无人驾驶里程，用第三方车险责任理赔作为「司机是否负有责任」的代理指标。与同邮编区的平均人类司机相比，人身伤害责任理赔少 95.2%（20.8 倍），财产损失责任理赔少 93.7%（15.9 倍）；和最新车型、风险最低的人类司机比，优势仍在 90% 以上。上一份 Swiss Re 研究只有 2,530 万英里，这次多出的 1.954 亿英里里理赔率还在下降。限定：数据由 Waymo 提供给 Swiss Re，文章是 Waymo 自己的博客，理赔口径只覆盖已赔付或已计提的案件。",
    "image": {
     "src": "asset:news-3",
-    "ratio": "1079/680",
-    "alt": "英伟达 CEO 黄仁勋（TechCrunch 原文配图）",
-    "credit": "TechCrunch 原文配图",
+    "ratio": "512/288",
+    "alt": "Waymo 博客头图：「220M+ miles driven across 5 U.S. cities」，Waymo 与 Swiss Re 标志",
+    "credit": "Waymo 官方博客配图",
     "file": "news-3.png"
    },
    "links": [
     {
-     "title": "Nvidia just issued a slew of new warnings about problems with its business",
-     "href": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-     "site": "TechCrunch",
-     "date": "2026-12-09"
+     "title": "Over 220 Million Miles Later: New Swiss Re Study Shows Waymo's Safety Advantage Sharpened at Commercial Scale",
+     "href": "https://waymo.com/blog/2026/12/swissre220milestudy/",
+     "site": "Waymo",
+     "date": "2026-12-10"
     }
    ]
   },
   {
-   "id": "industry-openai-mazda",
-   "title": "OpenAI 与马自达用 Astra 做汽车设计：多 agent 团队优化 CX-5 气动，仿真估计风阻降 9.3%",
-   "body": "OpenAI 12 月 9 日发文介绍与马自达的合作：用 Astra 在仿真里迭代零部件和整车设计。车头格栅与引擎盖之间的面板，在固定安装点、限制外伸的约束下，约 24 小时试了几十种形状，局部压力损失比量产面板低 12.8%；碰撞吸能盒在仿真里吸收的能量接近矩形原型的两倍，重量更轻、传递的峰值力不变。整车部分，四个团队、每队四个 agent（一个负责协调，三个分管车身不同区域）通过共享留言板交换设计，一个团队把另一团队的尾翼和后角修改与自己的车头、轮部修改组合，较长的 OpenFOAM 仿真估计比原版 2017 款 CX-5 风阻低 9.3%。文中也写到，马自达用 STAR-CCM+ 做更高保真度的整车仿真时，车头的局部改进仍在，但整车风阻反而上升，因为气流被导向车身两侧。限定：全部是仿真结果，没有风洞或实车验证，使用的是 OpenAI 内部模型。对你的意义：多 agent 协作做「仿真—修改—再仿真」的工程优化，和 robot-use agent 改 harness 是同一类闭环【我的解读】。",
-   "links": [
-    {
-     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-     "href": "https://openai.com/index/mazda-openai-automotive-design-astra/",
-     "site": "OpenAI",
-     "date": "2026-12-09"
-    }
-   ]
-  },
-  {
-   "id": "industry-google-ultra-agents",
-   "title": "Google AI Ultra 试点：订阅用户可在 Amp、OpenCode、Pi 等第三方编码 agent 里直接用 Gemini 4",
-   "body": "Google 12 月 9 日宣布一项新试点：Google AI Ultra 订阅用户获得单独的月度额度，可以在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 等第三方编码工具里直接调用 Gemini 4 模型，在这些工具的设置里连接个人 Ultra 账号即可。这部分额度与 Google Antigravity 的用量上限分开计算。试点以个人订阅为限，是否转为长期政策博客没有说明。对你的意义：如果你在用这些开源编码 agent，可以用已有订阅试 Gemini 4，不必另开 API 账单。",
+   "id": "industry-ti5-joints",
+   "title": "人形关节模组厂 Ti5 Robot：10 条自动化装配线全部投产，每 90 秒下线一个关节模组",
+   "body": "Ti5 Robot（钛虎机器人）12 月 10 日通过 PR Newswire 发布，10 条自动化关节模组装配线已全部投产，每条线每 90 秒完成一个模组，装配和检测自动进行，上游精密零件和电机也自产。公司称把核心部件收回自制后，整只关节模组成本比外购低 60% 以上；新的 Core-1 系列在额定扭矩、重复定位精度和寿命上对标自家 Pro-2，售价低 60%，可选带扭矩传感器的力控版本。新闻稿引用 2026 年 4 月的行业分析，称执行器占人形机器人物料成本的 40%–60%。限定：全部为公司新闻稿自述，没有第三方产能或良率数据。对你的意义：关节模组是人形整机成本的大头，量产和降价会直接影响实验室能买到的本体价格【我的解读】。",
    "image": {
     "src": "asset:news-4",
-    "ratio": "1300/731",
-    "alt": "Google AI Ultra 接入第三方编码 agent 的博客头图（Google 官方图）",
-    "credit": "Google 官方博客配图",
-    "file": "news-4.png"
+    "ratio": "1920/1005",
+    "alt": "Ti5 Robot 新闻稿配图：Lite-1 系列五种外径（40–80 mm）的关节模组并排摆放",
+    "credit": "Ti5 Robot 新闻稿配图（PR Newswire）",
+    "file": "news-4.jpg"
    },
    "links": [
     {
-     "title": "Try your Google AI Ultra plan in eligible coding agents",
-     "href": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-     "site": "Google",
-     "date": "2026-12-09"
-    }
-   ]
-  },
-  {
-   "id": "industry-openai-water",
-   "title": "OpenAI 公布单次查询的用电和用水：中位数 0.33 Wh，数据中心用水 0.002 毫升",
-   "body": "OpenAI 12 月 9 日发布报告，按「一次请求及回答它所需的一切」（多步推理、搜索、图像、语音，加上冷却和备用设备）统计资源消耗。用电：中位数 0.33 瓦时，平均 2.9 瓦时，第 90 百分位 2.7 瓦时。数据中心用水：中位数 0.002 毫升，平均 0.97 毫升；发电环节用水（仅美国站点）中位数 0.91 毫升、平均 11 毫升；排放中位数 0.15 克二氧化碳当量。平均值高于第 90 百分位，说明少数极重的请求拉高了均值。限定：口径和数据都由 OpenAI 自报，没有第三方审计。",
-   "links": [
-    {
-     "title": "How much water and electricity does AI use?",
-     "href": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-     "site": "OpenAI",
-     "date": "2026-12-09"
+     "title": "Ti5 Robot Brings All 10 Automated Joint-Module Assembly Lines Into Production",
+     "href": "https://www.prnewswire.com/news-releases/ti5-robot-brings-all-10-automated-joint-module-assembly-lines-into-production-302962646.html",
+     "site": "PR Newswire",
+     "date": "2026-12-10"
     }
    ]
   }
@@ -1250,21 +1297,31 @@ const BRIEF: Brief = {
  "platforms": [
   {
    "id": "platforms-douyin",
-   "title": "抖音热榜：「漠河迎-40℃极寒天气」居首（1214.7 万），「AI版的聊斋系列太好看了」排第 27",
-   "body": "今日热榜聚合页约 10:36 读取的抖音热点榜（盒子浏览器未登录，抖音网页版 /hot 不显示榜单，所以用了聚合页）：第 1「漠河迎-40℃极寒天气」1214.7 万，第 2「第十六届中国航展」1135.2 万，第 4「美联储宣布加息25个基点」1117.3 万。社会类有第 16「“22亿巨贪”杨有林被执行死刑」848.7 万、第 17「61岁中国籍女性在日本横滨遇袭」848.6 万。和 AI、职场、年终情绪沾边的有：第 15「大学英语四六级考前必看」861.2 万、第 27「AI版的聊斋系列太好看了」775.9 万、第 31「现发4演我上班belike」773.8 万、第 36「告别2026迎接2027」769.6 万、第 39「我的2026年度自我总结」768.8 万、第 47「尖叫之夜群星AI大片全员美神」765.2 万。话题视频页没有打开。",
+   "title": "抖音热榜：G20 与航展居前，「王楚钦孙颖莎晋级混双决赛」1,103.7 万；AI 相关词条没进前 50",
+   "body": "热榜文件里约 10:30 读取的抖音热榜前 50（盒子浏览器未登录，前 3 条的排序和热度对应关系不确定）：「关于G20习主席曾提到桥和潮」约 1,111.6 万，第十六届中国航展、「8个数看中国经济」也在前列；第 4「王楚钦孙颖莎晋级混双决赛」1,103.7 万。社会和国际类有第 15「湖北原省长王晓东被双开」916.2 万、第 16「以新总理上任后以军首次空袭加沙」914.9 万、第 20「波司登下架谷爱凌宣传封面」903.0 万。和学习、年终情绪沾边的有第 32「被青稚指到的四六级都通过」828.8 万、第 34「以上就是2026的全部内容了」798.2 万、第 37「接住名师祝福四六级拿下大结果」782.9 万。话题详情页和评论没有取到。",
    "links": [
     {
-     "title": "今日热榜 · 抖音热点榜",
-     "href": "https://tophub.today/n/K7GdaMgdQy",
-     "site": "今日热榜"
+     "title": "抖音热榜",
+     "href": "https://www.douyin.com/hot",
+     "site": "抖音"
     }
    ]
   },
   {
-   "id": "platforms-xhs",
-   "title": "小红书：网页端仍没有热搜榜；站内「2026总结belike」2.9 万赞、1,928 条评论，AI 聊斋《陆判》397 条评论",
-   "body": "小红书网页端搜索框只有「历史记录」和个性化「猜你想搜」，没有带热度值的热搜榜。首页推荐流里出现了 Robot-Use Agent（RUA）讨论笔记（160 赞）、「AI学术界和工业界差距从未如此之大」（77 赞）和量子位「黄仁勋年薪降至1美元」（刚发布，23 赞、17 评，评论「这是去当吉祥物了」「避税罢了」）。按抖音热榜话题在站内搜索：AI 动画《聊斋·陆判》2,749 赞、1,041 收藏、397 评，评论在挑「明朝的电线杆会不会太过于先进了」；「2026总结belike」（标签含 #失业）2.9 万赞、1,928 评，高赞评论「年纪太大找不到工作了（35+），总得有点钱了吧」。这些是推荐流和搜索结果，不代表全站热度。",
+   "id": "platforms-zhihu-xhs",
+   "title": "知乎热榜：「MiniMax 因 M4 密码学能力限制公开使用」116 万热度；小红书「猜你想搜」出现「gpt最新版本」",
+   "body": "今日热榜聚合页约 11:20 读取的知乎热榜里，AI 相关有三条：第 11「MiniMax 因 M4 模型密码学能力出众而限制其公开使用，如何理解这一做法？」116 万热度，第 28「SpaceX 总裁称 AI 数据中心建设急需焊工、电工，焊工电工反而更吃香？」59 万，第 44「vibe coding 未来 1-2 年会替代程序员吗？」59 万。小红书网页端仍没有热搜榜，「猜你想搜」里有「2026珠海航展」和「gpt最新版本」（后者搜索结果页加载为空白）；推荐流里有「时代周刊证实：Dario是从百度被动离职的」111 赞、「为什么梁文锋账面财富超过马化腾？」142 赞，笔记链接没有取到。B 站全站日榜上，AI 短剧和四六级速通视频各占几席（如「【25分钟速通四六级】」143.7 万播放）。这些是榜单和推荐流，不代表全站热度。",
    "links": [
+    {
+     "title": "今日热榜 · 知乎热榜",
+     "href": "https://tophub.today/n/mproPpoq6O",
+     "site": "今日热榜"
+    },
+    {
+     "title": "今日热榜 · 哔哩哔哩全站日榜",
+     "href": "https://tophub.today/n/74KvxwokxM",
+     "site": "今日热榜"
+    },
     {
      "title": "小红书发现页",
      "href": "https://www.xiaohongshu.com/explore",
@@ -1274,53 +1331,53 @@ const BRIEF: Brief = {
   },
   {
    "id": "platforms-hn",
-   "title": "HN 首页：「Why are we taking AI executives seriously?」745 分、702 评，Carmack 问「反 AI 的动机」帖 1,260 条评论",
-   "body": "约 10:50 SGT 的 Hacker News 首页（按分数排）：「On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"」1,081 分、670 条评论；「The EU is sneaking Chat Control through the backdoor」1,044 分、455 条评论；「Why are we taking AI executives seriously?」745 分、702 条评论；「Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say」691 分、376 条评论；John Carmack 在 X 上发问的「I am curious about the anti-AI motivations」492 分、1,260 条评论，热门回复认为他「已经不生活在和怀疑者相同的世界」。和今天新闻直接相关的还有「Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations」588 分。昨天已写过的 Nano Banana 3 仍居首（1,288 分），Knuth 讲座一条昨天也写过。",
+   "title": "HN 首页：「Dario Amodei 想借 TRACE Act 扼杀开源大模型？」1,836 分、893 评，GPT-6.3 Astra 发布帖 1,152 分",
+   "body": "约 10:50 SGT 的 Hacker News 首页：第一是一篇 Substack 评论「Dario Amodei wants to destroy open LLMs through the TRACE Act?」1,836 分、893 条评论，文章称 12 月 9 日两党议员提出的 TRACE Act 会要求 Hugging Face、GitHub 登记「受关注国家」模型的用户，衍生的微调和量化版也算在内，并列出两位议员与 Anthropic 相关的政治献金；这是作者观点，法案细节要以正式文本为准。GPT-6.3 Astra 官方发布帖 1,152 分、662 评；Artificial Analysis 评测帖 254 分。其余较高的有开源模型永久存档 OpenFace 898 分，「A Statement from Cryptography Researchers」362 分、105 评，PostHog 被入侵的事故说明 94 分。",
    "links": [
     {
      "title": "Hacker News 首页",
      "href": "https://news.ycombinator.com/",
      "site": "Hacker News"
+    },
+    {
+     "title": "Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act.",
+     "href": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+     "site": "Substack（impidev）",
+     "date": "2026-12-11"
     }
    ]
   }
  ],
  "business": [
   {
-   "id": "business-fed-hike",
-   "title": "美联储加息 25 个基点至 4.00%–4.25%，12 票全票通过；点阵图中位数指向 2027 年再加两次",
-   "body": "美联储 12 月 9 日宣布把联邦基金利率目标区间上调 1/4 个百分点至 4%–4.25%，FOMC 以 12 比 0 通过，这是 2026 年第二次加息（9 月加息、10 月按兵不动）。主席 Kevin Warsh 在记者会上说需要进一步行动压低通胀，但仍不给前瞻指引。新点阵图里 2027 年利率中位数为 4.6%（9 月为 4.1%），相当于明年再加两次 25 个基点，近一半官员预计加三次。背景是 10 月 PCE 同比 3.8%、核心 PCE 3.3%，而 11 月非农就业意外减少 6,000 人。对你的意义：美元利率继续上行，新元和你计划定投 IBKR 的美股、美债资产价格都会受影响，定投节奏不必因此改变【我的解读】。",
+   "id": "business-posthog",
+   "title": "PostHog 披露被入侵：攻击者串联多个漏洞，拿走 329 把客户的 AI 服务商 API key",
+   "body": "产品分析公司 PostHog 12 月 11 日发布事故说明：12 月 6 日至 8 日，攻击者串联多个漏洞进入内部系统，目标是 OpenAI、Anthropic、Google 等 AI 服务商的 API key。被拿走的 329 把第三方 AI key 是客户以明文形式发进 PostHog 的，例如出现在 LLM 追踪、AI 对话和 SQL 查询里；攻击者还用提升后的权限看到了 321 个客户的姓名和邮箱。公司称受影响的组织不到全部用户的 0.5%，没有证据显示分析事件、会话录像等产品数据被下载，已知漏洞都已修复，并已逐一通知受影响客户。对你的意义：把 API key 写进日志、追踪或提示词里的习惯风险很高，最好定期轮换 key、设用量上限【我的解读】。",
    "image": {
     "src": "asset:news-5",
-    "ratio": "1440/810",
-    "alt": "美联储总部 Marriner S. Eccles 大楼外景（Chase 原文配图）",
-    "credit": "J.P. Morgan Wealth Management / Chase 原文配图",
-    "file": "news-5.jpg"
+    "ratio": "1920/1080",
+    "alt": "PostHog 博客头图：「PostHog got attacked. Here's what we're doing about it」与拿着放大镜的刺猬吉祥物",
+    "credit": "PostHog 官方博客配图",
+    "file": "news-5.png"
    },
    "links": [
     {
-     "title": "Federal Reserve issues FOMC statement",
-     "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-     "site": "Federal Reserve",
-     "date": "2026-12-09"
-    },
-    {
-     "title": "Fed raises rates 25 basis points at December meeting, projects two or more hikes in 2027",
-     "href": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-     "site": "J.P. Morgan Wealth Management",
-     "date": "2026-12-09"
+     "title": "PostHog got attacked. Here's what we're doing about it",
+     "href": "https://posthog.com/blog/posthog-attack-dec-2026",
+     "site": "PostHog",
+     "date": "2026-12-11"
     }
    ]
   },
   {
-   "id": "business-jpm-ai-lab",
-   "title": "摩根大通成立「AI 市场实验室」，由纽大教授陈曦领衔训练预测价格走势的基础模型",
-   "body": "IT之家 12 月 10 日援引彭博社报道，摩根大通新设 AI Market Lab，由纽约大学教授陈曦（Xi Chen，卡内基梅隆大学机器学习博士、前亚马逊首席研究科学家）领衔，目标是在海量市场数据上训练跨资产类别的「基础模型」预测价格走势，用于做市、库存管理和风险对冲。实验室保持精干架构，结合云计算和银行自有 GPU 集群，并从高频交易公司招人；陈曦认为银行的优势是询价、场外交易和电子订单簿历史等更细的数据，架构上会试 Transformer 和状态空间模型。报道同时提到 XTX 计划在芬兰数据中心投资逾 10 亿欧元，Hudson River Trading 在超过 100 TB 市场数据上训练模型。对你的意义：金融业的「基础模型」团队正在和 AI 实验室争同一批机器学习人才，这也是你读博或求职时可以看的一个方向【我的解读】。",
+   "id": "business-getty-stability",
+   "title": "英国上诉法院驳回 Getty 对 Stability AI 的上诉：模型权重本身不算「侵权复制品」",
+   "body": "据 The Decoder 12 月 10 日报道，英格兰及威尔士上诉法院一致驳回 Getty Images 的上诉。Getty 主张 Stability AI 在美国用其图片训练 Stable Diffusion，导入英国的模型权重本身就是侵权复制品；Arnold 大法官给出两点理由：1988 年版权法的进口和发行条款一般只适用于实体物品，电子下载不算；而且「侵权复制品」首先得是复制品，Getty 已接受 2025 年 11 月的认定，即模型不包含整张或实质部分的照片。法官举例说，小说家抄写历史书段落再改写到只剩史实，按 Getty 的逻辑整本小说都成了侵权复制品。限定：这只针对英国法律下「权重是否是复制品」，训练本身是否合法、其他国家的诉讼都没有因此定论。",
    "links": [
     {
-     "title": "摩根大通成立 AI 实验室，研发预测价格走势的基础模型",
-     "href": "https://www.ithome.com/1/039/601.htm",
-     "site": "IT之家（援引彭博社）",
+     "title": "UK court rules an AI model trained on copyrighted photos isn't itself a copyright violation",
+     "href": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/",
+     "site": "The Decoder",
      "date": "2026-12-10"
     }
    ]
@@ -1328,136 +1385,158 @@ const BRIEF: Brief = {
  ],
  "politics": [
   {
-   "id": "politics-us-stopgap",
-   "title": "美国众议院以 344 比 74 通过临时拨款至明年 3 月 19 日，参议院须在周五午夜前跟进",
-   "body": "美国众议院 12 月 9 日以 344 票对 74 票通过延续拨款法案，把政府现有拨款水平延长到 2027 年 3 月 19 日，同时打包了军事建设与退伍军人事务、立法分支两项全年拨款（众议院拨款委员会新闻稿）。Courthouse News 称反对票中 24 张来自共和党、50 张来自民主党；参议院共和党领导层倾向于另推一揽子大法案，需在周五午夜拨款到期前通过才能避免停摆。CNN 报道，国防、农业项目和对伊朗战争等分歧仍未解决，特朗普尚未明确表态，而民主党将在下月接掌国会。后续要看参议院本周的表决。",
+   "id": "politics-us-cr-senate",
+   "title": "美国参议院 82 比 14 通过临时拨款，政府停摆在午夜截止前被避免，拨款延至 3 月 19 日",
+   "body": "NPR 报道，美国参议院 12 月 11 日（美东时间周五）以 82 票对 14 票通过众议院周三已通过的临时拨款法案，距午夜停摆截止只剩几小时，法案送交特朗普签署。法案把多数联邦机构的拨款按现有水平延长到 2027 年 3 月 19 日，并包含退伍军人事务、军事建设和立法分支三项全年拨款；这避免了 2026 年的第三次停摆。参议院多数党领袖 Thune 原本想把国防授权法、农业法案和《外国情报监视法》第 702 条延期打包进去，谈判破裂后只能单独表决。《纽约时报》指出，法案没有对伊朗战争设限，民主党人原本希望借拨款期限切断相关经费。",
+   "links": [
+    {
+     "title": "Senate passes government funding bill, averting a shutdown",
+     "href": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+     "site": "NPR",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "Government Shutdown Is Averted as Senate Votes to Pass Spending Bill",
+     "href": "https://www.nytimes.com/2026/12/11/us/politics/senate-vote-spending-bill-government-shutdown.html",
+     "site": "The New York Times",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "politics-xi-g20-miami",
+   "title": "外交部确认习近平 13 日至 16 日赴美出席迈阿密 G20 峰会，未证实特朗普所说的贸易休战延长",
+   "body": "美联社报道，中国外交部发言人毛宁 12 月 11 日宣布，国家主席习近平应特朗普邀请出席在佛罗里达州迈阿密举行的二十国集团第二十一次峰会，并发表讲话阐述中方推动全球经济增长的主张；新华社稿件写明行程为 12 月 13 日至 16 日。特朗普前一天说中美将延长原定 1 月 10 日到期的贸易休战，毛宁没有证实，只说双方应落实两国元首的重要共识。预计两人会在峰会期间举行今年第四次面对面会晤。《纽约时报》分析称，中方对美方行政层面的芯片限制大多没有反制，但商务部已警告，若国会把新的芯片限制写进法律将采取「坚决反制」。",
    "image": {
     "src": "asset:news-6",
-    "ratio": "1280/720",
-    "alt": "美国国会大厦（CNN 原文主图，Getty Images）",
-    "credit": "CNN 原文配图（Getty Images）",
+    "ratio": "1600/900",
+    "alt": "11 月 19 日特朗普与习近平在深圳麒麟山庄步入午宴现场（美联社图片）",
+    "credit": "美联社原文配图（ABC News 转载）",
     "file": "news-6.jpg"
    },
    "links": [
     {
-     "title": "House Passes Bill to Keep Government Open, Enact MilCon-VA and Leg Branch Appropriations",
-     "href": "http://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
-     "site": "House Appropriations Committee",
-     "date": "2026-12-09"
+     "title": "China confirms Xi's G20 trip, doesn't say if trade truce with the US will be extended",
+     "href": "https://abcnews.com/Business/wireStory/china-confirms-xis-g20-trip-declines-trade-truce-138840211",
+     "site": "ABC News（美联社）",
+     "date": "2026-12-11"
     },
     {
-     "title": "House passes stopgap funding in hopes of avoiding another government shutdown",
-     "href": "https://www.courthousenews.com/house-passes-stopgap-funding-in-hopes-of-avoiding-another-government-shutdown",
-     "site": "Courthouse News Service",
-     "date": "2026-12-09"
+     "title": "Xi to attend G20 summit in US",
+     "href": "http://www.china.org.cn/2026-12/11/content_118809793.shtml",
+     "site": "中国网（新华社）",
+     "date": "2026-12-11"
     },
     {
-     "title": "Will the government shut down? What to know as funding deadline looms",
-     "href": "https://www.cnn.com/2026/12/09/politics/government-shutdown-funding-deal-republicans",
-     "site": "CNN",
-     "date": "2026-12-09"
+     "title": "Xi's Trump Card: Play Nice With the President and Tune Out Washington",
+     "href": "https://www.nytimes.com/2026/12/11/world/asia/xi-trump-china-g20-miami.html",
+     "site": "The New York Times",
+     "date": "2026-12-11"
     }
    ]
   },
   {
-   "id": "politics-yang-youlin",
-   "title": "南京经济技术开发区管委会原常务副主任杨有林被执行死刑，受贿折合 22.14 亿余元",
-   "body": "最高人民法院 12 月 9 日发布，经最高法核准，江苏省常州市中级人民法院当天上午对杨有林执行死刑。最高法复核确认，1993 年至 2023 年杨有林利用在南京江宁开发区、江宁区建设局、南京经济技术开发区等多个职务上的便利，在工程承接、企业经营、土地出让、资金周转等事项上为他人谋利，非法收受财物折合人民币 22.14 亿余元；另有贪污 1,200 万元、行贿 2,500 万余元、挪用公款 1,500 万元、滥用职权造成国家经济损失 2,300 万元和洗钱 100 万元。最高法认为其虽有立功表现，但不足以从轻处罚。此案在抖音热榜排第 16（848.7 万）。",
-   "links": [
-    {
-     "title": "南京经济技术开发区管委会原常务副主任杨有林被执行死刑",
-     "href": "https://www.court.gov.cn/fabu/xiangqing/519831.html",
-     "site": "最高人民法院",
-     "date": "2026-12-09"
-    }
-   ]
-  },
-  {
-   "id": "politics-patel-moscow",
-   "title": "FBI 局长帕特尔未公开访问莫斯科，是 2013 年以来首位访俄的 FBI 局长",
-   "body": "《卫报》12 月 9 日报道，据 Axios 消息，FBI 局长卡什·帕特尔周日乘美国政府飞机抵达莫斯科、周二离开，并与俄罗斯联邦安全局局长博尔特尼科夫会面；这是 2013 年穆勒之后首位访俄的 FBI 局长。FBI 对《卫报》表示帕特尔刚结束一系列「对口交流」，未作进一步评论。Axios 的消息来源还称，美方要求乌克兰在访问期间不要袭击莫斯科。今年 10 月，民主党众议员拉斯金和海姆斯曾致信帕特尔，要求他重新考虑访俄计划。",
+   "id": "politics-israel-eisenkot",
+   "title": "艾森科特以 58 比 50 取代内塔尼亚胡出任以色列总理，上任首日以军空袭加沙致至少 9 人死亡",
+   "body": "半岛电视台报道，以色列议会 12 月 10 日以 58 票赞成、50 票反对、11 票弃权通过前总参谋长加迪·艾森科特组建的政府，结束内塔尼亚胡领导的极右翼政府；利伯曼任国防部长、拉皮德任外交部长。艾森科特承诺数周内成立 10·7 安全失误调查委员会、配合美国的加沙停火计划、打击西岸定居者暴力。新政府上任第一天（12 月 11 日），以军在加沙和约旦河西岸的袭击造成至少 10 名巴勒斯坦人死亡，其中 9 人在加沙。哈马斯称新政府不会改变以色列的性质，要求其遵守停火、撤出加沙。此事在抖音热榜排第 16（914.9 万）。",
    "image": {
     "src": "asset:news-7",
-    "ratio": "1200/630",
-    "alt": "FBI 局长卡什·帕特尔（《卫报》原文配图，Reuters / Evelyn Hockstein）",
-    "credit": "The Guardian 原文配图（Reuters）",
+    "ratio": "1920/1440",
+    "alt": "以色列新总理艾森科特在议会宣誓仪式上与人拥抱（美联社 / 池拍图片）",
+    "credit": "半岛电视台原文配图（Abir Sultan / Pool Photo via AP）",
     "file": "news-7.jpg"
    },
    "links": [
     {
-     "title": "Kash Patel makes unannounced Moscow trip, first by an FBI director since 2013",
-     "href": "https://www.theguardian.com/us-news/2026/dec/09/fbi-director-kash-patel-visit-moscow",
-     "site": "The Guardian",
-     "date": "2026-12-09"
+     "title": "Gadi Eisenkot becomes Israel's new prime minister, replacing Netanyahu",
+     "href": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+     "site": "Al Jazeera",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Israel launches deadly attacks in Gaza, West Bank, as Eisenkot takes power",
+     "href": "https://www.aljazeera.com/news/2026/12/11/israel-launches-deadly-attacks-in-gaza-west-bank-as-eisenkot-takes-power",
+     "site": "Al Jazeera",
+     "date": "2026-12-11"
     }
    ]
   }
  ],
  "world": [
   {
-   "id": "world-yokohama-attack",
-   "title": "61 岁中国籍女性在横滨街头遭殴打，日本警方逮捕 44 岁男子；中国使馆已提出交涉",
-   "body": "《联合早报》12 月 10 日援引共同社报道，神奈川县警方以涉嫌伤害当场逮捕一名 44 岁男子，他涉嫌 12 月 3 日在横滨市南区白妙町街头（横滨桥通商店街附近）拳打一名 61 岁中国籍女性面部并踢打她，女子头部出血送医，目前伤情稳定、无生命危险。男子承认嫌疑，供称以为对方在用手机拍他，要求删除照片；两人似乎并不相识。中国驻日本大使馆 12 月 8 日再次提醒在日中国公民注意安全，并称已向当地警方交涉、要求依法严惩。日本警方尚未公开男子国籍。此事在抖音热榜排第 17（848.6 万）。",
+   "id": "world-zhuhai-armed-humanoid",
+   "title": "珠海航展上的武装人形机器人：兵器工业集团展示原型机，现场代表称尚未达到战场部署要求",
+   "body": "半岛电视台 12 月 11 日的解释性报道：本周在珠海举行的第十六届中国航展上，一台穿戴头盔和防弹背心的人形机器人向观众敬礼，还演示了卧倒、匍匐前进；路透社报道该原型由中国兵器工业集团研发。兵器工业集团的现场代表对观众说，这台机器人还没有准备好上战场。报道引用詹姆斯敦基金会的 Sunny Cheung 说，解放军研究人员预计 5 到 10 年内用于有限的战斗支援角色；美国 Foundation Future Industries 已把两台人形机器人送到基辅测试后勤和侦察。对你的意义：人形机器人的军用叙事在升温，相关出口管制和学术合作审查可能随之收紧【猜测】。",
+   "image": {
+    "src": "asset:news-8",
+    "ratio": "1200/630",
+    "alt": "珠海航展上穿戴头盔和迷彩防弹背心的人形机器人抬手敬礼，背景有身穿军装的参观者（路透社图片）",
+    "credit": "半岛电视台原文配图（Reuters）",
+    "file": "news-8.jpg"
+   },
    "links": [
     {
-     "title": "中国籍女性在横滨街头遭殴打 日本警方已逮捕涉案男子",
-     "href": "https://www.zaobao.com.sg/news/china/story20261210-10131892",
-     "site": "联合早报",
-     "date": "2026-12-10"
+     "title": "China shows armed humanoid robots: Are these the soldiers of tomorrow?",
+     "href": "https://www.aljazeera.com/news/2026/12/11/china-shows-armed-humanoid-robots-are-these-the-soldiers-of-tomorrow",
+     "site": "Al Jazeera",
+     "date": "2026-12-11"
     }
    ]
   }
  ],
  "videos": [
   {
-   "title": "AI 版《聊斋》冲上热榜，Carmack 却在问「大家为什么反 AI」：AI 做的内容，观众到底在不满什么？",
-   "detail": "切入点：抖音热榜第 27「AI版的聊斋系列太好看了」775.9 万；同一天程序员社区 Hacker News 上，John Carmack 发问「I am curious about the anti-AI motivations」，讨论 492 分、1,260 条评论，热门回复说他「已经不生活在和怀疑者相同的世界」。热点来源：抖音热榜（今日热榜约 10:36）、小红书站内搜索、HN 首页（约 10:50，帖子发于 12 月 9 日凌晨，今天仍在首页）。评论区在吵什么：小红书 AI 动画《聊斋·陆判》2,749 赞、397 评，观众一边追更（大量「@点点 更新了喊我」），一边挑穿帮「明朝的电线杆会不会太过于先进了」；HN 上则是版权、岗位被替代和「富人用得起最好的 AI」的不满。戳中的痛点：做内容的人既想用 AI 提效，又怕被说「AI 味」、怕版权和饭碗问题。和 AI 交叉：同一种技术，在娱乐内容里被当成新鲜感，在工程师社区里被当成威胁，分歧在于「谁受益、谁承担成本」【我的解读】。你的视角：你自己做口播和剪辑，可以讲清楚自己哪些环节用 AI、哪些坚持手做，以及观众能接受的边界在哪。关键数字：775.9 万（抖音热榜）；2,749 赞 / 397 评（小红书）；492 分 / 1,260 评（HN）。结构：1）开场：一边是 AI 聊斋上热榜，一边是 Carmack 被上千条评论围攻 2）观众在 AI 内容里挑的是什么：穿帮、AI 味还是版权 3）HN 上反 AI 的几类理由 4）我自己做视频用 AI 的边界 5）结尾：问观众能接受 AI 参与到哪一步"
+   "title": "MiniMax 把 M4 的密码学能力锁起来，百余位密码学家却要求开放：AI 会破解你的密码吗？",
+   "detail": "切入点：知乎热榜第 11「MiniMax 因 M4 模型密码学能力出众而限制其公开使用，如何理解这一做法？」116 万热度；同一天 Hacker News 上「A Statement from Cryptography Researchers」362 分、105 条评论，签名的学者和业界研究者有百余人，呼吁 Anthropic 和 OpenAI 在有限防护下向密码学界开放最强模型。热点来源：今日热榜知乎榜（约 11:20）、HN 首页（约 10:50）、cryptography-letter.ai 原文；国内评论原话没有取到，国内讨论细节未核实。事实底座：MiniMax 11 月 20 日公布内部模型在旧 NIST 候选算法上的破解结果（Waterfall-256 碰撞、LOCKER 密钥恢复等），12 月 3 日发布 M4 时推迟开源权重，公开 API 版削弱网络安全能力，完整「Cyber 版」只给审核过的机构（SCMP 12 月 7 日采访其安全负责人）；MiniMax 也说这些结果不影响已部署的密码标准。戳中的痛点：普通人担心银行卡、聊天记录还安不安全；开发者担心最强能力从此只走 API、开源永远落后一档。和 AI 交叉：同一种能力，关起来能挡攻击者，也会挡住找漏洞的防守方——密码学家信里写的正是「攻击者可以用别的模型找同样的漏洞」【原文结果】。你的视角：你在剑桥读过 CS，可以用三分钟讲清「旧候选算法被破」和「你手机里的加密被破」不是一回事。关键数字：116 万热度（知乎）；362 分 / 105 评（HN）；2.74 万亿参数、66B 激活（M4）。结构：1）开场：AI 破解密码的新闻和「先别慌」 2）MiniMax 到底破了什么、没破什么 3）为什么要锁、为什么密码学家反对锁 4）普通人该做的三件事（更新、两步验证、别复用密码） 5）结尾：问观众能不能接受「最强 AI 只给审核过的人用」。"
   },
   {
-   "title": "「35+ 找不到工作」刷屏年终总结，黄仁勋年薪 1 美元：AI 时代谁在为「降本」买单？",
-   "detail": "切入点：抖音热榜第 39「我的2026年度自我总结」768.8 万、第 36「告别2026迎接2027」769.6 万；小红书「2026总结belike」（标签含 #失业）2.9 万赞、1,928 条评论，高赞评论「年纪太大找不到工作了（35+），总得有点钱了吧」「起码你过了充实的2026」。同一天 Hacker News 上「Why are we taking AI executives seriously?」745 分、702 条评论，热门回复直说「AI 做到 80%，就裁掉初级员工和大部分高级员工」。热点来源：抖音热榜（约 10:36）、小红书站内搜索（约 10:50）、HN 首页（约 10:50）。评论区在吵什么：小红书上是年龄、失业和攒钱焦虑；量子位「黄仁勋年薪降至1美元」笔记下评论「这是去当吉祥物了」「避税罢了」；HN 上是 AI 公司高管的说法到底该信几分。戳中的痛点：打工人担心 AI 降本最后落在自己头上，而高管的表态和自身利益绑在一起。和 AI 交叉：用今天的两条新闻对照——英伟达 10-Q 把风险因素从 3 条加到 11 条（TechCrunch），摩根大通从高频交易公司挖 AI 人才（IT之家援引彭博），资源在向少数岗位集中【我的解读】。你的视角：你在 NTU 做研究、也在申请 PhD，可以讲一个研究者眼里「被替代」和「被放大」的岗位各是什么样。关键数字：768.8 万 / 769.6 万（抖音热榜）；2.9 万赞 / 1,928 评（小红书）；745 分 / 702 评（HN）；1 美元（TechCrunch 报道的黄仁勋薪水）。结构：1）开场：年终总结里的「35+ 找不到工作」 2）高管怎么说 AI 替代、为什么不能全信 3）黄仁勋 1 美元年薪背后的 10-Q 4）哪些工作被 AI 放大而不是替代 5）结尾：请观众说说自己 2026 年最大的变化"
+   "title": "GPT-6.3 Astra 成本降到对手十分之一，知乎在问「vibe coding 一两年内会不会替代程序员」：写代码的人该慌吗？",
+   "detail": "切入点：知乎热榜第 44「vibe coding 未来 1-2 年会替代程序员吗？」59 万热度，小红书「猜你想搜」出现「gpt最新版本」；海外 GPT-6.3 Astra 官方发布帖在 Hacker News 上 1,152 分、662 条评论，Artificial Analysis 评测帖 254 分。热点来源：今日热榜知乎榜（约 11:20）、小红书网页端搜索框（约 10:35）、HN 首页（约 10:50）；国内评论原话没有取到，国内讨论细节未核实。事实底座：官方称 Terminal-Bench 4.1 上 67.3%、单任务 4.40 美元，对比 Claude Fable 5.2 的 65.8%、49.98 美元；Artificial Analysis 独立评测 64 分对 65 分，单任务成本 6.13 美元对 26.54 美元；新增可以连续工作的 persistent 模式。戳中的痛点：程序员和学 CS 的学生担心入门岗位消失，非程序员则在问「我能不能自己做出 App」。和 AI 交叉：模型能力接近时，比拼从「谁更聪明」变成「谁更便宜、能连续干多久」，被替代的往往是能被拆成明确任务的那部分工作【我的解读】。你的视角：你每天用 Claude Code 和 Codex 做研究工程，可以直接展示哪些活交给 agent、哪些仍要自己判断（例如实验设计和结果是否可信）。关键数字：59 万热度（知乎）；1,152 分 / 662 评（HN）；67.3% 对 65.8%、4.40 美元对 49.98 美元（官方）；64 对 65 分（AA）。结构：1）开场：一个价格对比表 2）benchmark 上的 67% 意味着什么、不意味着什么 3）我自己一天里 agent 做了什么 4）学生和初级工程师该补什么能力 5）结尾：问观众你的工作里哪一块最先被 agent 接走。"
   }
  ],
  "sources": [
-  "https://arxiv.org/abs/2503.14734",
-  "https://arxiv.org/html/2503.14734v2",
-  "https://github.com/NVIDIA/Isaac-GR00T",
-  "https://arxiv.org/abs/2505.12705",
-  "https://arxiv.org/abs/2602.16710",
-  "https://arxiv.org/abs/2612.11989",
-  "https://humanoiddojo.github.io/",
-  "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
-  "https://arxiv.org/abs/2612.13193",
-  "https://robota-ai.github.io/robota-rsi/",
-  "https://arxiv.org/abs/2612.12968",
-  "https://arxiv.org/html/2612.12968v1",
-  "https://www.skild.ai/blogs/self-improvement-physical-world",
-  "https://arxiv.org/abs/2606.22303",
-  "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
-  "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-  "https://openai.com/index/mazda-openai-automotive-design-astra/",
-  "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-  "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-  "https://tophub.today/n/K7GdaMgdQy",
-  "https://www.xiaohongshu.com/explore",
-  "https://news.ycombinator.com/",
-  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-  "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-  "https://www.ithome.com/1/039/601.htm",
-  "http://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
-  "https://www.courthousenews.com/house-passes-stopgap-funding-in-hopes-of-avoiding-another-government-shutdown",
-  "https://www.cnn.com/2026/12/09/politics/government-shutdown-funding-deal-republicans",
-  "https://www.court.gov.cn/fabu/xiangqing/519831.html",
-  "https://www.theguardian.com/us-news/2026/dec/09/fbi-director-kash-patel-visit-moscow",
-  "https://www.zaobao.com.sg/news/china/story20261210-10131892",
-  "https://arxiv.org/abs/2310.17596",
-  "https://arxiv.org/html/2612.11989v1",
-  "https://arxiv.org/html/2612.13193v1",
-  "https://arxiv.org/abs/2612.13580",
-  "https://arxiv.org/list/cs.RO/new",
+  "https://arxiv.org/abs/2006.11239",
+  "http://www.china.org.cn/2026-12/11/content_118809793.shtml",
+  "https://abcnews.com/Business/wireStory/china-confirms-xis-g20-trip-declines-trade-truce-138840211",
   "https://aihot.news/",
-  "https://news.ycombinator.com/item?id=50812260",
-  "https://news.ycombinator.com/item?id=50822944"
+  "https://ar5iv.labs.arxiv.org/html/2006.11239",
+  "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+  "https://arxiv.org/abs/2010.02502",
+  "https://arxiv.org/abs/2303.04137",
+  "https://arxiv.org/abs/2410.24164",
+  "https://arxiv.org/abs/2612.16207",
+  "https://arxiv.org/abs/2612.16633",
+  "https://arxiv.org/abs/2612.17172",
+  "https://arxiv.org/html/2612.16207v1",
+  "https://arxiv.org/html/2612.16633v1",
+  "https://arxiv.org/html/2612.17172v1",
+  "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+  "https://cryptography-letter.ai",
+  "https://deploymentsafety.openai.com/gpt-6-3-astra",
+  "https://github.com/hojonathanho/diffusion",
+  "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+  "https://nangongyeee.github.io/Emelia/",
+  "https://news.ycombinator.com/",
+  "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "https://phail.ai/",
+  "https://posthog.com/blog/posthog-attack-dec-2026",
+  "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+  "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/",
+  "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+  "https://tophub.today/n/74KvxwokxM",
+  "https://tophub.today/n/mproPpoq6O",
+  "https://waymo.com/blog/2026/12/swissre220milestudy/",
+  "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+  "https://www.aljazeera.com/news/2026/12/11/china-shows-armed-humanoid-robots-are-these-the-soldiers-of-tomorrow",
+  "https://www.aljazeera.com/news/2026/12/11/israel-launches-deadly-attacks-in-gaza-west-bank-as-eisenkot-takes-power",
+  "https://www.anthropic.com/news/risk-report-updates",
+  "https://www.douyin.com/hot",
+  "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+  "https://www.nytimes.com/2026/12/11/us/politics/senate-vote-spending-bill-government-shutdown.html",
+  "https://www.nytimes.com/2026/12/11/world/asia/xi-trump-china-g20-miami.html",
+  "https://www.prnewswire.com/news-releases/ti5-robot-brings-all-10-automated-joint-module-assembly-lines-into-production-302962646.html",
+  "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
+  "https://www.xiaohongshu.com/explore"
  ]
 };
 

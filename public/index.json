@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T10:56:14",
+  "generatedAt": "2026-12-12T10:48:58",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-10",
+  "latest": "2026-12-12",
   "issues": [
     {
       "date": "2026-11-26",
@@ -176,6 +176,18 @@
       "label": "2026年12月10日（星期四）",
       "weekday": "星期四",
       "focus": "今天的论文围绕「人形全身任务到底有多难」和「robot-use agent 的 harness 能不能自己进化」。精读 GR00T N1：冻结的 Eagle-2 加按本体拆开的 flow-matching DiT，平均优势主要来自与预训练最近的 GR-1 任务，数据金字塔四层各自贡献多少论文没有回答。泛读里 HumanoidDojo 用 SONIC 做底层、40 个任务最好也只有 30.8%，Robota-RSI 不训权重只改 harness 把 Opus 5.5 从 9.1% 拉到 49.4%，Motion Atlas 主张按「预测的执行结果」选指令。AI 动态看 Skild AI 的真机 RL 后训练和 World Mechanics 的物理 AI 可解释性融资。",
+      "papers": 4,
+      "news": 15,
+      "videos": 2,
+      "politics": 3,
+      "ai": 6,
+      "more": 11
+    },
+    {
+      "date": "2026-12-12",
+      "label": "2026 年 12 月 12 日",
+      "weekday": "星期六",
+      "focus": "今天的论文围绕「人形全身数据怎么扩」和「真机评测怎么做才可信」。精读 DDPM：随机取一个噪声等级、让网络猜加进去的噪声，这一个回归损失撑起了 Diffusion Policy 的动作生成头；FID 3.17 和似然不领先同时成立。泛读里 Emelia 在 G1 + SONIC 上自动扩参考动作库，真机 128 次 122 次成功、0 摔；PhAIL 用 3,788 次真机试验给出带置信区间的排名，π0.5 和 GR00T N1.7 都在 50% 左右。AI 动态看 Black Forest Labs 收购 mimic robotics 进入机器人、GPT-6.3 Astra 发布，以及 Anthropic 把自动化 AI 研发风险上调为「不确定」。",
       "papers": 4,
       "news": 15,
       "videos": 2,
@@ -550,6 +562,33 @@
       ],
       "missing": [],
       "refs": 15
+    },
+    "2026-12-12": {
+      "presentSlots": [
+        "news-1",
+        "news-10",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-2",
+        "paper-2b",
+        "paper-3",
+        "paper-3__full",
+        "paper-4",
+        "paper-5",
+        "paper-6",
+        "paper-7",
+        "paper-7__full"
+      ],
+      "missing": [],
+      "refs": 19
     }
   }
 }

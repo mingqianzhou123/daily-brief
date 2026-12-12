@@ -2227,6 +2227,33 @@
     "bfm-zero"
    ],
    "addedAt": "2026-12-10"
+  },
+  {
+   "id": "emelia",
+   "label": "Emelia",
+   "title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.16207",
+   "why": "G1 + 冻结 SONIC 解码器，探索—掌握—蒸馏循环把搬箱推箱参考库从 651 条扩到 8,211 条，OOD 平均 52.85→77.93%；真机 128 次 122 次成功、0 摔（Table I、Table III）。",
+   "after": [
+    "sonic"
+   ],
+   "addedAt": "2026-12-12"
+  },
+  {
+   "id": "phail",
+   "label": "PhAIL",
+   "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+   "year": 2026,
+   "area": "eval",
+   "url": "https://arxiv.org/abs/2612.16633",
+   "why": "DROID 工位上 289 个任务、3,788 次双盲真机试验：π0.5 51.7%、GR00T N1.7 50.0%，仿真与真机排名 Kendall τ=0.42，任务差异解释 79% 方差（Table 3）。",
+   "after": [
+    "droid",
+    "roboarena"
+   ],
+   "addedAt": "2026-12-12"
   }
  ]
 }
