@@ -98,13 +98,6 @@
    "deepRead": false
   },
   {
-   "id": "pi0-fast",
-   "label": "FAST / π0-FAST",
-   "year": 2025,
-   "area": "vla",
-   "url": "https://arxiv.org/abs/2501.09747"
-  },
-  {
    "id": "transformer",
    "label": "Transformer",
    "year": 2017,
@@ -146,7 +139,8 @@
    "label": "FAST",
    "year": 2025,
    "area": "vla",
-   "url": "https://arxiv.org/abs/2501.09747"
+   "url": "https://arxiv.org/abs/2501.09747",
+   "deepRead": true
   },
   {
    "id": "rdt-1b",
@@ -291,6 +285,13 @@
    "area": "arch",
    "url": "https://arxiv.org/abs/2006.11239",
    "deepRead": true
+  },
+  {
+   "id": "pi0-5-ki",
+   "label": "Knowledge Insulating VLA",
+   "year": 2025,
+   "area": "vla",
+   "url": "https://arxiv.org/abs/2505.23705"
   }
  ],
  "edges": [
@@ -484,14 +485,6 @@
    "type": "改掉",
    "reason": "π0 全程用 action expert 训练；π0.5 改为先用离散 FAST token 预训练、后训练才加入随机初始化的 action expert，并用单独的 MLP + adaptive RMSNorm 注入 flow 时间步。",
    "loc": "Sec. IV-B、IV-D，附录 A-E",
-   "label": "原文结果"
-  },
-  {
-   "source": "pi0-5",
-   "target": "pi0-fast",
-   "type": "沿用",
-   "reason": "预训练阶段用 FAST 压缩式动作 tokenizer 把机器人动作写成离散 token 做 next-token 预测，作者引用其「离散训练更省算力」的结论。",
-   "loc": "Sec. IV-B、Fig. 3、Sec. V-D",
    "label": "原文结果"
   },
   {
@@ -813,6 +806,46 @@
    "reason": "沿用 DDPM 的训练目标，把采样改成非马尔可夫的确定性过程以减少步数。",
    "loc": "DDIM 摘要",
    "label": "作者解释"
+  },
+  {
+   "source": "fast",
+   "target": "pi0",
+   "type": "沿用",
+   "reason": "π0-FAST 直接用 π0 的 PaliGemma-3B 骨干和 π0 的预训练数据混合，只把动作输出换成 FAST token 自回归预测。",
+   "loc": "FAST App. C、Sec. VI-E、Sec. VI-F",
+   "label": "原文结果"
+  },
+  {
+   "source": "fast",
+   "target": "pi0",
+   "type": "作为基线",
+   "reason": "Fig. 9、Fig. 11 把 diffusion π0 作为主要对照，比较任务进度、训练算力和推理时间（约 750 ms 对 100 ms）。",
+   "loc": "FAST Sec. VI-E、Fig. 9、Fig. 11",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5",
+   "target": "fast",
+   "type": "沿用",
+   "reason": "预训练阶段用 FAST 压缩式动作 tokenizer 把机器人动作写成离散 token 做 next-token 预测，作者引用其「离散训练更省算力」的结论。",
+   "loc": "π0.5 Sec. IV-B、Fig. 3、Sec. V-D",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5-ki",
+   "target": "fast",
+   "type": "沿用",
+   "reason": "用 FAST token 作为 VLM 骨干的离散动作训练信号，同时由截断梯度的 flow matching 动作专家输出连续动作。",
+   "loc": "KI Sec. 2、Sec. 5.1",
+   "label": "原文结果"
+  },
+  {
+   "source": "pi0-5-ki",
+   "target": "fast",
+   "type": "作为基线",
+   "reason": "Fig. 2 把 π0-FAST 作为「训练快但推理慢」的对照。",
+   "loc": "KI Fig. 2",
+   "label": "原文结果"
   }
  ]
 }

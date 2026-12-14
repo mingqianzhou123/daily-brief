@@ -78,5 +78,9 @@
  "q-diffusion-param": {
   "area": "arch",
   "text": "动作生成头里预测噪声 ε、干净动作 x_0 还是速度（flow matching），在少步推理和高频闭环下哪种更稳？DDPM 只在图像上比了 ε 和 μ̃。"
+ },
+ "q-action-token-loss": {
+  "area": "vla",
+  "text": "动作 token 化的压缩率和精度怎样取舍？FAST 的 γ、学习式 VQ/FSQ 和连续动作头在接触密集、高频全身控制下各丢多少精度，目前没有统一对照。"
  }
 }

@@ -1410,5 +1410,94 @@
   "issue": "2026-12-12",
   "anchor": "paper-ddpm",
   "status": "已读"
+ },
+ {
+  "id": "fast",
+  "short": "FAST",
+  "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+  "year": 2025,
+  "venue": "arXiv 2025",
+  "orgs": "Physical Intelligence、UC Berkeley、Stanford",
+  "links": [
+   {
+    "title": "arXiv:2501.09747",
+    "href": "https://arxiv.org/abs/2501.09747"
+   }
+  ],
+  "areas": [
+   {
+    "area": "vla",
+    "sub": "vla-token"
+   }
+  ],
+  "whatItDoes": "把连续机器人动作块压缩成短的离散 token 序列，让自回归 VLA 能在 20–50 Hz 的灵巧任务上用 next-token 预测训练。",
+  "mechanism": "每一维动作按 1%/99% 分位数归一化 → DCT → 乘 γ 取整（有损）→ 按低频优先展平 → BPE（词表 1024，无损）；解码时反向。通用版 FAST+ 在约 100 万段 1 秒动作块上训练。",
+  "keyResults": [
+   {
+    "text": "1 秒动作块 token 数（Naive / FAST）：BridgeV2 35/20、DROID 105/29、Bussing 140/28、Shirt Fold 700/53（压缩 13.2 倍）。",
+    "loc": "Table I"
+   },
+   {
+    "text": "逐维 bin 化在 Bussing（20 Hz）和 T 恤折叠（50 Hz）上几乎学不会；FAST 不差于 FSQ；FAST+ 与按数据集训练的 FAST 相当。",
+    "loc": "Fig. 6，Sec. VI-B"
+   },
+   {
+    "text": "π0-FAST 与 diffusion π0：小数据集相当，Bussing 训练步数少 3 倍，DROID 语言跟随更好；推理约 750 ms 对 100 ms（4090）。",
+    "loc": "Sec. VI-E，Fig. 9"
+   },
+   {
+    "text": "通用 π0-FAST 在约 1 万小时数据上与 diffusion π0 相当，训练 GPU 小时少 5 倍。",
+    "loc": "Sec. VI-F，Fig. 11"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "自回归解码慢：每个 1 秒块约 750 ms，diffusion π0 约 100 ms。",
+    "source": "Sec. VI-E"
+   },
+   {
+    "label": "原文结果",
+    "text": "只在静态操作臂上评测，没有移动或全身控制的策略实验。",
+    "source": "Sec. VII"
+   },
+   {
+    "label": "原文结果",
+    "text": "量化一步有损，γ 决定压缩率和重建精度的取舍。",
+    "source": "Sec. V-B，附录 B"
+   },
+   {
+    "label": "我的解读",
+    "text": "FAST+ 的训练数据包含评测任务，FAST+ ≈ FAST 不能当作对新数据的泛化证据；新本体只测了压缩率。",
+    "source": "Sec. V-C，Fig. 8"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-inference-cost",
+    "note": "FAST 把训练变快，却让推理从约 100 ms 变成约 750 ms；π0.5 和 KI 都改成推理时用 flow matching 动作专家。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-chunk-design",
+    "note": "FAST 以 1 秒动作块为单位压缩，块长直接决定 token 数和频域表示，论文没有系统比较不同块长。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-semantic-vs-physical",
+    "note": "DROID 零样本失败里，机器人能走到把手前却打不开门，属于语义对、物理交互失败。",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "读任何自回归 VLA 时先算一笔账：一个动作块有多少维、多少 Hz、被写成多少个 token、每个 token 带多少信息。Table I 那种「Naive token 数 vs 压缩后 token 数」的表可以直接套到自己的数据上。",
+  "uncertain": [
+   "venue 只按 arXiv 记，没有核正式发表会议。",
+   "Fig. 6、Fig. 9、Fig. 11 没有数值标签，正文只写了定性结论。",
+   "π0-FAST 是否完全去掉动作专家，按 App. C 和 Sec. VI-E 的描述归纳。"
+  ],
+  "deepReadDate": "2026-12-14",
+  "issue": "2026-12-14",
+  "anchor": "paper-fast",
+  "status": "已读"
  }
 ]

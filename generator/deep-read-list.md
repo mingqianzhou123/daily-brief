@@ -18,3 +18,4 @@
 | 2026-12-09 | Learning Transferable Visual Models From Natural Language Supervision（CLIP，OpenAI；线：基础） | https://arxiv.org/abs/2103.00020 |
 | 2026-12-10 | GR00T N1: An Open Foundation Model for Generalist Humanoid Robots（GR00T N1，NVIDIA；线：具身） | https://arxiv.org/abs/2503.14734 |
 | 2026-12-12 | Denoising Diffusion Probabilistic Models（DDPM，UC Berkeley；线：基础） | https://arxiv.org/abs/2006.11239 |
+| 2026-12-14 | FAST: Efficient Action Tokenization for Vision-Language-Action Models（FAST，Physical Intelligence / UC Berkeley / Stanford；线：具身） | https://arxiv.org/abs/2501.09747 |

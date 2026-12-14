@@ -1600,16 +1600,8 @@
    "target": "octo"
   },
   {
-   "source": "fast",
-   "target": "pi0"
-  },
-  {
    "source": "pi0-5",
    "target": "pi0"
-  },
-  {
-   "source": "pi0-5",
-   "target": "fast"
   },
   {
    "source": "pi0-5",
@@ -1634,10 +1626,6 @@
   {
    "source": "pi0-5-ki",
    "target": "pi0-5"
-  },
-  {
-   "source": "pi0-5-ki",
-   "target": "fast"
   },
   {
    "source": "pi-star-0-6",
@@ -2254,6 +2242,21 @@
     "roboarena"
    ],
    "addedAt": "2026-12-12"
+  },
+  {
+   "id": "oncue",
+   "label": "OnCue",
+   "title": "OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.16075",
+   "why": "部署时不重训固定的全身策略，从策略的关节反馈里减掉手臂命令引起的运动，接独立精密手臂控制器；Unitree G1 机载台球长切球 24 进 18。",
+   "after": [
+    "homie",
+    "amo",
+    "hover"
+   ],
+   "addedAt": "2026-12-14"
   }
  ]
 }

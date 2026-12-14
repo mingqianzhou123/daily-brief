@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T10:50:31",
+  "generatedAt": "2026-12-14T11:00:10",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-12",
+  "latest": "2026-12-14",
   "issues": [
     {
       "date": "2026-11-26",
@@ -194,6 +194,18 @@
       "politics": 3,
       "ai": 6,
       "more": 11
+    },
+    {
+      "date": "2026-12-14",
+      "label": "2026 年 12 月 14 日",
+      "weekday": "星期一",
+      "focus": "今天的论文围绕「动作怎样表示、怎样执行」。精读 FAST：对每一维动作做 DCT、量化、BPE，1 秒 50 Hz 双臂动作从 700 个 token 压到约 53 个，让自回归 VLA 在高频灵巧任务上学得会；代价是推理约 750 ms 对 diffusion π0 的 100 ms。泛读里 OnCue 不重训全身策略，在 G1 上接精密手臂控制器，台球长切球 24 进 18；另一篇说明 action chunk 拉长对人类示教有利、对 RL 数据有害。AI 动态看 OpenAI 公布扩展黎曼猜想等 12 篇证明并有两位数学家独立跑完 Lean 检查，以及 Wandercraft Calvin 两小时自主搬运 2 吨。",
+      "papers": 4,
+      "news": 13,
+      "videos": 3,
+      "politics": 3,
+      "ai": 4,
+      "more": 12
     }
   ],
   "assets": {
@@ -589,6 +601,30 @@
       ],
       "missing": [],
       "refs": 19
+    },
+    "2026-12-14": {
+      "presentSlots": [
+        "news-1",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-2",
+        "paper-2b",
+        "paper-3",
+        "paper-4",
+        "paper-5",
+        "paper-6",
+        "paper-7"
+      ],
+      "missing": [],
+      "refs": 18
     }
   }
 }
