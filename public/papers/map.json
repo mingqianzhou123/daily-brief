@@ -2257,6 +2257,19 @@
     "hover"
    ],
    "addedAt": "2026-12-14"
+  },
+  {
+   "id": "matcha",
+   "label": "MATCHA",
+   "title": "Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities",
+   "year": 2026,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2612.22832",
+   "why": "不训新 tracker，学一个调度器在 HERO-S、SceneBot、SONIC、GAC 四个冻结 tracker 间选择、交接并倒带参考；长任务完成率 IsaacSim 84.1%、MuJoCo 68.5%，Unitree G1 真机 28/30（特权硬切换 14/30）。",
+   "after": [
+    "sonic"
+   ],
+   "addedAt": "2026-12-16"
   }
  ]
 }

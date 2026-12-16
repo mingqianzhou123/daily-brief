@@ -20,13 +20,20 @@ const newRules = typeof data.issueDate === "string" && data.issueDate >= "2026-1
 if (!Array.isArray(data.papers)) throw new Error("papers 必须是数组");
 // onDemand: true = 用户按「一键精读」临时加的精读，不占每天 1 篇精读和 1–4 篇的名额（仍做完整结构校验）
 const deepPapers = data.papers.filter((p) => p && p.deepRead && !p.onDemand);
-const regularCount = data.papers.filter((p) => p && !p.onDemand).length;
+// roundup: true = 专题盘点泛读卡（如 2026-12-16 的 RUA / 蒸馏盘点），用户允许超过平时 3 篇上限，不计入 1–4 篇；每期最多 10 篇
+const roundupCount = data.papers.filter((p) => p && p.roundup && !p.onDemand).length;
+if (roundupCount > 10) throw new Error(`roundup 盘点卡最多 10 篇，当前 ${roundupCount}`);
+const regularCount = data.papers.filter((p) => p && !p.onDemand && !p.roundup).length;
 if (regularCount < 1 || regularCount > 4) {
   const msg = `论文数量应为 1–4 篇（最多 3 篇新论文 + 1 篇精读，onDemand 不计），当前 ${regularCount}`;
   if (newRules) throw new Error(msg);
   else console.warn("提醒：" + msg);
 }
-if (newRules && deepPapers.length !== 1) {
+// planSkip：精读计划给的论文按用户规则跳过（如 VLA 前置），改用 onDemand 精读顶替时，允许当天 0 篇计划内精读
+const planSkip = data.planSkip && typeof data.planSkip === "object" ? data.planSkip : null;
+if (planSkip && !(planSkip.skipped && planSkip.reason && planSkip.replacement)) throw new Error("planSkip 需要 skipped / reason / replacement");
+const planSkipOk = planSkip && deepPapers.length === 0 && data.papers.filter((p) => p && p.deepRead && p.onDemand).length >= 1;
+if (newRules && deepPapers.length !== 1 && !planSkipOk) {
   throw new Error(`每天应有且仅有 1 篇精读（deepRead: true），当前 ${deepPapers.length}`);
 }
 if (!newRules && deepPapers.length > 1) console.warn(`提醒：精读应只有 1 篇，当前 ${deepPapers.length}`);

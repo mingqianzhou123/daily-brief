@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T11:00:10",
+  "generatedAt": "2026-12-16T10:58:23",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-14",
+  "latest": "2026-12-16",
   "issues": [
     {
       "date": "2026-11-26",
@@ -206,6 +206,18 @@
       "politics": 3,
       "ai": 4,
       "more": 12
+    },
+    {
+      "date": "2026-12-16",
+      "label": "2026 年 12 月 16 日",
+      "weekday": "星期三",
+      "focus": "今天的论文围绕「怎样让开源模型会用机器人」。精读 Lento 1.0：先在 GPT-6 Astra 上扫接口复杂度，五个原语的最小完备接口几乎不损失上限（61.3% 对 63.5%）；再把前沿模型的成功闭环轨迹去掉思维链蒸馏进 27B，真机零样本 82.5%、单步 0.89 s，剩下的差距在 3D 相对运动。盘点里 RUIBench 发现只换接口 Claude Code 从 45.3% 到 80.7%，Neso 显示 27B 蒸馏到 4B 后换个模拟器就塌到 2.9。新论文 MATCHA 学会在四个现成人形 tracker 间交接，G1 真机 28/30。AI 动态看 OpenAI Skydive 语音实时操作电脑和 Agility 定档 CES 首发 Digit 5。",
+      "papers": 9,
+      "news": 19,
+      "videos": 3,
+      "politics": 3,
+      "ai": 7,
+      "more": 15
     }
   ],
   "assets": {
@@ -617,6 +629,30 @@
         "paper-1b",
         "paper-2",
         "paper-2b",
+        "paper-3",
+        "paper-4",
+        "paper-5",
+        "paper-6",
+        "paper-7"
+      ],
+      "missing": [],
+      "refs": 18
+    },
+    "2026-12-16": {
+      "presentSlots": [
+        "news-1",
+        "news-10",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-2",
         "paper-3",
         "paper-4",
         "paper-5",

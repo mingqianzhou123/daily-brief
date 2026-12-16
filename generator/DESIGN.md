@@ -387,5 +387,6 @@ Page 上已经存满 20 个资产名：paper-1…paper-7、paper-1b、paper-2b�
 - **周日 `aiWeekly`**：3–5 篇，`id` 以 `aiw-` 开头，形状同 `skim`，`skim.value` 必须写对具身意味着什么；不占精读名额（interface 7.5）。build.mjs 已校验。
 - **领域地图**：每天的具身新论文逐篇判断「直接上图 / 进候选 / 不进」，改 `library/map.json`；精读地图上的论文时，把相关虚线逐条核对原文，转成 `graph.json` 的边或删除（interface 8）。A 档超过 150 篇先不加，在简报里告诉用户。
 - **一键精读临时加的精读**：写进它的 `issueDate` 那期 JSON，作为 `papers` 里额外的一项，同时设 `deepRead: true` 和 `onDemand: true`（不占每天 1 篇精读的名额，build.mjs 与 CI 才不会因为"精读不止 1 篇"失败），带 `library` 对象；不占精读计划表的位置。`library_upsert.py` 现在会把一期里所有带 `library` 的精读都合并。
+- **计划精读被规则跳过 / 专题盘点（2026-12-16 起）**：精读计划给的论文按用户规则跳过（例如只为读懂 VLA 而排的前置）时，在顶层写 `planSkip: {skipped, reason, replacement}`，改读的论文设 `deepRead: true`、`onDemand: true`，build.mjs 允许当天 0 篇计划内精读；不改 `reading-queue.json` 顺序。用户点名的专题盘点泛读卡设 `roundup: true`，不计入每天 1–4 篇（每期最多 10 篇），其余结构校验照常。
 - **用户粘贴给 bot 的 JSON**（`finish-reading`、`reading-order`、`map-candidates`）：由聊天里的 bot 处理，不是每日例行任务；写 `card` 时以用户笔记和读完三问为准，写完 `card` 不会被重跑覆盖（interface 3、7.6、8.4）。
 - **发布和部署**：`scripts/publish.sh` 推到 main 后，GitHub Actions（`deploy.yml`）会校验最新一期数据、重建并自动发布到 Cloudflare Pages，不再需要取上传令牌和手动 Direct Upload。校验失败时不会发布，要去 Actions 页看原因。

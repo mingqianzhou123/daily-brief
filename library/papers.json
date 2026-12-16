@@ -1499,5 +1499,119 @@
   "issue": "2026-12-14",
   "anchor": "paper-fast",
   "status": "已读"
+ },
+ {
+  "id": "lento",
+  "short": "Lento 1.0",
+  "title": "Lento 1.0: An Open-Weight Real-Time Robot-Use Agent at the Minimal-Complete Agent-Robot Interface",
+  "year": 2026,
+  "venue": "arXiv 2026",
+  "orgs": "清华大学、Striding AI、无问芯穹、中关村学院",
+  "links": [
+   {
+    "title": "arXiv:2612.18627",
+    "href": "https://arxiv.org/abs/2612.18627"
+   },
+   {
+    "title": "项目页",
+    "href": "https://lento-1.github.io"
+   },
+   {
+    "title": "代码 RLinf/RPent",
+    "href": "https://github.com/RLinf/RPent"
+   }
+  ],
+  "areas": [
+   {
+    "area": "sys2",
+    "sub": "sys2-rua"
+   },
+   {
+    "area": "arch",
+    "sub": "arch-vlm"
+   },
+   {
+    "area": "eval",
+    "sub": "eval-failure"
+   }
+  ],
+  "whatItDoes": "开源 27B 的实时 robot-use agent：在五个原语的最小完备接口上，把 GPT-6 Astra 和 Claude Opus 5.5 的成功闭环轨迹去掉思维链后蒸馏进 Qwen3.8-27B，只用仿真数据训练，零样本上真机。",
+  "mechanism": "先在 Astra 上扫接口复杂度，找到近似偏差和学习方差的平衡点 I*（ground、move_pose、move_delta、set_gripper、finish，语义定位交给 MolmoPoint + RGB-D 反投影）；在 I* 上收集 6,584 条成功闭环轨迹、108,251 个代码单元，冻结 ViT、LoRA、只对动作单元做 SFT；推理用 RUAInfer 多模型并行、前缀上下文管理和云边重叠。",
+  "keyResults": [
+   {
+    "text": "Astra 零样本加权成功率：开环 18.1%、只给相对运动 41.2%、I* 61.3%、不受限写代码 63.5%；同一 I* 下 Base Qwen 3.3%。",
+    "loc": "Fig. 3"
+   },
+   {
+    "text": "仿真十个划分平均 Base Qwen 7.04、Astra 54.40、Lento 52.44；见过 56.90 对 53.78，没见过 49.47 对 54.82；LIBERO 84.87、LIBERO-Pro 76.67。",
+    "loc": "Table 1"
+   },
+   {
+    "text": "三项能力：定位准确率 60.31%（Astra 78.83%），只靠相对运动 39.35%（51.21%），出错后恢复 46.55%（47.31%）。",
+    "loc": "Table 2"
+   },
+   {
+    "text": "单臂 Franka 零样本四组各 10 次：平均 82.5%（Astra 97.5%、Base Qwen 30.0%），单步 0.89 s 对 11.10 s。",
+    "loc": "Table 3"
+   },
+   {
+    "text": "只用 LIBERO SFT：语义查询接口 51.00、不受限接口 24.45、直接报像素 29.46、离线编译单元 14.08。",
+    "loc": "Table 4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "只针对平行夹爪和运动学原语；灵巧手、可变形物体、力控装配会重新引入近似偏差。",
+    "source": "Sec. 6"
+   },
+   {
+    "label": "原文结果",
+    "text": "3D 相对运动和细粒度接触对准是主要剩余差距。",
+    "source": "Sec. 6，Table 2"
+   },
+   {
+    "label": "原文结果",
+    "text": "真机每组只有 10 次；0.89 s 不含网络上传，服务端为 8×H100。",
+    "source": "Table 3，App. 14.2"
+   },
+   {
+    "label": "我的解读",
+    "text": "倒 U 的右半段只有 LIBERO 单数据集一组对照；离线编译基线在原语构成、轨迹数、条件分支上都和闭环数据不同，不是单变量消融。",
+    "source": "Fig. 2，Table 4，App. 9"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-rua-reasoning-budget",
+    "note": "Lento 推理时完全不写思维链，定位和纠错接近 Astra，但单步 3D 相对运动差 11.9 个点；说明省掉的推理代价主要落在空间推理上。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-trials",
+    "note": "真机四组各 10 次，7/10 对 10/10 这类差距没有置信区间。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-rua-whole-body",
+    "note": "作者把 I* 扩展到双臂和轮式移动只加参数、不加能力类型；人形全身操作要不要新增原语类型，论文没有涉及。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-rua-interface",
+    "note": "接口复杂度对强模型几乎无损、对小模型学习难度影响很大（24.45 对 51.00）。",
+    "label": "原文结果"
+   }
+  ],
+  "borrow": "做 RUA 或任何「模型调工具控机器人」的系统时，先像 Fig. 3a 那样用最强的模型扫一遍接口复杂度，找到上限几乎不掉的最窄接口，再在这个接口上收集数据训练小模型；评测时像 Table 2 那样把定位、相对运动、纠错分开打分。",
+  "uncertain": [
+   "venue 只按 arXiv 记。",
+   "三项能力指标的完整定义在 App. 12，按 Table 2 图注和正文归纳。",
+   "Table 1 里「此前开源最好」各自用自己的设置，没有在同一框架下复跑。"
+  ],
+  "deepReadDate": "2026-12-16",
+  "issue": "2026-12-16",
+  "anchor": "paper-lento",
+  "status": "已读"
  }
 ]

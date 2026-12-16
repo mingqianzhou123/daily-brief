@@ -292,6 +292,21 @@
    "year": 2025,
    "area": "vla",
    "url": "https://arxiv.org/abs/2505.23705"
+  },
+  {
+   "id": "code-as-policies",
+   "label": "Code as Policies",
+   "year": 2022,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2209.07753"
+  },
+  {
+   "id": "lento",
+   "label": "Lento 1.0",
+   "year": 2026,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2612.18627",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -845,6 +860,14 @@
    "type": "作为基线",
    "reason": "Fig. 2 把 π0-FAST 作为「训练快但推理慢」的对照。",
    "loc": "KI Fig. 2",
+   "label": "原文结果"
+  },
+  {
+   "source": "lento",
+   "target": "code-as-policies",
+   "type": "同一问题的不同路线",
+   "reason": "作者把 Code as Policies 列为早期用代码生成操控机器人的路线；Lento 改为固定五个原语、用闭环轨迹 SFT 训练开源模型。",
+   "loc": "Lento Sec. 7（Related Work）",
    "label": "原文结果"
   }
  ]
