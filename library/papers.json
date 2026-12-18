@@ -1613,5 +1613,105 @@
   "issue": "2026-12-16",
   "anchor": "paper-lento",
   "status": "已读"
+ },
+ {
+  "id": "rma",
+  "short": "RMA",
+  "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+  "year": 2021,
+  "venue": "RSS 2021",
+  "orgs": "UC Berkeley、CMU",
+  "links": [
+   {
+    "title": "arXiv:2107.04034",
+    "href": "https://arxiv.org/abs/2107.04034"
+   },
+   {
+    "title": "项目页",
+    "href": "https://ashish-kmr.github.io/rma-legged-robots/"
+   }
+  ],
+  "areas": [
+   {
+    "area": "humanoid",
+    "sub": "humanoid-wbc"
+   },
+   {
+    "area": "humanoid",
+    "sub": "loco-whole-body"
+   },
+   {
+    "area": "eval",
+    "sub": "eval-generalization"
+   }
+  ],
+  "whatItDoes": "四足机器人在线适应方法：仿真中训练能看到特权环境参数的基础策略，再把特权编码器的潜在表示蒸馏给只看 0.5 s 状态-动作历史的适应模块；部署到 Unitree A1 时不校准、不微调。",
+  "mechanism": "Phase 1：μ 把 17 维 e_t 编码为 8 维 z_t，π(x_t, a_{t-1}, z_t) 用 PPO 联合训练。Phase 2：1-D CNN 适应模块 φ 从最近 50 步历史回归 z_t，用 MSE，数据由 π 配合当前 φ 的 ẑ 滚动收集（on-policy，类似 DAgger）。部署：φ 10 Hz、π 100 Hz 异步运行，π 输出 12 个目标关节角经 PD 控制。",
+  "keyResults": [
+   {
+    "text": "仿真成功率 RMA 73.5%，Expert 76.2%，Robust 62.4%，SysID 56.5%，AWR 41.7%，RMA w/o Adapt 52.1%。",
+    "loc": "Table II"
+   },
+   {
+    "text": "室内真机成功率（RMA / w/o Adapt / A1）：Uneven Foam 80/0/20，Mattress 100/0/100，Step Up-8 60/0/20；Step Down-15 表格 100/0/60，图注写 80%。",
+    "loc": "PDF Fig. 3"
+   },
+   {
+    "text": "负载：RMA 能背到 12 kg，RMA w/o Adapt 超过 8 kg 后不再前进。",
+    "loc": "PDF Fig. 3 图注"
+   },
+   {
+    "text": "户外：沙、泥、土路无失败；下楼梯 70%；水泥堆和碎石堆 80%；油面 90%。",
+    "loc": "PDF Fig. 1 图注、Sec. V-B、V-D"
+   },
+   {
+    "text": "训练量：基础策略 15,000 次迭代、约 24 h、12 亿步；适应模块 1,000 次迭代、约 3 h、8,000 万步。",
+    "loc": "Sec. IV-B"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "只用本体感知，是盲走；下楼时突然跌落或多条腿被岩石阻挡时有时失败。",
+    "source": "Sec. VI"
+   },
+   {
+    "label": "原文结果",
+    "text": "室内每项 5 次试验，明显失败的方法只做两次即记失败。",
+    "source": "Sec. V-A"
+   },
+   {
+    "label": "原文结果",
+    "text": "Step Down-15 的表格（100）与图注（80%）不一致。",
+    "source": "PDF Fig. 3"
+   },
+   {
+    "label": "我的解读",
+    "text": "「直接把历史喂给单个策略更差」只有定性描述，没有数字对照；RMA w/o Adapt 不是为无特权信息设计的策略。",
+    "source": "Sec. III-C、Table II"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-trials",
+    "note": "室内每项 5 次，Fig. 3 表格与图注对 Step Down-15 不一致，小差距难以判断。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-privileged-distill-humanoid",
+    "note": "RMA 在四足上用本体感知历史估计 8 维潜在外参；人形 loco-manipulation 中手部负载、物体接触是否同样能从历史里估出来，需要验证。",
+    "label": "待验证"
+   }
+  ],
+  "borrow": "做 sim2real 策略时，可以先训练能看特权信息的教师，再把教师的潜在表示蒸馏给看历史的学生，并用学生自己滚出的 on-policy 数据训练；部署时把低频估计模块和高频控制回路异步运行。评测时同时报去掉适应模块和特权上限，才能看出适应模块贡献多少、估计误差损失多少。",
+  "uncertain": [
+   "venue 按 arXiv 注释与领域常识记为 RSS 2021，未打开 RSS 论文集页面核对。",
+   "Fig. S4 的极端泛化曲线没有数值表，未引用具体数值。",
+   "「直接把历史输入单个策略」的对照没有给出数字。"
+  ],
+  "deepReadDate": "2026-12-18",
+  "issue": "2026-12-18",
+  "anchor": "paper-rma",
+  "status": "已读"
  }
 ]

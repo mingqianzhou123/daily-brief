@@ -307,6 +307,28 @@
    "area": "sys2",
    "url": "https://arxiv.org/abs/2612.18627",
    "deepRead": true
+  },
+  {
+   "id": "anymal-terrain",
+   "label": "ANYmal 地形行走",
+   "year": 2020,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2010.11251"
+  },
+  {
+   "id": "humanoid-loco-rl",
+   "label": "人形行走 RL",
+   "year": 2023,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2303.03381"
+  },
+  {
+   "id": "rma",
+   "label": "RMA",
+   "year": 2021,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2107.04034",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -869,6 +891,22 @@
    "reason": "作者把 Code as Policies 列为早期用代码生成操控机器人的路线；Lento 改为固定五个原语、用闭环轨迹 SFT 训练开源模型。",
    "loc": "Lento Sec. 7（Related Work）",
    "label": "原文结果"
+  },
+  {
+   "source": "rma",
+   "target": "anymal-terrain",
+   "type": "同一问题的不同路线",
+   "reason": "两篇都用特权信息训练教师、再得到只靠本体感知的学生来做真实地形行走；RMA 把 Lee et al. 称为最可比的工作，但指出对方依赖预定义轨迹生成器和电机模型，RMA 不用参考轨迹，适应模块由历史回归潜在外参。",
+   "loc": "RMA Sec. I、Sec. III-B",
+   "label": "原文结果"
+  },
+  {
+   "source": "humanoid-loco-rl",
+   "target": "rma",
+   "type": "同一问题的不同路线",
+   "reason": "humanoid-loco-rl 把 RMA 列为用 TCN 特征显式回归环境属性的估计器方法，自己改为让因果 Transformer 从观测-动作历史中做上下文适应；它同样先训练可观测完整状态的教师，再用 KL 蒸馏加 RL 训练学生。",
+   "loc": "humanoid-loco-rl Sec. 2（Related Work）、方法部分与 Fig. 7",
+   "label": "我的解读"
   }
  ]
 }

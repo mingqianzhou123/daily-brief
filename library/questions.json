@@ -86,5 +86,9 @@
  "q-rua-interface": {
   "area": "sys2",
   "text": "给 VLM 的机器人接口应该多宽？最小完备接口对前沿模型几乎无损、对小模型影响很大，这个结论在人形、灵巧手和接触多的任务上还成立吗？怎样系统地扫接口复杂度？"
+ },
+ "q-privileged-distill-humanoid": {
+  "area": "humanoid",
+  "text": "特权教师到历史学生的蒸馏，在人形全身 loco-manipulation 里该蒸馏什么表示？负载、摩擦、外力和手中物体的动力学变化，能否像 RMA 那样从短时本体感知历史中估计出来？"
  }
 }

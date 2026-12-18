@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T10:58:23",
+  "generatedAt": "2026-12-18T10:56:06",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-16",
+  "latest": "2026-12-18",
   "issues": [
     {
       "date": "2026-11-26",
@@ -218,6 +218,18 @@
       "politics": 3,
       "ai": 7,
       "more": 15
+    },
+    {
+      "date": "2026-12-18",
+      "label": "2026 年 12 月 18 日",
+      "weekday": "星期五",
+      "focus": "今天的论文主线是「特权蒸馏、实时 RUA 基准与人形搬箱」：精读经典特权蒸馏论文 RMA，把环境参数压成 8 维隐向量再蒸馏进 0.5 s 本体感知历史，盲走上油面和泥地实现毫秒级自适应；新论文里，HOI2ROI 冻结现成 HOI 生成器并改造 SONIC，让 G1 真机搬箱从 0/60 提到 53/60；RUABench 把物理时钟打开测实时 RUA，GPT-6.2 Astra 从离线 23.45 跌到实时 8.03；SkillGEM 在真机双臂展衣上靠意图-结果偏差自动挖技能，七件未见 T 恤 98/105。AI 动态看 Physical Intelligence 发布 π₁（融资 15 亿美元、估值 206 亿）、Anthropic 推 Claude Conjectures 以及 Arm 与 Anthropic 将 MHS 扩展到机器人。",
+      "papers": 4,
+      "news": 24,
+      "videos": 3,
+      "politics": 4,
+      "ai": 9,
+      "more": 18
     }
   ],
   "assets": {
@@ -661,6 +673,33 @@
       ],
       "missing": [],
       "refs": 18
+    },
+    "2026-12-18": {
+      "presentSlots": [
+        "news-1",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-8",
+        "paper-1",
+        "paper-1__full",
+        "paper-1b",
+        "paper-1b__full",
+        "paper-2",
+        "paper-2b",
+        "paper-3",
+        "paper-4",
+        "paper-5",
+        "paper-5__full",
+        "paper-6",
+        "paper-6__full",
+        "paper-7"
+      ],
+      "missing": [],
+      "refs": 17
     }
   }
 }

@@ -19,3 +19,5 @@
 | 2026-12-10 | GR00T N1: An Open Foundation Model for Generalist Humanoid Robots（GR00T N1，NVIDIA；线：具身） | https://arxiv.org/abs/2503.14734 |
 | 2026-12-12 | Denoising Diffusion Probabilistic Models（DDPM，UC Berkeley；线：基础） | https://arxiv.org/abs/2006.11239 |
 | 2026-12-14 | FAST: Efficient Action Tokenization for Vision-Language-Action Models（FAST，Physical Intelligence / UC Berkeley / Stanford；线：具身） | https://arxiv.org/abs/2501.09747 |
+| 2026-12-16 | Lento 1.0: An Open-Weight Real-Time Robot-Use Agent at the Minimal-Complete Agent-Robot Interface（Lento 1.0，清华 / Striding AI / 无问芯穹 / 中关村学院；线：具身 / RUA 按需，顶替按规则跳过的 SigLIP） | https://arxiv.org/abs/2612.18627 |
+| 2026-12-18 | RMA: Rapid Motor Adaptation for Legged Robots（RMA，UC Berkeley / CMU；线：具身 / 蒸馏按需，顶替按规则跳过的 SigLIP） | https://arxiv.org/abs/2107.04034 |
