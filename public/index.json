@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T10:56:06",
+  "generatedAt": "2026-12-20T10:57:17",
   "timezone": "Asia/Singapore",
-  "latest": "2026-12-18",
+  "latest": "2026-12-20",
   "issues": [
     {
       "date": "2026-11-26",
@@ -230,6 +230,18 @@
       "politics": 4,
       "ai": 9,
       "more": 18
+    },
+    {
+      "date": "2026-12-20",
+      "label": "2026 年 12 月 20 日",
+      "weekday": "星期日",
+      "focus": "今天的论文主线是「基础 RL 底座、人形真机适配与无人值守 RUA」：按计划精读基础线 PPO，拆解为什么一阶裁剪比率替代了二阶信任域，并逐项对照上期 RMA 如何用 PPO 训 12 亿步策略；今日泛读里，URA 跨 61 个人形预训练世界–动作–价值模型，部署后仅需 5–10 分钟真机数据就把 G1 留出动作跟踪误差压低 5–21%；COHERE 在双臂真机上跑出 200.6 小时、311 条无人复位轨迹，让双系统 RUA 自己演化技能库；WISP 让 VLM agent 不靠梯度、仿真器或示教，直接在沙箱里写出灵巧手小网络权重。周日附 4 篇本周 AI 精选。AI 动态聚焦北京人形天轶 3.0 与 30 亿共生计划、Anthropic 限制 Claude 用于 LLM 预训练研究引发学界强烈反弹、Google Gemini Helium 与 Meta 开源 30B 多模态模型 Muse Glimmer 1.5。",
+      "papers": 4,
+      "news": 26,
+      "videos": 3,
+      "politics": 5,
+      "ai": 8,
+      "more": 21
     }
   ],
   "assets": {
@@ -700,6 +712,45 @@
       ],
       "missing": [],
       "refs": 17
+    },
+    "2026-12-20": {
+      "presentSlots": [
+        "aiw-1",
+        "aiw-1__full",
+        "aiw-2",
+        "aiw-3",
+        "aiw-4",
+        "news-1",
+        "news-10",
+        "news-11",
+        "news-12",
+        "news-1__full",
+        "news-2",
+        "news-3",
+        "news-4",
+        "news-5",
+        "news-6",
+        "news-7",
+        "news-7__full",
+        "news-8",
+        "news-9",
+        "paper-1",
+        "paper-1b",
+        "paper-1c",
+        "paper-1d",
+        "paper-2",
+        "paper-2__full",
+        "paper-2b",
+        "paper-2b__full",
+        "paper-3",
+        "paper-3b",
+        "paper-3b__full",
+        "paper-4",
+        "paper-4b",
+        "paper-4b__full"
+      ],
+      "missing": [],
+      "refs": 26
     }
   }
 }

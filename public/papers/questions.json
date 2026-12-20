@@ -90,5 +90,9 @@
  "q-privileged-distill-humanoid": {
   "area": "humanoid",
   "text": "特权教师到历史学生的蒸馏，在人形全身 loco-manipulation 里该蒸馏什么表示？负载、摩擦、外力和手中物体的动力学变化，能否像 RMA 那样从短时本体感知历史中估计出来？"
+ },
+ "q-ppo-parallel-horizon": {
+  "area": "arch",
+  "text": "大规模并行仿真训练足式 / 人形策略时，PPO 每次更新中每个环境应连续采样多少步？并行环境数、采样长度和 GAE 所需的时序信息之间怎样取舍？"
  }
 }

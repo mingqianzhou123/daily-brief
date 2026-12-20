@@ -2262,6 +2262,20 @@
         "sonic"
       ],
       "addedAt": "2026-12-16"
+    },
+    {
+      "id": "ura",
+      "label": "URA",
+      "title": "URA: Universal Real-World Adaptation for Humanoid Motion Trackers",
+      "year": 2026,
+      "area": "humanoid",
+      "url": "https://arxiv.org/abs/2612.29055",
+      "why": "跨 61 个人形预训练不含特权输入的世界–动作–价值模型，用本体感知历史推断动力学（作者写明借鉴 RMA），部署后用几分钟真机 rollout 校准并经想象 rollout 适配自身 actor 及 GEAR-SONIC、ScaleBFM；健康和老化 G1 的 12 组真机设置中留出动作全局误差下降 5–21%（Table 1）。",
+      "after": [
+        "sonic",
+        "rma"
+      ],
+      "addedAt": "2026-12-20"
     }
   ]
 }

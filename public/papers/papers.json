@@ -1713,5 +1713,94 @@
   "issue": "2026-12-18",
   "anchor": "paper-rma",
   "status": "已读"
+ },
+ {
+  "id": "ppo",
+  "short": "PPO",
+  "title": "Proximal Policy Optimization Algorithms",
+  "year": 2017,
+  "venue": "arXiv 2017（v2）",
+  "orgs": "OpenAI",
+  "links": [
+   {
+    "title": "arXiv:1707.06347",
+    "href": "https://arxiv.org/abs/1707.06347"
+   }
+  ],
+  "areas": [
+   {
+    "area": "arch",
+    "sub": "fnd-rl"
+   }
+  ],
+  "whatItDoes": "一类策略梯度方法：交替用当前策略采样和优化替代目标，用裁剪的概率比限制每次更新，使同一批 on-policy 数据可以做多个 epoch 的 minibatch 随机梯度上升。",
+  "mechanism": "r_t(θ) = π_θ(a_t|s_t)/π_θold(a_t|s_t)。L^CLIP = Ê[min(r_t Â_t, clip(r_t, 1−ε, 1+ε) Â_t)]，Â > 0 时 r 超过 1+ε、Â < 0 时 r 低于 1−ε 的部分不再增加目标，取 min 使它成为未裁剪目标的悲观下界。每次迭代 N 个 actor 各采 T 步，算 GAE 优势，K 个 epoch 优化 L^CLIP − c_1·价值误差 + c_2·熵。备选方案是自适应系数的 KL 惩罚。",
+  "keyResults": [
+   {
+    "text": "7 个 MuJoCo 任务归一化分数：不加裁剪或惩罚 −0.39；裁剪 ε=0.1/0.2/0.3 为 0.76/0.82/0.70；自适应 KL 最好 0.74；固定 KL 最好 0.72。",
+    "loc": "Table 1，Sec. 6.1"
+   },
+   {
+    "text": "MuJoCo 100 万步比较中，作者称 PPO 在 7 个连续控制环境里的绝大多数上优于 TRPO、A2C、CEM 等；曲线显示 Swimmer 上 TRPO 终点更高。",
+    "loc": "Sec. 6.2，Figure 3"
+   },
+   {
+    "text": "Atari 胜场：整个训练期间平均回报 A2C 1 / ACER 18 / PPO 30 / 平 0；最后 100 个 episode A2C 1 / ACER 28 / PPO 19 / 平 1。",
+    "loc": "Table 2，Sec. 6.4"
+   },
+   {
+    "text": "Roboschool 3D 人形的前进、追旗、被方块击打并起身三个任务上给出 PPO 学习曲线（50M–100M 步），没有对比方法。",
+    "loc": "Sec. 6.3，Figure 4"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "Atari 上按最终性能计，ACER 获胜游戏数（28）多于 PPO（19）。",
+    "source": "Table 2"
+   },
+   {
+    "label": "原文结果",
+    "text": "不加裁剪或惩罚、对同一批数据多轮更新时，归一化分数为 −0.39。",
+    "source": "Table 1"
+   },
+   {
+    "label": "原文结果",
+    "text": "裁剪 ε 在 0.1、0.2、0.3 时分数为 0.76、0.82、0.70，对 ε 有一定敏感性。",
+    "source": "Table 1"
+   },
+   {
+    "label": "我的解读",
+    "text": "Figure 3 只有曲线，没有数值和种子数；Table 1 也没有报方差。",
+    "source": "Figure 3，Table 1"
+   },
+   {
+    "label": "原文结果",
+    "text": "Table 2 指标 (2) 与按 Table 6 均值逐游戏统计的胜场数不一致（ACER 28 对 27），原文未解释。",
+    "source": "Table 2，附录 B Table 6"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-privileged-distill-humanoid",
+    "note": "RMA 的特权教师由 PPO 训练（RMA Sec. IV-B）；人形 loco-manipulation 中教师需要哪些特权观测、奖励怎样设计，PPO 本身不回答。",
+    "label": "我的解读"
+   },
+   {
+    "qid": "q-ppo-parallel-horizon",
+    "note": "PPO 原文的每个 actor 采样长度在 MuJoCo 为 T=2048、Roboschool 为 512、Atari 为 128（Table 3–5）；legged_gym 把数千机器人并行后发现每个机器人少于 25 个连续步时难以收敛（legged_gym Sec. 2.2.1）。大规模并行下每个环境的采样长度怎样选，值得在人形训练中实测。",
+    "label": "待验证"
+   }
+  ],
+  "borrow": "读机器人 RL 论文时，先核对它的 PPO 实现：ε 是多少、每次更新每个环境采多少步、K 个 epoch、是否共享策略和价值网络、是否加熵奖励、是否额外裁剪价值函数。PPO 原文自己在不同任务上就用了不同设置（Table 3–5），RMA 还加了价值裁剪和动作标准差下限。",
+  "uncertain": [
+   "Figure 3 的比较是看曲线得出的定性描述，原文没有数值表。",
+   "Table 2 与 Table 6 胜场数的差异未找到原文解释。",
+   "venue 记为 arXiv 2017，未查到正式会议出版信息。"
+  ],
+  "deepReadDate": "2026-12-20",
+  "issue": "2026-12-20",
+  "anchor": "paper-ppo",
+  "status": "已读"
  }
 ]

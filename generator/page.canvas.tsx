@@ -135,1027 +135,985 @@ type Brief = {
 };
 
 const BRIEF: Brief = {
- "issueDate": "2026-12-18",
- "dateLabel": "2026 年 12 月 18 日",
- "weekday": "星期五",
- "timezone": "新加坡时间 (UTC+8)",
- "window": "2026-12-16 10:30 – 2026-12-18 10:30 (SGT)（精读不受 48 小时限制）",
- "focus": "今天的论文主线是「特权蒸馏、实时 RUA 基准与人形搬箱」：精读经典特权蒸馏论文 RMA，把环境参数压成 8 维隐向量再蒸馏进 0.5 s 本体感知历史，盲走上油面和泥地实现毫秒级自适应；新论文里，HOI2ROI 冻结现成 HOI 生成器并改造 SONIC，让 G1 真机搬箱从 0/60 提到 53/60；RUABench 把物理时钟打开测实时 RUA，GPT-6.2 Astra 从离线 23.45 跌到实时 8.03；SkillGEM 在真机双臂展衣上靠意图-结果偏差自动挖技能，七件未见 T 恤 98/105。AI 动态看 Physical Intelligence 发布 π₁（融资 15 亿美元、估值 206 亿）、Anthropic 推 Claude Conjectures 以及 Arm 与 Anthropic 将 MHS 扩展到机器人。",
+ "issueDate": "2026-12-20",
+ "dateLabel": "2026 年 12 月 20 日",
+ "weekday": "星期日",
+ "timezone": "Asia/Singapore",
+ "window": "2026-12-18 10:30 – 2026-12-20 10:30 (SGT)（精读不受 48 小时限制；本周 AI 精选回看过去一周）",
+ "focus": "今天的论文主线是「基础 RL 底座、人形真机适配与无人值守 RUA」：按计划精读基础线 PPO，拆解为什么一阶裁剪比率替代了二阶信任域，并逐项对照上期 RMA 如何用 PPO 训 12 亿步策略；今日泛读里，URA 跨 61 个人形预训练世界–动作–价值模型，部署后仅需 5–10 分钟真机数据就把 G1 留出动作跟踪误差压低 5–21%；COHERE 在双臂真机上跑出 200.6 小时、311 条无人复位轨迹，让双系统 RUA 自己演化技能库；WISP 让 VLM agent 不靠梯度、仿真器或示教，直接在沙箱里写出灵巧手小网络权重。周日附 4 篇本周 AI 精选。AI 动态聚焦北京人形天轶 3.0 与 30 亿共生计划、Anthropic 限制 Claude 用于 LLM 预训练研究引发学界强烈反弹、Google Gemini Helium 与 Meta 开源 30B 多模态模型 Muse Glimmer 1.5。",
  "cover": {
   "src": "asset:paper-1",
-  "ratio": "2031/1346",
-  "alt": "RMA 方法总览（arXiv:2107.04034 PDF Fig. 2）：Phase 1 用特权环境参数 e_t 经编码器 μ 压成 8 维外在隐向量 z_t 训练基础策略 π；Phase 2 冻结 π，仅用最近 50 步（0.5 s）关节状态与动作历史训练自适应模块 φ 回归 z_t，部署时 100 Hz 基础策略与 10 Hz 自适应模块异步运行",
-  "credit": "arXiv:2107.04034 PDF Fig. 2",
+  "ratio": "1958/875",
+  "alt": "PPO Figure 1（arXiv:1707.06347）：左图 A>0 时 L^CLIP 在 r=1+ε 处封顶，右图 A<0 时在 r≤1−ε 处封顶，把二阶信任域约束化简为一阶裁剪目标",
+  "credit": "arXiv:1707.06347 Figure 1（PDF 300 dpi 裁出）",
   "file": "paper-1.png"
  },
  "highlights": [
   {
    "lead": "1",
-   "title": "精读 RMA：两阶段特权教师-学生蒸馏，0.5 s 本体感知历史撑起盲走毫秒级自适应",
-   "detail": "环境因子压成 8 维隐向量 z_t，部署时 100 Hz 基础策略 + 10 Hz 自适应模块异步跑；A1 真机室内随机负载与湿滑油面自适应显著优于固定策略（PDF Fig. 2–4）。",
-   "meta": "arXiv:2107.04034 · 蒸馏精读",
-   "target": "paper-rma"
+   "title": "精读 PPO：一阶裁剪目标如何替代二阶信任域，成为足式与人形 RL 的默认底座",
+   "detail": "ε=0.2 在 7 个 MuJoCo 环境归一化得分 0.82 超过固定/自适应 KL 惩罚（Table 1）；逐项对照 RMA 补充材料 S1 的 PPO 配置（12 亿步、ε=0.2、GAE λ=0.95）。",
+   "meta": "arXiv:1707.06347 · 基础线精读",
+   "target": "paper-ppo"
   },
   {
    "lead": "2",
-   "title": "HOI2ROI：冻结 HOI 生成器 + 改造 SONIC，G1 真机搬箱从 0/60 提到 53/60",
-   "detail": "围绕接触与物体状态补足跟踪器接口，只在刚性箱子上验证，但是目前最贴近人形 loco-manipulation 的实操改造思路（Table 3）。",
-   "meta": "arXiv:2612.26246 · 升级精读",
-   "target": "paper-hoi2roi"
+   "title": "URA：跨 61 个人形预训练世界–动作–价值模型，5–10 分钟真机数据让 G1 误差降 5–21%",
+   "detail": "部署后保留世界模型和价值函数，用少量目标机 rollout 校准动力学并在想象 rollout 里适配自身 actor 及 GEAR-SONIC、ScaleBFM（Table 1）。",
+   "meta": "arXiv:2612.29055 · 升级精读",
+   "target": "paper-ura"
   },
   {
    "lead": "3",
-   "title": "RUABench：打开实时物理时钟后，GPT-6.2 Astra 从 23.45 跌到 8.03",
-   "detail": "推理强度从 low 拉到 xhigh，离线涨到 38.82，实时只从 8.03 涨到 8.37——说明延迟本身吃掉了慢思考收益（Table 2、Fig. 8）。",
-   "meta": "arXiv:2612.25287 · RUA 基准",
-   "target": "paper-ruabench"
+   "title": "COHERE：200.6 小时无人值守真机运行，双系统 RUA 在无人工复位下演化技能库",
+   "detail": "Executor 与 Resetter 交替驱动 System 1，异步 Writer/Reviewer 审校轨迹写回库；新 agent 用进化后库完成 10/10 任务（初始库 2/10）。",
+   "meta": "arXiv:2612.27471 · RUA 泛读",
+   "target": "paper-cohere"
   },
   {
    "lead": "4",
-   "title": "Physical Intelligence 发布 π₁ 并以 206 亿美元估值融资 15 亿美元",
-   "detail": "把机器人动作当作与图像、语言并列的第一类模态预训练，连续物理任务时程接近 7 分钟（π0.7 为 39 秒）。",
-   "meta": "Physical Intelligence / Forbes",
-   "target": "labs-pi1"
+   "title": "Anthropic 宣布下一代 Opus 将限制用于 LLM 预训练研究，引发 HN 2,089 分与 X 强烈反弹",
+   "detail": "Anthropic 称安全边界只面向外部 API/产品、内部研发不受限；同步市值单日涨 12% 首次突破 2 万亿美元，研究社区围绕「科学自由」激烈争论。",
+   "meta": "Anthropic / Hacker News",
+   "target": "labs-anthropic-safeguards-ai-research"
   }
  ],
- "callout": "和你最相关：HOI2ROI 值得升级精读（已写 chase），它展示了一条「不从头训端到端策略，而是给现成运动跟踪器 SONIC 补物体/接触条件」的人形搬箱路线，G1 真机 53/60 对原版 0/60。精读的 RMA 则是你做人形全身控制和 sim2real 蒸馏绕不开的底座——把高维特权信息先压成低维瓶颈再做 on-policy 回归，读完对照今天的 RUABench（实时延迟吃掉推理深度），能把「底层 100 Hz 自适应控制」和「上层异步 RUA 调度」两层的时钟分工想得更透。",
- "papersIntro": "今天的精读计划给的是 SigLIP（只为读懂 VLA 而排的前置），按规则跳过；上期精读了 RUA 线的 Lento 1.0，今天改为按需精读蒸馏线的经典 RMA，围绕两个问题：部署时看不到环境参数，机器人怎样从 0.5 s 的本体感知历史里估计出来；特权教师蒸馏出的适应模块比域随机化和显式系统辨识多带来什么。新论文泛读 3 篇：RUA 实时基准 RUABench、从 agent 自身经验中发现技能的 SkillGEM、人形搬箱 loco-manipulation 的 HOI2ROI。可用的新批次是 12-16 和 12-17 两天的 arXiv 列表（周五的列表在出稿时还没发布）。",
- "papersNote": "今天没有 VLA / WAM 方向的论文卡。12-16 写过的 9 篇（Lento 1.0、Playing to Their Strengths、From My Robot to Yours、Democratizing Robot-Use Agents、Neso、RUIBench、Verifiable On-Policy Distillation、ECOS、P²-MOPD）和更早写过的 RUA（Fast-RUA、Robota-RSI、PyRUA-Coder、MobileRUA）都不重复。看过但没写卡的：StreamRUA（arXiv:2612.26902，只有仿真，且建立在冻结的 π0.5 之上）、ReOPD（arXiv:2612.26675，VLA 后训练，方向排除）、DAWN（arXiv:2612.23828，世界模型教师，方向排除）、EgoTrack（arXiv:2612.25410，WAM，方向排除）、Σ0（arXiv:2612.23701，VLA，方向排除）、RehearseBot（arXiv:2612.24939，只有仿真）、Explicit Intelligence（arXiv:2612.26639，有真机但对比计数少）、XR-Harness（arXiv:2612.26417）、FreeStrike（arXiv:2612.26546）、ExtendBFM（arXiv:2612.26057）；See2Push 和 Super Visual Mimic 在 12-16 已看过，仍只有仿真。HF Daily Papers 在这个时间窗内没有发现更突出的 RUA 或蒸馏论文。蒸馏方向本期没有过线的新论文，所以泛读里没有蒸馏新作，蒸馏由精读 RMA 覆盖。领域地图 A 档目前 110 篇，未超过 150。",
- "planSkip": {
-  "skipped": "siglip",
-  "reason": "reading_plan.py next 给出的是 SigLIP（为读懂 VLA 排的前置），按 12-15 起「不收 VLA / WAM」的规则跳过；不改 reading-queue.json 的顺序",
-  "replacement": "rma"
- },
+ "callout": "和你最相关：URA 值得升级精读（已写 chase）——它在不靠特权输入的情况下用本体感知历史推断动力学（显式借鉴 RMA），并且把预训练的世界–价值模型留到部署后，用 5–10 分钟真机数据直接适配健康和老化的 G1，和人形 loco-manipulation / sim2real 贴合度最高。精读的 PPO 则把上期 RMA 的底层训练器补齐，两篇连读能把「并行采样时域 T、minibatch 与价值裁剪」对足式/人形训练稳定性的影响看透。周日本期还附 4 篇「本周 AI 领域精选」（在网站主页面论文区末尾展示）。",
+ "papersIntro": "今天是周日，arXiv 最新一批是 12-18（周五）公布的列表，12-16、12-17 两批上期已经看过。今日新论文泛读 3 篇：RUA 在真实双臂机器人舰队上无人值守自我进化的 COHERE、用人形本体感知历史在真机上几分钟适配动作跟踪器的 URA、让 VLM agent 直接写灵巧手神经策略权重的 WISP。首屏按四问写：研究什么、改了什么、关键结果和条件、对你的阅读价值。",
+ "papersNote": "本期没有 VLA / WAM 方向的论文卡。12-14、12-16、12-18 写过的论文都不重复。蒸馏方向本批没有过线的具身新论文：PhotoDAgger（arXiv:2612.28250）是自动驾驶，MCU 在线蒸馏（arXiv:2612.28663）把 DINOv3 蒸馏到无人机检测小模型，任务偏窄。FOCUS（arXiv:2612.29411）用可观测性筛选示教，但下游策略是微调的 π0.5，按 VLA 方向排除。看过但没写卡的：Native-RUA（arXiv:2612.28879，主要是 RoboDojo、RoboTwin、LIBERO 仿真结果，真机只有定性演示）、GrimoDex（arXiv:2612.28344，灵巧 RUA，只有 Bench2Dex 仿真）、HERON-WorldRUA（arXiv:2612.29099，RoboDojo 仿真）、PEAR-Go（arXiv:2612.29072，只有仿真，提升只有几个点）、AOE（arXiv:2612.28265，真机提升有限）、EgoCraft（arXiv:2612.29351，VLA）。领域地图 A 档目前 110 篇，未超过 150。",
  "papers": [
   {
-   "id": "paper-rma",
+   "id": "paper-ppo",
    "deepRead": true,
-   "onDemand": true,
-   "short": "RMA",
-   "title": "RMA: Rapid Motor Adaptation for Legged Robots",
-   "orgs": "UC Berkeley、CMU（Ashish Kumar、Zipeng Fu、Deepak Pathak、Jitendra Malik；RSS 2021）",
-   "body": "今天的精读计划给的是 SigLIP（只为读懂 VLA 排的前置），按新规则跳过；上期 12-16 精读的是 RUA 线的 Lento 1.0，今天改读蒸馏线的经典 RMA。RMA 先在仿真里训练一个能看到摩擦、负载、地形等特权信息的「教师」基础策略，再用监督回归训练一个适应模块：只看最近 0.5 s 的状态和动作历史，估计出这些信息的 8 维潜在编码。Unitree A1 不经真机微调就能在泡沫、下台阶、油面和沙地等场景行走；仿真成功率 73.5%，接近能直接看到特权信息的 Expert 76.2%，去掉适应模块是 52.1%（Table II）。",
+   "short": "PPO",
+   "title": "Proximal Policy Optimization Algorithms",
+   "orgs": "OpenAI（John Schulman、Filip Wolski、Prafulla Dhariwal、Alec Radford、Oleg Klimov）",
+   "body": "今天精读 AI 基础线的 PPO，计划表里排它是因为 RMA 用 PPO 训练教师策略。只讲两件事：裁剪后的替代目标 L^CLIP 怎样让同一批 on-policy 数据可以被重复用 K 个 epoch，又不让策略一步走太远；以及 Table 1、Figure 3 和 Table 2 分别说明了什么——裁剪优于不加约束和 KL 惩罚，MuJoCo 上 PPO 在 7 个环境中的多数领先，Atari 上学得快但最终分数赢的游戏数不如 ACER。RMA 沿用的正是裁剪到 [0.8, 1.2] 的概率比和 GAE（RMA 补充材料 S1）。",
    "tags": [
-    "蒸馏",
-    "特权信息 teacher-student",
-    "sim2real",
-    "四足行走",
-    "在线适应"
+    "foundation",
+    "RL",
+    "sim2real"
    ],
    "image": {
     "src": "asset:paper-1",
-    "ratio": "2031/1346",
-    "alt": "RMA 方法总览（arXiv:2107.04034 PDF Fig. 2，arXiv HTML 标为 Fig. 1）：A) 仿真训练分两阶段。Phase 1：特权环境参数 e_t（质量、质心、摩擦、地形高度、电机强度）经 Env Factor Encoder (μ) 压成潜变量 z_t，和当前状态 x_t、上一步动作 a_{t-1} 一起送进 Base Policy (π)，输出动作 a_t 到物理仿真；Phase 2：Adaptation Module (φ) 读最近 50 步（图上标 x_{t-51}…x_{t-1}）的状态和动作，预测 ẑ_t，绿色双向箭头 “Regress” 表示用 z_t 做回归目标，π 固定；红色标可训练模块。B) 部署：φ 以 10 Hz 从最近历史估计 ẑ_t，π 以 100 Hz 用 x_t、a_{t-1} 和最近一次 ẑ_t 出 12 个目标关节角；右侧是 A1 在户外落叶小路上的照片",
-    "credit": "arXiv:2107.04034 PDF Fig. 2（从 PDF 高分辨率渲染裁出）",
+    "ratio": "1958/875",
+    "alt": "PPO Figure 1（arXiv:1707.06347）：左图 A>0，横轴概率比 r，纵轴 L^CLIP，曲线从 0 线性上升，在 r=1+ε 处折成水平线；右图 A<0，曲线在 r≤1−ε 时为水平线，r 增大后向下倾斜。两图红点都在 r=1",
+    "credit": "arXiv:1707.06347 Figure 1（PDF 以 300 dpi 渲染后裁出）",
     "file": "paper-1.png"
    },
    "images": [
     {
      "src": "asset:paper-1",
-     "ratio": "2031/1346",
-     "alt": "RMA 方法总览（arXiv:2107.04034 PDF Fig. 2，arXiv HTML 标为 Fig. 1）：A) 仿真训练分两阶段。Phase 1：特权环境参数 e_t（质量、质心、摩擦、地形高度、电机强度）经 Env Factor Encoder (μ) 压成潜变量 z_t，和当前状态 x_t、上一步动作 a_{t-1} 一起送进 Base Policy (π)，输出动作 a_t 到物理仿真；Phase 2：Adaptation Module (φ) 读最近 50 步（图上标 x_{t-51}…x_{t-1}）的状态和动作，预测 ẑ_t，绿色双向箭头 “Regress” 表示用 z_t 做回归目标，π 固定；红色标可训练模块。B) 部署：φ 以 10 Hz 从最近历史估计 ẑ_t，π 以 100 Hz 用 x_t、a_{t-1} 和最近一次 ẑ_t 出 12 个目标关节角；右侧是 A1 在户外落叶小路上的照片",
-     "credit": "arXiv:2107.04034 PDF Fig. 2（从 PDF 高分辨率渲染裁出）",
+     "ratio": "1958/875",
+     "alt": "PPO Figure 1（arXiv:1707.06347）：左图 A>0，横轴概率比 r，纵轴 L^CLIP，曲线从 0 线性上升，在 r=1+ε 处折成水平线；右图 A<0，曲线在 r≤1−ε 时为水平线，r 增大后向下倾斜。两图红点都在 r=1",
+     "credit": "arXiv:1707.06347 Figure 1（PDF 以 300 dpi 渲染后裁出）",
      "file": "paper-1.png"
     },
     {
      "src": "asset:paper-1b",
-     "ratio": "2035/1339",
-     "alt": "RMA 室内真机结果（arXiv:2107.04034 PDF Fig. 3，HTML 标为 Fig. 2），每项 5 次试验，三行分别是 RMA、RMA w/o Adapt、A1 原厂控制器。左列照片与小表：Uneven Foam 成功率 80 / 0 / 20；Upward Incline 100 / 20 / 100；Mattress 100 / 0 / 100；右列：Step Down-15 100 / 0 / 60（图注正文写 80%，与表中 100 不一致）；Step Up-6 100 / 40 / 80；Step Up-8 60 / 0 / 20。底部 Payload Analysis：负载 0–12 kg 下的成功率、TTF、距离曲线，红线 RMA、绿线 RMA w/o Adapt、黑线 A1；绿线在 5 kg 附近成功率掉到 0，黑线从 8 kg 起明显下降，红线到 12 kg 仍保持较高",
-     "credit": "arXiv:2107.04034 PDF Fig. 3（从 PDF 高分辨率渲染裁出）",
+     "ratio": "2000/950",
+     "alt": "PPO Figure 3（arXiv:1707.06347）：7 个 MuJoCo 环境（HalfCheetah、Hopper、InvertedDoublePendulum、InvertedPendulum、Reacher、Swimmer、Walker2d，均 -v1）上 6 种算法训练 100 万步的学习曲线，横轴 0–1000000 步。图例：A2C 蓝、A2C + Trust Region 绿、CEM 红、PPO (Clip) 紫、Vanilla PG Adaptive 黄、TRPO 青",
+     "credit": "arXiv:1707.06347 Figure 3（PDF 以 300 dpi 渲染后裁出）",
      "file": "paper-1b.png"
     },
     {
-     "src": "asset:paper-5",
-     "ratio": "2020/1620",
-     "alt": "RMA 走油面塑料布时的适应过程（arXiv:2107.04034 PDF Fig. 4，HTML 标为 Fig. 3）：顶部四张照片是 A1 在铺了油的塑料布上行走，足端另套塑料；中间是四只脚（RL、RR、FL、FR）的接触时序，约 2 s 开始打滑、步态节奏被打乱（红色背景段），之后恢复；下面是膝关节力矩曲线，适应后幅值略高；最下面是适应模块估计的 ẑ 第 1、5 维（中值滤波），打滑后明显变化，恢复步态后没有回到原值。底部时间轴分为 Default Gait、Adaptation、Recovered Gait",
-     "credit": "arXiv:2107.04034 PDF Fig. 4（从 PDF 高分辨率渲染裁出）",
-     "file": "paper-5.png"
-    }
-   ],
-   "links": [
-    {
-     "title": "arXiv:2107.04034",
-     "href": "https://arxiv.org/abs/2107.04034",
-     "site": "arXiv"
+     "src": "asset:paper-1c",
+     "ratio": "2000/537",
+     "alt": "PPO Figure 4（arXiv:1707.06347）：Roboschool 3D 人形三个任务的 PPO 学习曲线，每个子图两条曲线。左 RoboschoolHumanoid-v0（0–50M 步，纵轴到约 4000）；中 RoboschoolHumanoidFlagrun-v0（0–100M 步）；右 RoboschoolHumanoidFlagrunHarder-v0（0–100M 步）",
+     "credit": "arXiv:1707.06347 Figure 4（PDF 以 300 dpi 渲染后裁出）",
+     "file": "paper-1c.png"
     },
     {
-     "title": "项目页（含视频）",
-     "href": "https://ashish-kmr.github.io/rma-legged-robots/",
-     "site": "项目页"
+     "src": "asset:paper-1d",
+     "ratio": "2000/500",
+     "alt": "PPO Algorithm 1（Actor-Critic Style，arXiv:1707.06347）：外层 for iteration；内层 for actor=1..N：用 π_θold 在环境中跑 T 步，计算优势估计 Â1..ÂT；然后对 surrogate L 以 K 个 epoch、minibatch 大小 M ≤ NT 优化 θ；θold ← θ",
+     "credit": "arXiv:1707.06347 Algorithm 1（PDF 以 300 dpi 渲染后裁出）",
+     "file": "paper-1d.png"
     }
    ],
    "deep": {
-    "scope": "材料范围：arXiv:2107.04034v1 的 PDF 全文（15 页，含补充材料 S1–S2、Algorithm 1–2、Fig. S2–S4）和 arXiv HTML 全文，逐段读；Table I、Table II 和 Fig. 3 的数字从 PDF 页面渲染图逐格核对。核对了三篇相关论文的原文：Lee et al. 2020（arXiv:2010.11251）、Real-World Humanoid Locomotion with RL（arXiv:2303.03381）、VP-Nav（arXiv:2112.02094）、A-RMA（arXiv:2205.15299）。没有跑代码。图号按 PDF 计：teaser Fig. 1、方法 Fig. 2、室内 Fig. 3、油面 Fig. 4；arXiv HTML 把 teaser 和方法图都标成 Fig. 1，室内是 Fig. 2，油面是 Fig. 3。",
+    "scope": "材料范围：arXiv:1707.06347 v2（2017 年 8 月 28 日）PDF 全文 12 页，包括 Sec. 1–7、附录 A 超参数表（Table 3–5）和附录 B 的 49 个 Atari 游戏曲线（Figure 6）与分数表（Table 6）；公式以 PDF 页面图像核对。为写 research 和后续工作，另外打开核对了 RMA（arXiv:2107.04034）Sec. IV-B 与补充材料 S1、Algorithm 1，legged_gym / Rudin et al.（arXiv:2109.11978）Sec. 2.2 与附录 A.4，DeepMimic（arXiv:1804.02717）Sec. 4 与训练部分，A-RMA（arXiv:2205.15299）Fig. 2 图注。没有跑代码；Figure 3 没有数值表，只做定性描述。",
     "twoThings": [
-     "部署时看不到摩擦、负载、地形，机器人怎样在不到 1 s 内「猜」出它们？为什么猜的是 8 维潜在编码 z，而不是 17 维物理参数 e 本身？",
-     "特权教师 + 监督蒸馏出的适应模块，到底比域随机化、系统辨识和「直接把历史喂给策略」多带来了什么？仿真 Table II 和真机 Fig. 3 分别能支持到哪一步？"
+     "同一批 on-policy 数据，为什么普通策略梯度只能更新一次，而 PPO 能拿来做 K 个 epoch 的 minibatch 更新？裁剪概率比 r_t(θ) 在优势为正和为负时分别截掉了什么？",
+     "PPO 的「好」具体好在哪：Table 1 里裁剪、自适应 KL、固定 KL 的差距，Figure 3 里 PPO 与 TRPO 的对比，以及 Atari 上「学得快」和「最终分数高」两个指标给出不同赢家——这些证据各自能支持到哪一步？"
     ],
     "opening": [
-     "Unitree A1 是一台约 12 kg 的四足机器人。让它在仿真里学会走路不难，难的是直接放到真机上：同一套关节指令，踩在泡沫、油面或背上压了 8 kg 时，实际动作会不一样，而机器人并不知道地面摩擦、负载或电机状态。常见做法有两类：域随机化，让一个策略对各种参数都「差不多能走」，代价是保守；或者到新环境里先收集几分钟数据再估计参数，可机器人还没学会在那里走，收集数据本身就容易摔倒（Sec. I）。",
-     "RMA 的押注是：命令的动作和实际动作之间的偏差，本身就带着环境信息，类似卡尔曼滤波从观测历史里估计状态（Sec. I）。于是它把策略拆成两部分：基础策略 π 负责 100 Hz 出关节目标，但需要一个描述环境的 8 维向量 z；适应模块 φ 负责从最近 0.5 s 的状态-动作历史里估计 ẑ，以 10 Hz 更新。训练全在仿真里完成，部署到 A1 时不校准仿真、不在真机上微调。如果这个想法成立，实验里应该看到：加上 φ 之后，在训练没见过的软地面、台阶和负载上明显好于去掉 φ 的版本，并且接近一个「直接知道 z」的上限。"
+     "设想在仿真里训练一个双足或四足策略：策略 π_θ 每一步看状态 s_t、输出动作 a_t，环境返回奖励。策略梯度方法反复做两件事：用当前策略采样一批轨迹，再朝「提高优势 Â_t 为正的动作概率、降低 Â_t 为负的动作概率」的方向更新（Eq. 1–2）。问题在于这批数据是旧策略 π_θold 采的，更新一步之后策略就变了，再用同一批数据继续更新，理论上不再成立。【作者解释】作者说，在同一批轨迹上对 L^PG 做多步优化「not well-justified」，经验上常导致破坏性的大幅策略更新（Sec. 2.1）。",
+     "作者动手前最强的做法是 TRPO：最大化概率比 r_t(θ) = π_θ(a_t|s_t) / π_θold(a_t|s_t) 加权的优势，同时约束新旧策略的平均 KL 不超过 δ，用共轭梯度近似求解（Eq. 3–4）。【作者解释】作者指出 TRPO 实现相对复杂，而且和带噪声的结构（如 dropout）或参数共享（策略与价值函数共享，或与辅助任务共享）不兼容（Sec. 1）。PPO 押注的核心想法是：不用约束，而是改写目标函数本身——把 r_t 超出 [1−ε, 1+ε] 且让目标变好的那部分收益截掉，得到一个对未裁剪目标的悲观（下界）估计 L^CLIP（Eq. 7）。如果这个想法成立，实验里应该看到：同一批数据多轮更新不会崩，而且裁剪版本比不加约束、比 KL 惩罚都好。Table 1 正是在检验这一点。"
     ],
     "method": [
      {
-      "q": "一个真实样本：A1 从木地板踏上油面塑料布，接下来 3 秒发生了什么？",
+      "q": "一次 PPO 迭代里，一批数据从采样到更新经历了什么？",
       "blocks": [
        {
-        "p": "【原文结果】论文在 Sec. V-D 和 PDF Fig. 4 里记录了这个样本：地面铺塑料布并倒油，机器人足端再套一层塑料。机器人以默认步态前进，大约 2 s 时开始打滑，步态节奏被打乱，随后进入适应阶段，最后恢复行走；作者报告油面 90% 的试验成功。下面沿这个样本，把一次控制周期里的数据流走一遍。"
-       },
-       {
-        "figure": {
-         "img": {
-          "src": "asset:paper-1",
-          "ratio": "2031/1346",
-          "alt": "RMA 方法总览（arXiv:2107.04034 PDF Fig. 2，arXiv HTML 标为 Fig. 1）：A) 仿真训练分两阶段。Phase 1：特权环境参数 e_t（质量、质心、摩擦、地形高度、电机强度）经 Env Factor Encoder (μ) 压成潜变量 z_t，和当前状态 x_t、上一步动作 a_{t-1} 一起送进 Base Policy (π)，输出动作 a_t 到物理仿真；Phase 2：Adaptation Module (φ) 读最近 50 步（图上标 x_{t-51}…x_{t-1}）的状态和动作，预测 ẑ_t，绿色双向箭头 “Regress” 表示用 z_t 做回归目标，π 固定；红色标可训练模块。B) 部署：φ 以 10 Hz 从最近历史估计 ẑ_t，π 以 100 Hz 用 x_t、a_{t-1} 和最近一次 ẑ_t 出 12 个目标关节角；右侧是 A1 在户外落叶小路上的照片",
-          "credit": "arXiv:2107.04034 PDF Fig. 2（从 PDF 高分辨率渲染裁出）",
-          "file": "paper-1.png"
-         },
-         "read": "怎么读这张图：先看上半部分 A 的 Phase 1，左边 e_t 经 μ 变成 z_t 进入 π，这是只有仿真里才拿得到的特权通路；再看 Phase 2，左边换成历史窗口，φ 输出 ẑ_t，绿色 “Regress” 箭头指向 z_t，是监督学习的目标。下半部分 B 是部署：e_t 和 μ 都消失了，只剩 φ（10 Hz）和 π（100 Hz）两条异步支路。"
-        }
+        "p": "【原文结果】PPO 属于「采样—优化」交替的方法。Algorithm 1 的一次迭代：N 个并行 actor 各自用旧策略 π_θold 在环境里跑 T 步，得到 N·T 个样本；对每段轨迹计算优势估计 Â_1…Â_T；然后在这批数据上，用 minibatch 大小 M ≤ N·T、共 K 个 epoch 优化替代目标 L；最后令 θ_old ← θ，进入下一轮采样（Sec. 5，Algorithm 1）。"
        },
        {
         "steps": [
          {
           "k": "这一刻看到什么",
-          "v": "【原文结果】策略只用本体感知：30 维状态 x_t = 12 个关节位置、12 个关节速度、躯干 roll/pitch、4 个二值足端接触（Sec. IV-A），再加 12 维上一步动作 a_{t-1}。没有相机、没有力传感器直接测摩擦。训练时仿真额外给出 17 维环境参数 e_t：质量和质心位置（3）、12 个电机强度、摩擦系数、脚下局部地形高度；部署时这些都拿不到。"
+          "v": "【原文结果】MuJoCo 实验里策略是两层 64 单元、tanh 激活的全连接网络，输出高斯分布的均值，标准差是可学习的变量；策略和价值函数不共享参数（Sec. 6.1）。【我的解读】这里的策略只看当前状态，没有特权信息；后来 RMA 的教师策略则把特权环境参数编码成的 z_t 也放进输入（RMA Sec. IV-B）。"
          },
          {
-          "k": "适应模块估计 ẑ",
-          "v": "【原文结果】φ 是 1-D CNN：先把每步状态和动作嵌入 32 维，再沿时间卷积（Sec. IV-B）。输入是最近 k=50 步、即 0.5 s 的历史，输出 8 维 ẑ_t（Sec. III-B）。在油面样本里，打滑后 ẑ 的第 1、5 维明显变化，步态恢复后仍保持新值（PDF Fig. 4）。【作者解释】这说明适应模块「检测到了打滑」，并且一直记得地面仍然滑。"
+          "k": "「正确答案」从哪来",
+          "v": "【原文结果】没有监督标签。每个样本的训练信号是优势估计 Â_t：用学到的状态价值函数 V(s) 做方差缩减，作者举的例子是 GAE 和 A3C 的有限时域估计（Sec. 5）。截断版 GAE 为 Â_t = δ_t + (γλ)δ_{t+1} + … + (γλ)^{T−t−1} δ_{T−1}，其中 δ_t = r_t + γV(s_{t+1}) − V(s_t)；λ = 1 时退化为 A3C 的估计（Eq. 10–12）。"
          },
          {
-          "k": "基础策略出动作",
-          "v": "【原文结果】π 是 3 层 MLP（隐藏层 128），输入 x_t、a_{t-1}、最近一次 ẑ_t，输出 12 个目标关节角，由 PD 控制器转成力矩，Kp=55、Kd=0.8，目标速度为 0（Sec. III-A、IV-A）。"
+          "k": "损失在鼓励什么",
+          "v": "【原文结果】共享策略和价值网络时，最大化 L^CLIP+VF+S_t(θ) = Ê_t[ L^CLIP_t(θ) − c_1 L^VF_t(θ) + c_2 S[π_θ](s_t) ]，其中 L^VF 是 (V_θ(s_t) − V_t^targ)^2，S 是熵奖励，c_1、c_2 是系数（Eq. 9）。MuJoCo 实验不共享参数、不用熵奖励，所以 c_1、c_2 不起作用（Sec. 6.1）；Atari 实验用 c_1 = 1、c_2 = 0.01（Table 5）。"
          },
          {
-          "k": "什么时候拿到新估计",
-          "v": "【原文结果】φ 约每 0.1 s（10 Hz）更新一次 ẑ，π 每 0.01 s（100 Hz）用「最近一次」的 ẑ 出动作，两者没有统一时钟（Sec. III-C）。【作者解释】异步执行实际不影响性能，因为 ẑ 在真实世界里变化相对不频繁。"
+          "k": "会改变结论的参数",
+          "v": "【原文结果】MuJoCo：T = 2048，Adam 步长 3×10⁻⁴，K = 10 个 epoch，minibatch 64，γ = 0.99，λ = 0.95（Table 3）。Roboschool 人形：T = 512，K = 15，minibatch 4096，32 个 actor（locomotion）或 128 个（flagrun），Adam 步长按目标 KL 调整，动作分布的对数标准差从 −0.7 线性退火到 −1.6（Table 4）。Atari：T = 128，8 个 actor，K = 3，minibatch 32×8，裁剪参数 ε = 0.1×α，学习率 2.5×10⁻⁴×α，α 在训练中从 1 线性退火到 0（Table 5）。【我的解读】同一篇论文里 K 从 3 到 15、ε 从 0.1 到 0.2 都出现过，读后面的机器人论文时不能默认它们都用「PPO 默认超参」。"
          }
         ]
+       },
+       {
+        "figure": {
+         "img": {
+          "src": "asset:paper-1d",
+          "ratio": "2000/500",
+          "alt": "PPO Algorithm 1（Actor-Critic Style，arXiv:1707.06347）：外层 for iteration；内层 for actor=1..N：用 π_θold 在环境中跑 T 步，计算优势估计 Â1..ÂT；然后对 surrogate L 以 K 个 epoch、minibatch 大小 M ≤ NT 优化 θ；θold ← θ",
+          "credit": "arXiv:1707.06347 Algorithm 1（PDF 以 300 dpi 渲染后裁出）",
+          "file": "paper-1d.png"
+         },
+         "read": "怎么读这张图：从上往下读。最外层是迭代；中间的 actor 循环只负责采样——每个 actor 用同一个旧策略跑 T 步并算优势，此时参数不变。关键在倒数第三行：优化的对象是 surrogate L（裁剪目标或 KL 惩罚目标），并且在同一批 N·T 个样本上跑 K 个 epoch，这就是 PPO 与「每个样本只更新一次」的普通策略梯度的区别。最后一行把 θ 记为新的 θ_old，下一批数据由更新后的策略采集，所以 PPO 仍然是 on-policy 方法。"
+        }
        }
       ]
      },
      {
-      "q": "Phase 1：特权教师怎样学会「按环境调整」？",
+      "q": "裁剪替代目标 L^CLIP 到底截掉了什么？",
       "blocks": [
        {
-        "p": "【原文结果】环境编码器 μ（3 层 MLP，256、128）把 17 维 e_t 压成 8 维 z_t，π 和 μ 用 PPO 端到端联合训练，15,000 次迭代，约 24 小时、12 亿步（Sec. III-A、IV-B）。因为 π 能看到 z，它不必对所有环境用同一种保守步态，而是可以针对当前摩擦、负载改变动作。"
+        "p": "【原文结果】TRPO 最大化的替代目标来自 conservative policy iteration，记为 L^CPI(θ) = Ê_t[ r_t(θ) Â_t ]（Eq. 6）；不加约束地最大化它会导致过大的策略更新（Sec. 3）。PPO 提出 L^CLIP(θ) = Ê_t[ min( r_t(θ)Â_t, clip(r_t(θ), 1−ε, 1+ε)Â_t ) ]，ε 是超参数，例如 0.2（Eq. 7）。"
        },
        {
-        "p": "【原文结果】奖励鼓励以最高 0.35 m/s 前进，并惩罚侧移、做功、地面冲击、力矩抖动、动作幅度、关节速度、姿态倾斜、竖直加速度和足端打滑；惩罚项开始时乘一个小系数 k_0=0.03，按 k_{t+1}=k_t^0.997 逐渐加大，否则策略会学会原地不动甚至摔倒（Sec. III-A、补充 S1）。地形由分形地形生成器产生，不用参考轨迹或预设足端轨迹。"
+        "steps": [
+         {
+          "k": "Â_t > 0：这个动作比平均好",
+          "v": "【原文结果】Figure 1 左图：r 从 0 增大时目标线性上升，到 r = 1+ε 之后变成水平线。也就是说，即使把这个好动作的概率提高到旧策略的 1+ε 倍以上，目标也不再增加，梯度为零。【我的解读】红点在 r = 1，是每次更新的起点。"
+         },
+         {
+          "k": "Â_t < 0：这个动作比平均差",
+          "v": "【原文结果】Figure 1 右图：r 小于 1−ε 时目标是水平线，r 超过 1−ε 后向下倾斜。把坏动作的概率压到旧策略的 1−ε 倍以下，不会再得到额外收益（Sec. 3，Figure 1）。"
+         },
+         {
+          "k": "为什么取 min",
+          "v": "【作者解释】取未裁剪项和裁剪项的最小值，使最终目标成为未裁剪目标的下界（悲观估计）：只有当概率比的变化会让目标变好时才忽略它，让目标变坏时仍然计入（Sec. 3）。在 θ_old 附近（r = 1）L^CLIP 与 L^CPI 一阶相同，离得越远差别越大。"
+         },
+         {
+          "k": "一个样本走一遍",
+          "v": "【说明性示例】假设某个样本 Â_t = +2，ε = 0.2。第 1 个 epoch 时 r = 1，这一项是 2。几轮更新后新策略把这个动作的概率提高到旧策略的 1.3 倍，未裁剪项是 2.6，裁剪项是 1.2×2 = 2.4，取 min 得 2.4；如果继续升到 1.5 倍，未裁剪项 3.0，但裁剪项仍是 2.4，min 仍是 2.4，这一项不再推动更新。反过来，如果更新把这个好动作的概率降到 0.7 倍，未裁剪项 1.4，裁剪项 0.8×2 = 1.6，取 min 得 1.4——目标变差的方向没有被截掉，仍有梯度把它拉回来。数字是为说明规则构造的，不是论文结果。"
+         }
+        ]
        },
        {
-        "table": {
-         "caption": "Table I：环境参数的训练和测试范围",
-         "source": "照 arXiv:2107.04034 Table I 抄录",
-         "columns": [
-          "参数",
-          "训练范围",
-          "测试范围"
-         ],
-         "rows": [
-          [
-           "Friction",
-           "[0.05, 4.5]",
-           "[0.04, 6.0]"
-          ],
-          [
-           "Kp",
-           "[50, 60]",
-           "[45, 65]"
-          ],
-          [
-           "Kd",
-           "[0.4, 0.8]",
-           "[0.3, 0.9]"
-          ],
-          [
-           "Payload (kg)",
-           "[0, 6]",
-           "[0, 7]"
-          ],
-          [
-           "Center of Mass (cm)",
-           "[-0.15, 0.15]",
-           "[-0.18, 0.18]"
-          ],
-          [
-           "Motor Strength",
-           "[0.90, 1.10]",
-           "[0.88, 1.22]"
-          ],
-          [
-           "Re-sample Probability",
-           "0.004",
-           "0.01"
-          ]
-         ]
-        },
-        "read": "怎么读这张表：测试范围每一项都比训练范围宽，仿真测试考的是范围外推；但真机上的泡沫、床垫、油面、沙地并不在这张表里，它们是训练中没建模的接触类型。最后一行是一个 episode 内每步重新采样环境参数的概率，测试时更频繁，所以仿真里环境会在行走途中变化。"
+        "figure": {
+         "img": {
+          "src": "asset:paper-1",
+          "ratio": "1958/875",
+          "alt": "PPO Figure 1（arXiv:1707.06347）：左图 A>0，横轴概率比 r，纵轴 L^CLIP，曲线从 0 线性上升，在 r=1+ε 处折成水平线；右图 A<0，曲线在 r≤1−ε 时为水平线，r 增大后向下倾斜。两图红点都在 r=1",
+          "credit": "arXiv:1707.06347 Figure 1（PDF 以 300 dpi 渲染后裁出）",
+          "file": "paper-1.png"
+         },
+         "read": "怎么读这张图：左右两幅分开看。左图是优势为正的样本，沿横轴 r 从左往右看：曲线先是斜线，过了虚线 r = 1+ε 就变平，说明「把好动作的概率提得更高」在这里不再加分。右图是优势为负的样本，纵轴向下为正方向要注意：r 小于虚线 1−ε 时曲线是平的，往右越过 1−ε 后向下走，说明「坏动作概率没有被压下去」会被惩罚，「压得过低」不再加分。两幅图的红点都在 r = 1，即更新开始的位置。"
+        }
        }
       ]
      },
      {
-      "q": "Phase 2：适应模块的「正确答案」从哪来，为什么要用 on-policy 数据？",
+      "q": "裁剪和 KL 惩罚是什么关系？为什么作者最后选了裁剪？",
       "blocks": [
        {
-        "p": "【原文结果】目标值是 Phase 1 的 μ(e_t)，也就是教师算出的 z_t；φ 用 MSE ‖ẑ_t − z_t‖² 做监督回归，Adam，1,000 次迭代，约 3 小时、8,000 万步（Sec. III-B、IV-B）。这就是 RMA 里的蒸馏：教师是能看到特权信息的 μ，学生是只能看历史的 φ，蒸馏的对象不是动作，而是教师内部的环境表示。"
+        "p": "【原文结果】另一条路线是在目标里减去 β·KL[π_θold, π_θ]，并自适应调整 β：每次更新后算 d = Ê_t[KL]，若 d < d_targ/1.5 则 β ← β/2，若 d > d_targ×1.5 则 β ← β×2（Sec. 4，Eq. 8）。作者写明实验中 KL 惩罚不如裁剪目标，收录它是因为它是一个重要基线（Sec. 4）。【作者解释】TRPO 的理论其实支持惩罚形式而不是约束形式，但固定的 β 很难在不同问题上、甚至同一问题的不同训练阶段都合适（Sec. 2.2）。"
        },
        {
-        "p": "【原文结果】如果用教师 z_t 驱动 π 来收集历史，数据里只有走得很顺的轨迹；部署时 φ 的估计不可能完美，机器人会偏离这些轨迹。所以作者从随机初始化的 φ 开始，用 π 配合 φ 当前的 ẑ 滚动收集数据，再用真实 z_t 训练 φ，反复迭代直到收敛，并说明这类似 Ross et al. 的 DAgger [45]（Sec. III-B）。【作者解释】这样 φ 能见到足够多的「探索轨迹」，部署时更鲁棒。"
-       },
-       {
-        "p": "【原文结果】为什么预测 z 而不是 e：作者指出 z 只编码「为了适应当前环境，行为该怎样改变」，不要求还原物理参数本身（Sec. III-B）。【作者解释】Sec. I 给了三点推测：φ 相当于学会了把一段历史映射到系统辨识问题的解；z 是低维非线性投影，能绕开参数互相抵消带来的不可辨识；训练覆盖的情况要能包住真机会遇到的情况。"
-       },
-       {
-        "p": "【原文结果】为什么不直接训练一个吃历史的策略：作者说这样做 (a) 在仿真里步态不自然、性能差，(b) 在机载算力上只能跑 10 Hz，(c) 没有异步结构（Sec. III-C）。论文没有给这个对照的数字表。【我的解读】拆成两个模块后，高频控制回路保持很小，低频模块可以慢慢算历史，这是工程上很实用的一点，但「不拆就更差」目前只有作者的定性说法。"
+        "p": "【原文结果】Figure 2 在 Hopper-v1 的首个策略更新上，沿 θ_old 到 PPO 更新后参数的方向做线性插值，画出 KL、L^CPI、只裁剪不取 min 的项和 L^CLIP。更新后的策略与初始策略 KL 约 0.02，L^CLIP 恰好在这一点附近达到最大（Figure 2 图注）。【作者解释】作者据此说 L^CLIP 是 L^CPI 的下界，并对过大的策略更新施加惩罚（Sec. 3）。【我的解读】注意 L^CLIP 在越过最大值后会下降，所以它不是「更新越大越好」的目标；但它也不是硬约束，Figure 2 只展示了一次更新。"
        }
       ]
      }
     ],
     "experiments": [
      {
-      "title": "Table II：仿真里，适应模块离「知道答案」的上限有多近",
-      "question": "在测试范围更宽、环境途中会变的仿真里，ẑ 替代真实 z 损失多少？和域随机化、显式系统辨识、需要测试环境样本的 AWR 比怎样？",
-      "setup": "按 Table I 的测试范围采样，测试时每步以 0.01 的概率重新采样环境参数；3 个随机初始化策略，每个 1,000 个 episode 取平均。Expert 直接用真实 z_t，是上限；Robust 是不输入 z 的域随机化策略；SysID 预测 ê_t 而不是 ẑ_t；AWR 用测试环境里的 40k 个样本离线优化 ẑ；RMA w/o Adapt 是去掉适应模块的基础策略（Table II、Sec. V）。",
-      "observed": "【原文结果】成功率：Robust 62.4%、SysID 56.5%、AWR 41.7%、RMA w/o Adapt 52.1%、RMA 73.5%、Expert 76.2%。RMA 的 TTF 0.85、Reward 5.22、Distance 1.34 m，Expert 为 0.86、5.23、1.35 m。力矩 / 平滑度 / 地面冲击：RMA 500.00 / 92.85 / 4.27，Expert 485.07 / 85.56 / 3.90。",
-      "verdict": "在这组仿真设置里，用历史估计的 ẑ 几乎追平直接给真实 z 的上限（73.5% 对 76.2%），比去掉适应模块高 21.4 个百分点；显式回归物理参数的 SysID（56.5%）没有超过域随机化（62.4%），和「不必还原物理参数」的设计一致。",
+      "title": "Table 1：裁剪、KL 惩罚和不加约束，哪种替代目标最好",
+      "question": "要区分两种解释：PPO 的收益来自「同一批数据多轮更新」本身；还是来自「裁剪」这种限制更新幅度的具体方式。",
+      "setup": "7 个 MuJoCo 连续控制任务（HalfCheetah、Hopper、InvertedDoublePendulum、InvertedPendulum、Reacher、Swimmer、Walker2d，均为 -v1），每个训练 100 万步；每种设置在每个环境跑 3 个随机种子。每次运行取最后 100 个 episode 的平均回报，按环境平移缩放，使随机策略为 0、最好结果为 1，再对 21 次运行取平均（Sec. 6.1）。比较不加裁剪也不加惩罚、裁剪 ε ∈ {0.1, 0.2, 0.3}、自适应 KL d_targ ∈ {0.003, 0.01, 0.03}、固定 KL β ∈ {0.3, 1, 3, 10}；其余超参数见 Table 3。",
+      "observed": "【原文结果】不加裁剪或惩罚 −0.39；裁剪 ε = 0.1 / 0.2 / 0.3 分别为 0.76 / 0.82 / 0.70；自适应 KL d_targ = 0.003 / 0.01 / 0.03 分别为 0.68 / 0.74 / 0.71；固定 KL β = 0.3 / 1 / 3 / 10 分别为 0.62 / 0.71 / 0.72 / 0.69（Table 1）。不加裁剪或惩罚得负分，是因为其中一个环境（half cheetah）的分数很低，比初始随机策略还差（Sec. 6.1）。作者还试过在对数空间裁剪，效果没有更好（Sec. 6.1）。",
+      "verdict": "在这 7 个仿真任务、100 万步的设置下，裁剪 ε = 0.2 的归一化分数最高（0.82），高于自适应 KL 的最好值 0.74 和固定 KL 的最好值 0.72；不加任何限制的多轮更新会失败。这支持「需要限制更新幅度」，并且在这组对照里裁剪优于 KL 惩罚。",
+      "lookAgain": "裁剪的三个 ε 之间也有差距（0.76、0.82、0.70），说明结果对 ε 有一定敏感性；每种设置只对 21 次运行取平均，表中没有给方差。归一化分数是相对的：1 对应的是这组实验里该环境的最好结果，不等于任务被解决。",
       "table": {
-       "caption": "Table II：仿真测试结果（3 个随机种子 × 1,000 episodes）",
-       "source": "照 arXiv:2107.04034 Table II 抄录",
+       "caption": "Table 1：连续控制基准上各替代目标与超参数设置的平均归一化分数",
+       "source": "照 arXiv:1707.06347 Table 1 抄录；21 次运行（7 个环境 × 3 个种子）的平均；β 初始值为 1",
        "columns": [
-        "方法",
-        "Success (%)",
-        "TTF",
-        "Reward",
-        "Distance (m)",
-        "Samples",
-        "Torque",
-        "Smoothness",
-        "Ground Impact"
+        "algorithm",
+        "avg. normalized score"
        ],
        "rows": [
         [
-         "Robust [52, 40]",
-         "62.4",
-         "0.80",
-         "4.62",
-         "1.13",
-         "0",
-         "527.59",
-         "122.50",
-         "4.20"
+         "No clipping or penalty",
+         "-0.39"
         ],
         [
-         "SysID [57]",
-         "56.5",
-         "0.74",
-         "4.82",
-         "1.17",
-         "0",
-         "565.85",
-         "149.75",
-         "4.03"
+         "Clipping, \u000f = 0.1",
+         "0.76"
         ],
         [
-         "AWR [41]",
-         "41.7",
-         "0.65",
-         "4.17",
-         "0.95",
-         "40k",
-         "599.71",
-         "162.60",
-         "4.02"
+         "Clipping, \u000f = 0.2",
+         "0.82"
         ],
         [
-         "RMA w/o Adapt",
-         "52.1",
-         "0.75",
-         "4.72",
-         "1.15",
-         "0",
-         "524.18",
-         "106.25",
-         "4.55"
+         "Clipping, \u000f = 0.3",
+         "0.70"
         ],
         [
-         "RMA",
-         "73.5",
-         "0.85",
-         "5.22",
-         "1.34",
-         "0",
-         "500.00",
-         "92.85",
-         "4.27"
+         "Adaptive KL dtarg = 0.003",
+         "0.68"
         ],
         [
-         "Expert",
-         "76.2",
-         "0.86",
-         "5.23",
-         "1.35",
-         "0",
-         "485.07",
-         "85.56",
-         "3.90"
+         "Adaptive KL dtarg = 0.01",
+         "0.74"
+        ],
+        [
+         "Adaptive KL dtarg = 0.03",
+         "0.71"
+        ],
+        [
+         "Fixed KL, β = 0.3",
+         "0.62"
+        ],
+        [
+         "Fixed KL, β = 1.",
+         "0.71"
+        ],
+        [
+         "Fixed KL, β = 3.",
+         "0.72"
+        ],
+        [
+         "Fixed KL, β = 10.",
+         "0.69"
         ]
+       ],
+       "align": [
+        "start",
+        "end"
        ]
       },
-      "read": "怎么读这张表：先看 Success 一列的最后三行，w/o Adapt 52.1 → RMA 73.5 → Expert 76.2，这是「适应模块贡献」和「估计误差代价」；再看 Samples 一列，只有 AWR 需要 40k 个测试环境样本，而且成功率最低，作者解释是环境不断变化时 AWR 适应太慢。第二眼看最后三列：RMA 的力矩和平滑度略差于 Expert，说明估计误差主要体现在动作质量上，而不是成功率上。",
-      "lookAgain": "【我的解读】RMA w/o Adapt 52.1% 低于 Robust 62.4%：去掉适应模块的基础策略是配合 z 训练的，本来就不是为「不知道环境」设计的，所以这个消融衡量的是「同一基础策略有没有 ẑ」，不能直接当作 RMA 相对域随机化的全部优势。Robust 与 RMA 的比较（62.4 对 73.5）更接近后者。"
+      "read": "怎么读这张表：先看第一行 −0.39，这是「同一批数据多轮更新但不限制幅度」的结果，低于随机策略的 0。再看第 2–4 行裁剪，最好是 ε = 0.2 的 0.82。然后和第 5–7 行自适应 KL（最好 0.74）、第 8–11 行固定 KL（最好 0.72）比：三种限制方式都远好于不限制，裁剪在这组设置下最高。第二眼注意：每种方式都挑了自己最好的超参数来比，所以这是各自调过参之后的比较。"
      },
      {
-      "title": "Fig. 3：室内真机，适应模块在哪些场景起作用",
-      "question": "不校准、不微调直接上 A1，RMA 在训练没建模的软地面、台阶、斜坡和负载上，比 A1 原厂 MPC 控制器和去掉适应模块的版本好多少？",
-      "setup": "每个方法每项 5 次试验；若某方法明显失败，只做两次就记为失败，以免损坏硬件。对照只有 A1 原厂控制器和 RMA w/o Adapt。台阶类任务只报成功率（PDF Fig. 3、Sec. V-A）。",
-      "observed": "【原文结果】成功率（RMA / w/o Adapt / A1）：Uneven Foam 80 / 0 / 20，Upward Incline 100 / 20 / 100，Mattress 100 / 0 / 100，Step Down-15 100 / 0 / 60，Step Up-6 100 / 40 / 80，Step Up-8 60 / 0 / 20。负载曲线：A1 控制器从 8 kg 起下降；RMA w/o Adapt 负载超过 8 kg 后不再前进但很少摔倒；RMA 能背到 12 kg。",
-      "verdict": "去掉适应模块后，在泡沫、床垫、下台阶和 8 kg 以上负载上都明显变差，说明适应模块在这些真机场景里起作用；但斜坡和床垫上 A1 原厂控制器也是 100%，RMA 的优势集中在软、滑、高台阶和大负载这些场景。",
-      "table": {
-       "caption": "PDF Fig. 3 室内真机成功率（%），每项 5 次",
-       "source": "照 arXiv:2107.04034 PDF Fig. 3 表格抄录",
-       "columns": [
-        "场景",
-        "RMA",
-        "RMA w/o Adapt",
-        "A1 控制器"
-       ],
-       "rows": [
-        [
-         "Uneven Foam",
-         "80",
-         "0",
-         "20"
-        ],
-        [
-         "Upward Incline",
-         "100",
-         "20",
-         "100"
-        ],
-        [
-         "Mattress",
-         "100",
-         "0",
-         "100"
-        ],
-        [
-         "Step Down-15",
-         "100",
-         "0",
-         "60"
-        ],
-        [
-         "Step Up-6",
-         "100",
-         "40",
-         "80"
-        ],
-        [
-         "Step Up-8",
-         "60",
-         "0",
-         "20"
-        ]
-       ]
-      },
-      "read": "怎么读这张表：逐行比较第一列和第二列，看适应模块的贡献；再看第三列，A1 原厂控制器在 Incline 和 Mattress 上并不差。底部负载曲线看横轴 8 kg 以后：绿线成功率已经为 0，黑线下降，红线到 12 kg 仍较高。",
-      "lookAgain": "【原文结果】Fig. 3 的图注写「steps down a height of 15cm with 80% success rate」，而同一张图的 Step Down-15 表格写 RMA 100；两处不一致，原文没有解释，这里两处都照录，不推断原因。另外每项只有 5 次，80% 和 100% 只差一次试验。",
+      "title": "Figure 3：MuJoCo 上 PPO 与 TRPO、A2C 等方法的比较",
+      "question": "裁剪目标的 PPO 与它想简化的 TRPO，以及 A2C、CEM、自适应步长的普通策略梯度相比，样本效率如何？",
+      "setup": "Figure 3：同样 7 个 MuJoCo 环境，训练 100 万步，比较 A2C、A2C + Trust Region、CEM、PPO (Clip)、Vanilla PG Adaptive、TRPO。对比方法是调过参的实现；PPO 用上一节的超参数，ε = 0.2（Sec. 6.2）。图中没有给出数值表。",
+      "observed": "【原文结果】作者写道 PPO 在 7 个连续控制环境里的绝大多数上优于之前的方法（原文用词 almost all，Sec. 6.2）。【我的解读，来自曲线】紫色 PPO 曲线在 HalfCheetah、Hopper、Reacher、Walker2d 上终点明显高于其他曲线；在 InvertedPendulum 和 InvertedDoublePendulum 上，PPO、TRPO、A2C 等最后都接近同一上限；在 Swimmer 上，青色 TRPO 的终点高于紫色 PPO。",
+      "verdict": "在这组 100 万步的 MuJoCo 比较里，PPO 在多数环境上的曲线高于或接近 TRPO，同时只用一阶优化；但作者的「almost all」本身留了例外，Swimmer 上 TRPO 的曲线更高。",
+      "lookAgain": "Figure 3 没有数值表和种子数说明，曲线间差距的统计显著性无法从图上判断。InvertedDoublePendulum 上红色 CEM 和黄色 Vanilla PG 几乎停在 0 附近，说明这两个基线在该任务上基本没学会。",
       "figure": {
        "img": {
         "src": "asset:paper-1b",
-        "ratio": "2035/1339",
-        "alt": "RMA 室内真机结果（arXiv:2107.04034 PDF Fig. 3，HTML 标为 Fig. 2），每项 5 次试验，三行分别是 RMA、RMA w/o Adapt、A1 原厂控制器。左列照片与小表：Uneven Foam 成功率 80 / 0 / 20；Upward Incline 100 / 20 / 100；Mattress 100 / 0 / 100；右列：Step Down-15 100 / 0 / 60（图注正文写 80%，与表中 100 不一致）；Step Up-6 100 / 40 / 80；Step Up-8 60 / 0 / 20。底部 Payload Analysis：负载 0–12 kg 下的成功率、TTF、距离曲线，红线 RMA、绿线 RMA w/o Adapt、黑线 A1；绿线在 5 kg 附近成功率掉到 0，黑线从 8 kg 起明显下降，红线到 12 kg 仍保持较高",
-        "credit": "arXiv:2107.04034 PDF Fig. 3（从 PDF 高分辨率渲染裁出）",
+        "ratio": "2000/950",
+        "alt": "PPO Figure 3（arXiv:1707.06347）：7 个 MuJoCo 环境（HalfCheetah、Hopper、InvertedDoublePendulum、InvertedPendulum、Reacher、Swimmer、Walker2d，均 -v1）上 6 种算法训练 100 万步的学习曲线，横轴 0–1000000 步。图例：A2C 蓝、A2C + Trust Region 绿、CEM 红、PPO (Clip) 紫、Vanilla PG Adaptive 黄、TRPO 青",
+        "credit": "arXiv:1707.06347 Figure 3（PDF 以 300 dpi 渲染后裁出）",
         "file": "paper-1b.png"
        },
-       "read": "怎么读这张表：逐行比较第一列和第二列，看适应模块的贡献；再看第三列，A1 原厂控制器在 Incline 和 Mattress 上并不差。底部负载曲线看横轴 8 kg 以后：绿线成功率已经为 0，黑线下降，红线到 12 kg 仍较高。"
+       "read": "怎么读这张图：7 个子图各是一个环境，横轴是环境步数（到 100 万），纵轴是回报。先对照右下角图例找到紫色 PPO (Clip) 和青色 TRPO，逐个子图比较这两条；再看蓝色 A2C、绿色 A2C + Trust Region、红色 CEM、黄色 Vanilla PG Adaptive。重点看 HalfCheetah、Walker2d、Reacher 上紫色曲线领先多少，以及 Swimmer 上青色 TRPO 在终点高于紫色。"
       }
      },
      {
-      "title": "Fig. 4 与户外：适应模块估计的 ẑ 在变化时怎样动",
-      "question": "ẑ 真的随环境变化而变化吗？户外训练没见过的地形上表现如何？",
-      "setup": "油面样本：记录四足接触时序、膝关节力矩和 ẑ 的第 1、5 维（PDF Fig. 4）；补充材料 Fig. S3 记录行走中往背上扔 5 kg 负载的情况。户外结果来自 PDF Fig. 1 图注和 Sec. V-B。",
-      "observed": "【原文结果】约 2 s 开始打滑后，ẑ 的两个分量随之变化；恢复后步态周期与原来相近，力矩幅值变大，ẑ 没有回到原值。负载实验中 ẑ 的第 2、7 维在负载落上时跳变，之后保持。户外：沙地、泥地、土路没有失败；徒步小道下楼梯 70%；水泥堆和碎石堆 80%；油面 90%。",
-      "verdict": "这些曲线说明 ẑ 会响应打滑和负载变化，并在变化后保持，与「ẑ 编码环境」的说法相符；但论文没有给出 ẑ 各维与具体物理量的对应关系，所以只能说它是有用的内部表示，不能说某一维就是摩擦或负载。",
-      "read": "怎么读这张图（PDF Fig. 4）：从上往下看。先看接触时序里约 2–3.5 s 的红色段，步态节奏乱了；再看力矩，恢复后峰值略高；最后看 ẑ 曲线，在同一时间段交叉变化，之后停在新的水平。",
-      "figure": {
-       "img": {
-        "src": "asset:paper-5",
-        "ratio": "2020/1620",
-        "alt": "RMA 走油面塑料布时的适应过程（arXiv:2107.04034 PDF Fig. 4，HTML 标为 Fig. 3）：顶部四张照片是 A1 在铺了油的塑料布上行走，足端另套塑料；中间是四只脚（RL、RR、FL、FR）的接触时序，约 2 s 开始打滑、步态节奏被打乱（红色背景段），之后恢复；下面是膝关节力矩曲线，适应后幅值略高；最下面是适应模块估计的 ẑ 第 1、5 维（中值滤波），打滑后明显变化，恢复步态后没有回到原值。底部时间轴分为 Default Gait、Adaptation、Recovered Gait",
-        "credit": "arXiv:2107.04034 PDF Fig. 4（从 PDF 高分辨率渲染裁出）",
-        "file": "paper-5.png"
-       },
-       "read": "怎么读这张图（PDF Fig. 4）：从上往下看。先看接触时序里约 2–3.5 s 的红色段，步态节奏乱了；再看力矩，恢复后峰值略高；最后看 ẑ 曲线，在同一时间段交叉变化，之后停在新的水平。"
-      }
+      "title": "Table 2 与 Table 6：Atari 上「学得快」和「最终分数高」的赢家不同",
+      "question": "PPO 在离散动作的 Atari 上是否同样领先？领先的是学习速度还是最终性能？",
+      "setup": "Arcade Learning Environment，PPO 与调过参的 A2C、ACER 比较，三者用与 A3C 相同的策略网络（Sec. 6.4）。两个指标：(1) 整个训练期间的平均 episode 回报（偏向学得快），(2) 训练最后 100 个 episode 的平均回报（偏向最终性能）。Table 2 统计每个算法在多少个游戏上获胜，胜负按三次试验的平均判定。附录 B 给出 49 个游戏的曲线（Figure 6）和最后 100 个 episode 的平均分（Table 6，40M 游戏帧即 10M 步之后）。",
+      "observed": "【原文结果】指标 (1)：A2C 1、ACER 18、PPO 30、平局 0；指标 (2)：A2C 1、ACER 28、PPO 19、平局 1（Table 2）。作者的结论是：Atari 上 PPO 在样本复杂度上明显好于 A2C，与 ACER 相近，但简单得多（Sec. 1）。Table 6 中 PPO 分数明显高于另外两者的例子有 Kangaroo（45.3 / 50.0 / 9928.7，依次为 A2C / ACER / PPO）、Zaxxon（16.3 / 29.0 / 5008.7）、Enduro（0.0 / 0.0 / 758.3）；ACER 明显高于 PPO 的例子有 Gopher（1500.9 / 37802.3 / 2932.9）、DemonAttack（6639.1 / 38808.3 / 11378.4）、VideoPinball（19735.9 / 156225.6 / 37389.0）。",
+      "verdict": "Atari 上 PPO 相对 A2C 在两个指标上都赢得更多游戏；相对 ACER，PPO 在「整个训练期间平均回报」上赢的游戏更多（30 对 18），在「最终 100 个 episode」上赢的游戏更少（19 对 28）。所以「PPO 在 Atari 上优于 ACER」只对学习速度这一指标成立。",
+      "lookAgain": "【原文结果】按 Table 6 列出的均值逐个游戏比较最终分数，得到 A2C 1、ACER 27、PPO 19，Pong（ACER 与 PPO 同为 20.7）和 Venture（三者都是 0.0）并列最高；Table 2 指标 (2) 报的是 ACER 28、平局 1。原文没有解释这一处差异，这里不下结论。Table 6 的标题写的是「PPO and A2C」，但表中有 ACER 一列。",
+      "table": {
+       "caption": "Table 2：每个算法获胜的游戏数（胜负按三次试验的平均判定）",
+       "source": "照 arXiv:1707.06347 Table 2 抄录",
+       "columns": [
+        "指标",
+        "A2C",
+        "ACER",
+        "PPO",
+        "Tie"
+       ],
+       "rows": [
+        [
+         "(1) avg. episode reward over all of training",
+         "1",
+         "18",
+         "30",
+         "0"
+        ],
+        [
+         "(2) avg. episode reward over last 100 episodes",
+         "1",
+         "28",
+         "19",
+         "1"
+        ]
+       ],
+       "align": [
+        "start",
+        "end",
+        "end",
+        "end",
+        "end"
+       ]
+      },
+      "read": "怎么读这张表：先横着看第一行，PPO 30 对 ACER 18，这是按整个训练过程平均回报计的胜场；再横着看第二行，ACER 28 对 PPO 19，换成最终性能后赢家反过来。两行的差别说明 PPO 的优势更多体现在前期学得快。A2C 两行都只有 1。"
      }
     ],
     "failure": {
-     "title": "看不见的障碍：盲走在下楼和多腿被缠时会失败",
-     "task": "【原文结果】户外徒步小道下楼梯、碎石和植被等场景（Sec. V-B、Sec. VI）。机器人只用本体感知，没有视觉。",
-     "right": "【原文结果】在沙地、泥地、土路、高草和灌木上没有失败；下楼梯 70%、水泥堆和碎石堆 80% 成功（Fig. 1 图注、Sec. V-B）。",
-     "wrong": "【原文结果】作者在结论中写：下楼时突然跌落，或岩石造成多条腿同时受阻这类较大扰动，有时会导致失败（Sec. VI）。",
-     "cause": "【作者解释】本体感知只能在接触发生后才知道障碍，盲走无法提前看到台阶落差或障碍位置；要做真正可靠的行走机器人，需要加上机载视觉等外部感知（Sec. VI）。论文没有给出这些失败的分类计数。",
-     "lesson": "这个案例把两类问题分开了：RMA 解决的是「接触之后怎样根据本体感知快速调整」，没有解决「接触之前怎样避开」。对人形 loco-manipulation 来说，搬箱子、上台阶同样需要提前看到地形和物体，适应模块只能补后一半。"
+     "title": "边界：Atari 的最终分数，以及探索困难的游戏",
+     "task": "【原文结果】Atari 49 个游戏，PPO 与 A2C、ACER 比较最终性能，即训练最后 100 个 episode 的平均回报，40M 游戏帧之后（Sec. 6.4，Table 2，附录 B Table 6）。",
+     "right": "【原文结果】按最终性能计，PPO 在 19 个游戏上获胜；Enduro 上 A2C 和 ACER 都是 0.0，PPO 为 758.3；Freeway 上 A2C 和 ACER 都是 0.0，PPO 为 32.5；MontezumaRevenge 上 A2C 0.0、ACER 0.3、PPO 42.0（Table 6）。",
+     "wrong": "【原文结果】按最终性能计，ACER 在 28 个游戏上获胜，多于 PPO 的 19 个（Table 2）。Table 6 中差距较大的例子：PrivateEye 上 A2C 91.3、ACER 182.0、PPO 69.5；RoadRunner 32810.0 / 35466.0 / 25076.0；Seaquest 1714.3 / 1739.5 / 1204.5。Venture 上三者都是 0.0（Table 6）。",
+     "cause": "【作者解释】作者只说 PPO 在样本复杂度上与 ACER 相近但简单得多（Sec. 1），没有分析为什么最终分数上 ACER 赢的游戏更多。【我的解读】ACER 标题是带经验回放的 actor-critic（参考文献 [Wan+16]），可以重复利用旧数据；PPO 每批数据用完即弃。这可能与最终性能差异有关【待验证】，论文没有做这个归因。Venture 三者都是 0，说明这个游戏对这三种方法都很难【我的解读】。",
+     "lesson": "这个案例帮读者区分「样本效率」和「最终性能」：同一组实验，换一个汇总指标，赢家就可能换人。读机器人 RL 论文时，要看它报的是学习曲线、固定步数后的回报，还是最终收敛性能。"
     },
     "takeaways": [
-     "RMA 的蒸馏对象是教师的环境表示：特权教师把 17 维 e 压成 8 维 z，学生 φ 用最近 0.5 s 历史回归 z，而不是回归物理参数；仿真里 RMA 73.5%，Expert 76.2%，SysID 56.5%（Table II）。",
-     "在 A1 真机上，不校准、不微调，适应模块在软地面、下台阶和大负载上带来明显提升（Fig. 3）；但机器人是盲的，每项只有 5 次试验，下楼和多腿受阻时仍会失败（Sec. VI）。"
+     "PPO 的核心是把 TRPO 的约束换成目标函数里的裁剪：L^CLIP 对概率比 r_t 超出 [1−ε, 1+ε] 且让目标变好的部分不再给收益，从而允许同一批 on-policy 数据做 K 个 epoch 的 minibatch 更新，只需一阶优化（Eq. 7，Algorithm 1，Sec. 3、5）。在 7 个 MuJoCo 任务上，裁剪 ε = 0.2 的归一化分数 0.82，高于自适应 KL 最好的 0.74 和不加限制的 −0.39（Table 1）。",
+     "PPO 的领先有条件：MuJoCo 上作者说它在 7 个环境里的绝大多数优于对比方法，但 Swimmer 上 TRPO 曲线更高（Figure 3）；Atari 上 PPO 按学习速度赢的游戏多于 ACER（30 对 18），按最终性能则少于 ACER（19 对 28）（Table 2）。后来机器人工作沿用的是裁剪目标和 GAE 这套训练流程，超参数会按任务改动。"
     ],
-    "lookHere": "PDF Fig. 2（方法总览，注意 HTML 标为 Fig. 1）、Table II（各基线与 Expert 上限）和 PDF Fig. 4（油面适应过程）。带着这个问题看：如果把 RMA 的结构搬到人形全身控制，特权信息 e 里应该放哪些量（负载、摩擦、外力、物体质量）？历史 0.5 s 够不够分辨搬起箱子前后的动力学变化？",
-    "research": "RMA 是 sim2real 蒸馏的一个标准参照：教师看特权信息，学生看历史，蒸馏的是潜在表示而不是动作。对你做的人形 loco-manipulation，可借鉴的是「把变化较慢的环境信息交给低频模块，高频控制保持轻量」的拆分，以及用 on-policy 数据训练学生。迁移时需要仿真能给出的特权量、可靠的关节/IMU/足端接触信号，以及在人形上重新检查历史长度和更新频率；这些都要实验验证【待验证】。",
-    "history": "【原文结果】RMA 发表于 RSS 2021（arXiv 2021-07-08）。作者把 Lee et al. 2020 称为真实世界 RL 足式行走里「最可比」的工作，并指出对方依赖预定义轨迹生成器和电机模型，而 RMA 不用参考轨迹（Sec. I）。相关工作里，域随机化被认为以最优性换鲁棒性，测试时优化潜变量的方法需要多次真实 rollout（Sec. II）。",
+    "lookHere": "Figure 1 加 Table 1。带着这个问题去看：裁剪在 Â > 0 和 Â < 0 两侧分别在哪个 r 处变平？如果把 ε 从 0.2 改成 0.1 或 0.3，Table 1 的分数怎样变化？再对照 RMA 补充材料 S1，看它把概率比裁剪在 0.8 到 1.2 之间，对应这里的哪个 ε。",
+    "research": "PPO 出现在机器人系统的「仿真训练器」这一层：它不是部署时的控制器，而是在大规模并行仿真里更新策略网络参数的优化算法。已精读的 RMA 就是这样用的。【原文结果】RMA 写明「We jointly train the base policy and the environment encoder network using PPO」（RMA Sec. IV-B，第 6 页），训练 15,000 次迭代，每次迭代收集 80,000 个状态-动作转移，平分为 4 个 minibatch，学习率 5e−4，约 24 小时、12 亿步。补充材料写得更细：损失是 surrogate policy loss 加 0.5 倍 value loss；「clip the action log probability ratios between 0.8 and 1.2」，即 ε = 0.2；把目标价值裁剪在对应旧价值的 0.8–1.2 倍范围内；不用熵正则，但把高斯动作标准差限制在大于 0.2；GAE 的 λ = 0.95、γ = 0.998；参考实现来自 RaisimGymTorch（RMA 补充材料 S1，第 12 页；Algorithm 1 中「Update π and µ using PPO」）。【我的解读】对你做人形全身控制，PPO 的接口是：奖励函数、观测（可以含特权信息）、并行环境数和每次更新的步数。RMA 额外加的价值裁剪和标准差下限不在 PPO 原文的 MuJoCo 设置里，读代码时要分清哪些是 PPO 本身、哪些是实现加的。",
+    "history": "【原文结果】PPO 于 2017 年 7 月挂在 arXiv，v2 为 2017 年 8 月 28 日。作者把它定位为 TRPO（Schulman et al., 2015）的简化：保留替代目标，去掉 KL 约束和共轭梯度，改用裁剪目标加一阶优化（Sec. 1、2.2）；替代目标 L^CPI 来自 conservative policy iteration（Kakade & Langford, 2002，Sec. 3）；优势估计采用 GAE（Schulman et al., 2015）或 A3C 式有限时域估计（Sec. 5）。作者还提到同期工作 Heess et al. 用 PPO 的自适应 KL 版本学习 3D 机器人的 locomotion 策略（Sec. 6.3）。",
     "followups": [
      {
-      "name": "VP-Nav: Coupling Vision and Proprioception for Navigation of Legged Robots（arXiv:2112.02094）",
-      "href": "https://arxiv.org/abs/2112.02094",
-      "kept": "沿用 RMA 的基础策略 + 适应模块，在仿真中训练适应模块估计环境外参，再迁移到真机（VP-Nav 方法部分）。",
-      "changed": "基础控制器加入速度指令，支持不同速度下的步态切换；上层加视觉占据图、路径规划和安全模块，把行走策略当作导航系统的底层。"
+      "name": "RMA: Rapid Motor Adaptation for Legged Robots（arXiv:2107.04034）",
+      "href": "https://arxiv.org/abs/2107.04034",
+      "kept": "【原文结果】用 PPO 联合训练基础策略和环境因子编码器，裁剪概率比在 0.8 到 1.2 之间，用 GAE（λ = 0.95）（RMA Sec. IV-B，补充材料 S1、Algorithm 1）。",
+      "changed": "【原文结果】策略输入加入特权环境参数的 8 维编码 z_t；损失加 0.5 倍价值损失；裁剪目标价值到旧价值的 0.8–1.2 倍；不用熵正则但限制动作标准差大于 0.2；γ = 0.998（补充材料 S1）。第二阶段的适应模块用监督回归训练，不用 PPO（Sec. IV-B）。"
      },
      {
-      "name": "A-RMA: Adapting Rapid Motor Adaptation for Bipedal Robots（arXiv:2205.15299）",
-      "href": "https://arxiv.org/abs/2205.15299",
-      "kept": "前两个训练阶段与 RMA 相同：特权基础策略，再训练适应模块（A-RMA Fig. 2 图注）。",
-      "changed": "增加第三阶段：固定适应模块，用 PPO 在不完美的 ẑ 上再微调基础策略；作者说这对 Cassie 双足在真机上的可靠表现很关键（Fig. 2 图注）。"
+      "name": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning（Rudin et al., arXiv:2109.11978）",
+      "href": "https://arxiv.org/abs/2109.11978",
+      "kept": "【原文结果】基于 PPO 的自定义实现，使用裁剪范围 0.2、GAE（Sec. 2.2，附录 A.4 Table 3）。",
+      "changed": "【原文结果】所有运算和数据都放在 GPU 上，数千个机器人并行；因为并行数增大几个数量级，每个机器人每次更新只走较少步数，少于 25 个连续步（0.5 s）时难以收敛；minibatch 用到几万个样本；超时重置时对奖励做 bootstrap；学习率按 KL 自适应调整（Sec. 2.2.1–2.2.2，附录 A.4）。附录 A.4 的设置为 batch 98304（4096×24）、minibatch 24576、5 个 epoch、熵系数 0.01。"
+     },
+     {
+      "name": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills（arXiv:1804.02717）",
+      "href": "https://arxiv.org/abs/1804.02717",
+      "kept": "【原文结果】策略用 PPO 的裁剪替代目标训练，策略和价值函数是两个独立网络（DeepMimic 第 5 页 TRAINING 部分）。",
+      "changed": "【原文结果】奖励由模仿参考动作的项和任务目标项组成（DeepMimic 第 3 页），价值函数用多步回报 TD(λ) 训练（第 4 页）。"
      }
     ],
     "corrections": [
-     "图号容易混：PDF 中方法图是 Fig. 2、室内结果 Fig. 3、油面 Fig. 4；arXiv HTML 中方法图和 teaser 都标为 Fig. 1。",
-     "Step Down-15：Fig. 3 表格为 RMA 100，图注写 80%，原文未解释。",
-     "「RMA 不需要任何特权信息」不准确：训练的两个阶段都用到仿真里的特权信息，只是部署时不用。"
+     "「PPO 用裁剪保证新旧策略的 KL 不超过某个值」不准确：裁剪作用在每个样本的概率比 r_t 上，而且只截掉让目标变好的一侧；它是悲观的替代目标，不是 KL 硬约束（Sec. 3，Figure 1）。",
+     "「PPO 在 Atari 上优于 ACER」需要限定指标：按整个训练期间平均回报，PPO 赢 30 个游戏、ACER 18 个；按最后 100 个 episode，ACER 赢 28 个、PPO 19 个（Table 2）。",
+     "Table 6 标题写「Mean final scores … of PPO and A2C」，但表中有 ACER 一列；另外按 Table 6 均值逐游戏比较，最终性能的胜场数与 Table 2 指标 (2) 相差 1，原文未解释。"
     ]
    },
+   "links": [
+    {
+     "title": "arXiv",
+     "href": "https://arxiv.org/abs/1707.06347",
+     "site": "arXiv"
+    },
+    {
+     "title": "PDF",
+     "href": "https://arxiv.org/pdf/1707.06347",
+     "site": "arXiv"
+    }
+   ],
    "library": {
-    "id": "rma",
-    "short": "RMA",
-    "title": "RMA: Rapid Motor Adaptation for Legged Robots",
-    "year": 2021,
-    "venue": "RSS 2021",
-    "orgs": "UC Berkeley、CMU",
+    "id": "ppo",
+    "short": "PPO",
+    "title": "Proximal Policy Optimization Algorithms",
+    "year": 2017,
+    "venue": "arXiv 2017（v2）",
+    "orgs": "OpenAI",
     "links": [
      {
-      "title": "arXiv:2107.04034",
-      "href": "https://arxiv.org/abs/2107.04034"
-     },
-     {
-      "title": "项目页",
-      "href": "https://ashish-kmr.github.io/rma-legged-robots/"
+      "title": "arXiv:1707.06347",
+      "href": "https://arxiv.org/abs/1707.06347"
      }
     ],
     "areas": [
      {
-      "area": "humanoid",
-      "sub": "humanoid-wbc"
-     },
-     {
-      "area": "humanoid",
-      "sub": "loco-whole-body"
-     },
-     {
-      "area": "eval",
-      "sub": "eval-generalization"
+      "area": "arch",
+      "sub": "fnd-rl"
      }
     ],
-    "whatItDoes": "四足机器人在线适应方法：仿真中训练能看到特权环境参数的基础策略，再把特权编码器的潜在表示蒸馏给只看 0.5 s 状态-动作历史的适应模块；部署到 Unitree A1 时不校准、不微调。",
-    "mechanism": "Phase 1：μ 把 17 维 e_t 编码为 8 维 z_t，π(x_t, a_{t-1}, z_t) 用 PPO 联合训练。Phase 2：1-D CNN 适应模块 φ 从最近 50 步历史回归 z_t，用 MSE，数据由 π 配合当前 φ 的 ẑ 滚动收集（on-policy，类似 DAgger）。部署：φ 10 Hz、π 100 Hz 异步运行，π 输出 12 个目标关节角经 PD 控制。",
+    "whatItDoes": "一类策略梯度方法：交替用当前策略采样和优化替代目标，用裁剪的概率比限制每次更新，使同一批 on-policy 数据可以做多个 epoch 的 minibatch 随机梯度上升。",
+    "mechanism": "r_t(θ) = π_θ(a_t|s_t)/π_θold(a_t|s_t)。L^CLIP = Ê[min(r_t Â_t, clip(r_t, 1−ε, 1+ε) Â_t)]，Â > 0 时 r 超过 1+ε、Â < 0 时 r 低于 1−ε 的部分不再增加目标，取 min 使它成为未裁剪目标的悲观下界。每次迭代 N 个 actor 各采 T 步，算 GAE 优势，K 个 epoch 优化 L^CLIP − c_1·价值误差 + c_2·熵。备选方案是自适应系数的 KL 惩罚。",
     "keyResults": [
      {
-      "text": "仿真成功率 RMA 73.5%，Expert 76.2%，Robust 62.4%，SysID 56.5%，AWR 41.7%，RMA w/o Adapt 52.1%。",
-      "loc": "Table II"
+      "text": "7 个 MuJoCo 任务归一化分数：不加裁剪或惩罚 −0.39；裁剪 ε=0.1/0.2/0.3 为 0.76/0.82/0.70；自适应 KL 最好 0.74；固定 KL 最好 0.72。",
+      "loc": "Table 1，Sec. 6.1"
      },
      {
-      "text": "室内真机成功率（RMA / w/o Adapt / A1）：Uneven Foam 80/0/20，Mattress 100/0/100，Step Up-8 60/0/20；Step Down-15 表格 100/0/60，图注写 80%。",
-      "loc": "PDF Fig. 3"
+      "text": "MuJoCo 100 万步比较中，作者称 PPO 在 7 个连续控制环境里的绝大多数上优于 TRPO、A2C、CEM 等；曲线显示 Swimmer 上 TRPO 终点更高。",
+      "loc": "Sec. 6.2，Figure 3"
      },
      {
-      "text": "负载：RMA 能背到 12 kg，RMA w/o Adapt 超过 8 kg 后不再前进。",
-      "loc": "PDF Fig. 3 图注"
+      "text": "Atari 胜场：整个训练期间平均回报 A2C 1 / ACER 18 / PPO 30 / 平 0；最后 100 个 episode A2C 1 / ACER 28 / PPO 19 / 平 1。",
+      "loc": "Table 2，Sec. 6.4"
      },
      {
-      "text": "户外：沙、泥、土路无失败；下楼梯 70%；水泥堆和碎石堆 80%；油面 90%。",
-      "loc": "PDF Fig. 1 图注、Sec. V-B、V-D"
-     },
-     {
-      "text": "训练量：基础策略 15,000 次迭代、约 24 h、12 亿步；适应模块 1,000 次迭代、约 3 h、8,000 万步。",
-      "loc": "Sec. IV-B"
+      "text": "Roboschool 3D 人形的前进、追旗、被方块击打并起身三个任务上给出 PPO 学习曲线（50M–100M 步），没有对比方法。",
+      "loc": "Sec. 6.3，Figure 4"
      }
     ],
     "limitations": [
      {
       "label": "原文结果",
-      "text": "只用本体感知，是盲走；下楼时突然跌落或多条腿被岩石阻挡时有时失败。",
-      "source": "Sec. VI"
+      "text": "Atari 上按最终性能计，ACER 获胜游戏数（28）多于 PPO（19）。",
+      "source": "Table 2"
      },
      {
       "label": "原文结果",
-      "text": "室内每项 5 次试验，明显失败的方法只做两次即记失败。",
-      "source": "Sec. V-A"
+      "text": "不加裁剪或惩罚、对同一批数据多轮更新时，归一化分数为 −0.39。",
+      "source": "Table 1"
      },
      {
       "label": "原文结果",
-      "text": "Step Down-15 的表格（100）与图注（80%）不一致。",
-      "source": "PDF Fig. 3"
+      "text": "裁剪 ε 在 0.1、0.2、0.3 时分数为 0.76、0.82、0.70，对 ε 有一定敏感性。",
+      "source": "Table 1"
      },
      {
       "label": "我的解读",
-      "text": "「直接把历史喂给单个策略更差」只有定性描述，没有数字对照；RMA w/o Adapt 不是为无特权信息设计的策略。",
-      "source": "Sec. III-C、Table II"
+      "text": "Figure 3 只有曲线，没有数值和种子数；Table 1 也没有报方差。",
+      "source": "Figure 3，Table 1"
+     },
+     {
+      "label": "原文结果",
+      "text": "Table 2 指标 (2) 与按 Table 6 均值逐游戏统计的胜场数不一致（ACER 28 对 27），原文未解释。",
+      "source": "Table 2，附录 B Table 6"
      }
     ],
     "openQuestions": [
      {
-      "qid": "q-trials",
-      "note": "室内每项 5 次，Fig. 3 表格与图注对 Step Down-15 不一致，小差距难以判断。",
-      "label": "原文结果"
+      "qid": "q-privileged-distill-humanoid",
+      "note": "RMA 的特权教师由 PPO 训练（RMA Sec. IV-B）；人形 loco-manipulation 中教师需要哪些特权观测、奖励怎样设计，PPO 本身不回答。",
+      "label": "我的解读"
      },
      {
-      "qid": "q-privileged-distill-humanoid",
-      "note": "RMA 在四足上用本体感知历史估计 8 维潜在外参；人形 loco-manipulation 中手部负载、物体接触是否同样能从历史里估出来，需要验证。",
+      "qid": "q-ppo-parallel-horizon",
+      "note": "PPO 原文的每个 actor 采样长度在 MuJoCo 为 T=2048、Roboschool 为 512、Atari 为 128（Table 3–5）；legged_gym 把数千机器人并行后发现每个机器人少于 25 个连续步时难以收敛（legged_gym Sec. 2.2.1）。大规模并行下每个环境的采样长度怎样选，值得在人形训练中实测。",
       "label": "待验证"
      }
     ],
     "newQuestions": {
-     "q-privileged-distill-humanoid": {
-      "area": "humanoid",
-      "text": "特权教师到历史学生的蒸馏，在人形全身 loco-manipulation 里该蒸馏什么表示？负载、摩擦、外力和手中物体的动力学变化，能否像 RMA 那样从短时本体感知历史中估计出来？"
+     "q-ppo-parallel-horizon": {
+      "area": "arch",
+      "text": "大规模并行仿真训练足式 / 人形策略时，PPO 每次更新中每个环境应连续采样多少步？并行环境数、采样长度和 GAE 所需的时序信息之间怎样取舍？"
      }
     },
-    "borrow": "做 sim2real 策略时，可以先训练能看特权信息的教师，再把教师的潜在表示蒸馏给看历史的学生，并用学生自己滚出的 on-policy 数据训练；部署时把低频估计模块和高频控制回路异步运行。评测时同时报去掉适应模块和特权上限，才能看出适应模块贡献多少、估计误差损失多少。",
+    "borrow": "读机器人 RL 论文时，先核对它的 PPO 实现：ε 是多少、每次更新每个环境采多少步、K 个 epoch、是否共享策略和价值网络、是否加熵奖励、是否额外裁剪价值函数。PPO 原文自己在不同任务上就用了不同设置（Table 3–5），RMA 还加了价值裁剪和动作标准差下限。",
     "uncertain": [
-     "venue 按 arXiv 注释与领域常识记为 RSS 2021，未打开 RSS 论文集页面核对。",
-     "Fig. S4 的极端泛化曲线没有数值表，未引用具体数值。",
-     "「直接把历史输入单个策略」的对照没有给出数字。"
+     "Figure 3 的比较是看曲线得出的定性描述，原文没有数值表。",
+     "Table 2 与 Table 6 胜场数的差异未找到原文解释。",
+     "venue 记为 arXiv 2017，未查到正式会议出版信息。"
     ],
     "nodes": [
      {
-      "id": "anymal-terrain",
-      "label": "ANYmal 地形行走",
-      "year": 2020,
-      "area": "humanoid",
-      "url": "https://arxiv.org/abs/2010.11251"
+      "id": "trpo",
+      "label": "TRPO",
+      "year": 2015,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/1502.05477"
      },
      {
-      "id": "humanoid-loco-rl",
-      "label": "人形行走 RL",
-      "year": 2023,
+      "id": "gae",
+      "label": "GAE",
+      "year": 2015,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/1506.02438"
+     },
+     {
+      "id": "a3c",
+      "label": "A3C",
+      "year": 2016,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/1602.01783"
+     },
+     {
+      "id": "acer",
+      "label": "ACER",
+      "year": 2016,
+      "area": "arch",
+      "url": "https://arxiv.org/abs/1611.01224"
+     },
+     {
+      "id": "legged-gym",
+      "label": "Learning to Walk in Minutes",
+      "year": 2021,
       "area": "humanoid",
-      "url": "https://arxiv.org/abs/2303.03381"
+      "url": "https://arxiv.org/abs/2109.11978"
+     },
+     {
+      "id": "deepmimic",
+      "label": "DeepMimic",
+      "year": 2018,
+      "area": "humanoid",
+      "url": "https://arxiv.org/abs/1804.02717"
      }
     ],
     "edges": [
      {
       "source": "rma",
-      "target": "anymal-terrain",
-      "type": "同一问题的不同路线",
-      "reason": "两篇都用特权信息训练教师、再得到只靠本体感知的学生来做真实地形行走；RMA 把 Lee et al. 称为最可比的工作，但指出对方依赖预定义轨迹生成器和电机模型，RMA 不用参考轨迹，适应模块由历史回归潜在外参。",
-      "loc": "RMA Sec. I、Sec. III-B",
+      "target": "ppo",
+      "type": "沿用",
+      "reason": "RMA 用 PPO 联合训练基础策略和环境因子编码器，把动作概率比裁剪在 0.8 到 1.2 之间（ε = 0.2），并用 GAE 估计优势。",
+      "loc": "RMA Sec. IV-B，补充材料 S1、Algorithm 1",
       "label": "原文结果"
      },
      {
-      "source": "humanoid-loco-rl",
-      "target": "rma",
-      "type": "同一问题的不同路线",
-      "reason": "humanoid-loco-rl 把 RMA 列为用 TCN 特征显式回归环境属性的估计器方法，自己改为让因果 Transformer 从观测-动作历史中做上下文适应；它同样先训练可观测完整状态的教师，再用 KL 蒸馏加 RL 训练学生。",
-      "loc": "humanoid-loco-rl Sec. 2（Related Work）、方法部分与 Fig. 7",
-      "label": "我的解读"
+      "source": "ppo",
+      "target": "trpo",
+      "type": "改掉",
+      "reason": "保留 TRPO 的替代目标，去掉 KL 约束和共轭梯度求解，改用裁剪概率比的替代目标和一阶优化；作者指出 TRPO 较复杂，且与 dropout、参数共享不兼容。",
+      "loc": "PPO Sec. 1，Sec. 2.2，Sec. 3",
+      "label": "作者解释"
+     },
+     {
+      "source": "ppo",
+      "target": "gae",
+      "type": "沿用",
+      "reason": "PPO 用截断版 GAE 计算优势估计，λ = 1 时退化为 A3C 的有限时域估计；实验中 λ = 0.95。",
+      "loc": "PPO Sec. 5，Eq. 11–12，Table 3",
+      "label": "原文结果"
+     },
+     {
+      "source": "ppo",
+      "target": "a3c",
+      "type": "作为基线",
+      "reason": "与 A2C（A3C 的同步版本）比较：MuJoCo 学习曲线和 Atari 胜场数中，PPO 多数情况下优于 A2C。",
+      "loc": "PPO Sec. 6.2，Figure 3，Sec. 6.4，Table 2",
+      "label": "原文结果"
+     },
+     {
+      "source": "ppo",
+      "target": "acer",
+      "type": "作为基线",
+      "reason": "Atari 上与 ACER 比较：按整个训练期间平均回报 PPO 胜场更多（30 对 18），按最后 100 个 episode ACER 胜场更多（28 对 19）。",
+      "loc": "PPO Sec. 6.4，Table 2，附录 B Table 6",
+      "label": "原文结果"
+     },
+     {
+      "source": "legged-gym",
+      "target": "ppo",
+      "type": "沿用",
+      "reason": "基于 PPO 的自定义实现，全部在 GPU 上运行；为数千机器人并行调整每个环境的采样步数和 minibatch 大小，并处理超时重置。",
+      "loc": "legged_gym Sec. 2.2，Sec. 2.2.1–2.2.2，附录 A.4",
+      "label": "原文结果"
+     },
+     {
+      "source": "deepmimic",
+      "target": "ppo",
+      "type": "沿用",
+      "reason": "角色技能策略用 PPO 的裁剪替代目标训练，策略网络和价值网络分开。",
+      "loc": "DeepMimic 第 5 页 TRAINING（Our policies are trained with PPO using the clipped surrogate objective）",
+      "label": "原文结果"
      }
     ]
    }
   },
   {
-   "id": "paper-ruabench",
-   "short": "RUABench：推理时物理不停，GPT-6.2 Astra 离线 23.45 到实时 8.03",
-   "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
-   "orgs": "清华大学、Striding AI、无问芯穹、NTU、NUS、PKU 等（RUABench Team）",
-   "body": "RUABench 给 robot-use agent 加了实时约束：推理期间仿真物理继续推进，并设 Offline、Online-Slow（1/8 速）、Online-Medium（1/4 速）、Online-Real-Time 四档。73 个动态任务配置上，GPT-6.2 Astra 的子任务得分从 Offline 23.45 降到实时 8.03；把推理强度从 low 调到 xhigh，Offline 升到 38.82，实时只从 8.03 到 8.37。只有仿真，作者把上真机列为后续工作。",
+   "id": "paper-cohere",
+   "short": "COHERE：五台双臂机器人无人值守 200.6 小时，重置机器人也在攒技能",
+   "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+   "orgs": "浙江大学、Kinetix AI、东南大学、香港大学（Ping Luo）、上海交通大学（Ting Mao、Yanming Shao、Yao Mu、Ping Luo 等）",
+   "body": "COHERE 让 robot-use agent 在真实双臂机器人上无人值守地自我进化：执行任务的 Executor 和负责复位场景的 Resetter 各有一个 System 2 规划器，共用一个写代码调工具的 System 1；后台的 Writer–Reviewer 异步地把完整 episode 轨迹蒸馏成技能和工具，写进多台不同机械臂共享的库。五台机器人共运行 200.6 小时、311 个 episode，无人工干预。换成新 agent 后，用初始库只完成 10 个日常任务中的 2 个，用进化后的库完成全部 10 个。",
    "tags": [
     "robot-use agent",
-    "benchmark",
-    "实时评测",
-    "仿真"
+    "自我进化",
+    "技能库",
+    "真机",
+    "双臂"
    ],
    "image": {
     "src": "asset:paper-2",
-    "ratio": "1577/666",
-    "alt": "RUABench 实时运行与评测架构（arXiv:2612.25287 Figure 7）：(a) 单张共享 GPU 上把 200 Hz 物理与 20 Hz 相机/路径规划拆成两条队列，多个环境并发；(b) 非阻塞机器人桥，评测端独占冻结布局、计时门和结果打分器；(c) 被评测系统：robot-use agent 经 agentic harness 调用 observe、move_pose、wait、finish、set_hand、release 等原语，VLA 和 WAM 策略输出动作块；(d)–(g) 峰值时钟滞后从 788 ms 降到 29 ms（−96%），三项优化分别是切片式路径规划（−85% 帧延迟）、批量状态同步（−63% 步时）、选择性碰撞休眠（−93% 物理时间）",
-    "credit": "arXiv:2612.25287 Figure 7（HTML 原图）",
+    "ratio": "4622/1788",
+    "alt": "COHERE 总览（arXiv:2612.27471 Fig. 2）：顶层 Orchestrator 协调多台机器人；每台机器人上 Executor 和 Resetter 各有一个 System 2 Agent，轮流指挥同一个 System 1 Agent，System 1 调用共享的 Skill Library 和 Tool Library；右侧异步进化回路把 episode 轨迹交给 Writer，再由 Reviewer 审核后写回库",
+    "credit": "arXiv:2612.27471 Figure 2（HTML 原图）",
     "file": "paper-2.png"
    },
    "images": [
     {
      "src": "asset:paper-2",
-     "ratio": "1577/666",
-     "alt": "RUABench 实时运行与评测架构（arXiv:2612.25287 Figure 7）：(a) 单张共享 GPU 上把 200 Hz 物理与 20 Hz 相机/路径规划拆成两条队列，多个环境并发；(b) 非阻塞机器人桥，评测端独占冻结布局、计时门和结果打分器；(c) 被评测系统：robot-use agent 经 agentic harness 调用 observe、move_pose、wait、finish、set_hand、release 等原语，VLA 和 WAM 策略输出动作块；(d)–(g) 峰值时钟滞后从 788 ms 降到 29 ms（−96%），三项优化分别是切片式路径规划（−85% 帧延迟）、批量状态同步（−63% 步时）、选择性碰撞休眠（−93% 物理时间）",
-     "credit": "arXiv:2612.25287 Figure 7（HTML 原图）",
+     "ratio": "4622/1788",
+     "alt": "COHERE 总览（arXiv:2612.27471 Fig. 2）：顶层 Orchestrator 协调多台机器人；每台机器人上 Executor 和 Resetter 各有一个 System 2 Agent，轮流指挥同一个 System 1 Agent，System 1 调用共享的 Skill Library 和 Tool Library；右侧异步进化回路把 episode 轨迹交给 Writer，再由 Reviewer 审核后写回库",
+     "credit": "arXiv:2612.27471 Figure 2（HTML 原图）",
      "file": "paper-2.png"
     },
     {
      "src": "asset:paper-2b",
-     "ratio": "1463/628",
-     "alt": "RUABench 的执行协议对比（arXiv:2612.25287 Figure 6）：上栏 Serial Execution，策略 Observe → Infer 时环境 Waiting，执行完才继续；中栏 Serial Execution with Latency Replay，推理后在环境侧回放一段延迟再执行；下栏 Concurrent Execution (Ours)，策略推理期间环境那一行标着 “Physics keeps running”，推理结束后再 Execute",
-     "credit": "arXiv:2612.25287 Figure 6（HTML 原图）",
+     "ratio": "2170/581",
+     "alt": "COHERE 真实机器人舰队（arXiv:2612.27471 Fig. 4）：五个围挡工位，每个工位有两只机械臂、顶部相机和桌面物体，两台 AgileX Piper X、两台 AgileX Piper、一台 ARX X5，共享一个技能与工具库",
+     "credit": "arXiv:2612.27471 Figure 4（HTML 原图）",
      "file": "paper-2b.png"
     }
    ],
    "skim": {
-    "problem": "RUA 推理慢，真实场景在它思考时仍在变化；现有基准多在推理时冻结仿真，看不出延迟怎样影响成败。",
-    "change": "把仿真时间绑定到墙钟推理延迟，设四档节奏；推理期间物理照常推进，用冻结布局和评测端打分保证公平。",
-    "result": "仿真 73 个配置、零样本 RPent 代码接口、默认 low 推理强度：GPT-6.2 Astra 子任务得分 Offline 23.45 → 实时 8.03，六模型降幅 56.3%–72.9%（Table 2）。",
-    "value": "收藏作 RUA 实时性评测的参考，重点看推理强度消融和时间分配分析。",
+    "problem": "RUA 真机自我进化卡在四处：每个 episode 要人工复位，单个 agent 同时规划又执行，推理时机器人干等，同步反思停机且只看到裁剪的记忆。",
+    "change": "把执行和复位拆成两个 System 2 角色，共用一个 System 1，复位也算操作练习；技能和工具更新交给后台 Writer–Reviewer 异步完成，多台不同机械臂共享同一个库。",
+    "result": "真机五个双臂工位共 200.6 小时、311 个 episode，无人工干预；库从 4 个运动原语和 2 个技能长到 37 个工具、53 个技能。新 agent 在同样 10 个任务上，用初始库完成 2 个，用进化后的库完成全部 10 个（Sec. IV-A、IV-B）。",
+    "value": "收藏作 RUA 真机自我进化的设计参考，重点看复位如何变成练习、后台如何从轨迹提炼技能。",
     "qualifiers": [
-     "只有仿真，作者将上真机列为后续工作",
-     "Claude Opus 5.5 每个配置只测 1 个布局，其他模型 15 个",
-     "默认 low 推理强度、同步逐轮调用",
-     "得分为子任务部分得分（0–100），成功率很低"
+     "只有桌面双臂平行夹爪，没有灵巧手",
+     "10 个任务的对比没有给出每任务试验次数",
+     "成功与否由 Resetter 按只有它能看到的验收标准判断",
+     "Writer 和 Reviewer 用 GPT-6.3 Astra，技能推荐器用 Claude Haiku 5.5",
+     "任务清单预先给定"
     ],
     "verdict": "收藏作参考",
-    "chase": "追这个问题：实时下降主要是推理慢，还是逐轮同步的 harness 让运动在每次调用时停下？先看 Sec. 6.5 和 Fig. 9（推理占在线时间 53.5%–87.1%，显式等待低于 4.0%），再看 Sec. 6.4 的 low 对 xhigh，判断异步思考或按紧急程度调节推理深度能补回多少。",
     "signals": [
-     "Insight：实时节奏下离线排名会反转，深推理的优势几乎消失",
-     "可复用：开源评测代码、harness 和实时仿真运行时",
-     "证据扎实：同一布局配对评测，含推理强度消融和时间剖析"
+     "证据扎实：真实舰队 200.6 小时、311 个 episode 无人值守，并统计了跨三种机械臂的复用",
+     "Insight：复位本身是操作任务，可以和执行共用 System 1，把停机时间变成练习",
+     "来源可信：香港大学 Ping Luo 组参与"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】73 个配置覆盖家庭、物流、实验室三类场景，单臂/双臂 × 夹爪/灵巧手四种本体，五项能力：目标选择、精确执行、运动预测、反应控制、长程规划。在线三档的实时因子 ρ∈{1/8, 1/4, 1}；每个配置 15 个固定布局，按配置等权平均（Sec. 3、Sec. 5.1）。运行时把峰值时钟滞后从 788 ms 降到 29 ms（Fig. 7）。"
+      "v": "【原文结果】只有 Resetter 能看到验收标准，并由它判断 Executor 的尝试是否成功（Sec. III-B）。在线 agent 在 episode 中不改库；Writer 分析完整轨迹，工具改动要先过沙箱单元测试，再由 Reviewer 审核合并（Sec. III-C）。运行时沿用 FastRUA 的动作流水线，模型推理与 93.9% 的手臂运动时间重叠（Sec. III、IV-A）。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】GPT-6.2 Astra 从 low 调到 xhigh：Offline 23.45 → 38.82，Online-Slow 16.23 → 29.32，Online-Medium 15.56 → 17.81，实时 8.03 → 8.37（Fig. 8 右）。实时档 GPT 得分 8.03、Claude 8.49，排名与 Offline 相反，但 Claude 只测单布局（Sec. 6.1）。六个低推理强度 agent 即使在 Offline 也没有完成任何一个长程规划任务（Sec. 6.3）。"
+      "v": "【原文结果】137 次被接受的更新后，库有 37 个工具和 53 个技能；Writer 和 Reviewer 后台共工作 40.0 小时（Sec. IV-A）。System 1 在 103 个 episode 的复位和执行阶段都用到了进化出的工具，其中 100 个 episode 两个阶段至少共用一个（Sec. IV-A）。其他机械臂的 System 1 读过 51 个技能中的 44 个，调用过 33 个工具中的 29 个；跨本体调用占进化工具调用的 45.1%（Sec. IV-A）。零样本迁移只给了演示：从人类参考视频推断达芬奇桥的搭建顺序（Sec. IV-B）。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】基线 agent 用同步逐轮循环，且只在仿真中评测；扩展到真机和分层双系统控制器是后续工作（Sec. 7）。【我的解读】Table 3 把 π0.5、GR00T N1.7、FastWAM 作为端到端策略对照，这里只把它们当作比较对象，不作为推荐阅读。"
+      "v": "【原文结果】动作流水线能在准静态操作中掩盖大部分模型延迟，但残余推理延迟仍不支持快速反应控制或动态操作；本体限于双臂平行夹爪（Sec. V）。【我的解读】核心能力对比只有「2 个对 10 个任务」这一组数字，没有重复次数，也没有拆开各个组件的消融，库的收益能归因到多少还说不清。"
      }
-    ]
-   },
-   "table": {
-    "caption": "Table 2：robot-use agent 排行榜，子任务得分 Score（0–100）与成功率 SR（%）",
-    "source": "照 arXiv:2612.25287 Table 2 抄录；Claude Opus 5.5 因 API 限额每个配置只测 1 个布局",
-    "columns": [
-     "系统",
-     "Offline SR",
-     "Offline Score",
-     "Slow Score",
-     "Medium Score",
-     "Real-Time SR",
-     "Real-Time Score",
-     "Overall Score"
-    ],
-    "rows": [
-     [
-      "GPT-6.2 Astra",
-      "9.77",
-      "23.45",
-      "16.23",
-      "15.56",
-      "1.46",
-      "8.03",
-      "15.82"
-     ],
-     [
-      "Claude Opus 5.5",
-      "10.96",
-      "22.32",
-      "13.85",
-      "14.70",
-      "2.74",
-      "8.49",
-      "14.84"
-     ],
-     [
-      "MiniMax-M4",
-      "1.55",
-      "8.70",
-      "5.26",
-      "3.90",
-      "0.37",
-      "2.36",
-      "5.05"
-     ],
-     [
-      "Qwen4-Max",
-      "1.83",
-      "8.11",
-      "5.66",
-      "3.90",
-      "0.09",
-      "2.49",
-      "5.04"
-     ],
-     [
-      "GLM-5.4",
-      "1.00",
-      "5.15",
-      "3.09",
-      "2.50",
-      "0.18",
-      "2.25",
-      "3.25"
-     ],
-     [
-      "DeepSeek-V4.1-Flash",
-      "0.73",
-      "3.75",
-      "3.59",
-      "2.59",
-      "0.00",
-      "1.54",
-      "2.87"
-     ]
     ]
    },
    "links": [
     {
-     "title": "arXiv:2612.25287",
-     "href": "https://arxiv.org/abs/2612.25287",
+     "title": "arXiv:2612.27471",
+     "href": "https://arxiv.org/abs/2612.27471",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2612.27471",
      "site": "arXiv"
     },
     {
      "title": "项目页",
-     "href": "https://ruabench.github.io/",
+     "href": "https://hydrofoooil.github.io/COHERE/",
      "site": "项目页"
-    },
-    {
-     "title": "代码 RLinf/RUABench",
-     "href": "https://github.com/RLinf/RUABench",
-     "site": "GitHub"
     }
    ]
   },
   {
-   "id": "paper-skillgem",
-   "short": "SkillGEM：从意图与结果的偏差里挖技能，未见 T 恤展开 93.3% 对 52.4%",
-   "title": "SkillGEM: Agentic Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation",
-   "orgs": "NUS、NTU、RoboScience（Lin Shao 等）",
-   "body": "零样本 VLM agent 做真实衣物展开时，经常知道要做什么，却不知道怎么抓、怎么拉。SkillGEM 让 GPT-6 Astra agent 在一件源 T 恤上自主探索，记录每步执行前写下的意图，再由编码 agent 找出「意图之外」的意外效果，只保留能解决反复卡住状态的那些，写成 SKILL.md。技能库冻结后，在七件未见 T 恤上 98/105（93.3%），零样本基础 agent 55/105（52.4%）。",
+   "id": "paper-ura",
+   "short": "URA：61 个人形预训练的世界–价值模型，5–10 分钟真机数据适配 SONIC、ScaleBFM",
+   "title": "URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes",
+   "orgs": "Galbot、山东大学、香港大学、中关村学院、上海交通大学、北京大学、清华大学（Haozhe Jia 等）",
+   "body": "URA 在 61 个人形上预训练一个不需要特权信息的 World–Action–Value transformer，用本体感知历史和机器人物理描述符推断动力学。部署后只用几分钟真机 rollout 校准世界模型，再通过可微的想象 rollout 改进策略，既能改自己的 actor，也能改 GEAR-SONIC 和 ScaleBFM。健康和老化两台 Unitree G1 上，5–10 分钟数据让留出动作的全局跟踪误差在 12 组设置里全部下降 5–21%。",
    "tags": [
-    "agentic skill discovery",
-    "robot-use agent",
-    "可变形物体",
-    "双臂 xArm7"
+    "humanoid",
+    "motion tracking",
+    "sim2real",
+    "真机适配",
+    "Unitree G1"
    ],
    "image": {
     "src": "asset:paper-3",
-    "ratio": "2042/854",
-    "alt": "SkillGEM 总览（arXiv:2612.25417 Figure 3）：1 Autonomous Exploration，xArm7 在紫色 T 恤上按 rank-biased sampling 选动作，保存交互记录（动作前图像、意图、动作、动作后图像）；2 Failure Library，收集机器人反复卡住的状态；3 Surprising Interactions，意图是 “Pull the corner out”，但另一部分衣服也被展开（橙色圈），意图与结果不一致记为 surprise；4 Verify & Filter，只保留能解决某个失败状态的意外结果；5 Skill Consolidation，合并成 SKILL.md（When to use / How to act / When to stop），得到 Opposite pull、Make space、Unfold flap、Extend sleeve 四个技能",
-    "credit": "arXiv:2612.25417 Figure 3（HTML 原图）",
+    "ratio": "2622/615",
+    "alt": "URA 方法总览（arXiv:2612.29055 Figure 2）：(a) 一个 transformer 分三种角色：context 读形态 token 和历史，world-model 预测下一状态，action 读参考动作并输出动作，右侧是注意力掩码；(b) 部署后的循环：try the motion → 用几分钟目标数据 refit world & value → improve policy",
+    "credit": "arXiv:2612.29055 Figure 2（PDF 第 4 页 400 dpi 渲染裁出）",
     "file": "paper-3.png"
    },
    "images": [
     {
      "src": "asset:paper-3",
-     "ratio": "2042/854",
-     "alt": "SkillGEM 总览（arXiv:2612.25417 Figure 3）：1 Autonomous Exploration，xArm7 在紫色 T 恤上按 rank-biased sampling 选动作，保存交互记录（动作前图像、意图、动作、动作后图像）；2 Failure Library，收集机器人反复卡住的状态；3 Surprising Interactions，意图是 “Pull the corner out”，但另一部分衣服也被展开（橙色圈），意图与结果不一致记为 surprise；4 Verify & Filter，只保留能解决某个失败状态的意外结果；5 Skill Consolidation，合并成 SKILL.md（When to use / How to act / When to stop），得到 Opposite pull、Make space、Unfold flap、Extend sleeve 四个技能",
-     "credit": "arXiv:2612.25417 Figure 3（HTML 原图）",
+     "ratio": "2622/615",
+     "alt": "URA 方法总览（arXiv:2612.29055 Figure 2）：(a) 一个 transformer 分三种角色：context 读形态 token 和历史，world-model 预测下一状态，action 读参考动作并输出动作，右侧是注意力掩码；(b) 部署后的循环：try the motion → 用几分钟目标数据 refit world & value → improve policy",
+     "credit": "arXiv:2612.29055 Figure 2（PDF 第 4 页 400 dpi 渲染裁出）",
      "file": "paper-3.png"
     },
     {
-     "src": "asset:paper-6",
-     "ratio": "1552/1013",
-     "alt": "SkillGEM 发现的四个技能示例（arXiv:2612.25417 Figure 9），每格左边是动作前、右边是动作后，蓝箭头为操作方向：(a) Opposite-side unfolding，从一侧拉扯让对侧也展开；(b) Make space，红色 × 标出不可行方向，改为向下拉出空间；(c) Folded-flap unfolding，拉开折叠的衣角；(d) Sleeve extension，把缩进的袖子向外拉出",
-     "credit": "arXiv:2612.25417 Figure 9（HTML 原图）",
-     "file": "paper-6.png"
+     "src": "asset:paper-3b",
+     "ratio": "2645/910",
+     "alt": "URA teaser（arXiv:2612.29055 Figure 1）：顶部一排 60+ 人形、约 8,000 小时动作；左下仿真 G1 后空翻，适配前摔倒、适配后站稳；右下真实 G1 后空翻，适配前仰面倒地、适配后落地站起",
+     "credit": "arXiv:2612.29055 Figure 1（PDF 第 2 页 400 dpi 渲染裁出）",
+     "file": "paper-3b.png"
     }
    ],
    "skim": {
-    "problem": "零样本 VLM agent 展开衣物时，语义上知道目标，却难以选出能产生预期效果的抓取和动作，容易反复失败。",
-    "change": "不更新模型，离线挖掘「意图与实际结果不一致」的交互，用反复卡住的失败库筛选，整理成按观察判断适用条件的 SKILL.md。",
-    "result": "真机双臂 xArm7，只用一件源 T 恤采集技能并冻结：七件未见 T 恤 98/105（93.3%），零样本基础 agent 55/105（52.4%）；人工重置的难例 10/35 → 30/35（Fig. 8）。",
-    "value": "收藏作 RUA 从自身经验积累技能的参考，重点看 Table 1 的两个消融。",
+    "problem": "仿真训练的人形动作跟踪器到真机会因动力学差异掉精度；逐台调仿真成本高，基于模型的方法又常依赖真机拿不到的特权参数。",
+    "change": "跨 61 个人形预训练不含特权输入的世界–动作–价值模型，靠本体感知历史推断动力学；部署后用少量真机数据校准，再经想象 rollout 改进自身或外部跟踪器。",
+    "result": "真机两台 G1（健康、老化），每个设置约 5–10 分钟 rollout：12 组设置在留出动作上的全局误差 G-MPJPE 全部下降 5–21%，例如老化 G1 上 ScaleBFM 用单段行走适配后 56.6→44.5 cm（−21%）；局部误差只变化几个百分点（Table 1）。",
+    "value": "值得升级精读，重点看世界模型校准和想象 rollout 怎样接到 SONIC 这类外部 tracker。",
     "qualifiers": [
-     "只做 T 恤展开，技能来自单件源衣物",
-     "基础 agent 和编码 agent 都是 GPT-6 Astra（high）",
-     "消融只在 G0 上各 5 次",
-     "成功标准允许轻微局部褶皱"
+     "真机只有动作跟踪，没有操作或 loco-manipulation",
+     "真机主指标是全局跟踪误差，局部 MPJPE 改善很小",
+     "老化 G1、单段行走适配时 ScaleBFM 局部 MPJPE 3.82→4.14 cm（+8%）",
+     "后空翻只有定性展示，没有成功率",
+     "真机适配在记录的 rollout 上离线更新"
     ],
-    "verdict": "收藏作参考",
+    "verdict": "升级精读",
+    "chase": "追这个问题：几分钟真机数据带来的收益，主要来自 61 个本体预训练的先验，还是来自在目标数据上校准世界模型这一步？先看 Table 3 和 Sec. 4.4：在同样更新预算下适配 ScaleBFM，61 本体模型的平均回报增益为 +0.0946，只用 G1 训练的模型为 +0.0030；再看世界模型冻结或从零训练时，G1 后空翻和 N1 慢跑都是 0/30。然后确认外部 tracker 接入需要哪些接口（关节目标、可微策略）。",
     "signals": [
-     "证据扎实：真机、七件未见衣物、105 次/方法，并有组件消融",
-     "Insight：把意图与结果的偏差当作技能发现信号",
-     "可复用：技能以 SKILL.md 形式接回原 agent，不改控制接口"
+     "证据扎实：两台真机 G1 共 12 组设置，另有仿真消融",
+     "Insight：跨本体预训练的世界–价值模型可以作为现成 tracker 的通用适配引擎，单段行走数据就能改善其他动作",
+     "可复用：同一引擎能接到 GEAR-SONIC、ScaleBFM 等输出关节目标的跟踪器"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】探索时基础 agent 给出排序候选和权重，按权重抽样，让排名靠后的动作也有机会执行；编码 agent 离线比较意图与结果，找出 surprise，再用失败库判断它能否解决卡住的状态，最后合并成写有 When to use / How to act / When to stop 的技能（Sec. 3、Fig. 3）。部署时每步只调用一次基础 agent，不重新分析历史。"
+      "v": "【原文结果】每轮适配先在记录的目标转移上拟合世界模型 20 步，再通过 32 步想象 rollout 更新策略和价值 30 步，学习率为预训练的 0.03 倍（Sec. 3.4）。预训练用 64 张 RTX 4090、约 8,000 机器人小时的重定向动作，覆盖 61 个人形设计（Sec. 4.1）。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】Table 1 在 G0 上每种 5 次、人工重置：No Discovery 1/5，去掉意图-结果挖掘（w/o A/E）1/5，去掉失败引导筛选（w/o Failure）2/5，完整 4/5；完整版技能库只有 4 个技能且都被调用过，两个消融版有 14–15 个。探索多样性：混合排序在 150 条记录预算下覆盖 6.60 个有用模式，只取第一名 5.85（Fig. 10）。"
+      "v": "【原文结果】仿真磨损关节设定下，约 10 分钟目标 rollout 让留出的 HumanTracker 成功率从 58.8%、70.7%、72.5% 升到 82.1%、83.6%、86.8%（URA、ScaleBFM、SONIC，Table 2）。老化 G1 上的高难舞蹈专项 tracker，4 分钟 rollout 后全局误差 149→46.9 cm（−69%，Table 1）。61 本体模型比只用 G1 训练的模型，在练习前对磨损关节动力学的预测误差低 37.9%（Table 3）。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】7 次失败全部出现在较大的衣物上，其中 5 次在人工重置下（Sec. 4.2）。部署时单次模型请求延迟两次测量为 22.15 s 和约 28.0 s，不含机器人执行时间（App. A）。【我的解读】只在一类任务上验证，换到其他可变形物体或刚体操作是否同样有效还不知道；消融每组 5 次，差别只有一两次。"
+      "v": "【我的解读】真机结果集中在跟踪误差，没有 loco-manipulation 任务；全局误差下降明显，但局部误差变化小，说明改善主要在漂移和摔倒这类全局行为上。论文里的 world model 指预测状态转移的动力学模型，用来做想象 rollout，不是生成未来画面的 WAM。"
      }
     ]
    },
    "table": {
-    "caption": "Table 1：G0 上的技能发现消融，每种 5 次人工重置",
-    "source": "照 arXiv:2612.25417 Table 1 抄录；Skills 为「被调用数 / 技能库大小」",
+    "caption": "Table 1：真机适配，健康与老化 Unitree G1 共 12 组设置（前 → 后，相对变化）",
+    "source": "照 arXiv:2612.29055 Table 1 抄录；每个设置约 5–10 分钟真机 rollout；最后一行为高难舞蹈专项 tracker，非留出评测",
     "columns": [
-     "变体",
-     "Fail.",
-     "A/E",
-     "Skills",
-     "Success",
-     "Steps ↓",
-     "IoU ↑"
+     "机器人与适配数据",
+     "策略",
+     "MPJPE (cm)",
+     "G-MPJPE (cm)",
+     "Joint MAE (rad)"
     ],
     "rows": [
      [
-      "No Discovery",
-      "N",
-      "N",
-      "0/0",
-      "1/5",
-      "12.0",
-      "0.52"
+      "Healthy G1, single walk",
+      "ScaleBFM",
+      "3.70 → 3.60 (−3%)",
+      "51.5 → 47.9 (−7%)",
+      "0.098 → 0.096 (−1%)"
      ],
      [
-      "w/o A/E",
-      "Y",
-      "N",
-      "10/15",
-      "1/5",
-      "8.8",
-      "0.56"
+      "Healthy G1, single walk",
+      "SONIC",
+      "3.36 → 3.28 (−3%)",
+      "64.6 → 59.8 (−7%)",
+      "0.113 → 0.111 (−2%)"
      ],
      [
-      "w/o Failure",
-      "N",
-      "Y",
-      "8/14",
-      "2/5",
-      "10.2",
-      "0.68"
+      "Healthy G1, LAFAN1",
+      "ScaleBFM",
+      "3.74 → 3.75 (±0%)",
+      "50.8 → 41.4 (−19%)",
+      "0.098 → 0.098 (−1%)"
      ],
      [
-      "Full SkillGEM",
-      "Y",
-      "Y",
-      "4/4",
-      "4/5",
-      "5.2",
-      "0.84"
+      "Healthy G1, LAFAN1",
+      "SONIC",
+      "3.53 → 3.37 (−5%)",
+      "61.6 → 58.3 (−5%)",
+      "0.116 → 0.110 (−6%)"
+     ],
+     [
+      "Healthy G1, HumanTracker",
+      "ScaleBFM",
+      "3.73 → 3.58 (−4%)",
+      "49.0 → 43.9 (−10%)",
+      "0.098 → 0.096 (−2%)"
+     ],
+     [
+      "Healthy G1, HumanTracker",
+      "SONIC",
+      "3.35 → 3.35 (±0%)",
+      "69.4 → 58.2 (−16%)",
+      "0.113 → 0.108 (−5%)"
+     ],
+     [
+      "Aged G1, single walk",
+      "ScaleBFM",
+      "3.82 → 4.14 (+8%)",
+      "56.6 → 44.5 (−21%)",
+      "0.105 → 0.107 (+1%)"
+     ],
+     [
+      "Aged G1, single walk",
+      "SONIC",
+      "4.11 → 4.00 (−3%)",
+      "94.8 → 74.8 (−21%)",
+      "0.134 → 0.133 (±0%)"
+     ],
+     [
+      "Aged G1, LAFAN1",
+      "ScaleBFM",
+      "3.78 → 3.60 (−5%)",
+      "51.1 → 44.8 (−12%)",
+      "0.100 → 0.096 (−3%)"
+     ],
+     [
+      "Aged G1, LAFAN1",
+      "SONIC",
+      "4.21 → 3.96 (−6%)",
+      "90.9 → 81.9 (−10%)",
+      "0.137 → 0.135 (−2%)"
+     ],
+     [
+      "Aged G1, HumanTracker",
+      "ScaleBFM",
+      "3.96 → 3.56 (−10%)",
+      "56.9 → 48.6 (−15%)",
+      "0.111 → 0.100 (−10%)"
+     ],
+     [
+      "Aged G1, HumanTracker",
+      "SONIC",
+      "4.23 → 4.14 (−2%)",
+      "81.0 → 74.7 (−8%)",
+      "0.138 → 0.145 (+5%)"
+     ],
+     [
+      "Aged G1, hard dance †",
+      "Specialist",
+      "4.87 → 4.62 (−5%)",
+      "149 → 46.9 (−69%)",
+      "0.127 → 0.121 (−5%)"
      ]
     ]
    },
    "links": [
     {
-     "title": "arXiv:2612.25417",
-     "href": "https://arxiv.org/abs/2612.25417",
+     "title": "arXiv:2612.29055",
+     "href": "https://arxiv.org/abs/2612.29055",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2612.29055",
      "site": "arXiv"
     },
     {
      "title": "项目页",
-     "href": "https://whiteeurya.github.io/SkillGEM",
+     "href": "https://ura-humanoid.github.io/",
      "site": "项目页"
-    },
-    {
-     "title": "代码与提示词 WhiteEurya/SkillGEM",
-     "href": "https://github.com/WhiteEurya/SkillGEM/tree/main/prompts",
-     "site": "GitHub"
     }
    ]
   },
   {
-   "id": "paper-hoi2roi",
-   "short": "HOI2ROI：冻结 HOI 生成器 + 会纠错的 SONIC，G1 真机搬箱 53/60",
-   "pick": true,
-   "title": "HOI2ROI: Toward Reliable Indoor Humanoid Loco-Manipulation from Generated Human-Object Interaction",
-   "orgs": "DFKI、Swinburne、VinUniversity、TU Darmstadt 等（Jan Peters、Daniel Sonntag 等）",
-   "body": "把现成的人体-物体交互（HOI）生成器和人形动作跟踪器 SONIC 直接串起来，在搬箱任务上拿不到箱子：生成动作有穿插、悬空，跟踪器还会漂移。HOI2ROI 不重训生成器，而是给 SONIC 加三样东西：不需训练的在线潜在引导、按生成器常见错误破坏参考动作后微调出的「识错」跟踪器、以及走路阶段仍用原始 SONIC 的门控。只在 OMOMO 地板搬箱数据上训练，仿真单房间拿起率 88.7%，G1 真机 53/60，直接串 SONIC 为 0/60。",
+   "id": "paper-wisp",
+   "short": "WISP：VLM agent 从零写灵巧手神经策略的权重，真机每任务 2–13 次 rollout",
+   "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+   "orgs": "University of Michigan、Samsung Research America（Ziqian Wang、Haoyang Wu、Fan Yang、Dmitry Berenson）",
+   "body": "WISP 让 VLM agent 设计一个小神经网络并直接写出它的权重。rollout 期间由这个网络用关节和指尖传感反馈控制灵巧手，VLM 不在控制回路里；两次 rollout 之间，agent 看相机画面和传感曲线来修改网络，不用梯度、示教、奖励或成功标签。仿真三个任务上，成功率和需要数万次以上 rollout 的 PPO 相差不超过 2.5 个百分点；真机六个任务每个用 2–13 次 rollout。",
    "tags": [
-    "humanoid",
-    "loco-manipulation",
-    "SONIC",
-    "Unitree G1",
-    "HOI 生成"
+    "dexterous",
+    "agent",
+    "weight space programming",
+    "真机"
    ],
    "image": {
     "src": "asset:paper-4",
-    "ratio": "2206/957",
-    "alt": "HOI2ROI 方法图（arXiv:2612.26246 Figure 3）。上排：冻结的 HOI 生成器（CHOIS / HOI-FHLI）在扫描房间里生成人体-物体动作，重定向为 Unitree G1 的身体计划 m̂ 和物体计划 ô；门控 d_t<0.55 m 之前用原始 SONIC S 行走，接近箱子后切换到微调后的 SONIC S′=(E′, D′)，后者额外接收物体分支；紫色的在线潜在引导用计划与实际位置的偏差，沿标定好的基向量给 token 加修正 Δz。下排三个训练/标定步骤：1 随机潜在扰动，2 拟合偏差到潜变量的线性映射，以及 1 Mocap → G1、2 按生成器常见错误破坏参考计划、3 用 PPO 微调 SONIC",
-    "credit": "arXiv:2612.26246 Figure 3（从 PDF 第 5 页 300 dpi 渲染裁出）",
+    "ratio": "3146/1002",
+    "alt": "WISP 流程（arXiv:2612.29333 Fig. 2），以拧螺丝刀为例：左侧 Between rollouts，任务描述进入 VLM agent，agent 在只含数学工具的沙箱里设计策略网络并算出 policy weights；右侧 During a rollout，小神经网络 Policy 接收 sensors 反馈并输出 act 控制灵巧手转螺丝刀；rollout 后相机画面和 sensor traces 回到 VLM agent 用于修改策略",
+    "credit": "arXiv:2612.29333 Figure 2（PDF 第 3 页 450 dpi 渲染裁出）",
     "file": "paper-4.png"
    },
    "images": [
     {
      "src": "asset:paper-4",
-     "ratio": "2206/957",
-     "alt": "HOI2ROI 方法图（arXiv:2612.26246 Figure 3）。上排：冻结的 HOI 生成器（CHOIS / HOI-FHLI）在扫描房间里生成人体-物体动作，重定向为 Unitree G1 的身体计划 m̂ 和物体计划 ô；门控 d_t<0.55 m 之前用原始 SONIC S 行走，接近箱子后切换到微调后的 SONIC S′=(E′, D′)，后者额外接收物体分支；紫色的在线潜在引导用计划与实际位置的偏差，沿标定好的基向量给 token 加修正 Δz。下排三个训练/标定步骤：1 随机潜在扰动，2 拟合偏差到潜变量的线性映射，以及 1 Mocap → G1、2 按生成器常见错误破坏参考计划、3 用 PPO 微调 SONIC",
-     "credit": "arXiv:2612.26246 Figure 3（从 PDF 第 5 页 300 dpi 渲染裁出）",
+     "ratio": "3146/1002",
+     "alt": "WISP 流程（arXiv:2612.29333 Fig. 2），以拧螺丝刀为例：左侧 Between rollouts，任务描述进入 VLM agent，agent 在只含数学工具的沙箱里设计策略网络并算出 policy weights；右侧 During a rollout，小神经网络 Policy 接收 sensors 反馈并输出 act 控制灵巧手转螺丝刀；rollout 后相机画面和 sensor traces 回到 VLM agent 用于修改策略",
+     "credit": "arXiv:2612.29333 Figure 2（PDF 第 3 页 450 dpi 渲染裁出）",
      "file": "paper-4.png"
     },
     {
-     "src": "asset:paper-7",
-     "ratio": "1110/538",
-     "alt": "HOI2ROI 真机执行（arXiv:2612.26246 Figure 6）：(a) 扫描房间的俯视图，橙色为计划行走路线、绿色为计划搬运路线，品红为 LiDAR SLAM 记录的实际执行轨迹，蓝色为箱子，浅绿为放下区域；(b) Unitree G1 在真实房间里双手抱着箱子行走的照片",
-     "credit": "arXiv:2612.26246 Figure 6（从 PDF 第 7 页 300 dpi 渲染裁出）",
-     "file": "paper-7.png"
+     "src": "asset:paper-4b",
+     "ratio": "1513/1440",
+     "alt": "WISP teaser（arXiv:2612.29333 Fig. 1）：上方示意 VLM agent writes weights → Neural policy controls → Robot hand；下方真实灵巧手的六个任务：Align screwdriver、Align & thread nut、Remove bottle cap、Turn screwdriver、Rotate tennis ball、Spin tube",
+     "credit": "arXiv:2612.29333 Figure 1（PDF 渲染裁出）",
+     "file": "paper-4b.png"
     }
    ],
    "skim": {
-    "problem": "现成 HOI 生成器能在三维场景里生成搬运动作，但直接交给 SONIC 跟踪会失败：动作有穿插和悬空，跟踪器走长路会漂移。",
-    "change": "冻结生成器，改执行端：在线潜在引导让 SONIC 跟上计划、绕开障碍；按生成器的典型错误破坏参考来微调跟踪器；走路用原始 SONIC，接近箱子才切换。",
-    "result": "仿真 HOI2ROI-Bench：拿起率单房间 88.7%、多房间 87.1%，直接用 SONIC 为 0%；G1 真机只用机载 LiDAR，两个场景共 60 次，拿起 53 次（88.3%），SONIC 0/60（Table 1、Table 3）。",
-    "value": "值得升级精读，重点看 Table 2 的门控消融，以及真机失败的 7 次出在哪里。",
+    "problem": "VLM 直接逐步输出动作太慢，写代码的策略又只能靠显式规则应对接触变化；怎样让 VLM 的任务知识变成高频闭环的灵巧手控制。",
+    "change": "不让 VLM 写控制代码，而是让它从零设计和修改一个小神经网络的结构和权重；执行时网络单独闭环控制，VLM 只在 rollout 之间根据画面和传感曲线修改网络。",
+    "result": "仿真每个条件 10 个 session：网球旋转成功率 WISP 67.50%、代码策略 ASPIRE 38.75%、PPO 68.75%；真实灵巧手上每个任务 2–13 次 rollout（3.3–20 分钟），旋紧螺母、拧瓶盖、转网球各 30/30，对准螺丝刀只有 11/30（Table I、Table II）。",
+    "value": "收藏作「agent 直接生成低层策略」这条路线的参考，注意它目前没有视觉输入，也容易过拟合。",
     "qualifiers": [
-     "只做地板上的刚性箱子搬运",
-     "假设已知箱子初始位姿",
-     "真机 60 次，其中 10 次额外开启 LiDAR 避障",
-     "计划一旦开始执行，中途失败不会重规划"
+     "策略只输入关节和指尖传感，没有图像输入",
+     "真机六个任务里两个成功率偏低：对准螺丝刀 11/30、转管子 17/30",
+     "仿真网球任务平均旋转 9.71 rad，低于 PPO 的 17.59 rad",
+     "PPO 需要 20,480–275,594 次 rollout"
     ],
-    "verdict": "升级精读",
-    "chase": "追这个问题：收益主要来自「识错」微调，还是来自不让微调后的网络走路的门控？先看 Table 2：去掉增强，拿起率 88.7→79.5（单房间）、87.1→64.1（多房间）；去掉门控，30 cm 内送达率约减半，多房间跟踪误差 0.21→2.34 m。再看 App. G 的失败案例和真机逐任务结果 Table 5，确认真机上的 7 次失败属于哪一类。",
+    "verdict": "收藏作参考",
     "signals": [
-     "证据扎实：仿真基准 + G1 真机 60 次 + 逐组件消融",
-     "Insight：与其修生成器，不如让执行器学会容忍生成动作的错误",
-     "可复用：HOI2ROI-Bench 覆盖 346 个任务、280 个重建场景"
+     "Insight：让 agent 写神经策略的权重，而不是写规则代码，闭环反应可以覆盖没预料到的接触状态",
+     "证据扎实：仿真与同一类代码策略 ASPIRE 和 PPO 对照，真机六任务各 30 次评测",
+     "来源可信：密歇根大学 Dmitry Berenson 组"
     ],
     "more": [
      {
       "k": "方法要点",
-      "v": "【原文结果】在线潜在引导：先用随机潜在扰动标定 SONIC token 空间的一组基，再用线性映射把计划偏差变成 token 修正，不需训练（Sec. 3.3、Fig. 3）。识错增强：把手和箱子位置按生成器常见错误破坏，再用 PPO 微调 SONIC（Sec. 3.4）。门控：手离箱子 0.55 m 以内才切换到微调后的 SONIC（Table 2 图注）。"
+      "v": "【原文结果】沙箱里只有构造网络和计算权重的基础数值工具，以及任务和硬件说明；网络结构和历史长度都由 agent 决定。作者观察到，首轮写出的策略动作看起来已接近最终策略，但还不能建立和维持所需接触，后续修改主要在修接触。"
      },
      {
       "k": "关键证据",
-      "v": "【原文结果】Table 1 单房间：OmniContact 拿起 49.7%、30 cm 内送达 12.6%；HOI2ROI 88.7% / 81.5%。去掉门控（w/o gate, avoid.）单房间拿起 51.1%，多房间跟踪误差 2.34 m（Table 2）。真机骨盆与参考轨迹的平均偏差 0.097 m，SONIC 为 0.201 m（Table 3）。"
+      "v": "【原文结果】仿真螺母 97.50% 对 ASPIRE 88.13%、PPO 100.00%；螺丝刀 88.13% 对 60.00%、87.50%。加扰动的网球任务：WISP 71.88%，ASPIRE 30.00%（Table I）。真机：对准螺丝刀 13 次 rollout、20 分钟、11/30；拧螺丝刀 11 次、15 分钟、26/30；对准并旋紧螺母 7 次、8 分钟、30/30；拧瓶盖 2 次、11 分钟、30/30；转网球 4 次、3.3 分钟、30/30；转管子 9 次、15 分钟、17/30（Table II）。"
      },
      {
       "k": "局限与判据",
-      "v": "【原文结果】只能在地板高度拿放箱子；假设已知物体初始位姿；避障用静态地图，不考虑行人；计划开始后即使抓取失败也会执行到底，重新规划需要几分钟（Sec. 6、App. G.1）。真机在执行前中止的试验（定位、规划失败等）不计入（App. E.5）。"
+      "v": "【原文结果】策略容易过拟合设计时的条件；策略没有图像输入，物体位置等信息被固定写进权重，物体移动后无法适应（作者讨论的局限）。【我的解读】真机结果没有同条件的基线对照，只能说明 agent 能在少量 rollout 内写出可用策略，不能说明优于 RL 或代码策略。"
      }
     ]
    },
    "table": {
-    "caption": "Table 1 节选：HOI2ROI-Bench 单房间与多房间结果",
-    "source": "照 arXiv:2612.26246 Table 1 抄录；除 Fid. 外均为 %",
+    "caption": "Table II：真机结果，rollout 数和时间为得到最终策略所需；固定策略后各做 30 次评测",
+    "source": "照 arXiv:2612.29333 Table II 抄录",
     "columns": [
-     "方法",
-     "单房间 Pick.",
-     "单房间 ≤30 cm",
-     "单房间 Fid. (m)",
-     "多房间 Pick.",
-     "多房间 ≤30 cm",
-     "多房间 Fid. (m)"
+     "任务",
+     "Rollouts",
+     "Time (min)",
+     "Success rate"
     ],
     "rows": [
      [
-      "SONIC [37]",
-      "0.0",
-      "0.0",
-      "0.50",
-      "0.0",
-      "0.0",
-      "0.70"
+      "Align screwdriver",
+      "13",
+      "20",
+      "11/30 (36.7%)"
      ],
      [
-      "ULTRA [20]",
-      "7.4",
-      "0.0",
-      "0.93",
-      "11.2",
-      "0.0",
-      "1.78"
+      "Turn screwdriver",
+      "11",
+      "15",
+      "26/30 (86.7%)"
      ],
      [
-      "OmniContact [69]",
-      "49.7",
-      "12.6",
-      "0.53",
-      "42.1",
-      "3.7",
-      "1.81"
+      "Align and thread nut",
+      "7",
+      "8",
+      "30/30 (100%)"
      ],
      [
-      "SceneBot [8]",
-      "8.8",
-      "4.8",
-      "0.74",
-      "18.8",
-      "12.1",
-      "1.43"
+      "Remove bottle cap",
+      "2",
+      "11",
+      "30/30 (100%)"
      ],
      [
-      "HOI2ROI",
-      "88.7",
-      "81.5",
-      "0.12",
-      "87.1",
-      "69.6",
-      "0.18"
+      "Rotate tennis ball",
+      "4",
+      "3.3",
+      "30/30 (100%)"
+     ],
+     [
+      "Spin tube",
+      "9",
+      "15",
+      "17/30 (56.7%)"
      ]
     ]
    },
    "links": [
     {
-     "title": "arXiv:2612.26246",
-     "href": "https://arxiv.org/abs/2612.26246",
+     "title": "arXiv:2612.29333",
+     "href": "https://arxiv.org/abs/2612.29333",
+     "site": "arXiv"
+    },
+    {
+     "title": "HTML 全文",
+     "href": "https://arxiv.org/html/2612.29333",
      "site": "arXiv"
     }
    ]
@@ -1163,65 +1121,154 @@ const BRIEF: Brief = {
  ],
  "labs": [
   {
-   "id": "labs-pi1",
-   "title": "Physical Intelligence 发布 π₁：把机器人动作当作和图像、语言并列的「第一类模态」预训练，物理任务时程接近 7 分钟",
-   "body": "Physical Intelligence 12 月 16 日发布新一代机器人基础模型 π₁，核心是「action-native multi-modal pre-training」：机器人动作不再只是接在 VLM 后面的输出头，而是和图像、视频、语言一起作为预训练的一种模态。架构是 Mixture of Transformers：VLM 作为理解骨干，generation expert 用 flow matching 同时生成动作和视频帧，value expert 预测价值函数，再用 advantage-conditioned RL 改进。公司借鉴 METR 的 Time Horizon 方法定义「physical task horizon」：在 300 多条程序生成的指令上跑了超过 1 万个 episode、600 小时评测，π₁ 的时程接近 7 分钟，8 个月前的 π0.7 是 39 秒，π0.5 是 8 秒；同一套任务上 GPT-6.2 Astra 为 32 秒、Fable 5.2 为 20 秒。消融实验里，换成同规模开源 VLM（Qwen3-VL）当骨干的常规 VLA 做法，长程任务每小时成功数只有 3.4，π₁ 为 9.8。视觉语言能力上，π₁ 在 38 个公开 benchmark 平均 71.2，低于 Gemini 4 Carbon 的 82.1 和 GPT-6.2 Astra 的 81.1；但在任务规划子集上 77.6，排第二，仅次于 Gemini 4 Carbon 的 78.3。对你的意义：这是「动作本身也是知识来源」路线的一个强样本，消融表能直接看出骨干预训练、推理、RL 和视频联合训练各自贡献多少，适合拿来对照 MMLab 的具身研究。",
+   "id": "labs-xhumanoid-tianyi3",
+   "title": "北京人形发布轮式人形机器人天轶 3.0：单臂负载 11kg、MTBF 千小时级，并推出 5 年 30 亿元「共生计划」",
+   "body": "12 月 19 日，北京人形机器人创新中心（X-Humanoid）在北京举行全球生态伙伴大会，发布第三代量产轮式人形机器人天轶 3.0，面向工业制造、物流仓储、电力运检和科研实验等场景。据 IT之家，天轶 3.0 单臂最高负载 11kg，全空间作业覆盖 2 米，平均无故障工作时间（MTBF）达到千小时级；具体小时数未披露。同期 CTO 唐剑发布 Pelican-VL 3.0、TG-WGI 和 Pelican-Unify 2.0：Pelican-VL 3.0 为百 B 级多模态模型，与 TG-WGI 组成分层 VLM+VLA 路线，TG-WGI 此前已登顶 NVIDIA RoboLab 机器人基础模型榜单；Pelican-Unify 2.0 对应世界模型路线。CEO 熊友军发布「共生计划」，计划 5 年投入 30 亿元生态资源，包括千台本体学术共创、十万 GPU 小时算力扶持等。对你的意义：国内具身公司开始把竞争从演示动作转向可靠性指标和本体、模型、开发者生态的打包交付，轮式人形走工业落地这条线和双足炫技形成对照，适合作为具身产业观察的切口。",
    "image": {
     "src": "asset:news-1",
-    "ratio": "1200/675",
-    "alt": "π₁ 演示画面：机械臂夹爪在木砧板上切黄瓜片",
-    "credit": "The Decoder 文章头图（Physical Intelligence 演示视频截图）",
+    "ratio": "1672/941",
+    "alt": "北京人形轮式人形机器人在明亮实验室中的产品图",
+    "credit": "Pandaily 报道主图",
     "file": "news-1.png"
    },
+   "links": [
+    {
+     "title": "北京人形发布最新款轮式人形机器人天轶 3.0，平均无故障工作时间达千小时级",
+     "href": "https://finance.sina.com.cn/tech/digi/2026-12-19/doc-inkespas9545313.shtml",
+     "site": "新浪科技（IT之家）",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "X-Humanoid Unveils Wheeled Humanoid Robot for Industrial Work and Three Core Embodied AI Models",
+     "href": "https://pandaily.com/x-humanoid-unveils-wheeled-humanoid-robot-embodied-ai-stack",
+     "site": "Pandaily",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "China's X-Humanoid unveils 3-billion-yuan five-year plan for embodied AI advancement in Beijing",
+     "href": "https://www.globaltimes.cn/page/202612/1376545.shtml",
+     "site": "Global Times",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "labs-anthropic-safeguards-ai-research",
+   "title": "Anthropic 宣布扩大对 Claude 用于 AI 研究的限制：下一个 Opus 将屏蔽 LLM 预训练研究，内部模型不受限",
+   "body": "Anthropic 联合创始人、Responsible Scaling Officer Sam McCandlish 12 月 18 日发文称，从下一个 Opus 模型开始，Claude 将屏蔽 LLM pretraining 研究，范围包括预训练数据、tokenizer、模型架构、optimizer 和 scaling，且不限模型规模。文章说，自 Claude Fable 5.2 起，公司还调整了公开模型的训练方式，放慢它们在 LLM 研发上的进步，目标是不让这些能力明显超过 Claude Opus 5.5 在这一领域的水平。屏蔽对所有用户默认生效且对用户可见，被屏蔽的工作可以改用更早的 Claude 模型继续；金融模型、推荐系统等非 LLM 的机器学习工作不在目标范围内，但官方承认可能误伤。内部研究模型不受这些限制，理由是公司内部发现的 compute multiplier 可以自行管控。文章明确把「不希望中国等威权政府借 Claude 缩小差距」列为动机之一。对你的意义：这直接关系到研究者还能不能用前沿闭源模型做训练方法、架构和 scaling 实验，也把「安全」和「限制竞争对手」绑在一起，社区随后的反弹见平台趋势板块。",
+   "image": {
+    "src": "asset:news-2",
+    "ratio": "1200/630",
+    "alt": "Anthropic 新闻分享图：彩色铅笔、手写公式和胶片计数器，下方写着 News",
+    "credit": "Anthropic 官方分享图",
+    "file": "news-2.jpg"
+   },
+   "links": [
+    {
+     "title": "Expanding our safeguards on AI research",
+     "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+     "site": "Anthropic",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "@Sam_McCandlish 发布帖（X）",
+     "href": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+     "site": "X",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "Hacker News 讨论：Expanding our safeguards on AI research",
+     "href": "https://news.ycombinator.com/item?id=50960304",
+     "site": "Hacker News",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "labs-gemini-helium",
+   "title": "Google 发布 Gemini Helium：默认思考档追平 Hydrogen 最高智能分，输出 token 少 40% 以上，演示一个周末训出会走路的实体机器人",
+   "body": "Google 12 月 18 日发布面向高速、低成本、高并发任务的 Gemini Helium。官方称，在默认 thinking 设置下，Helium 达到 Gemini Hydrogen 的最高智能分，同时输出 token 少 40% 以上；内部实时编程测试中，medium thinking 的估计成本低 20% 到 30%，xhigh 下完成编程回合最快可快一倍。Artificial Analysis Intelligence Index v5.1 上，Helium 在 xhigh 得 55 分，Hydrogen 为 50 分。定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，上下文 100 万 token，已在 Gemini API、Google AI Studio、Gemini app 和 Google Search 推出。官方演示之一是在 Google Antigravity 中设计 CAD、规划树莓派接线，并训练一个 MuJoCo walking policy，一个周末内部署到会走路的实体 Chrome Dino 机器人上。对你的意义：便宜、快的模型被直接拿来做仿真到真机的小闭环，说明「用通用模型当机器人实验的工程助手」正在变成产品演示；HN 上该发布帖 811 分、660 条评论。",
+   "image": {
+    "src": "asset:news-3",
+    "ratio": "1300/731",
+    "alt": "Gemini Helium 官方博客封面",
+    "credit": "Google 官方博客封面图",
+    "file": "news-3.png"
+   },
+   "links": [
+    {
+     "title": "Gemini Helium: fast AI for high-volume workloads",
+     "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+     "site": "Google",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Hacker News 讨论：Gemini Helium",
+     "href": "https://news.ycombinator.com/item?id=50953587",
+     "site": "Hacker News",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "labs-muse-glimmer-15",
+   "title": "Meta 以 Apache 2.0 开源 30B 多模态模型 Muse Glimmer 1.5：面向本地 agent 与编程，4-bit 版本面向 24/32GB 消费级硬件",
+   "body": "Meta 在 Hugging Face 发布 Muse Glimmer 1.5，这是一个 30B 参数的 dense 多模态模型，另带约 1.8B 参数的 ViT-G/14 视觉编码器，支持文本、图像和视频输入，上下文超过 100 万 token，许可证为 Apache 2.0。模型卡称它在 Muse Glimmer 1.0 架构上加强了 agentic 和 coding 能力，并用 quantization-aware distillation 提供 INT4 和 NVFP4 两种 4-bit 权重，面向 24/32GB 消费级硬件。官方表中，Artificial Analysis Intelligence Index（v5.0.2）为 34，上一代 1.0 为 20，Qwen 3.8-27B 为 25；Terminal-Bench 4.1 为 34.9，对上一代的 0.5。HN 上该发布帖 743 分、235 条评论。对你的意义：可在单张消费级显卡上跑的开源权重模型，agent 和电脑操作分数跳升明显，适合作为实验室本地部署、以及机器人上层任务规划的候选；但表格是 Meta 自报，独立复现前不宜当成定论。",
+   "image": {
+    "src": "asset:news-4",
+    "ratio": "1200/648",
+    "alt": "Muse Glimmer 1.5 在 Hugging Face 的模型分享图",
+    "credit": "Hugging Face 模型页分享图",
+    "file": "news-4.png"
+   },
    "table": {
-    "caption": "π₁ 消融：长程任务与短程任务的每小时成功数和任务进度",
-    "source": "Physical Intelligence π₁ 博客消融图表（2026-12-16）",
+    "caption": "Muse Glimmer 1.5 与对照模型的部分 benchmark（官方模型卡）",
+    "source": "Hugging Face meta-models/Muse-Glimmer-1.5-30B 模型卡",
     "columns": [
-     "设置",
-     "长程任务 每小时成功数",
-     "长程任务 任务进度 (%)",
-     "短程任务 每小时成功数",
-     "短程任务 任务进度 (%)"
+     "Benchmark",
+     "Muse Glimmer 1.5 (xhigh)",
+     "Muse Glimmer 1.0 (high)",
+     "Inkling 2 Mini (xhigh)",
+     "Qwen 3.8-27B (xhigh)",
+     "Qwen4-35B-A3B (xhigh)"
     ],
     "rows": [
      [
-      "Off-the-shelf backbone（Qwen3-VL）",
-      "3.4",
-      "58.8",
-      "36.4",
-      "73.2"
+      "AA Intelligence Index (v5.0.2)",
+      "34",
+      "20",
+      "20",
+      "25",
+      "—"
      ],
      [
-      "No reasoning",
-      "6.5",
-      "71.3",
-      "41.7",
-      "78.3"
+      "Terminal-Bench 4.1",
+      "34.9",
+      "0.5",
+      "5.6",
+      "5.6",
+      "21.2"
      ],
      [
-      "No RL",
-      "—",
-      "—",
-      "44.8",
-      "79.2"
+      "DeepSWE v1.1",
+      "74.1",
+      "4.4",
+      "48.2",
+      "49.1",
+      "63.0"
      ],
      [
-      "No video co-training",
-      "—",
-      "—",
-      "44.0",
-      "76.2"
-     ],
-     [
-      "π₁",
-      "9.8",
-      "78.7",
-      "49.9",
-      "83.4"
+      "OSWorld v2.1",
+      "32.1",
+      "1.9",
+      "10.0",
+      "22.4",
+      "17.2"
      ]
     ],
     "align": [
      "start",
+     "end",
      "end",
      "end",
      "end",
@@ -1230,554 +1277,555 @@ const BRIEF: Brief = {
    },
    "links": [
     {
-     "title": "π1: Expanding the Horizon of Physical Autonomy",
-     "href": "https://www.pi.website/blog/pi1",
-     "site": "Physical Intelligence",
-     "date": "2026-12-16"
+     "title": "meta-models/Muse-Glimmer-1.5-30B",
+     "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "site": "Hugging Face",
+     "date": "2026-12-19"
     },
     {
-     "title": "@physical_int 发布帖（X）",
-     "href": "https://x.com/physical_int/status/2133217799464165405",
-     "site": "X",
-     "date": "2026-12-16"
-    },
-    {
-     "title": "Physical Intelligence reveals new robotic model π1, hitting a nearly seven-minute task horizon",
-     "href": "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-π1-hitting-a-nearly-seven-minute-task-horizon/",
-     "site": "The Decoder",
-     "date": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "id": "labs-claude-conjectures",
-   "title": "Anthropic 发布 Claude Conjectures：Claude agent 团队挖出数万条生物学候选发现，开放数百条并拿出最多 1 亿美元资助",
-   "body": "Anthropic 12 月 17 日发布 Claude Conjectures：过去两个月，其分子生物学团队和成组的 Claude agent 一起检索公开基因组和蛋白质数据，得到「数万条」候选发现，现在把其中精选的数百条做成开放目录，并提供最多 1 亿美元资助给愿意做实验验证的科学家。目录里有按八个字母而非三个字母读取的遗传密码、人脑中此前被忽视的基因、天然存在的基因编辑工具等；公司内部已对其中四条拿到初步证据，包括新的 RNA 引导 DNA 切割酶家族 FRIDGE。每个入选项目首笔资助为 12 万美元现金（含最多 2 万美元间接费用），另加 10 万美元 Claude credits；Anthropic 同时开源了 agent 开发的蛋白结构比对工具 VIA-align。@AnthropicAI 的发布帖约 1.97 万赞、2,583 转发、838 条回复、326 万次展示；Hacker News 上 508 分、295 条评论。对你的意义：这是「AI for Science」从解题走向提出可检验假说的标志性案例，agent 分工（搜索、质疑、复现、打分）的流程也能对照机器人研究里的自动实验设计。",
-   "image": {
-    "src": "asset:news-2",
-    "ratio": "2400/1260",
-    "alt": "Claude Conjectures 官方分享图：蓝绿色马赛克底上写着 CLAUDE CONJECTURES",
-    "credit": "Anthropic 官方分享图",
-    "file": "news-2.jpg"
-   },
-   "links": [
-    {
-     "title": "Introducing Claude Conjectures",
-     "href": "https://www.anthropic.com/conjectures",
-     "site": "Anthropic",
-     "date": "2026-12-17"
-    },
-    {
-     "title": "@AnthropicAI 发布帖（X）",
-     "href": "https://x.com/AnthropicAI/status/2133613460378243115",
-     "site": "X",
-     "date": "2026-12-18"
-    },
-    {
-     "title": "Hacker News 讨论",
-     "href": "https://news.ycombinator.com/item?id=50938868",
-     "site": "Hacker News"
-    }
-   ]
-  },
-  {
-   "id": "labs-mistral-5",
-   "title": "Mistral 与 NVIDIA 合作发布开放权重 Mistral 5 Nano / Flash：Flash 在 AA 智能指数得 40.4，Nano 单张 Hopper 就能跑",
-   "body": "Mistral AI 12 月 17 日发布 Mistral 5 系列预览版，官方昵称 NemoChonks，与 NVIDIA 及 Nemotron Coalition 合作预训练，由 Mistral 做后训练。Nano 为 95B 总参数、7B 激活，可在单张 NVIDIA Hopper GPU 上运行；Flash 为 422B 总参数、24B 激活，在 Artificial Analysis Intelligence Index 上得 40.4 分。Mistral 用自家 monorepo 中 200 个留出的已合并 PR 做编码评测，解决率从 Devstral 2 的 6%、10 月 Mistral Large 4 的 60% 提升到 Flash 的 77%。预览期 API 价格：Flash 每百万 token 输入 0.21 美元、输出 0.60 美元，Nano 分别为 0.105 和 0.30 美元；许可证为修改版 MIT，大公司或模型托管商商用受限。Hacker News 上这条 1,020 分、277 条评论。对你的意义：开源权重模型继续往「小激活参数、低成本」走，适合本地部署做机器人高层规划或数据标注；注意大部分数字是厂商自评。",
-   "image": {
-    "src": "asset:news-3",
-    "ratio": "1200/720",
-    "alt": "Mistral 5 官方分享图：浅绿色像素底上有两个像素风图标，一个橙色小生物、一个绿色马克杯",
-    "credit": "Mistral AI 官方分享图",
-    "file": "news-3.jpg"
-   },
-   "links": [
-    {
-     "title": "Mistral 5. Nano and Flash",
-     "href": "https://mistral.ai/news/mistral-5/",
-     "site": "Mistral AI",
-     "date": "2026-12-17"
-    },
-    {
-     "title": "Hacker News 讨论",
-     "href": "https://news.ycombinator.com/item?id=50940325",
-     "site": "Hacker News"
-    }
-   ]
-  },
-  {
-   "id": "labs-inkling-interaction",
-   "title": "Thinking Machines 开放 Inkling Interaction 试用：实时全双工交互模型，能边聊边把任务分给后台 agent",
-   "body": "Thinking Machines Lab 12 月 17 日开放 Inkling Interaction 试用，延续它 5 月提出的「interaction models」思路：把交互能力做进模型本身，而不是靠外部脚手架。模型约 410B 总参数、11.6B 激活，始终在线，根据用户看到、说到、做到的内容决定何时插话或保持安静；还能把搜索、构建等任务分叉到并行输出流，再把结果合并回主对话。演示里它通过 MCP 实时调用工具控制一个小机器人，对两个人的对话和互动作出反应；全双工训练数据扩大了 4 倍，达到 400B token。Artificial Analysis 称其在 τ-Voice 2 上得 88.4%。目前可在 playground 试用，Interaction API 先开放给设计合作方。对你的意义：实时交互模型开始直接接机器人控制，和 computer-use agent 一样，是「边感知边行动」接口的一条路线。",
-   "image": {
-    "src": "asset:news-4",
-    "ratio": "2400/1260",
-    "alt": "Inkling Interaction 官方封面：一个人坐在客厅沙发旁的地板上用笔记本电脑，画面上有 INKLING INTERACTION 和 THINKING MACHINES 字样",
-    "credit": "Thinking Machines Lab 官方封面图",
-    "file": "news-4.jpg"
-   },
-   "links": [
-    {
-     "title": "Introducing Inkling Interaction",
-     "href": "https://thinkingmachines.ai/news/inkling-interaction/",
-     "site": "Thinking Machines Lab",
-     "date": "2026-12-17"
-    },
-    {
-     "title": "Thinking Machines launches its real-time AI model in limited preview",
-     "href": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-     "site": "TechCrunch",
-     "date": "2026-12-17"
+     "title": "Hacker News 讨论：Muse Glimmer 1.5",
+     "href": "https://news.ycombinator.com/item?id=50957517",
+     "site": "Hacker News",
+     "date": "2026-12-19"
     }
    ]
   }
  ],
  "industry": [
   {
-   "id": "industry-mhs-arm-anthropic",
-   "title": "Arm 与 Anthropic 把 Model Hardware Standard 扩展到机器人和工业自动化，Universal Robots 演示让 AI agent 编写机械臂程序",
-   "body": "12 月 16 日，Arm、Anthropic 和 HHMI Janelia 宣布把 Model Hardware Standard（MHS）从科研仪器扩展到机器人、工业自动化等 physical AI 场景。MHS 是让 AI agent 安全操作物理设备的规范，目前处于 research preview；Arm 贡献了 Device Connect，让授权 agent 能在网络中发现并操作大量不同厂商的设备。设备所有者决定哪些 agent 能连接、能请求哪些动作，设备自身执行安全限制。合作方包括 AWS（为 Strands Agents 加入 MHS 支持）、Infineon、NXP（在探索）、Oracle，以及 Universal Robots：后者已演示 agent 通过 MHS 编写机器人程序，并计划在 PolyScope X 中提供 agent 控制选项。三方正准备把标准开源。对你的意义：这是「agent 控制硬件」的接口标准化尝试，如果成为事实标准，机器人实验平台接入 LLM agent 的成本会明显下降。",
+   "id": "industry-engineai-t800-triple-flip",
+   "title": "众擎 T800 展示原地前空翻三周和后空翻三周，公司称是全球首个完成双向 1080° 空翻的全尺寸量产人形机器人",
+   "body": "深圳众擎机器人（EngineAI）12 月 18 日发布视频，T800 从静止站立起跳，先后完成后空翻三周和前空翻三周，每段都有实时和 4 倍慢放。CGTN 12 月 19 日报道，T800 身高 1.73 米，体重 75 至 85 公斤，公司称 12 月 16 日开始量产。Humanoids Daily 指出，公司称这是全尺寸量产人形机器人首次完成双向 1080° 空翻，但这一说法没有被独立验证，公司也没有说明动作如何训练。慢放中，前空翻落地后机器人向前倾并迈了一步才站稳。对你的意义：空翻展示的是高动态全身控制，和工厂里长时间稳定作业不是同一件事；口播时可以把「炫技」和「能不能连续干活」分开讲，避免把视频传播力当成落地能力。",
    "image": {
     "src": "asset:news-5",
-    "ratio": "1601/900",
-    "alt": "MHS 发布主视觉：深蓝色背景上流动的蓝紫色光带",
-    "credit": "Arm Newsroom 官方配图",
+    "ratio": "1280/720",
+    "alt": "T800 人形机器人在空中翻转，背景是一排坐着的人形机器人",
+    "credit": "CGTN 报道主图（EngineAI 视频截图）",
     "file": "news-5.jpg"
    },
    "links": [
     {
-     "title": "Arm and Anthropic join forces to connect AI agents to the physical world",
-     "href": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
-     "site": "Arm Newsroom",
-     "date": "2026-12-16"
+     "title": "Stunning triple aerial flip pulled off by China's T800 humanoid robot",
+     "href": "https://news.cgtn.com/news/2026-12-19/Stunning-triple-aerial-flip-pulled-off-by-China-s-T800-humanoid-robot-1T0oODJY3zG/p.html",
+     "site": "CGTN",
+     "date": "2026-12-19"
     },
     {
-     "title": "Model Hardware Standard and Arm",
-     "href": "https://www.anthropic.com/news/model-hardware-standard-arm",
-     "site": "Anthropic",
-     "date": "2026-12-16"
+     "title": "EngineAI's T800 Lands Standing Triple Flips, Backwards and Forwards",
+     "href": "https://www.humanoidsdaily.com/news/engineai-t800-standing-triple-flips-forward-backward",
+     "site": "Humanoids Daily",
+     "date": "2026-12-19"
     }
    ]
   },
   {
-   "id": "industry-skydive-robotics",
-   "title": "OpenAI Skydive 被大量用于控制机器人：社区清单收录项目从 174 个涨到 212 个",
-   "body": "OpenAI 12 月 14 日推出电脑操作功能 Skydive 后，开发者很快把它接到机器人上。IT之家 12 月 17 日报道，开源清单 Awesome Skydive Robotics 当时收录了 174 个项目，覆盖机械臂、人形机器人、灵巧手，宇树科技、银河通用等国产机器人也在测试名单中。清单里最早的项目是北京大学 DAGroup 的 PyRUA-Skydive，以 15 Hz 把多路摄像头画面传给 Skydive，并借助深度信息把屏幕点击换算成三维位置；Tutor Intelligence 用双臂机器人约 66 秒完成积木装盒；还有团队控制仿真宇树 G1，37 秒把汽水罐放进抽屉。到 12 月 18 日上午 10:12（新加坡时间），该 GitHub 清单显示已收录「212 Skydive projects and demos」。对你的意义：通用电脑操作 agent 正在被当作现成的机器人高层控制器来试，速度快但缺少专门的动作数据和安全约束，适合做一期「通用 agent 能不能当机器人大脑」的口播。",
+   "id": "industry-rhoda-dva-production",
+   "title": "Rhoda AI 称其 DVA 机器人已在一家德国大型车企的产线上正式投产，负责拆包轴承，但未公布成功率或人工干预率",
+   "body": "Rhoda AI 创始人兼 CEO Jagdeep Singh 12 月 18 日在 X 上宣布，运行 Direct Video-Action（DVA）模型的机器人已在一家德国大型汽车制造商投入生产，为传动轴产线拆包滚珠轴承，并称这「不是试点、POC 或演示」。客户名称未公布，公司称将在新年披露；目前有多少台机器人在跑也没有说明。据 Humanoids Daily，这项工作包含十几个步骤，机器人要拆开箱子，把可变形的透明塑料和纸与轴承分开，再把轴承送到设备；未来几周还会增加机器人，直到覆盖产线全部产量。公司没有公布干预率、成功率、节拍或正常运行时间。对你的意义：从视频预训练走向产线，是具身公司最想证明的一步，但缺少可核对的可靠性数字时，只能把它当作公司自述，不能直接和有完成率、干预率的部署对比。",
+   "image": {
+    "src": "asset:news-6",
+    "ratio": "1600/900",
+    "alt": "双臂机器人从塑料袋中取出物料，放到前方的料箱里",
+    "credit": "Humanoids Daily 报道主图",
+    "file": "news-6.jpg"
+   },
    "links": [
     {
-     "title": "OpenAI 电脑操作 AI 工具 Skydive 破圈控制宇树机器人，37 秒把可乐放进抽屉",
-     "href": "https://www.ithome.com/1/043/240.htm",
-     "site": "IT之家",
-     "date": "2026-12-17"
+     "title": "Rhoda AI Says Its Robot Is in Production at a German Automaker",
+     "href": "https://www.humanoidsdaily.com/news/rhoda-ai-dva-production-german-automaker-ball-bearings",
+     "site": "Humanoids Daily",
+     "date": "2026-12-19"
     },
     {
-     "title": "Awesome Skydive Robotics（GitHub）",
-     "href": "https://github.com/LambdaHumanoid/Awesome-skydive-robotics",
-     "site": "GitHub",
+     "title": "Rhoda AI News",
+     "href": "https://www.rhoda.ai/news",
+     "site": "Rhoda AI",
      "date": "2026-12-18"
     }
    ]
   },
   {
-   "id": "industry-robot-id-standard",
-   "title": "《机器人产品标识码》国家标准发布，2027 年 2 月 1 日实施：20 位编码实现「一机一码」",
-   "body": "中新网 12 月 17 日报道，国家市场监督管理总局公布，《机器人产品标识码》国家标准近日获批发布，将于 2027 年 2 月 1 日实施，通过「一机一码」赋予机器人数字身份。标识码采用 20 位字符编码：5 位制造商识别代码、7 位产品说明代码、6 位产品顺序号，以及由扩展位和校验码构成的 2 位其他字段。标识载体至少包括数字存储标识、供人识读标识、机器识读标识三种形式，机器人本体、外包装和随机文件都要标注。报道称，机器人产品类型多样、应用场景交叉，质量追溯和安全监管面临挑战，这是出台该标准的背景。对你的意义：继 12 月初工信部人形机器人强制国标之后，中国继续补齐机器人监管基础设施；「一机一码」也可能成为日后统计机器人出货和部署数据的基础。",
+   "id": "industry-openai-etched-kernels",
+   "title": "OpenAI 与 Etched 合作：模型在训练数据之外的芯片上，28 小时把 Kimi-K3 Gated MLA kernel 优化到 roofline 的 97%",
+   "body": "OpenAI 12 月 18 日发布与芯片公司 Etched 的合作结果，称其模型可以为训练数据中没有的硬件架构自动编写和优化推理 kernel。给定 Etched 的编程模型和架构文档后，模型写出数值正确的 Kimi-K3 Gated MLA kernel，并在 28 小时内优化到 roofline 的 97%。在已经被工程师和 AI agent 优化过的 Kimi K3 2.8T 实现上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出与原实现的 cosine similarity 高于 0.999。DeepSeek-V3.1 671B 的 decode 在并发 1、16、256 时分别提升 27%、49% 和 116%；Kimi KDA decode 在并发 8 时比工程师基线高 21.25%。对你的意义：kernel 优化正在变成模型可以闭环试错的任务，这会影响新芯片从发布到可用的时间；同时也说明「AI 做 AI 基础设施」的能力在加速，和 Anthropic 限制相关研究的争论是同一条线上的两端。",
+   "image": {
+    "src": "asset:news-7",
+    "ratio": "1600/900",
+    "alt": "OpenAI 与 Etched 合作文章的官方分享图",
+    "credit": "OpenAI 官方分享图",
+    "file": "news-7.png"
+   },
+   "table": {
+    "caption": "OpenAI 模型在 Etched 硬件上的 kernel 优化结果",
+    "source": "OpenAI《From better models to faster inference with Etched》（2026-12-18）",
+    "columns": [
+     "任务",
+     "结果"
+    ],
+    "rows": [
+     [
+      "Kimi-K3 Gated MLA，从零编写",
+      "28 小时达到 roofline 的 97%"
+     ],
+     [
+      "Kimi K3 2.8T prefill（已有工程师优化基线）",
+      "30 小时内单芯片吞吐 +14.2%"
+     ],
+     [
+      "DeepSeek-V3.1 671B decode，并发 1 / 16 / 256",
+      "+27% / +49% / +116%"
+     ],
+     [
+      "Kimi KDA decode，并发 8",
+      "相对工程师基线 +21.25%"
+     ]
+    ],
+    "align": [
+     "start",
+     "start"
+    ]
+   },
    "links": [
     {
-     "title": "中国官方发布新国标赋予机器人数字身份",
-     "href": "https://www.chinanews.com.cn/cj/2026/12-17/10750293.shtml",
-     "site": "中新网",
-     "date": "2026-12-17"
+     "title": "From better models to faster inference with Etched",
+     "href": "https://openai.com/index/faster-inference-with-etched/",
+     "site": "OpenAI",
+     "date": "2026-12-18"
     }
    ]
   },
   {
-   "id": "industry-xpeng-hk-rd",
-   "title": "小鹏在香港成立研发中心，主攻机器人和通用智能，联动深圳、广州",
-   "body": "IT之家 12 月 16 日报道，小鹏集团官方宣布在香港成立研发中心，目标打造小鹏最大的国际研发枢纽。该中心将联动深圳、广州，聚焦机器人与通用智能两大方向，主攻前沿基础研究和高端算法研发。报道回顾，何小鹏在今年 3 月的业绩电话会上表示，2026 年物理 AI 相关研发投入预计提升至 70 亿元；11 月科技日后他称对机器人业务「长期极度乐观、短期保持审慎」，认为机器人产业规模将超过汽车。对你的意义：车企把香港作为机器人和通用智能的国际研发据点，说明国内物理 AI 公司在争夺国际化研究人才，具身方向的就业和研究合作机会值得关注。",
+   "id": "industry-deepseek-3fs",
+   "title": "DeepSeek 更新开源分布式文件系统 3FS 并首次公开系统论文：日均服务超过 100 万亿 token，推理缓存一周平均命中率 95.0% 至 97.6%",
+   "body": "据 IT之家 12 月 19 日报道，DeepSeek 在 12 月 18 日更新 2025 年 2 月开源的分布式文件系统 3FS（Fire-Flyer File System），把 GitHub 默认分支切到 vnext，并发布一份 15 页系统论文。论文称 DeepSeek 日均服务超过 100 万亿 token，多套 3FS 集群合计存储约 1 EiB，其中约 100 PiB 用于推理缓存。在线推理方面，超过 10% 的请求上下文超过 15 万 token；团队用 300 台固态硬盘服务器做缓存池，单日读带宽峰值 10.8 TiB/s，单请求中位读延迟 14.7 毫秒。一周平均缓存命中率为 95.0% 至 97.6%，论文测算命中率从 95% 提到 99%，可为用户再节省约 57% 的输入成本。对你的意义：这是少见的、把大模型服务背后的存储规模和缓存命中率公开出来的材料，能用来解释为什么长上下文推理的成本不只取决于 GPU，也取决于 KV cache 能不能被留下来复用。",
    "links": [
     {
-     "title": "小鹏集团官宣在香港成立研发中心：联动深圳、广州，主攻机器人和通用智能",
-     "href": "https://www.ithome.com/1/042/826.htm",
+     "title": "DeepSeek 更新自研分布式文件系统 3FS，首次公开系统论文",
+     "href": "https://www.ithome.com/1/044/502.htm",
      "site": "IT之家",
-     "date": "2026-12-16"
-    }
-   ]
-  },
-  {
-   "id": "industry-xsquare-xrzero-g1",
-   "title": "自变量发布 XRZero-G1：用没有机器人参与的人类示范数据，做零样本全身移动操作",
-   "body": "自变量机器人（X Square）12 月 17 日在 X 发布 XRZero-G1，主打「Zero-Shot Whole-Body Mobile Manipulation with Robot-Free Data」：不需要目标任务的机器人演示，就能把人类示范迁移到不同机器人本体上。官方称，相比 XRZero-G0，G1 的头部跟踪误差降低 54.4%、手部跟踪误差降低 33.3%，在评测的移动任务上吞吐量是机器人遥操作的 2 倍，并加入触觉和力感知、自动化数据处理。模型由 WALL-OSS-1.0 驱动，可学习从精细桌面操作到推车、铺床等全身任务。该帖互动不高，约 35 赞、3,236 次展示。对你的意义：从人类数据直接迁移到全身 loco-manipulation，正是你关注的方向；不过目前只有官方自报数字，没有论文或第三方评测。",
-   "links": [
+     "date": "2026-12-19"
+    },
     {
-     "title": "Introducing XRZero-G1（@XSquareRobot，X）",
-     "href": "https://x.com/XSquareRobot/status/2133397168186851384",
-     "site": "X",
-     "date": "2026-12-17"
+     "title": "deepseek-ai/3FS",
+     "href": "https://github.com/deepseek-ai/3FS",
+     "site": "GitHub",
+     "date": "2026-12-18"
     }
    ]
   }
  ],
  "platforms": [
   {
-   "id": "platforms-douyin",
-   "title": "抖音热榜：G20 居前，「苹果收紧 Apple 账户限制」889.3 万排第 10",
-   "body": "抖音热榜约 10:40（新加坡时间）未登录读取：置顶为「习近平主席的 G20 峰会时间」，第 2「卢拉回应拒绝签署 G20 宣言」1,152.1 万，第 4「海南自贸港发布‘成绩单’」1,074.1 万；前 50 名没有直接关于 AI 或职场的条目。科技与消费相关最高的是第 10「苹果收紧 Apple 账户限制」889.3 万（中国内地需绑定 +86 手机号、新增 90 天换区等待期，2027 年 1 月 21 日生效），陕视新闻单条视频 3,096 赞、1,646 评、8,865 转发，评论区集中在「为了看 X 推特，我才用美区账号」「切换账号可以吧？一个美区账号、一个国内账号」。另在 rebang.today 侧边栏，知乎热议「Deepseek v4.1 flash 1214 实测」「欧盟对 TikTok 罚 19.1 亿欧元」。",
+   "id": "platforms-hn-anthropic-backlash",
+   "title": "Hacker News：Anthropic 限制 AI 研究引发反弹，「scientific freedom」帖 2,089 分居首，MITNC 许可证 1,715 分",
+   "body": "12 月 20 日上午（新加坡时间）用 HN 接口复核：12 月 18 日 10:30 之后、超过 400 分的帖子里，AI 相关最高的是「Anthropic is becoming one of the greatest threats to scientific freedom」，2,089 分、731 条评论，链接到 @mark_k 的帖子。紧随其后的是「MIT + NO CLAUDE License (MITNC-1.0)」，1,715 分、411 条评论，GitHub 仓库 the-shop/mitnc 创建于 12 月 19 日，约 2,373 星，说明是在 MIT 式宽松条款之外排除 Anthropic。「Tell HN: Opus 5.5 refuses to work on any biology-adjacent code」1,146 分、378 条评论，发帖的生物医学博士后说，自己只是分析健康捐献者的稳态血细胞数据，会话却被标成 [bio]。Anthropic 官方公告帖本身 761 分、775 条评论。同期还有 Gemini Helium 811 分、Muse Glimmer 1.5 743 分、GPT-Live-1.2 473 分。",
    "links": [
     {
-     "title": "抖音热榜",
-     "href": "https://www.douyin.com/hot",
-     "site": "抖音",
-     "date": "2026-12-18"
+     "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+     "href": "https://news.ycombinator.com/item?id=50965083",
+     "site": "Hacker News",
+     "date": "2026-12-19"
     },
     {
-     "title": "陕视新闻：苹果收紧 Apple 账户限制",
-     "href": "https://www.douyin.com/video/7720435780951670394",
-     "site": "抖音",
-     "date": "2026-12-18"
+     "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+     "href": "https://news.ycombinator.com/item?id=50966598",
+     "site": "Hacker News",
+     "date": "2026-12-20"
+    },
+    {
+     "title": "the-shop/mitnc",
+     "href": "https://github.com/the-shop/mitnc",
+     "site": "GitHub",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "Tell HN: Opus 5.5 refuses to work on any biology-adjacent code",
+     "href": "https://news.ycombinator.com/item?id=50968353",
+     "site": "Hacker News",
+     "date": "2026-12-20"
     }
    ]
   },
   {
-   "id": "platforms-xiaohongshu",
-   "title": "小红书发现流：ICLR 2027 放榜、谷歌免费 Mac 操控与具身话题活跃（无公开热搜榜）",
-   "body": "小红书网页端无公开热搜榜，且笔记详情页重定向提示扫码打开 App，无法读取评论区；tophub 的小红书节点已停更 8 天。从发现流（约 10:40 SGT 读取）看，AI 圈讨论集中在三类：一是 ICLR 2027 放榜（「惊天大瓜 ICLR 最低分接收 211 分数」146 赞、「快慢思考工作中稿 ICLR 2027」82 赞）；二是 AI 产品与算力（「谷歌凌晨三连炸！Mac 电脑操控免费」121 赞、「12.7 万颗 H200 已经批准销售」196 赞）；三是具身智能（「Skydive 带火了 Sharpa 的泄密视频」129 赞、「如果人形机器人也有 FSD？」83 赞、「在 π₁ 发布之前跟 Sergey Levine 聊了聊」61 赞）。",
+   "id": "platforms-x-anthropic-nanda",
+   "title": "X：@mark_k 批评 Anthropic 限制科学研究 2.94 万赞；DeepMind 可解释性负责人 Neel Nanda 宣布离职 8.04 万赞",
+   "body": "@mark_k 12 月 19 日 15:31（新加坡时间）发帖，质问 Anthropic：如果 2017 年发明 Transformer 的 Google 研究者也担心科学发现传播的危险，Anthropic 就不会有今天，帖子约 2.94 万赞、4,905 转发、608 条回复、88.8 万次展示。@ylecun 12 月 19 日 22:30 回复「Time to declaude」，约 1.34 万赞、1,615 转发、55.9 万次展示。@NeelNanda5 12 月 19 日 03:43 发帖称当天从 Google 辞职，自己领导可解释性团队 3 年，认为领域没有走在及时解决 AI 安全和可解释性的轨道上，帖子约 8.04 万赞、1.46 万转发、1,542 万次展示。@Sam_McCandlish 宣布扩大研究限制的帖子约 1.01 万赞、8,437 条回复、1,401 万次展示，回复量高于点赞，说明争论集中在评论区。学习相关的窗口内帖子里，@jo_azyt 12 月 19 日问大学每年收 6 万美元、却让学生看教授念旧 PPT，而 AI tutor 能教完整内容，约 4,959 赞。",
    "links": [
     {
-     "title": "小红书发现页",
-     "href": "https://www.xiaohongshu.com/explore",
-     "site": "小红书",
-     "date": "2026-12-18"
-    },
-    {
-     "title": "谷歌凌晨三连炸！Mac 电脑操控免费",
-     "href": "https://www.xiaohongshu.com/explore/6b2358800000000006024371",
-     "site": "小红书",
-     "date": "2026-12-18"
-    }
-   ]
-  },
-  {
-   "id": "platforms-x-astra-epstein",
-   "title": "X 上最热的 AI 话题：开发者 @thijs 称用 GPT-6.3 Astra 复原 182 份被粉碎的 Epstein 文件，4.86 万赞",
-   "body": "@thijs（斯坦福学生、前 OpenAI 机器人实习生 Thijs Simonian）12 月 17 日 10:45（新加坡时间）发帖称「I've recovered 182 shredded Epstein files」，帖子约 4.86 万赞、7,457 转发、855 条回复、420 万次展示。他在个人博客中写道，把司法部公开的 109 页碎片扫描 PDF 交给 GPT-6.3 Astra，切出 17,637 个碎片，最终在估计 9,772 个碎片中放置了 8,768 个，并公开 182 个拼合面板；FBI 实验室当年的 Matchmaker 软件估计复原率为 22.11%。此前他用碎纸机切碎四份文件再让模型复原的视频，据 The Verge 在 X 上有 5,170 万次观看。其他 AI 相关讨论：@AnthropicAI 发布 Claude Conjectures 约 1.97 万赞；@physical_int 发布 π₁ 约 1.56 万赞。X 的新闻聚合里还有「获奖短篇小说被 AI 检测器判为 AI 生成」「学生不用 AI 写代码作业遭反噬」「Ben Affleck 呼吁 AI 公司别再宣称 AI 有感知」等话题。",
-   "links": [
-    {
-     "title": "@thijs：I've recovered 182 shredded Epstein files（X）",
-     "href": "https://x.com/thijs/status/2133393147673882981",
+     "title": "@mark_k 批评 Anthropic 限制科学研究",
+     "href": "https://x.com/mark_k/status/2134189805395120497",
      "site": "X",
-     "date": "2026-12-17"
+     "date": "2026-12-19"
     },
     {
-     "title": "Unshredding the Epstein Files",
-     "href": "https://thijs.net/posts/epstein-files-unshredded",
-     "site": "thijs.net",
-     "date": "2026-12-16"
+     "title": "@ylecun：Time to declaude",
+     "href": "https://x.com/ylecun/status/2134295429923676256",
+     "site": "X",
+     "date": "2026-12-19"
     },
     {
-     "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-     "href": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-     "site": "The Verge",
+     "title": "@NeelNanda5 宣布从 Google 辞职",
+     "href": "https://x.com/NeelNanda5/status/2134011578966216936",
+     "site": "X",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "@Sam_McCandlish 宣布扩大 AI 研究限制",
+     "href": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+     "site": "X",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "@jo_azyt 谈大学学费与 AI tutor",
+     "href": "https://x.com/jo_azyt/status/2134197044411826451",
+     "site": "X",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "platforms-douyin-badminton-robot",
+   "title": "抖音热榜：「王小羽vs羽毛球机器人」775.6 万排第 24；考研相关「2027考研开考」排第 26",
+   "body": "抖音热搜榜接口 12 月 20 日 10:48（新加坡时间）读取，前 50 名以文体和天气为主。科技相关最靠前的是第 24「王小羽vs羽毛球机器人」7,756,048。学习相关有第 26「2027考研开考」7,745,320、第 38「今年考研政治难吗」7,705,111。tophub 首页收录的抖音视频榜第 1 是「当对手是AI羽毛球机器人，你们猜我能赢吗」，标注 27,876,078 次播放，但这是聚合页上的单条视频数据，不是热搜词热度。榜单上没有直接以大模型发布为标题的条目。",
+   "links": [
+    {
+     "title": "抖音热搜榜接口",
+     "href": "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/",
+     "site": "抖音",
+     "date": "2026-12-20"
+    },
+    {
+     "title": "今日热榜首页",
+     "href": "https://tophub.today/",
+     "site": "tophub.today",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "platforms-xhs-embodied-burnout",
+   "title": "小红书发现页：「三代禁止进入具身智能公司」1,459 赞、283 评论，一线从业者集体吐槽 sim2real 与 Demo 压力",
+   "body": "小红书已登录发现页推荐流中，笔记「我家从我开始，三代禁止进入具身智能公司」（作者“我正在思考🤔”）获 1,459 赞、426 收藏、283 评论，吐槽仿真完美但真机摔倒、遥操数据采不停、展会前被催加动作。评论区最高赞「根本没下一代」（1,240 赞），一条反讽 VLA 微调到「固定光照、固定机位、固定物体初始位置录出一条成功 demo」的评论获 177 赞、回复「最后仅是个demo」获 52 赞。同页还出现 ICLR 2027 申请讨论、PhD 申请进度与 NTU 扩招吐槽，和你的自媒体受众与研究圈高度重叠。",
+   "links": [
+    {
+     "title": "小红书笔记：三代禁止进入具身智能公司",
+     "href": "https://www.xiaohongshu.com/explore/6b248890000000001100d6fc"
+    }
+   ]
+  },
+  {
+   "id": "platforms-zhihu-weibo-baidu",
+   "title": "知乎热榜：石宇奇 2-1 险胜羽龙 1 号机器人 178 万热度排第 7；「2026 年，具身真的走向智能了吗？」56 万排第 40",
+   "body": "tophub.today 首页约 12 月 20 日上午读取的知乎热榜：第 3「如何评价 OpenAI 宣称攻克千禧年大奖难题「BSD 猜想」」305 万热度，该条的原始发布日期本次没有单独核实，可能早于窗口，仅作热榜记录。第 7「单打世界冠军石宇奇 2-1 险胜羽龙 1 号机器人，羽毛球机器人现在发展到了什么水平？」178 万热度。第 8 是北大数学教授用 AI 加快论文进度，141 万。第 35「怎么看 DeepSeek 回应用 Claude Code 跑分」57 万；第 36「Science 把 2026 年度科学突破授予「AI 改变数学」」57 万；第 40「2026 年，具身真的走向智能了吗？」56 万。微博热搜第 31「监控AI思考只剩3到12个月」18 万。百度实时热点第 32「在读博士“开盒”演员学历被打回本科」493.7 万；上午较早一次读取时，百度第 45 为「“国羽一哥”石宇奇2比1击败机器人」369.4 万，稍后再次读取的前 51 名中已不在榜。小红书网页端未登录时没有公开热搜，发现流也没有返回笔记标题，本次未能取得小红书热榜。",
+   "links": [
+    {
+     "title": "今日热榜首页（知乎、微博、百度、抖音、B站聚合）",
+     "href": "https://tophub.today/",
+     "site": "tophub.today",
+     "date": "2026-12-20"
+    },
+    {
+     "title": "百度热搜",
+     "href": "https://top.baidu.com/board?tab=realtime",
+     "site": "百度",
+     "date": "2026-12-20"
+    },
+    {
+     "title": "“国羽一哥”石宇奇2比1逆转击败机器人",
+     "href": "https://www.thepaper.cn/newsDetail_forward_34744396",
+     "site": "澎湃新闻",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "platforms-bilibili-ai",
+   "title": "B 站：综合热门里 AI 内容以整活和创作为主，「GPT6.3 Astra回答人应该怎样度过一生」40.0 万播放",
+   "body": "12 月 20 日上午读取 B 站综合热门前 50：AI 相关多为生成内容，例如第 1「扎啤者联盟5」54.1 万播放、第 38《新念诗之王》AI MV 171.0 万播放、第 44「GPT6.3 Astra回答“人应该怎样度过一生？”」40.0 万播放、2.0 万赞、2,700 条评论。羽毛球机器人关键词按发布时间搜索，「【4k60帧】人机大战！石宇奇三局鏖战拿下羽球机器人」20,398 播放；更早检索到的王小羽「当对手是AI羽毛球机器人」BV1JyUYzwEMu 在 12 月 18 日 21:53 发布，当时检索列表为 39.4 万播放、1.77 万赞，今天视频详情接口返回 412，未能刷新。考研相关，「瑞评2027考研英语一难度」在关键词检索中为 48.0 万播放。",
+   "links": [
+    {
+     "title": "B 站综合热门",
+     "href": "https://www.bilibili.com/v/popular/all",
+     "site": "哔哩哔哩",
+     "date": "2026-12-20"
+    },
+    {
+     "title": "当对手是AI羽毛球机器人",
+     "href": "https://www.bilibili.com/video/BV1JyUYzwEMu",
+     "site": "哔哩哔哩",
      "date": "2026-12-18"
+    },
+    {
+     "title": "【4k60帧】人机大战！石宇奇三局鏖战拿下羽球机器人",
+     "href": "https://www.bilibili.com/video/BV16bULzEETC",
+     "site": "哔哩哔哩",
+     "date": "2026-12-19"
     }
    ]
   },
   {
-   "id": "platforms-bilibili",
-   "title": "B 站：AI 数学争议与「碎纸机」视频热度高，「莱文特一夜间从巨星变为小丑」156.6 万播放",
-   "body": "12 月 18 日上午用 B 站公开接口读取（综合热门前 100 条，加按播放量排序、限定 12 月 15 日中午以后发布的关键词搜索）。AI 相关热度最高的是「分析学爱好者」的「证明黎曼猜想的莱文特，一夜间从巨星变为小丑」：156.6 万播放、3.3 万赞、8,350 条评论（12 月 16 日 00:00 发布）；同一 UP 主另有「攻克黎曼猜想的莱文特，为何从新神变为了小丑？」18.8 万播放。碎纸机话题：「网易财经官方」「在GPT-6.3 Astra面前，碎纸机也守不住秘密了」100.9 万播放、2.9 万赞；「智东西」「爱泼斯坦碎纸文件 被GPT-6.3 Astra拼回来了！182份内容曝光」18.0 万播放（12 月 17 日）。AI 生成内容：「真誠最高」「女儿更新后变聪明了…【AI整活放映厅】」103.0 万播放、7.7 万赞，进入综合热门；「时命AIGC」宝可梦对战视频 271.2 万播放。机器人：「RT今日俄罗斯」「中国科学家研发可以吃的机器人」33.0 万播放；「钰子一」浙大博一学生自称解决 JEPA 23.4 万播放。",
+   "id": "platforms-reddit-codex-limits",
+   "title": "Reddit / OpenAI 论坛：用户抱怨 ChatGPT 与 Codex 用量额度合并，随后有人称额度被重置；直接接口被拒，分数未能核实",
+   "body": "Reddit 的 JSON 和 old.reddit 本次返回 403，帖子分数没有读到。经网页读取，r/ChatGPT 帖「Merging the ChatGPT and Codex limits is straight up bullshit」发布于约 1 天前，作者称合并之后一次 Codex 编程就会耗尽 5 小时窗口，订阅价格不变、可用量下降。OpenAI 开发者论坛 12 月 17 日有帖「Please Restore Separate ChatGPT and Codex Usage Limits」，早于本窗口起点，但讨论延续到 12 月 18–19 日。X 上 @NullNekoAI 12 月 20 日 00:35 称 Plus 用户截图显示聊天和 Codex 额度重新分开，495 赞；@testingcatalog 同日 06:06 称用量额度已按计划重置，359 赞。额度是否正式恢复，没有打开 OpenAI 官方说明核实。YouTube 美国科技趋势榜 12 月 19 日仍有碎纸文件复原视频，该话题上一期已做，不作为新选题。",
    "links": [
     {
-     "title": "证明黎曼猜想的莱文特，一夜间从巨星变为小丑",
-     "href": "https://www.bilibili.com/video/BV1wbUMzKEy6",
-     "site": "哔哩哔哩",
-     "date": "2026-12-16"
+     "title": "Merging the ChatGPT and Codex limits is straight up bullshit",
+     "href": "https://www.reddit.com/r/ChatGPT/comments/1yo5170/merging_the_chatgpt_and_codex_limits_is_straight/",
+     "site": "Reddit",
+     "date": "2026-12-19"
     },
     {
-     "title": "在GPT-6.3 Astra面前，碎纸机也守不住秘密了。",
-     "href": "https://www.bilibili.com/video/BV11uU3z1EDg",
-     "site": "哔哩哔哩",
-     "date": "2026-12-16"
-    },
-    {
-     "title": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】",
-     "href": "https://www.bilibili.com/video/BV1tPmUzDEVi",
-     "site": "哔哩哔哩",
-     "date": "2026-12-16"
-    },
-    {
-     "title": "爱泼斯坦碎纸文件 被GPT-6.3 Astra拼回来了！ 182份内容曝光",
-     "href": "https://www.bilibili.com/video/BV1vfm9zEEot",
-     "site": "哔哩哔哩",
+     "title": "Please Restore Separate ChatGPT and Codex Usage Limits",
+     "href": "https://community.openai.com/t/please-restore-separate-chatgpt-and-codex-usage-limits-i-want-to-stay-not-cancel/1434882",
+     "site": "OpenAI Developer Community",
      "date": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "id": "platforms-hn",
-   "title": "Hacker News：Anna's Archive 关停 3,863 分居首，「I don't want your Claude output」1,806 分、800 条评论",
-   "body": "12 月 18 日 10:50（新加坡时间）读取 HN best 和首页：「The end of Anna's Archive」3,863 分、1,081 条评论；加拿大 Bill C-22 相关 2,437 分；「I don't want your Claude output」1,806 分、800 条评论，发帖人抱怨同事不断转发 Claude 生成的长文、让别人替他们核对，评论区延伸到公司里用 agent 代回复 Slack 消息的现象。AI 相关还有 Mistral 5 Nano and Flash 1,020 分、277 条评论；Gemini Titanium 738 分；「Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models」716 分、328 条评论；Google 与 FTC 和解 618 分；Claude Conjectures 508 分、295 条评论；「Unshredding the Epstein Files」457 分、167 条评论；另有「Ask HN: How should I securely shred documents now?」33 分、98 条评论。π₁ 发布帖只有 46 分、7 条评论。",
-   "links": [
-    {
-     "title": "Hacker News best",
-     "href": "https://news.ycombinator.com/best",
-     "site": "Hacker News"
-    },
-    {
-     "title": "I don't want your Claude output",
-     "href": "https://news.ycombinator.com/item?id=50927814",
-     "site": "Hacker News"
-    },
-    {
-     "title": "The end of Anna's Archive",
-     "href": "https://news.ycombinator.com/item?id=50924202",
-     "site": "Hacker News"
     }
    ]
   }
  ],
  "business": [
   {
-   "id": "business-pi-funding",
-   "title": "Forbes：Physical Intelligence 完成 15 亿美元融资，估值 206 亿美元，由 Avenir 和 Lux Capital 领投",
-   "body": "Forbes 12 月 16 日援引知情人士报道，旧金山机器人 AI 公司 Physical Intelligence 完成 15 亿美元融资，估值 206 亿美元，由现有投资方 Avenir 和 Lux Capital 领投；今年早些时候其估值约为 115 亿美元。公司此前已从 Jeff Bezos、Thrive Capital、CapitalG 等处融资约 20 亿美元。Forbes 援引 PitchBook 数据称，机器人及 physical AI 初创公司 2026 年前九个月融资 504 亿美元，接近 2025 年全年的两倍；同类公司中，Skild AI 1 月融资 14 亿美元，估值超过 140 亿美元。Forbes 还提到，80 亿参数的 π₁ 是从零开始，用文本、图像、视频和遥操作真机数据训练的，公司目前仍以研究为主，通过与合作方部署来收集数据。对你的意义：具身基础模型公司的估值继续快速抬升，资本集中在「通用机器人大脑」而非单一硬件，这类融资节奏会影响实验室和企业的人才流向。",
+   "id": "business-lionsbot-series-b2",
+   "title": "新加坡清洁机器人公司 LionsBot 获德国 Freudenberg 投资，完成 8440 万美元 Series B2",
+   "body": "LionsBot 12 月 18 日宣布，德国 Freudenberg 集团投资其 8440 万美元 Series B2，资金将用于扩充自主清洁机器人产品线，并扩大研发和工程能力。公司称已有超过 8000 台机器人部署在 40 多个国家，客户场景包括 IKEA、Carrefour、英国 NHS 和法兰克福机场。Freudenberg 2025 年销售额超过 117 亿欧元，这笔投资让它获得自主清洁和 physical AI 方向的股权。LionsBot 的机器人在新加坡设计，子公司 Griffin Labs 从事具身智能和人形机器人研发，使用自研模型 Griffin Alpha。对你的意义：这是新加坡本土机器人公司拿到大型工业集团战略投资的案例，而且资金明确指向从清洁机器人走向更广的 physical AI，和你所在的新加坡具身生态直接相关。",
    "links": [
     {
-     "title": "Robot Startup Physical Intelligence Raises $1.5 Billion At $20.6 Billion Valuation",
-     "href": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/",
-     "site": "Forbes",
-     "date": "2026-12-16"
-    }
-   ]
-  },
-  {
-   "id": "business-nvidia-revenue-share",
-   "title": "彭博：Nvidia 拟保留美国境外数据中心服务器所有权，按 GPU 每小时租金分成，先拿约 5 美元",
-   "body": "IT之家 12 月 18 日援引彭博社报道，Nvidia 开始向云服务商提出新商业模式的定价方案：保留美国境外数据中心服务器的所有权，与云服务商按收入分成，并希望对方承诺未来数年按新模式使用 Vera Rubin 200 芯片。按提议，每小时租金中 Nvidia 先拿约 5 美元，约 5 至 8 美元之间的部分归云服务商，高于约 8 美元的部分再由双方分成。知情人士称条款尚未敲定；新模式适用于销往美国境外的 Vera Rubin 芯片，Nvidia 也在考虑对美国境内部分部署采用同样模式，某些情况下还可能保留回租权。对你的意义：如果落地，Nvidia 会从卖硬件变成算力基础设施的所有者和运营方，可能改变云厂商和研究机构租用高端 GPU 的成本结构。",
-   "links": [
-    {
-     "title": "曝英伟达提出新商业模式：每块 GPU 每小时租金先拿走约 5 美元",
-     "href": "https://www.ithome.com/1/043/823.htm",
-     "site": "IT之家（援引彭博社）",
+     "title": "LionsBot Secures Freudenberg Backing in Series B2",
+     "href": "https://www.lionsbot.com/news/series-b2-freudenberg-2026",
+     "site": "LionsBot",
      "date": "2026-12-18"
     }
    ]
   },
   {
-   "id": "business-nvidia-hf-neutral",
-   "title": "Nvidia 承诺维持 Hugging Face 中立：近 130 亿美元收购引发外界担忧",
-   "body": "IT之家 12 月 18 日援引彭博社报道，为打消外界对斥资近 130 亿美元收购 Hugging Face 的疑虑，Nvidia 承诺维持后者的中立性。Nvidia 企业 AI 产品副总裁 Justin Boitano 表示，如果破坏平台中立性，恰恰会损害自身看中的价值，「我们绝不会辜负这 1800 万用户的信任」。他解释收购逻辑是：更多人用上低成本 AI 模型后，算力需求最终会增长；Nvidia 会让平台保持完全开放，并与所有系统互通。Nvidia 9 月宣布收购计划后，部分业内人士和民间团体担心这会进一步巩固其在 AI 芯片市场的主导地位。对你的意义：Hugging Face 是机器人和具身研究发布模型、数据集的主要平台，中立承诺是否兑现，关系到开源生态能否继续跨硬件厂商使用。",
+   "id": "business-anthropic-2t",
+   "title": "Anthropic 股价单日上涨 12%，收盘市值首次超过 2 万亿美元，预计周一纳入 Nasdaq-100",
+   "body": "CNBC 报道，Anthropic 在美东时间 12 月 18 日周五收盘上涨 12%，市值首次超过 2 万亿美元，此前经历了连续六个交易日上涨。公司 11 月 19 日在纳斯达克上市，上市首日市值为 1.8 万亿美元。报道称，Anthropic 将在周一开盘时纳入 Nasdaq-100，这可能推动了本周股价；自 11 月 25 日以来，它只有两个交易日下跌。Piper Sandler 周三给予 overweight 评级，目标价 170 美元。对你的意义：资本市场继续给头部模型公司很高定价，而这发生在 Anthropic 宣布限制 Claude 用于 AI 研究、社区强烈反弹的同一周，商业热度和开发者信任正在朝不同方向走。",
+   "image": {
+    "src": "asset:news-9",
+    "ratio": "1920/1080",
+    "alt": "Anthropic IPO 当天，Dario Amodei 与 Daniela Amodei 在纳斯达克现场",
+    "credit": "CNBC 文章主图",
+    "file": "news-9.jpg"
+   },
    "links": [
     {
-     "title": "近 130 亿美元收购引外界疑虑，英伟达承诺将维持 Hugging Face 中立性",
-     "href": "https://www.ithome.com/1/043/806.htm",
-     "site": "IT之家（援引彭博社）",
+     "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+     "href": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+     "site": "CNBC",
      "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "business-ai-agent-salary-premium",
+   "title": "FT 报道程序员就业分化：英国招聘信息中提及 AI 智能体的高级软件工程师岗位，年薪中位数 11 万英镑，高出同类岗位 57%",
+   "body": "IT之家 12 月 20 日援引英国《金融时报》报道，随着 AI 智能体进入编程，软件开发就业市场正在分化：能证明自己用 Claude Code 或 Codex 等工具提高效率的人，薪酬往往明显高于同行。Indeed 数据显示，英国招聘信息中提及 AI 智能体的高级软件工程师岗位，年薪中位数为 11 万英镑，比未提及该技术的同类岗位高 57%。在英国和美国，提及 AI 智能体的软件开发岗位占比从今年 1 月的 5% 升至 11 月的逾 12.5%，但职位空缺仍远低于 2022 年峰值。Indeed 经济学家表示，高级职位需求好于整体市场，初级从业者的前景则更严峻。对你的意义：这和你的观众里学生、转行者最关心的问题重合——会不会用 agent，正在变成薪酬分层的信号，而不是单纯的工具偏好。FT 原文页面本次未能打开，数字来自 IT之家对 FT 的转述。",
+   "links": [
+    {
+     "title": "程序员就业市场出现分化，掌握 AI 智能体技能可获显著薪资溢价",
+     "href": "https://www.ithome.com/1/044/675.htm",
+     "site": "IT之家（援引 Financial Times）",
+     "date": "2026-12-20"
     }
    ]
   }
  ],
  "politics": [
   {
-   "id": "politics-duterte-ousted",
-   "title": "菲律宾参议院弹劾法庭认定副总统 Sara Duterte 有罪，将其罢免并终身禁止担任公职",
-   "body": "BBC 报道，菲律宾参议院弹劾法庭 12 月 17 日（周四）认定副总统 Sara Duterte 聚敛来源不明财富罪名成立，投票将其罢免并禁止担任公职。20 名出席参议员中，15 票有罪，刚好达到定罪所需的三分之二门槛；4 票无罪，另有 1 票「mistrial」，按弃权计算。BBC 称，这是菲律宾首位经弹劾审判定罪而被罢免的副总统，也重创了她角逐 2028 年总统选举的计划，她目前是明显的领跑者。副总统职位空缺通常由总统从参众两院议员中提名继任者，并需两院确认。对你的意义：这是东南亚政局的重大变动，菲律宾 2028 年大选格局和杜特尔特家族的政治影响力都会受影响。",
+   "id": "politics-romania-black-sea-drones",
+   "title": "罗马尼亚总统指责俄罗斯用从克里米亚起飞的无人机袭击其水域内三艘货船，受损最重船只的土耳其船长据报失踪",
+   "body": "BBC 12 月 19 日报道，罗马尼亚总统 Nicușor Dan 周六发表声明，称根据飞行路径，「毫无疑问」周五袭击罗马尼亚附近黑海三艘货船的无人机是从俄占克里米亚起飞的。袭击发生在靠近乌克兰边境的黑海西部，分三波进行，一波在上午，两波在下午。受损最重的是 Oris Sofi，其土耳其籍船长据报仍然失踪，轮机长称看到他为逃离火情跳海。报道说该地区近期已有 18 艘商船遇袭；俄罗斯否认针对乌克兰出口粮食和葵花籽油所依赖的这条海上通道上的商船。对你的意义：这是北约成员国水域内针对商船的袭击，关系到黑海航运安全和欧洲对俄乌战争外溢的判断，属于本周末最明确的安全升级之一。",
    "image": {
-    "src": "asset:news-6",
-    "ratio": "1600/900",
-    "alt": "菲律宾副总统 Sara Duterte 在讲台上发言的照片",
+    "src": "asset:news-10",
+    "ratio": "1200/675",
+    "alt": "黑海货船遇袭相关新闻画面",
     "credit": "BBC News 文章主图",
-    "file": "news-6.jpg"
+    "file": "news-10.jpg"
    },
    "links": [
     {
-     "title": "Sara Duterte ousted as Philippines vice-president and banned from politics",
-     "href": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o",
+     "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+     "href": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo",
      "site": "BBC News",
-     "date": "2026-12-17"
+     "date": "2026-12-19"
     }
    ]
   },
   {
-   "id": "politics-uk-lords",
-   "title": "英国首相 Burnham 公布十年计划：废除上院，改为民选的「国家与地区参议院」，白金汉宫寻求保证",
-   "body": "BBC 报道，英国首相 Andy Burnham 12 月 17 日公布一份 200 页的十年计划，承诺废除上议院（House of Lords），代之以民选的「senate of nations and regions」，并称要在本届议会立法、在下次大选时选出参议院，确保「每一票都算数」。白金汉宫罕见地表态，称正在寻求保证，确认上院在经验和立法审查方面的现有优势如何得到保留；Burnham 对 LBC 表示会认真对待王室的意见。反对党领袖 Kemi Badenoch 称该计划是「Christmas wish list」，没有解决福利开支和国防开支问题，会导致加税。Hacker News 上相关讨论 284 分、301 条评论。对你的意义：这是英国宪政层面的重大改革提议，也和英国政府近期在科技、社交媒体监管上的一系列动作处在同一个执政周期里。",
+   "id": "politics-us-arms-israel",
+   "title": "美国国务院确认将向包括以色列在内的四国出售 78 亿美元武器，民主党参议员和众议员指责政府绕过国会审查",
+   "body": "BBC 12 月 19 日报道，美国国务院向 BBC 确认，美国将向包括以色列在内的四个国家出售 78 亿美元（约 61 亿英镑）武器；据美国媒体，另外三国是阿联酋、萨尔瓦多和格鲁吉亚。国务院称，这些武器用于补充以色列在对哈马斯、真主党及其他对手的军事行动中消耗的库存。参议院外交关系委员会民主党首席成员 Jeanne Shaheen 说，国务院无视她对此前被描述为 60 亿美元对以军售设置的长期搁置，并批评对方等到本届国会末期才推进。众议院外交事务委员会民主党首席成员 Gregory Meeks 表示，他担心武器会在黎巴嫩和加沙被用于违反国际法。国务院则称已依法充分咨询国会。对你的意义：国会即将进入假期，立法层面的反对很难拦住已经推进的军售，这会影响美国对以色列和中东局势的后续约束力。",
    "image": {
-    "src": "asset:news-7",
-    "ratio": "1600/900",
-    "alt": "英国首相 Andy Burnham 手持文件在室内发表讲话",
+    "src": "asset:news-11",
+    "ratio": "1200/675",
+    "alt": "美国对以色列军售相关新闻画面",
     "credit": "BBC News 文章主图",
-    "file": "news-7.jpg"
+    "file": "news-11.jpg"
    },
    "links": [
     {
-     "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
-     "href": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o",
+     "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+     "href": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o",
      "site": "BBC News",
-     "date": "2026-12-17"
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "politics-kyiv-car-bomb-suspect",
+   "title": "乌克兰安全局称已锁定基辅汽车炸弹案嫌疑人：一名 66 岁「俄罗斯出生者」，炸死准将等三名军官",
+   "body": "BBC 12 月 19 日报道，乌克兰国家安全局（SBU）称，已确定上周基辅一起汽车炸弹案的嫌疑人。SBU 说，该男子 66 岁，是「俄罗斯出生者」，在袭击前把汽车开到基辅，并在爆炸前离开乌克兰。爆炸造成准将 Serhiy Sirchenko、中校 Bogdan Kalyniuk、少校 Viktor Romaniuk 以及司机死亡；SBU 称这是俄罗斯设下的「陷阱」。SBU 没有公布嫌疑人姓名，并称其藏身国外，正在采取措施将其绳之以法；俄罗斯尚未回应。泽连斯基此前说，嫌疑人是一名「退休」军官，与战争没有关联，但与俄罗斯有诸多联系，案发时已先到波兰、再到白俄罗斯。对你的意义：针对高级军官的定点袭击发生在首都，说明战场之外的安全威胁仍在升级，也会影响乌克兰内部的安保和政治气氛。",
+   "links": [
+    {
+     "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
+     "href": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo",
+     "site": "BBC News",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "politics-japan-security-documents-protests",
+   "title": "日本内阁通过新版「安保三文件」次日，东京国会议事堂前约 5 万人集会反对扩军",
+   "body": "新华社东京 12 月 19 日电，据日本媒体报道，日本政府通过新版「安保三文件」的次日，多地民众举行集会，反对大幅增加防卫费。集会主办方统计，约 5 万人参加当天在东京国会议事堂前的集会；《朝日新闻》报道，约 900 人在大阪站附近集会。日本政府 18 日在内阁会议上通过新版文件，其中新版《防卫力量整备计划》将 2027 至 2031 财年防卫预算总额定为约 66.3 万亿日元，约合 2.75 万亿元人民币，较上一轮大幅增加。新闻联播 12 月 19 日还报道，韩国外交部和国防部 18 日分别召见日本驻韩使馆人员，抗议新版文件中的相关主张。对你的意义：防卫预算规模和周边国家的反应，是观察东亚安全环境的直接指标，也会影响地区科技与产业合作的政治背景。",
+   "links": [
+    {
+     "title": "日本多地民众集会反对政府借新版“安保三文件”扩军",
+     "href": "https://www.news.cn/20261220/4d1487a0e241463887ec6af8b94c40da/c.html",
+     "site": "新华网",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "politics-waico-operational",
+   "title": "世界人工智能合作组织在上海举行理事会全体会议，王毅宣布该组织正式投入实体化运行",
+   "body": "新华社上海 12 月 19 日电，中共中央政治局委员、外交部长王毅当天出席世界人工智能合作组织理事会全体会议并致辞，表示该组织当天正式投入实体化运行。王毅称，这是人工智能领域建立的首个政府间国际组织。创始成员国及相关国际组织代表等 300 多人出席，会议审议通过理事会议事规则、秘书处工作条例和财务条例等，并任命首任秘书长。中方提出的务实举措包括支持成员国部署、训练主权大模型、建设高质量语料库、共建开源生态，以及为成员国人工智能发展提供融资和援助。IT之家援引央视称，截至今年 11 月已有 38 个创始成员国。对你的意义：全球 AI 治理正在从倡议进入有秘书处和议事规则的机构阶段，和美国实验室以安全为由限制研究能力的做法形成对照，适合放在国际 AI 治理的背景里讲。",
+   "links": [
+    {
+     "title": "王毅出席世界人工智能合作组织理事会全体会议",
+     "href": "https://www.news.cn/20261219/913af40c1a8d44ce97a7746645ae331d/c.html",
+     "site": "新华网",
+     "date": "2026-12-19"
     },
     {
-     "title": "Hacker News 讨论",
-     "href": "https://news.ycombinator.com/item?id=50934614",
-     "site": "Hacker News"
-    }
-   ]
-  },
-  {
-   "id": "politics-epstein-override",
-   "title": "美国国会推翻特朗普对 Epstein 文件法案的否决，众议院 415 比 5、参议院 98 比 1",
-   "body": "BBC 报道，美国国会推翻了特朗普对一项要求公开更多已故性犯罪者 Jeffrey Epstein 相关文件的法案的否决，这是特朗普第二任期内首次被推翻否决；在他最后一刻否决后不到一天，法案即生效。特朗普辩称法案危及 Epstein 受害者的隐私，并可能让美国官员面临法律「攻击」；司法部长 Todd Blanche 暗示可能通过法律挑战阻止实施。众议院以 415 比 5 通过推翻否决，5 名反对者均为共和党人；参议院只有共和党参议员 Tommy Tuberville 投反对票，其余 98 名参议员赞成。法案生效后不久，三名 Epstein 幸存者代表其他受害者提起诉讼，要求在进一步公开文件前加强隐私保护。对你的意义：这是共和党控制的国会对总统的罕见两党一致反弹；同一周，有人用 GPT-6.3 Astra 拼接 Epstein 案中被粉碎的文件，让这件事在科技圈也引发大量讨论。",
-   "image": {
-    "src": "asset:news-8",
-    "ratio": "1600/900",
-    "alt": "美国总统特朗普在美国国旗前的照片",
-    "credit": "BBC News 文章主图",
-    "file": "news-8.jpg"
-   },
-   "links": [
+     "title": "王毅宣布世界人工智能合作组织正式投入实体化运行",
+     "href": "https://www.news.cn/world/20261219/6d3923a0c0cc4ed5b591158f602382fc/c.html",
+     "site": "新华网",
+     "date": "2026-12-19"
+    },
     {
-     "title": "New Epstein files bill becomes law after US Congress overrides Trump veto",
-     "href": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo",
-     "site": "BBC News",
-     "date": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "id": "politics-china-us-truce",
-   "title": "中国商务部：中美经贸团队将落实贸易休战协议进一步延期，未透露延长期限",
-   "body": "联合早报援引新华社报道，中国商务部新闻发言人黄玲 12 月 17 日在例行新闻发布会上表示，中美双方经贸团队将落实吉隆坡经贸磋商联合安排进一步延期，为双方企业提供稳定预期，但未透露具体延期期限。按吉隆坡安排，美国同意取消对华商品加征的 10% 芬太尼关税、继续暂停 24% 对等关税一年，并暂停出口管制「50% 穿透性规则」等措施；中国相应调整反制措施。双方 9 月已把安排延长两个月至明年 1 月 10 日；12 月 15 日习近平与特朗普在迈阿密会晤后，中方通稿没有提及延期。这是 12 月 16 日期习特会报道的后续进展。对你的意义：延期是否落地，直接影响包括 AI 芯片出口管制在内的中美科技经贸环境。",
-   "links": [
-    {
-     "title": "中国商务部：中美将落实贸易休战协议进一步延期",
-     "href": "https://www.zaobao.com.sg/news/china/story20261217-10168499",
-     "site": "联合早报（援引新华社）",
-     "date": "2026-12-17"
+     "title": "王毅发布中方支持世界人工智能合作组织发展务实举措",
+     "href": "https://www.news.cn/world/20261219/f0f0f8c505514fa59553a530fbba47a2/c.html",
+     "site": "新华网",
+     "date": "2026-12-19"
     }
    ]
   }
  ],
  "world": [
   {
-   "id": "world-tiktok-eu-fine",
-   "title": "欧盟对 TikTok 处以 19.1 亿欧元罚款，并要求其在欧盟停用无限滚动等「成瘾性」功能",
-   "body": "BBC 报道，TikTok 被欧盟罚款 19.1 亿欧元（约 16 亿英镑），并被要求在欧盟移除无限滚动等「addictive features」，这是欧盟依据科技监管法律开出的迄今最大罚单。欧盟委员会认为这家中国企业未能处理与用户伤害相关的风险；负责技术事务的委员 Henna Virkkunen 称 TikTok「像老虎机一样运作」，未成年人也能全天 24 小时访问。委员会指出，自动播放和高度个性化推荐会强化过度和强迫性使用，而 TikTok 的屏幕时间限制等工具效果不佳。TikTok 表示强烈反对并将上诉，称这是「政治决定」；其欧盟用户为 1.89 亿。公司须在 2027 年 5 月前提交行动计划。对你的意义：平台设计本身首次被以如此规模处罚，短视频创作者需要留意欧盟后续对推荐机制的调整，这也会影响平台流量分配的讨论。",
+   "id": "world-korea-ai-exam-cheating-death",
+   "title": "韩国「考试达人」李镇宇被指用 AI 作弊，公开验证当天未现身，随后被发现死亡，警方认定为疑似自杀",
+   "body": "BBC 12 月 19 日报道，韩国考试博主李镇宇曾在法律教育资格考试（LEET）中 70 题全对，后来有观众质疑他展示的试卷过于干净、缺少演算痕迹。面对作弊质疑，他宣布在多机位直播下参加当年高考，约 40 万人在线等待，但他没有出现。报道写道，他曾承认用微型摄像头拍摄题目，再把题目输入手机获取 AI 生成的答案，并向警方自首。11 月 19 日高考当天，警方和消防人员在首尔东部一家汽车旅馆找到他，认定死亡为疑似自杀。当局称今年高考至少抓到 6 名使用微型摄像头、手机或 AI 眼镜的考生，并承诺对今后的作弊者处以最长 10 年禁考等更严厉处罚。对你的意义：AI 作弊已经从课堂作业延伸到决定升学和职业资格的高利害考试，公平感受损会直接打击认真备考的人；国内今天正值 2027 考研开考，这个话题容易和观众的考试焦虑接上。",
    "links": [
     {
-     "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
-     "href": "https://www.bbc.co.uk/news/articles/cqe8770kw60go",
+     "title": "South Korea exam guru suspected of AI cheating found dead",
+     "href": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko",
      "site": "BBC News",
-     "date": "2026-12-17"
+     "date": "2026-12-19"
     }
    ]
   },
   {
-   "id": "world-annas-archive",
-   "title": "Anna's Archive 宣布可能永久关闭：称因「疑似执法行动」失去服务器控制权",
-   "body": "TorrentFreak 报道，影子图书馆搜索引擎 Anna's Archive 发布告别信息，称「由于看似是一次执法行动，我们被锁在服务器之外」，志愿团队平安，但没有服务器和数据访问权限就无法继续运营，「这很可能是 Anna's Archive 的终点」。目前没有版权方或执法机构声称为此事负责。过去一年该网站丢失了一系列域名，并在美国法院被判超过 3.4 亿美元的缺席判决；其麻烦始于约一年前宣布备份 Spotify（包括 8,600 万个音乐文件）之后。网站称大部分数据已由志愿者和「少数公司」备份。Hacker News 上「The end of Anna's Archive」3,863 分、1,081 条评论，是近期最高分之一。对你的意义：这类数据库长期与 AI 训练数据来源的争议相关，关停会影响研究者获取文献的灰色渠道，也再次引出训练数据版权问题。",
+   "id": "world-singapore-tertiary-ai",
+   "title": "联合早报：新加坡高等学府应对 AI 带来的学习鸿沟，从停用 AI 检测、改考现场答辩，到调整课程与求职技能",
+   "body": "《联合早报》12 月 20 日刊发报道，指当 AI 几秒钟就能交出完美作业时，顶尖学生借力会更强，过度依赖的学生则可能因为「外包」思维而退步，学习鸿沟随之拉大。报道以一名 22 岁商科学生为例：她大一时还不习惯甚至抗拒使用 AI，到大四已把用 AI 解释阅读材料、整理复习资料和生成演示文稿当成常态。她说，随着同学作业水平提高，评分标准也跟着调高，坚持不用 AI 会在效率和质量上落后。报道称，本地高等学府不再一味防堵，而是转向停用 AI 检测、改考现场答辩、淘汰过时课程和强化实战把关。正文其余部分在付费墙后，具体是哪所学校采取了哪项措施，本次未能逐条核对。对你的意义：你在新加坡高校体系里做研究，也面向正在读书的观众，这个转向说明评估方式本身在变，而不是只讨论要不要禁用 AI。",
    "links": [
     {
-     "title": "Anna's Archive Shuts Down Following Apparent Enforcement Action",
-     "href": "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/",
-     "site": "TorrentFreak",
-     "date": "2026-12-17"
-    },
-    {
-     "title": "Hacker News 讨论",
-     "href": "https://news.ycombinator.com/item?id=50924202",
-     "site": "Hacker News"
-    }
-   ]
-  },
-  {
-   "id": "world-sg-canada-framework",
-   "title": "新加坡与加拿大签署《经济伙伴关系框架》，锁定新兴科技、能源安全等六大方向",
-   "body": "联合早报报道，新加坡总理兼财政部长黄循财在渥太华访问期间，于加拿大时间 12 月 16 日与加拿大总理卡尼交换已签署的《经济伙伴关系框架》，框架即日生效，但不具备法律约束力。框架涵盖六个方向：新兴科技、能源安全、粮食安全、双向投资与可持续金融、供应链韧性与无纸化贸易、公共服务合作；两国还在民用核能和避免双重课税方面取得突破。同日双方交换了《量子科学与技术合作备忘录》和《可持续金融谅解备忘录》，新加坡明年还将在渥太华设立驻加拿大最高专员公署。对你的意义：新加坡作为你目前工作和生活的地方，正在和更多「志同道合」国家搭建供应链和新兴科技合作，量子与 AI 相关科研合作可能随之增加。",
-   "links": [
-    {
-     "title": "新加坡与加拿大签署《经济伙伴关系框架》 锁定六大方向深化合作",
-     "href": "https://www.zaobao.com.sg/news/singapore/story20261217-10167720",
+     "title": "大专教育迎大洗牌",
+     "href": "https://www.zaobao.com.sg/news/singapore/story20261220-10159763",
      "site": "联合早报",
-     "date": "2026-12-17"
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "world-ai-cyber-artex",
+   "title": "BBC：AI 工具 Artex 被指推动网络安全进入「混乱阶段」，英国 ICO 称 2026 年网络事件报告量将创纪录",
+   "body": "BBC 12 月 18 日报道，全球网络攻击出现前所未有的激增，主要原因之一被认为是新的 AI 黑客工具 Artex。报道称，Artex 能让低技能用户把聊天机器人变成可较少人工介入、持续自动发起攻击的工具；它在 2026 年 7 月由名为 Autumn-27 的开发者分享，原本面向安全专家加固系统，但很快被大量用于真实攻击。英国信息专员办公室（ICO）表示，截至 9 月的数月里收到 3270 起网络事件报告，只比 2023 年全年纪录少 49 起，并预计 2026 年报告量将是历年最高。安全公司 Horizon3 的 CEO 说，过去熟练黑客需要数天或数周的事，「现在几个小时就能完成」。对你的意义：agent 的速度和持续性正在降低攻击门槛，这和普通人、实验室账号安全都相关；文章发布时间是 12 月 18 日 08:32（新加坡时间），落在日历日 12 月 18 日，但早于上一期窗口结束的 10:30，且上一期未报道。",
+   "links": [
+    {
+     "title": "How one AI tool is fuelling the 'chaos phase of cyber-security'",
+     "href": "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+     "site": "BBC News",
+     "date": "2026-12-18"
     }
    ]
   }
  ],
  "videos": [
   {
-   "title": "GPT-6.3 Astra 把碎纸机「破解」了？4.86 万赞拼回 182 份 Epstein 碎纸文件，AI 正在重写物理隐私边界",
-   "detail": "热点来源：海外大范围出圈——斯坦福学生 @thijs 12 月 17 日在 X 发帖称用 GPT-6.3 Astra 复原 182 份被粉碎的 Epstein 文件，4.86 万赞、7,457 转发、420 万次展示（https://x.com/thijs/status/2133393147673882981）；据 The Verge，他此前用碎纸机切碎四份文件再复原的视频在 X 播放 5,170 万次（https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine）；HN「Unshredding the Epstein Files」457 分、167 评（https://news.ycombinator.com/item?id=50930817）；YouTube 上 Dubibubi 相关视频 70.6 万播放（https://www.youtube.com/watch?v=C4vfiHGT9wY）。国内共鸣：B 站网易财经官方视频「在 GPT-6.3 Astra 面前，碎纸机也守不住秘密了」已达 100.9 万播放（https://www.bilibili.com/video/BV11uU3z1EDg）；抖音热榜前 50 未上榜、小红书网页端无法看评论（国内社媒评论区未核实）。评论区争论与痛点：一边是「以后连碎纸机、监控拍到笔杆晃动都不安全了」的隐私恐慌，一边是 The Verge 实测发现读唇和猜 PIN 基本失败、流传视频多来源不明的质疑。和 AI 交叉：视觉推理模型把高成本的人工取证变成了低成本自动化工具。你的独特视角（剑桥 CS / NTU 具身研究者）：拆解「拼碎纸」和「读唇/猜 PIN」为什么一个容易成功、一个容易翻车——前者有高信噪比的边缘几何约束可逐块验证，后者是欠定逆问题、极易幻觉。关键数字：4.86 万赞、5,170 万次播放、17,637 个碎片拼回 8,768 个（FBI 当年软件估计复原率 22.11%）、B 站 100.9 万播放。结构：1）开场：碎纸机一直以为是物理销毁，结果一个大学生用 AI 拼回 182 份文件 2）先泼冷水：The Verge 实测读唇和猜密码全翻车，哪些是真的、哪些是流量造假 3）技术拆解：为什么拼碎纸能成、读唇难成 4）普通人该怎么保护隐私，结尾问观众家里或公司还在用碎纸机吗。"
+   "title": "Anthropic 不让 Claude 帮人做大模型研究？HN 2,089 分吵「科学自由」，研究者的工具正在被收回",
+   "detail": "热点来源：海外开发者圈集中爆发——HN「Anthropic is becoming one of the greatest threats to scientific freedom」2,089 分、731 条评论（https://news.ycombinator.com/item?id=50965083）；「MIT + NO CLAUDE License (MITNC-1.0)」1,715 分、411 条评论，仓库约 2,373 星（https://news.ycombinator.com/item?id=50966598）；「Tell HN: Opus 5.5 refuses to work on any biology-adjacent code」1,146 分（https://news.ycombinator.com/item?id=50968353）。X 上 @mark_k 2.94 万赞、88.8 万次展示（https://x.com/mark_k/status/2134189805395120497），@ylecun「Time to declaude」1.34 万赞（https://x.com/ylecun/status/2134295429923676256）。官方原文：https://www.anthropic.com/news/expanding-safeguards-ai-research 。国内共鸣：本次国内热榜没有同名条目，知乎有 DeepSeek 回应 Claude Code 跑分 57 万热度，只能说明国内仍在讨论模型工具，不能当成同一场争论。评论区在吵什么：一边认为实验室靠公开的 Transformer 等成果起家，现在却限制别人做预训练研究；一边接受安全理由，但反对内部模型不受限、以及误伤生物信息学代码。戳中痛点：已经把 Claude 当日常科研和写代码工具的人，担心下一代模型突然不能碰自己的课题，而且规则由公司单方面决定。和 AI 交叉：前沿模型开始按研究领域设限，工具可用性变成实验室政策问题。你的独特视角（剑桥 CS / NTU 具身研究者）：具身研究大量依赖 RL、数据和仿真代码，官方说下一个 Opus 多数 RL 和 kernel 工作暂不屏蔽，但未来可能扩大到 RL；可以讲清楚「被限制的是什么、没被限制的是什么」，以及开源权重模型为什么会成为备选。关键数字：HN 2,089 / 1,715 / 1,146 分；@mark_k 29,352 赞；官方帖 10,148 赞、8,437 条回复。结构：1）开场：一家靠公开研究长大的公司，宣布下一个模型不帮人做预训练研究 2）用官方原文划清限制范围 3）看 HN 和 X 上研究者为什么愤怒，包括生物学代码被误伤 4）给观众一个判断：哪些工作会受影响，开源模型能补上多少，结尾问大家会不会因此换工具。"
   },
   {
-   "title": "苹果收紧中国内地 Apple ID 换区（+86 绑定 + 90 天等待期）：想用海外 AI 工具的普通人怎么办？",
-   "detail": "热点来源：国内强热点——12 月 18 日抖音热榜第 10「苹果收紧 Apple 账户限制」热度 889.3 万（https://www.douyin.com/hot），陕视新闻 12-18 08:33 视频 3,096 赞、1,646 评、8,865 转发（https://www.douyin.com/video/7720435780951670394）；rebang.today 科技榜同步上榜。海外无对应讨论（属中国内地账户规则调整）。评论区在吵什么：一方面吐槽门槛变高（「是苹果针对中国内地，还是中国内地针对苹果！」），另一方面大量实用焦虑围绕外区 App 获取——高赞/代表性评论原话：「为了看 x 推特，我才用美区账号」「切换账号可以吧？一个美区账号。一个国内账号」。戳中痛点：大量国内学生、职场人和开发者靠美区/港区 Apple ID 下载海外 AI App（ChatGPT、Claude、Grok、Gemini 等），新规 2027 年 1 月 21 日生效，直接触及日常工具链。和 AI 交叉：从单纯的苹果账号规则，切到「2027 年国内用户如何低摩擦跟进全球第一梯队 AI 工具与信息差」。你的独特视角（剑桥 CS / 新加坡 NTU 研究者）：讲清「单号换区」和「多区独立账号」的区别，顺带盘点哪些海外 AI 能力已经可以在网页端/开源本地端替代，别为了装一个 App 焦虑。关键数字：抖音热榜第 10、889.3 万热度、8,865 次转发、90 天换区等待期、2027 年 1 月 21 日生效。结构：1）30 秒讲清苹果新规到底改了哪两条 2）评论区最关心的问题：已有美区号受不受影响 3）对国内 AI 用户真正的影响是什么 4）3 个稳妥的应对思路（网页端、开源本地、合规工具），结尾问大家最离不开哪个外区 AI App。"
+   "title": "世界冠军石宇奇先输 4:21，再 2:1 逆转羽毛球机器人：普通人还能打得过它吗？",
+   "detail": "热点来源：国内热榜——12 月 20 日 10:48 抖音热搜第 24「王小羽vs羽毛球机器人」7,756,048（https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/）；知乎热榜第 7 同一赛事 178 万热度（https://tophub.today/）；tophub 抖音视频榜第 1「当对手是AI羽毛球机器人，你们猜我能赢吗」标注 2,787.6 万次播放。B 站王小羽视频 BV1JyUYzwEMu 此前检索为 39.4 万播放、1.77 万赞，今日详情接口 412 未刷新。比赛事实：澎湃号 12 月 19 日报道，南京首届羽毛球机器人实战展演中，石宇奇以 4:21、21:13、23:21 逆转「羽龙一号」（https://www.thepaper.cn/newsDetail_forward_34744396）。海外对照：HN 过去 48 小时高分帖里没有羽毛球机器人，属于国内出圈、海外未形成对应讨论。评论区在吵什么：机器人首局 21:4 让人觉得人类要输，逆转后又变成「冠军也只是险胜」。戳中痛点：普通人会打球，但面对不知疲倦、落点稳定的机器，会产生「自己是不是已经被机器超过」的直观比较。和 AI 交叉：这是具身智能进入对抗性运动，而不只是表演动作。你的独特视角（剑桥 CS / NTU 具身研究者）：石宇奇指出机器人几乎没有明显弱点，短板是机械臂摆动有固定耗时，面对极快突击，以及人类的停顿、假动作和节奏变化；这对应感知、预测和全身控制的延迟，而不是「会不会打球」。关键数字：比分 4-21、21-13、23-21；抖音热搜第 24、775.6 万；知乎第 7、178 万热度。结构：1）开场用首局 4:21 制造反差 2）还原三局比分和石宇奇赛后说法 3）从具身角度解释机器人强在稳定和防守、弱在高速变线 4）回到普通人：它适合当陪练，不等于已经全面超过人类，结尾问观众敢不敢和它对打。"
   },
   {
-   "title": "「I don't want your Claude output」冲上 HN 1,806 分：同事把 AI 写的两千字甩给你，职场正在爆发反 AI 垃圾长文潮",
-   "detail": "热点来源：海外大范围讨论——Hacker News 帖子「I don't want your Claude output」冲上 1,806 分、800 条评论（https://news.ycombinator.com/item?id=50927814），集中引爆「AI slop 进入工作沟通」的反弹。国内讨论未核实（今天抖音热榜前 50 和小红书发现流未见对应热帖，但国内职场同样普遍存在 AI 生成周报/长邮件痛点）。评论区在吵什么：发帖者抱怨同事越来越习惯把 Claude 生成的大段文字直接转给自己，让接收方花 10 分钟去消化和核对；评论区还提到有员工把 Claude 或 Codex 直接接入 Slack 代回消息，导致团队信任感崩塌。戳中痛点：「你花 5 秒让 AI 生成 2,000 字，却要我花 10 分钟读完并找错」——AI 到底是在帮团队提效，还是把写作成本转嫁成了阅读成本？和 AI 交叉：AI 时代的新职场礼仪与信息密度焦虑。你的独特视角（剑桥 CS / NTU 研究者）：科研组会、审稿（刚放榜的 ICLR 2027 也在吵 AI 审稿和灌水）和职场沟通是同一件事——用 AI 压缩信息（给别人省时间）是礼貌，用 AI 膨胀字数（给别人加负担）是冒犯。关键数字：HN 1,806 分、800 条评论。结构：1）开场抛出这句扎心标题「我不想看你的 Claude 输出」 2）还原 HN 800 条评论里最真实的两个场景（AI 长邮件 + Slack 自动代回） 3）底层逻辑：为什么「发 AI 长文」本质是把认知成本甩锅给对方 4）给观众 3 条立即可用的 AI 职场沟通原则，结尾问大家有没有收到过一眼 AI 味的同事长消息。"
+   "title": "不用 AI 会不会在学习和考试里吃亏？新加坡高校改评估，韩国 AI 作弊案又把「公平」推到台前",
+   "detail": "热点来源：海外讨论学习外包——X @jo_azyt 12 月 19 日发帖质疑大学每年 6 万美元学费与 AI tutor 的对比，4,959 赞、395 转发（https://x.com/jo_azyt/status/2134197044411826451）；@G_S_Bhogal 12 月 18 日转述约 2.7 万名学生的研究，称使用 AI 的学生作业分上升、考试分下降 18% 到 24%，780 赞（https://x.com/G_S_Bhogal/status/2133913500905075114），该研究原文未打开，数字只作为帖子转述。BBC 12 月 19 日报道韩国考试达人 AI 作弊案及当事人死亡（https://www.bbc.co.uk/news/articles/cwgklldrp8lko）。国内共鸣：12 月 20 日是 2027 考研开考日，抖音热搜第 26「2027考研开考」7,745,320、第 38「今年考研政治难吗」7,705,111。新加坡：《联合早报》12 月 20 日报道高校转向停用 AI 检测、改考现场答辩（https://www.zaobao.com.sg/news/singapore/story20261220-10159763），全文在付费墙后。评论区在吵什么：有人认为不用 AI 会在效率和成绩上落后，有人担心把思考外包后考试崩盘，也有人把矛头指向考试公平。戳中痛点：学生和考研党既怕不用 AI 吃亏，又怕自己其实没学会。和 AI 交叉：AI 同时改变了学习方式、评分标准和作弊手段。你的独特视角（剑桥 CS / NTU 研究者）：可以区分「用 AI 解释自己卡住的地方」和「把作业整段外包」，前者是反馈，后者会让练习消失；现场答辩之所以出现，是因为作业本身已经很难证明是谁完成的。关键数字：抖音考研词 774.5 万；@jo_azyt 4,959 赞；韩国高考当局称至少抓到 6 名使用微型摄像头、手机或 AI 眼镜的考生。结构：1）开场：考研当天，问一句不用 AI 是不是吃亏 2）用新加坡学生的变化说明「不用会落后」的压力 3）用韩国案件说明作弊和公平焦虑 4）给出三条可执行的用法：让 AI 提问、自己作答、用口述或闭卷检查是否真会，结尾问观众复习时会不会把 AI 的答案直接当自己的。"
   }
  ],
  "sources": [
-  "https://arxiv.org/abs/2107.04034",
-  "https://ashish-kmr.github.io/rma-legged-robots/",
-  "https://arxiv.org/abs/2612.25287",
-  "https://ruabench.github.io/",
-  "https://github.com/RLinf/RUABench",
-  "https://arxiv.org/abs/2612.25417",
-  "https://whiteeurya.github.io/SkillGEM",
-  "https://github.com/WhiteEurya/SkillGEM/tree/main/prompts",
-  "https://arxiv.org/abs/2612.26246",
-  "https://www.pi.website/blog/pi1",
-  "https://x.com/physical_int/status/2133217799464165405",
-  "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-π1-hitting-a-nearly-seven-minute-task-horizon/",
-  "https://www.anthropic.com/conjectures",
-  "https://x.com/AnthropicAI/status/2133613460378243115",
-  "https://news.ycombinator.com/item?id=50938868",
-  "https://mistral.ai/news/mistral-5/",
-  "https://news.ycombinator.com/item?id=50940325",
-  "https://thinkingmachines.ai/news/inkling-interaction/",
-  "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-  "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
-  "https://www.anthropic.com/news/model-hardware-standard-arm",
-  "https://www.ithome.com/1/043/240.htm",
-  "https://github.com/LambdaHumanoid/Awesome-skydive-robotics",
-  "https://www.chinanews.com.cn/cj/2026/12-17/10750293.shtml",
-  "https://www.ithome.com/1/042/826.htm",
-  "https://x.com/XSquareRobot/status/2133397168186851384",
-  "https://x.com/thijs/status/2133393147673882981",
-  "https://thijs.net/posts/epstein-files-unshredded",
-  "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-  "https://www.bilibili.com/video/BV1wbUMzKEy6",
-  "https://www.bilibili.com/video/BV11uU3z1EDg",
-  "https://www.bilibili.com/video/BV1tPmUzDEVi",
-  "https://www.bilibili.com/video/BV1vfm9zEEot",
-  "https://news.ycombinator.com/best",
-  "https://news.ycombinator.com/item?id=50927814",
-  "https://news.ycombinator.com/item?id=50924202",
-  "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/",
-  "https://www.ithome.com/1/043/823.htm",
-  "https://www.ithome.com/1/043/806.htm",
-  "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o",
-  "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o",
-  "https://news.ycombinator.com/item?id=50934614",
-  "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo",
-  "https://www.zaobao.com.sg/news/china/story20261217-10168499",
-  "https://www.bbc.co.uk/news/articles/cqe8770kw60go",
-  "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/",
-  "https://www.zaobao.com.sg/news/singapore/story20261217-10167720",
-  "https://x.com/ChatGPTGoneWild/status/2132958077133734306",
-  "https://news.ycombinator.com/item?id=50930817",
-  "https://www.youtube.com/watch?v=C4vfiHGT9wY",
-  "https://www.youtube.com/watch?v=1tyywaRhWck",
-  "https://www.youtube.com/watch?v=GZ5yON9Bhpk",
-  "https://x.com/fucksanremo/status/2133324124193956128",
-  "https://x.com/eukindiogenes/status/2133305602663170454",
-  "https://www.youtube.com/watch?v=BzDCEgr8Du0",
-  "https://news.ycombinator.com/item?id=50945268",
-  "https://www.douyin.com/hot",
-  "https://www.douyin.com/video/7720435780951670394",
-  "https://www.xiaohongshu.com/explore",
-  "https://www.xiaohongshu.com/explore/6b2358800000000006024371"
+  "https://aihot.news/",
+  "https://aihot.news/all",
+  "https://finance.sina.com.cn/tech/digi/2026-12-19/doc-inkespas9545313.shtml",
+  "https://pandaily.com/x-humanoid-unveils-wheeled-humanoid-robot-embodied-ai-stack",
+  "https://www.globaltimes.cn/page/202612/1376545.shtml",
+  "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+  "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+  "https://news.cgtn.com/news/2026-12-19/Stunning-triple-aerial-flip-pulled-off-by-China-s-T800-humanoid-robot-1T0oODJY3zG/p.html",
+  "https://www.humanoidsdaily.com/news/engineai-t800-standing-triple-flips-forward-backward",
+  "https://www.humanoidsdaily.com/news/rhoda-ai-dva-production-german-automaker-ball-bearings",
+  "https://www.rhoda.ai/news",
+  "https://openai.com/index/faster-inference-with-etched/",
+  "https://openai.com/index/introducing-gpt-live-1-2",
+  "https://www.ithome.com/1/044/502.htm",
+  "https://github.com/deepseek-ai/3FS",
+  "https://www.lionsbot.com/news/series-b2-freudenberg-2026",
+  "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+  "https://www.ithome.com/1/044/675.htm",
+  "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo",
+  "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o",
+  "https://www.bbc.co.uk/news/articles/cm62p2r1109wo",
+  "https://www.news.cn/20261220/4d1487a0e241463887ec6af8b94c40da/c.html",
+  "https://www.news.cn/20261219/913af40c1a8d44ce97a7746645ae331d/c.html",
+  "https://www.news.cn/world/20261219/6d3923a0c0cc4ed5b591158f602382fc/c.html",
+  "https://www.news.cn/world/20261219/f0f0f8c505514fa59553a530fbba47a2/c.html",
+  "https://www.bbc.co.uk/news/articles/cwgklldrp8lko",
+  "https://www.zaobao.com.sg/news/singapore/story20261220-10159763",
+  "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+  "https://news.ycombinator.com/item?id=50965083",
+  "https://news.ycombinator.com/item?id=50966598",
+  "https://news.ycombinator.com/item?id=50968353",
+  "https://news.ycombinator.com/item?id=50960304",
+  "https://github.com/the-shop/mitnc",
+  "https://x.com/mark_k/status/2134189805395120497",
+  "https://x.com/ylecun/status/2134295429923676256",
+  "https://x.com/NeelNanda5/status/2134011578966216936",
+  "https://x.com/Sam_McCandlish/status/2134118897267728668",
+  "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/",
+  "https://tophub.today/",
+  "https://top.baidu.com/board?tab=realtime",
+  "https://www.thepaper.cn/newsDetail_forward_34744396",
+  "https://www.reddit.com/r/ChatGPT/comments/1yo5170/merging_the_chatgpt_and_codex_limits_is_straight/",
+  "https://community.openai.com/t/please-restore-separate-chatgpt-and-codex-usage-limits-i-want-to-stay-not-cancel/1434882",
+  "https://www.xiaohongshu.com/explore/6b248890000000001100d6fc"
  ]
 };
 

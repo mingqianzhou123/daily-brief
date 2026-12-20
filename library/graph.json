@@ -329,6 +329,56 @@
    "area": "humanoid",
    "url": "https://arxiv.org/abs/2107.04034",
    "deepRead": true
+  },
+  {
+   "id": "trpo",
+   "label": "TRPO",
+   "year": 2015,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1502.05477"
+  },
+  {
+   "id": "gae",
+   "label": "GAE",
+   "year": 2015,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1506.02438"
+  },
+  {
+   "id": "a3c",
+   "label": "A3C",
+   "year": 2016,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1602.01783"
+  },
+  {
+   "id": "acer",
+   "label": "ACER",
+   "year": 2016,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1611.01224"
+  },
+  {
+   "id": "legged-gym",
+   "label": "Learning to Walk in Minutes",
+   "year": 2021,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/2109.11978"
+  },
+  {
+   "id": "deepmimic",
+   "label": "DeepMimic",
+   "year": 2018,
+   "area": "humanoid",
+   "url": "https://arxiv.org/abs/1804.02717"
+  },
+  {
+   "id": "ppo",
+   "label": "PPO",
+   "year": 2017,
+   "area": "arch",
+   "url": "https://arxiv.org/abs/1707.06347",
+   "deepRead": true
   }
  ],
  "edges": [
@@ -907,6 +957,62 @@
    "reason": "humanoid-loco-rl 把 RMA 列为用 TCN 特征显式回归环境属性的估计器方法，自己改为让因果 Transformer 从观测-动作历史中做上下文适应；它同样先训练可观测完整状态的教师，再用 KL 蒸馏加 RL 训练学生。",
    "loc": "humanoid-loco-rl Sec. 2（Related Work）、方法部分与 Fig. 7",
    "label": "我的解读"
+  },
+  {
+   "source": "rma",
+   "target": "ppo",
+   "type": "沿用",
+   "reason": "RMA 用 PPO 联合训练基础策略和环境因子编码器，把动作概率比裁剪在 0.8 到 1.2 之间（ε = 0.2），并用 GAE 估计优势。",
+   "loc": "RMA Sec. IV-B，补充材料 S1、Algorithm 1",
+   "label": "原文结果"
+  },
+  {
+   "source": "ppo",
+   "target": "trpo",
+   "type": "改掉",
+   "reason": "保留 TRPO 的替代目标，去掉 KL 约束和共轭梯度求解，改用裁剪概率比的替代目标和一阶优化；作者指出 TRPO 较复杂，且与 dropout、参数共享不兼容。",
+   "loc": "PPO Sec. 1，Sec. 2.2，Sec. 3",
+   "label": "作者解释"
+  },
+  {
+   "source": "ppo",
+   "target": "gae",
+   "type": "沿用",
+   "reason": "PPO 用截断版 GAE 计算优势估计，λ = 1 时退化为 A3C 的有限时域估计；实验中 λ = 0.95。",
+   "loc": "PPO Sec. 5，Eq. 11–12，Table 3",
+   "label": "原文结果"
+  },
+  {
+   "source": "ppo",
+   "target": "a3c",
+   "type": "作为基线",
+   "reason": "与 A2C（A3C 的同步版本）比较：MuJoCo 学习曲线和 Atari 胜场数中，PPO 多数情况下优于 A2C。",
+   "loc": "PPO Sec. 6.2，Figure 3，Sec. 6.4，Table 2",
+   "label": "原文结果"
+  },
+  {
+   "source": "ppo",
+   "target": "acer",
+   "type": "作为基线",
+   "reason": "Atari 上与 ACER 比较：按整个训练期间平均回报 PPO 胜场更多（30 对 18），按最后 100 个 episode ACER 胜场更多（28 对 19）。",
+   "loc": "PPO Sec. 6.4，Table 2，附录 B Table 6",
+   "label": "原文结果"
+  },
+  {
+   "source": "legged-gym",
+   "target": "ppo",
+   "type": "沿用",
+   "reason": "基于 PPO 的自定义实现，全部在 GPU 上运行；为数千机器人并行调整每个环境的采样步数和 minibatch 大小，并处理超时重置。",
+   "loc": "legged_gym Sec. 2.2，Sec. 2.2.1–2.2.2，附录 A.4",
+   "label": "原文结果"
+  },
+  {
+   "source": "deepmimic",
+   "target": "ppo",
+   "type": "沿用",
+   "reason": "角色技能策略用 PPO 的裁剪替代目标训练，策略网络和价值网络分开。",
+   "loc": "DeepMimic 第 5 页 TRAINING（Our policies are trained with PPO using the clipped surrogate objective）",
+   "label": "原文结果"
   }
  ]
 }
