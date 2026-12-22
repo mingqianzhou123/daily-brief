@@ -1696,16 +1696,8 @@
       "target": "dreamzero"
     },
     {
-      "source": "code-as-policies",
-      "target": "saycan"
-    },
-    {
       "source": "inner-monologue",
       "target": "saycan"
-    },
-    {
-      "source": "voxposer",
-      "target": "code-as-policies"
     },
     {
       "source": "palm-e",
@@ -2276,6 +2268,34 @@
         "rma"
       ],
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "native-rua",
+      "label": "Native-RUA",
+      "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "year": 2026,
+      "area": "sys2",
+      "url": "https://arxiv.org/abs/2612.28879",
+      "why": "将 RUA 闭环代码生成、纯 RGB 标定 3D 定位与受保护执行回执直接训练进 9B 开源 VLM 权重，在 RoboDojo/RoboTwin 2.0/LIBERO 三基准大幅领先并完成真机双臂闭环演示。",
+      "after": [
+        "code-as-policies",
+        "lento"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "phyres",
+      "label": "PhyRes",
+      "title": "PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose",
+      "year": 2026,
+      "area": "humanoid",
+      "url": "https://arxiv.org/abs/2612.30626",
+      "why": "指出柔顺人形全身控制器的正确重定向目标是对抗下垂的前置补偿指令，以 +104k 轻量残差实现 50 Hz 因果推理并零样本迁移至 3 个未见控制器与真机单腿平衡。",
+      "after": [
+        "omniretarget",
+        "sonic"
+      ],
+      "addedAt": "2026-12-22"
     }
   ]
 }

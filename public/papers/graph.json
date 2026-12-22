@@ -298,7 +298,8 @@
    "label": "Code as Policies",
    "year": 2022,
    "area": "sys2",
-   "url": "https://arxiv.org/abs/2209.07753"
+   "url": "https://arxiv.org/abs/2209.07753",
+   "deepRead": true
   },
   {
    "id": "lento",
@@ -379,6 +380,20 @@
    "area": "arch",
    "url": "https://arxiv.org/abs/1707.06347",
    "deepRead": true
+  },
+  {
+   "id": "saycan",
+   "label": "SayCan",
+   "year": 2022,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2204.01691"
+  },
+  {
+   "id": "voxposer",
+   "label": "VoxPoser",
+   "year": 2023,
+   "area": "sys2",
+   "url": "https://arxiv.org/abs/2307.05973"
   }
  ],
  "edges": [
@@ -1012,6 +1027,22 @@
    "type": "沿用",
    "reason": "角色技能策略用 PPO 的裁剪替代目标训练，策略网络和价值网络分开。",
    "loc": "DeepMimic 第 5 页 TRAINING（Our policies are trained with PPO using the clipped surrogate objective）",
+   "label": "原文结果"
+  },
+  {
+   "source": "code-as-policies",
+   "target": "saycan",
+   "type": "同一问题的不同路线",
+   "reason": "SayCan 用价值函数对固定技能库的可供性加权解码自然语言步骤序列；CaP 改为让 LLM 直接生成可执行 Python 策略代码，借助循环、条件与数学库参数化控制原语，无需训练技能价值函数。",
+   "loc": "CaP Sec. I，Sec. II，Sec. IV-D–E",
+   "label": "原文结果"
+  },
+  {
+   "source": "voxposer",
+   "target": "code-as-policies",
+   "type": "沿用",
+   "reason": "VoxPoser 直接沿用 CaP 的层次化递归 LMP 提示框架（各 LMP 专职不同功能并递归生成代码），但在动作层将原语串联改为合成 3D 价值图，并将原语版 CaP 作为对比基线。",
+   "loc": "VoxPoser Sec. 3.3（LLMs and Prompting），Sec. 4.1，Sec. 4.3",
    "label": "原文结果"
   }
  ]

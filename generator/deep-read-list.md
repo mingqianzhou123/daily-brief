@@ -22,3 +22,4 @@
 | 2026-12-16 | Lento 1.0: An Open-Weight Real-Time Robot-Use Agent at the Minimal-Complete Agent-Robot Interface（Lento 1.0，清华 / Striding AI / 无问芯穹 / 中关村学院；线：具身 / RUA 按需，顶替按规则跳过的 SigLIP） | https://arxiv.org/abs/2612.18627 |
 | 2026-12-18 | RMA: Rapid Motor Adaptation for Legged Robots（RMA，UC Berkeley / CMU；线：具身 / 蒸馏按需，顶替按规则跳过的 SigLIP） | https://arxiv.org/abs/2107.04034 |
 | 2026-12-20 | Proximal Policy Optimization Algorithms（PPO，OpenAI；线：基础，RMA 用到） | https://arxiv.org/abs/1707.06347 |
+| 2026-12-22 | Code as Policies: Language Model Programs for Embodied Control（Code as Policies，Robotics at Google；线：具身 / RUA 按需，顶替按规则跳过的 Octo） | https://arxiv.org/abs/2209.07753 |

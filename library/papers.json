@@ -1802,5 +1802,94 @@
   "issue": "2026-12-20",
   "anchor": "paper-ppo",
   "status": "已读"
+ },
+ {
+  "id": "code-as-policies",
+  "short": "Code as Policies",
+  "title": "Code as Policies: Language Model Programs for Embodied Control",
+  "year": 2022,
+  "venue": "ICRA 2023",
+  "orgs": "Robotics at Google",
+  "links": [
+   {
+    "title": "arXiv",
+    "href": "https://arxiv.org/abs/2209.07753",
+    "site": "arXiv"
+   },
+   {
+    "title": "项目页",
+    "href": "https://code-as-policies.github.io",
+    "site": "Project"
+   }
+  ],
+  "areas": [
+   {
+    "area": "sys2",
+    "sub": "sys2-rua"
+   },
+   {
+    "area": "sys2",
+    "sub": "sys2-planning"
+   }
+  ],
+  "whatItDoes": "用少样本提示让预训练代码大模型将自然语言指令直接翻译为可执行的 Python 机器人策略程序（LMP），把开放词汇感知 API、第三方数学/几何库与低层控制原语组合成带控制流与反馈循环的策略。",
+  "mechanism": "以 Hints（API 导入与类型命名约定）+ 零 bug 少样本 Examples 提示代码 LLM；通过 AST 扫描未定义函数并递归调用函数生成 LMP（层次化代码生成）补全复杂子程序；在拦截 import/exec/eval 的沙箱中用 exec 运行，借助 while 循环与感知 API 读取构成视觉反馈回路。",
+  "keyResults": [
+   {
+    "text": "RoboCodeGen（37 题）上，层次化代码生成在 4 个模型上均优于扁平生成，Codex davinci 从 81% 升至 95%，GPT-3 175B 从 68% 升至 84%；HumanEval Greedy 从 45.7% 升至 53.0%（P@100 从 90.9% 升至 95.7%）。",
+    "loc": "Sec. IV-A，Table I，Table II"
+   },
+   {
+    "text": "仿真桌面操作（每任务 50 试验）：未见属性+未见指令（UA UI）上 CaP 长时程 80.00%、空间几何 62.00%，而 3 万示教训练的 CLIPort 为 0.00% / 0.01%，NL Planner 为 64.00% / N/A；但在已见空间几何（SA SI）上 CLIPort（97.33%）高于 CaP（89.30%）。",
+    "loc": "Sec. IV-D，Table III，Appendix K Table VI"
+   },
+   {
+    "text": "空间几何问答消融中，LMP 代码推理总准确率 98%（位置插值 100%），明显高于 NL CoT 58%（48%）与 Vanilla NL 35%（30%）。",
+    "loc": "Appendix C，Table IV"
+   }
+  ],
+  "limitations": [
+   {
+    "label": "原文结果",
+    "text": "真机三个平台（UR5e 画图、UR5e 桌面抓放、Everyday Robots 移动厨房）均为定性展示，无定量成功率评测；仿真中在相对方向与序数子任务上掉点至 60%–72%。",
+    "source": "Sec. IV，Appendix K Table VI"
+   },
+   {
+    "label": "作者解释",
+    "text": "能力严格受限于感知 API 的描述范围和已有控制原语，单原语只能暴露少量具名参数以免 Prompt 过饱和；假设指令始终可行，无法事前验证代码正确性，且超出少样本抽象层级的复杂 3D 任务难以泛化。",
+    "source": "Sec. V"
+   },
+   {
+    "label": "原文结果",
+    "text": "层次化生成在弱代码底座（code-cushman-001）上于 Substitutivity 和 Localism 两类泛化反而倒退；自动用 LLM 修 bug 效果不稳定，实验未启用。",
+    "source": "Appendix A，Appendix E Fig. 4"
+   }
+  ],
+  "openQuestions": [
+   {
+    "qid": "q-rua-interface",
+    "note": "CaP 指出单原语只能暴露少量具名参数且受限于感知 API 描述力，但未系统测量接口宽度对不同规模模型的影响。",
+    "label": "作者解释"
+   },
+   {
+    "qid": "q-rua-whole-body",
+    "note": "CaP 仅展示了机械臂 2D/3D 抓放、画图和轮式移动臂离散原语，未涉及高维人形全身控制与接触丰富的连续动作接口。",
+    "label": "原文结果"
+   },
+   {
+    "qid": "q-semantic-vs-physical",
+    "note": "Table VI 报告的仿真成功率混合了代码逻辑错误与抓放执行失败，且依赖底层原语屏蔽了物理接触难点。",
+    "label": "我的解读"
+   }
+  ],
+  "borrow": "做 RUA 或代码策略对照时，直接复用其「把精确几何/数值计算外包给 Python 解释器 + 递归函数定义」的思路，同时用 Table IV 与 Table VI 的分轴设计来隔离「语义规划能力」与「底层物理原语掩盖」。",
+  "uncertain": [
+   "OpenAI Codex（cushman / davinci）参数规模未公开，Sec. IV-A 仅定性说明 davinci 更大更强。",
+   "跨本体代码生成（Appendix M）在作者评估中仍较脆弱，未给出定量成功率。"
+  ],
+  "deepReadDate": "2026-12-22",
+  "issue": "2026-12-22",
+  "anchor": "paper-code-as-policies",
+  "status": "已读"
  }
 ]
